@@ -1,0 +1,42 @@
+=== Jeg Elementor Kit ===
+Contributors: JegStudio
+Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
+Requires at least: 5.0
+Tested up to: 5.6
+Requires PHP: 7.0
+Stable tag: 1.0.0
+License: GPLv3
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+
+== Description ==
+
+Additional widgets for Elementor page builder. It has 10 huge customizable widgets.
+
+== Essential Widgets ==
+We include widgets that you can customize to your as you want.
+
+- **Accordion**. Add collapsable content. Suitable for FAQ content.
+- **Icon Box**. A box that includes icon, title and description.
+- **Testimonial Slider**. Add testimonials on your site. Useful to increase users belief in your products or services.
+- **Image Gallery**. Display images as grid and masonry gallery. Add additional filterable feature.
+- **Progress Bar**. Progress bar element with escalating animation.
+- **Fun Fact**. A box that include icon and number content.
+- **Form - WP Form widget**. Styling WP Form element.
+- **Client Logo Slider**. A logo image slider.
+- **Navigation Menu**. Create dropdown navigation menu. Allow your users navigate to another page.
+- **Post Block Module**. Display list of your posts on page.
+
+== Frequently Asked Questions ==
+
+**Is this plugin require any plugin to be installed?**
+
+Yes. Since this plugin extend widget from Elementor. Elementor is required. Also if you want to use WP Form element, you need to install WP Form.
+
+**Can I use this plugin with any themes?**
+
+Yes, you can. This plugin works with any themes as long you use Elementor and the theme compatible with Elementor.
+
+== Changelog ==
+
+= 1.0.0 - 2021-01-18 =
+* Initial Release
