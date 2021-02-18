@@ -2,13 +2,11 @@
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
-use Jeg\Element\Elements\Elements_Option_Abstract;
-
 /**
  * Class Testimonials_Option
  * @package Jeg\Elementor_Kit\Elements\Options
  */
-class Testimonials_Option extends Elements_Option_Abstract {
+class Testimonials_Option extends Option_Abstract {
     /**
      * Show color scheme flag for element.
      *
@@ -58,7 +56,7 @@ class Testimonials_Option extends Elements_Option_Abstract {
         $this->set_style_option();
         $this->set_element_options();
 
-        unset( $this->options['column_width'] );
+        parent::set_options();
     }
 
     /**
@@ -87,14 +85,8 @@ class Testimonials_Option extends Elements_Option_Abstract {
      * Style segments
      */
     public function set_style_segment() {
-        $this->segments['style_layout'] = [
-            'name'      => esc_html__( 'Layout', 'jeg-elementor-kit' ),
-            'priority'  => 11,
-            'kit_style' => true,
-        ];
-
         $this->segments['style_wrapper'] = [
-            'name'      => esc_html__( 'Wrapper', 'jeg-elementor-kit' ),
+            'name'      => esc_html__( 'Content Wrapper', 'jeg-elementor-kit' ),
             'priority'  => 12,
             'kit_style' => true,
         ];
@@ -141,7 +133,7 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'kit_style'  => true,
             'dependency' => [
                 [
-                    'field'    => 'sg_layout_choose',
+                    'field'    => 'sg_layout_testimonial_choose',
                     'operator' => '==',
                     'value'    => 'style-1',
                 ],
@@ -178,25 +170,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
                 'step' => 1,
             ],
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_margin',
-            ],
-        ];
-
-        $this->options['sg_setting_padding'] = [
-            'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
-            'segment'   => 'segment_setting',
-            'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials',
-            'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_padding',
-            ],
         ];
 
         $this->options['sg_setting_slide_show'] = [
@@ -210,11 +183,15 @@ class Testimonials_Option extends Elements_Option_Abstract {
                 'step' => 1,
             ],
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_slide_show',
-            ],
+        ];
+
+        $this->options['sg_setting_padding'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'segment'   => 'segment_setting',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials',
+            'attribute' => 'padding',
         ];
 
         $this->options['sg_setting_autoplay'] = [
@@ -232,11 +209,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
                 'min'  => 1000,
                 'max'  => 15000,
                 'step' => 100,
-            ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_autoplay_speed',
             ],
             'dependency' => [
                 [
@@ -275,6 +247,8 @@ class Testimonials_Option extends Elements_Option_Abstract {
                 'bottom-middle' => esc_html__( 'Bottom Middle', 'jeg-elementor-kit' ),
                 'bottom-edge'   => esc_html__( 'Bottom Edge', 'jeg-elementor-kit' ),
                 'middle-edge'   => esc_html__( 'Middle Edge', 'jeg-elementor-kit' ),
+                'top-left'      => esc_html__( 'Top Left', 'jeg-elementor-kit' ),
+                'top-right'     => esc_html__( 'Top Right', 'jeg-elementor-kit' ),
             ],
             'dependency' => [
                 [
@@ -289,8 +263,8 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Arrow Left', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-angle-left',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-angle-left',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_setting',
             'dependency' => [
@@ -306,8 +280,8 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Arrow Right', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-angle-right',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-angle-right',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_setting',
             'dependency' => [
@@ -335,8 +309,8 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Choose Icon', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-quote-left',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-quote-left',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_setting',
             'dependency' => [
@@ -354,12 +328,46 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'segment' => 'segment_setting',
         ];
 
-        $this->options['sg_layout_choose'] = [
-            'type'     => 'radio',
-            'title'    => esc_html__( 'Choose Style', 'jeg-elementor-kit' ),
-            'segment'  => 'segment_layout',
-            'default'  => 'style-1',
-            'options'  => [
+        $this->options['sg_setting_rating_icon_full'] = [
+            'type'       => 'iconpicker',
+            'title'      => esc_html__( 'Star Rating Full', 'jeg-elementor-kit' ),
+            'default'    => [
+                'value'   => 'fas fa-star',
+                'library' => 'fa-solid',
+            ],
+            'segment'    => 'segment_setting',
+            'dependency' => [
+                [
+                    'field'    => 'sg_setting_rating',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
+        ];
+
+        $this->options['sg_setting_rating_icon_half'] = [
+            'type'       => 'iconpicker',
+            'title'      => esc_html__( 'Star Rating Half', 'jeg-elementor-kit' ),
+            'default'    => [
+                'value'   => 'fas fa-star-half',
+                'library' => 'fa-solid',
+            ],
+            'segment'    => 'segment_setting',
+            'dependency' => [
+                [
+                    'field'    => 'sg_setting_rating',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
+        ];
+
+        $this->options['sg_layout_testimonial_choose'] = [
+            'type'    => 'radio',
+            'title'   => esc_html__( 'Choose Style', 'jeg-elementor-kit' ),
+            'segment' => 'segment_layout',
+            'default' => 'style-1',
+            'options' => [
                 'style-1' => [
                     'title' => esc_html__( 'Style 1', 'jeg-elementor-kit' ),
                     'icon'  => 'jkit-testimonials-layout-1',
@@ -377,11 +385,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
                     'icon'  => 'jkit-testimonials-layout-4',
                 ],
             ],
-            'position' => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_layout_choose',
-            ],
         ];
 
         $this->options['sg_layout_image_position'] = [
@@ -395,7 +398,7 @@ class Testimonials_Option extends Elements_Option_Abstract {
             ],
             'dependency' => [
                 [
-                    'field'    => 'sg_layout_choose!',
+                    'field'    => 'sg_layout_testimonial_choose!',
                     'operator' => '==',
                     'value'    => 'style-1',
                 ],
@@ -403,21 +406,17 @@ class Testimonials_Option extends Elements_Option_Abstract {
         ];
 
         $this->options['sg_testimonials_image_size'] = [
-            'type'     => 'imagesize',
-            'title'    => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
-            'segment'  => 'segment_testimonials',
-            'position' => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_testimonials_image_size',
-            ],
+            'type'    => 'imagesize',
+            'title'   => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
+            'segment' => 'segment_testimonials',
         ];
 
         $this->options['sg_testimonials_list'] = [
-            'type'    => 'repeater',
-            'title'   => esc_html__( 'Testimonials', 'jeg-elementor-kit' ),
-            'segment' => 'segment_testimonials',
-            'fields'  => [
+            'type'        => 'repeater',
+            'title'       => esc_html__( 'Testimonials', 'jeg-elementor-kit' ),
+            'segment'     => 'segment_testimonials',
+            'title_field' => '{{ sg_testimonials_list_client_name }}',
+            'fields'      => [
                 'sg_testimonials_list_client_name'   => [
                     'type'    => 'text',
                     'segment' => 'sg_testimonials_list',
@@ -434,7 +433,7 @@ class Testimonials_Option extends Elements_Option_Abstract {
                     'type'    => 'textarea',
                     'segment' => 'sg_testimonials_list',
                     'title'   => esc_html__( 'Review', 'jeg-elementor-kit' ),
-                    'default' => esc_html__( 'Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.', 'jeg-elementor-kit' ),
+                    'default' => esc_html__( 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'jeg-elementor-kit' ),
                 ],
                 'sg_testimonials_list_rating'        => [
                     'type'    => 'slider',
@@ -452,6 +451,7 @@ class Testimonials_Option extends Elements_Option_Abstract {
                     'segment'     => 'sg_testimonials_list',
                     'title'       => esc_html__( 'Client Avatar', 'jeg-elementor-kit' ),
                     'description' => esc_html__( 'Recommended Size: Thumbnail', 'jeg-elementor-kit' ),
+                    'default'     => \Elementor\Utils::get_placeholder_image_src(),
                 ],
                 'sg_testimonials_list_background'    => [
                     'type'      => 'background',
@@ -464,6 +464,33 @@ class Testimonials_Option extends Elements_Option_Abstract {
                     ],
                 ],
             ],
+            'default'     => [
+                [
+                    'sg_testimonials_list_client_avatar' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_testimonials_list_client_avatar' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_testimonials_list_client_avatar' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_testimonials_list_client_avatar' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_testimonials_list_client_avatar' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+            ],
         ];
     }
 
@@ -471,128 +498,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
      * Add Additional Style.
      */
     public function additional_style() {
-        $this->options['st_layout_background'] = [
-            'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
-            'segment'   => 'style_layout',
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box',
-            'options'   => [
-                'classic',
-                'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_layout_background',
-            ],
-        ];
-
-        $this->options['st_layout_padding'] = [
-            'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
-            'segment'   => 'style_layout',
-            'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box',
-            'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_layout_padding',
-            ],
-        ];
-
-        $this->options['st_layout_border_radius'] = [
-            'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
-            'segment'   => 'style_layout',
-            'units'     => ['px', '%', 'em'],
-            'selectors' => [
-                'custom' => [
-                    '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box'                                     => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials.style-1 .testimonials-track .testimonial-item .testimonial-box .testimonial-slider::before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_layout_border_radius',
-            ],
-        ];
-
-        $this->options['st_layout_boxshadow'] = [
-            'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
-            'segment'   => 'style_layout',
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_layout_boxshadow',
-            ],
-        ];
-
-        $this->options['st_layout_border'] = [
-            'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
-            'segment'   => 'style_layout',
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_layout_border',
-            ],
-        ];
-
-        $this->options['st_layout_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
-            'segment' => 'style_layout',
-        ];
-
-        $this->options['st_layout_hover_border'] = [
-            'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
-            'segment'   => 'style_layout',
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_layout_hover_border',
-            ],
-        ];
-
-        $this->options['st_layout_hover_background'] = [
-            'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
-            'segment'   => 'style_layout',
-            'selectors' => [
-                'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials:not(.style-1) .testimonials-track .testimonial-item .testimonial-box::before, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials.style-1 .testimonials-track .testimonial-item .testimonial-slider::before',
-            ],
-            'options'   => [
-                'classic',
-                'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_layout_hover_background',
-            ],
-        ];
-
-        $this->options['st_layout_hover_direction'] = [
-            'type'    => 'select',
-            'title'   => esc_html__( 'Hover Direction', 'jeg-elementor-kit' ),
-            'segment' => 'style_layout',
-            'default' => 'left',
-            'options' => [
-                'left'   => esc_html__( 'From Left', 'jeg-elementor-kit' ),
-                'top'    => esc_html__( 'From Top', 'jeg-elementor-kit' ),
-                'right'  => esc_html__( 'From Right', 'jeg-elementor-kit' ),
-                'bottom' => esc_html__( 'From Bottom', 'jeg-elementor-kit' ),
-                'arise'  => esc_html__( 'Arise', 'jeg-elementor-kit' ),
-            ],
-        ];
-
         $this->options['st_wrapper_alignment'] = [
             'type'       => 'radio',
             'title'      => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
@@ -600,24 +505,116 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'options'    => [
                 'left'   => [
                     'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-left',
+                    'icon'  => 'fas fa-align-left',
                 ],
                 'center' => [
                     'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-center',
+                    'icon'  => 'fas fa-align-center',
                 ],
                 'right'  => [
                     'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-right',
+                    'icon'  => 'fas fa-align-right',
                 ],
             ],
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box',
             'attribute'  => 'text-align',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_alignment',
+        ];
+
+        $this->options['st_layout_background'] = [
+            'type'      => 'background',
+            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'segment'   => 'style_wrapper',
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box',
+            'options'   => [
+                'classic',
+                'gradient',
+            ],
+        ];
+
+        $this->options['st_wrapper_margin'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+            'segment'   => 'style_wrapper',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box',
+            'attribute' => 'margin',
+        ];
+
+        $this->options['st_layout_padding'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'segment'   => 'style_wrapper',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box',
+            'attribute' => 'padding',
+        ];
+
+        $this->options['st_layout_border_radius'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'segment'   => 'style_wrapper',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box'                                     => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials.style-1 .testimonials-track .testimonial-item .testimonial-box .testimonial-slider::before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ],
+        ];
+
+        $this->options['st_layout_boxshadow'] = [
+            'type'      => 'boxshadow',
+            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'segment'   => 'style_wrapper',
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box',
+        ];
+
+        $this->options['st_layout_border'] = [
+            'type'      => 'border',
+            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'segment'   => 'style_wrapper',
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box',
+        ];
+
+        $this->options['st_layout_hover_border'] = [
+            'type'      => 'border',
+            'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
+            'segment'   => 'style_wrapper',
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box:hover',
+        ];
+
+        $this->options['st_layout_hover_overlay_heading'] = [
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Overlay', 'jeg-elementor-kit' ),
+            'segment'   => 'style_wrapper',
+            'separator' => 'before',
+        ];
+
+        $this->options['st_layout_hover_background'] = [
+            'type'      => 'background',
+            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'segment'   => 'style_wrapper',
+            'selectors' => [
+                'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials:not(.style-1) .testimonials-track .testimonial-item .testimonial-box::before, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials.style-1 .testimonials-track .testimonial-item .testimonial-slider::before',
+            ],
+            'options'   => [
+                'classic',
+                'gradient',
+            ],
+        ];
+
+        $this->options['st_layout_hover_direction'] = [
+            'type'    => 'select',
+            'title'   => esc_html__( 'Hover Direction', 'jeg-elementor-kit' ),
+            'segment' => 'style_wrapper',
+            'default' => 'left',
+            'options' => [
+                'left'   => esc_html__( 'From Left', 'jeg-elementor-kit' ),
+                'top'    => esc_html__( 'From Top', 'jeg-elementor-kit' ),
+                'right'  => esc_html__( 'From Right', 'jeg-elementor-kit' ),
+                'bottom' => esc_html__( 'From Bottom', 'jeg-elementor-kit' ),
+                'arise'  => esc_html__( 'Arise', 'jeg-elementor-kit' ),
             ],
         ];
 
@@ -640,11 +637,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item.fix-height .testimonial-box',
             'attribute'  => 'min-height',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_height',
-            ],
             'dependency' => [
                 [
                     'field'    => 'st_wrapper_fix_height',
@@ -654,30 +646,11 @@ class Testimonials_Option extends Elements_Option_Abstract {
             ],
         ];
 
-        $this->options['st_wrapper_margin'] = [
-            'type'      => 'dimension',
-            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
-            'segment'   => 'style_wrapper',
-            'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box',
-            'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_margin',
-            ],
-        ];
-
         $this->options['st_description_typography'] = [
             'type'      => 'typography',
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_description',
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .comment-content p',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_description_typography',
-            ],
         ];
 
         $this->options['st_description_margin'] = [
@@ -687,11 +660,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .comment-content p',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_description_margin',
-            ],
         ];
 
         $this->options['st_description_color'] = [
@@ -700,11 +668,14 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'segment'    => 'style_description',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .comment-content p',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_description_color',
-            ],
+        ];
+
+        $this->options['st_description_hover_color'] = [
+            'type'       => 'color',
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
+            'segment'    => 'style_description',
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .comment-content p',
         ];
 
         $this->options['st_quote_override_position'] = [
@@ -725,11 +696,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials.quote-override .testimonials-track .testimonial-item .testimonial-box .icon-content',
             'attribute'  => 'top',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_override_position_top',
-            ],
             'dependency' => [
                 [
                     'field'    => 'st_quote_override_position',
@@ -751,11 +717,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials.quote-override .testimonials-track .testimonial-item .testimonial-box .icon-content',
             'attribute'  => 'left',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_override_position_left',
-            ],
             'dependency' => [
                 [
                     'field'    => 'st_quote_override_position',
@@ -765,28 +726,28 @@ class Testimonials_Option extends Elements_Option_Abstract {
             ],
         ];
 
-        $this->options['st_quote_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Quote Normal', 'jeg-elementor-kit' ),
+        $this->options['st_quote_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_quote',
+        ];
+
+        $this->options['st_quote_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_quote',
         ];
 
         $this->options['st_quote_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_quote',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_normal_color',
-            ],
         ];
 
         $this->options['st_quote_normal_font_size'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Font Size', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Font Size', 'jeg-elementor-kit' ),
             'segment'    => 'style_quote',
             'options'    => [
                 'min'  => 0,
@@ -796,16 +757,11 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_normal_font_size',
-            ],
         ];
 
         $this->options['st_quote_normal_margin_bottom'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Margin Bottom', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Margin Bottom', 'jeg-elementor-kit' ),
             'segment'    => 'style_quote',
             'options'    => [
                 'min'  => 0,
@@ -815,79 +771,59 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content',
             'attribute'  => 'margin-bottom',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_normal_margin_bottom',
-            ],
         ];
 
         $this->options['st_quote_normal_padding'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_quote',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_normal_padding',
-            ],
         ];
 
         $this->options['st_quote_normal_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_quote',
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content',
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_normal_background',
             ],
         ];
 
         $this->options['st_quote_normal_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_quote',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_normal_border_radius',
-            ],
         ];
 
-        $this->options['st_quote_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Quote Hover', 'jeg-elementor-kit' ),
+        $this->options['st_quote_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_quote',
+        ];
+
+        $this->options['st_quote_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_quote',
         ];
 
         $this->options['st_quote_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_quote',
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content:hover',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_hover_color',
-            ],
+            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content',
         ];
 
         $this->options['st_quote_hover_font_size'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Font Size', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Font Size', 'jeg-elementor-kit' ),
             'segment'    => 'style_quote',
             'options'    => [
                 'min'  => 0,
@@ -895,18 +831,13 @@ class Testimonials_Option extends Elements_Option_Abstract {
                 'step' => 1,
             ],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content:hover',
+            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_hover_font_size',
-            ],
         ];
 
         $this->options['st_quote_hover_margin_bottom'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Margin Bottom', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Margin Bottom', 'jeg-elementor-kit' ),
             'segment'    => 'style_quote',
             'options'    => [
                 'min'  => 0,
@@ -914,57 +845,47 @@ class Testimonials_Option extends Elements_Option_Abstract {
                 'step' => 1,
             ],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content:hover',
+            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content',
             'attribute'  => 'margin-bottom',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_hover_margin_bottom',
-            ],
         ];
 
         $this->options['st_quote_hover_padding'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_quote',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_hover_padding',
-            ],
         ];
 
         $this->options['st_quote_hover_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_quote',
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content',
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_hover_background',
             ],
         ];
 
         $this->options['st_quote_hover_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_quote',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_quote_hover_border_radius',
-            ],
+        ];
+
+        $this->options['st_quote_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_quote',
+        ];
+
+        $this->options['st_quote_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_quote',
         ];
 
         $this->options['st_rating_color'] = [
@@ -973,11 +894,14 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'segment'    => 'style_rating',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .rating-stars li',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_rating_color',
-            ],
+        ];
+
+        $this->options['st_rating_hover_color'] = [
+            'type'       => 'color',
+            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'segment'    => 'style_rating',
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .rating-stars li',
         ];
 
         $this->options['st_rating_font_size'] = [
@@ -992,11 +916,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .rating-stars li i',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_rating_font_size',
-            ],
         ];
 
         $this->options['st_rating_margin_right'] = [
@@ -1011,11 +930,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .rating-stars li:not(:last-child)',
             'attribute'  => 'margin-right',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_rating_margin_right',
-            ],
         ];
 
         $this->options['st_rating_margin'] = [
@@ -1025,47 +939,37 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .rating-stars',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_rating_margin',
-            ],
         ];
 
-        $this->options['st_client_name_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Client Name Normal', 'jeg-elementor-kit' ),
+        $this->options['st_client_name_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_client_name',
+        ];
+
+        $this->options['st_client_name_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_client_name',
         ];
 
         $this->options['st_client_name_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_client_name',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-name',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_name_normal_color',
-            ],
         ];
 
         $this->options['st_client_name_normal_typography'] = [
             'type'      => 'typography',
-            'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_client_name',
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-name',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_name_normal_typography',
-            ],
         ];
 
         $this->options['st_client_name_normal_margin_bottom'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Margin Bottom', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Margin Bottom', 'jeg-elementor-kit' ),
             'segment'    => 'style_client_name',
             'options'    => [
                 'min'  => 0,
@@ -1075,47 +979,37 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-name',
             'attribute'  => 'margin-bottom',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_name_normal_margin_bottom',
-            ],
         ];
 
-        $this->options['st_client_name_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Client Name Hover', 'jeg-elementor-kit' ),
+        $this->options['st_client_name_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_client_name',
+        ];
+
+        $this->options['st_client_name_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_client_name',
         ];
 
         $this->options['st_client_name_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_client_name',
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-name:hover',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_name_hover_color',
-            ],
+            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .profile-info .profile-name',
         ];
 
         $this->options['st_client_name_hover_typography'] = [
             'type'      => 'typography',
-            'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_client_name',
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-name:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_name_hover_typography',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .profile-info .profile-name',
         ];
 
         $this->options['st_client_name_hover_margin_bottom'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Margin Bottom', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Margin Bottom', 'jeg-elementor-kit' ),
             'segment'    => 'style_client_name',
             'options'    => [
                 'min'  => 0,
@@ -1123,49 +1017,49 @@ class Testimonials_Option extends Elements_Option_Abstract {
                 'step' => 1,
             ],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-name:hover',
+            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .profile-info .profile-name',
             'attribute'  => 'margin-bottom',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_name_hover_margin_bottom',
-            ],
         ];
 
-        $this->options['st_client_designation_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Client Designation Normal', 'jeg-elementor-kit' ),
+        $this->options['st_client_name_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_client_name',
+        ];
+
+        $this->options['st_client_name_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_client_name',
+        ];
+
+        $this->options['st_client_designation_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_client_designation',
+        ];
+
+        $this->options['st_client_designation_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_client_designation',
         ];
 
         $this->options['st_client_designation_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_client_designation',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-des',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_designation_normal_color',
-            ],
         ];
 
         $this->options['st_client_designation_normal_typography'] = [
             'type'      => 'typography',
-            'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_client_designation',
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-des',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_designation_normal_typography',
-            ],
         ];
 
         $this->options['st_client_designation_normal_margin_bottom'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Margin Bottom', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Margin Bottom', 'jeg-elementor-kit' ),
             'segment'    => 'style_client_designation',
             'options'    => [
                 'min'  => 0,
@@ -1175,47 +1069,37 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-des',
             'attribute'  => 'margin-bottom',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_designation_normal_margin_bottom',
-            ],
         ];
 
-        $this->options['st_client_designation_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Client Designation Hover', 'jeg-elementor-kit' ),
+        $this->options['st_client_designation_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_client_designation',
+        ];
+
+        $this->options['st_client_designation_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_client_designation',
         ];
 
         $this->options['st_client_designation_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_client_designation',
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-des:hover',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_designation_hover_color',
-            ],
+            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .profile-info .profile-des',
         ];
 
         $this->options['st_client_designation_hover_typography'] = [
             'type'      => 'typography',
-            'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_client_designation',
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-des:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_designation_hover_typography',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .profile-info .profile-des',
         ];
 
         $this->options['st_client_designation_hover_margin_bottom'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Margin Bottom', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Margin Bottom', 'jeg-elementor-kit' ),
             'segment'    => 'style_client_designation',
             'options'    => [
                 'min'  => 0,
@@ -1223,13 +1107,18 @@ class Testimonials_Option extends Elements_Option_Abstract {
                 'step' => 1,
             ],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-info .profile-des:hover',
+            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .profile-info .profile-des',
             'attribute'  => 'margin-bottom',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_designation_hover_margin_bottom',
-            ],
+        ];
+
+        $this->options['st_client_designation_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_client_designation',
+        ];
+
+        $this->options['st_client_designation_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_client_designation',
         ];
 
         $this->options['st_client_image_heading'] = [
@@ -1247,11 +1136,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_image_background',
-            ],
         ];
 
         $this->options['st_client_image_border'] = [
@@ -1259,11 +1143,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_client_image',
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-image img',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_image_border',
-            ],
         ];
 
         $this->options['st_client_image_border_radius'] = [
@@ -1273,11 +1152,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-image img',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_image_border_radius',
-            ],
         ];
 
         $this->options['st_client_image_boxshadow'] = [
@@ -1285,11 +1159,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_client_image',
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-image img',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_image_boxshadow',
-            ],
         ];
 
         $this->options['st_client_image_margin'] = [
@@ -1299,11 +1168,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-image img',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_image_margin',
-            ],
         ];
 
         $this->options['st_client_image_padding'] = [
@@ -1313,11 +1177,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-image img',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_image_padding',
-            ],
         ];
 
         $this->options['st_client_image_border_radius'] = [
@@ -1327,11 +1186,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-image img',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_image_border_radius',
-            ],
         ];
 
         $this->options['st_client_image_width'] = [
@@ -1347,11 +1201,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .profile-image img',
             'attribute'  => 'width',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_image_width',
-            ],
         ];
 
         $this->options['st_client_layout_heading'] = [
@@ -1360,7 +1209,7 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'segment'    => 'style_client_layout',
             'dependency' => [
                 [
-                    'field'    => 'sg_layout_choose',
+                    'field'    => 'sg_layout_testimonial_choose',
                     'operator' => '==',
                     'value'    => 'style-1',
                 ],
@@ -1371,7 +1220,7 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'type'       => 'slider',
             'title'      => esc_html__( 'Bottom Position', 'jeg-elementor-kit' ),
             'segment'    => 'style_client_layout',
-            'default'    => -115,
+            'default'    => -95,
             'options'    => [
                 'min'  => -1000,
                 'max'  => 1000,
@@ -1380,14 +1229,9 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials.style-1 .testimonials-track .testimonial-item .testimonial-box .testimonial-slider .comment-bio',
             'attribute'  => 'bottom',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_client_layout_bottom_position',
-            ],
             'dependency' => [
                 [
-                    'field'    => 'sg_layout_choose',
+                    'field'    => 'sg_layout_testimonial_choose',
                     'operator' => '==',
                     'value'    => 'style-1',
                 ],
@@ -1406,117 +1250,82 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_font_size',
-            ],
         ];
 
-        $this->options['st_arrow_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Normal Arrow', 'jeg-elementor-kit' ),
+        $this->options['st_arrow_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_arrow',
+        ];
+
+        $this->options['st_arrow_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_arrow',
         ];
 
         $this->options['st_arrow_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_arrow',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_color',
-            ],
         ];
 
         $this->options['st_arrow_normal_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_background',
-            ],
         ];
 
         $this->options['st_arrow_normal_padding'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_padding',
-            ],
         ];
 
         $this->options['st_arrow_normal_margin'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Margin', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_margin',
-            ],
         ];
 
         $this->options['st_arrow_normal_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_border_radius',
-            ],
         ];
 
         $this->options['st_arrow_normal_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_boxshadow',
-            ],
         ];
 
         $this->options['st_arrow_normal_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_border',
-            ],
         ];
 
         $this->options['st_arrow_normal_opacity'] = [
             'type'         => 'slider',
-            'title'        => esc_html__( 'Opacity', 'jeg-elementor-kit' ),
+            'title'        => esc_html__( 'Normal Opacity', 'jeg-elementor-kit' ),
             'segment'      => 'style_arrow',
             'default'      => 100,
             'default_unit' => '%',
@@ -1529,117 +1338,82 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'selectors'    => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
             'attribute'    => 'opacity',
             'units'        => ['%'],
-            'position'     => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_opacity',
-            ],
         ];
 
-        $this->options['st_arrow_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hover Arrow', 'jeg-elementor-kit' ),
+        $this->options['st_arrow_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_arrow',
+        ];
+
+        $this->options['st_arrow_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_arrow',
         ];
 
         $this->options['st_arrow_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_arrow',
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-testimonials:hover .tns-controls button i',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_color',
-            ],
+            'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
         ];
 
         $this->options['st_arrow_hover_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials:hover .tns-controls button i',
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_background',
             ],
         ];
 
         $this->options['st_arrow_hover_padding'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials:hover .tns-controls button i',
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_padding',
-            ],
         ];
 
         $this->options['st_arrow_hover_margin'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Margin', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials:hover .tns-controls button i',
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_margin',
-            ],
         ];
 
         $this->options['st_arrow_hover_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials:hover .tns-controls button i',
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_border_radius',
-            ],
         ];
 
         $this->options['st_arrow_hover_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials:hover .tns-controls button i',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_boxshadow',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
         ];
 
         $this->options['st_arrow_hover_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
-            'selectors' => '.jeg-elementor-kit.jkit-testimonials:hover .tns-controls button i',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_border',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
         ];
 
         $this->options['st_arrow_hover_opacity'] = [
             'type'         => 'slider',
-            'title'        => esc_html__( 'Opacity', 'jeg-elementor-kit' ),
+            'title'        => esc_html__( 'Hover Opacity', 'jeg-elementor-kit' ),
             'segment'      => 'style_arrow',
             'default'      => 100,
             'default_unit' => '%',
@@ -1652,11 +1426,16 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'selectors'    => '.jeg-elementor-kit.jkit-testimonials:hover .tns-controls button i',
             'attribute'    => 'opacity',
             'units'        => ['%'],
-            'position'     => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_opacity',
-            ],
+        ];
+
+        $this->options['st_arrow_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_arrow',
+        ];
+
+        $this->options['st_arrow_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_arrow',
         ];
 
         $this->options['st_dots_spacing_horizontal'] = [
@@ -1674,11 +1453,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
                 ],
             ],
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_spacing_horizontal',
-            ],
         ];
 
         $this->options['st_dots_spacing_vertical'] = [
@@ -1693,11 +1467,17 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-nav button',
             'attribute'  => 'margin-top',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_spacing_vertical',
-            ],
+        ];
+
+        $this->options['st_dots_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_dots',
+        ];
+
+        $this->options['st_dots_general_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'General', 'jeg-elementor-kit' ),
+            'segment' => 'style_dots',
         ];
 
         $this->options['st_dots_width'] = [
@@ -1712,11 +1492,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-nav button',
             'attribute'  => 'width',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_width',
-            ],
         ];
 
         $this->options['st_dots_height'] = [
@@ -1731,11 +1506,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-nav button',
             'attribute'  => 'height',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_height',
-            ],
         ];
 
         $this->options['st_dots_border_radius'] = [
@@ -1745,11 +1515,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-nav button',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_border_radius',
-            ],
         ];
 
         $this->options['st_dots_color'] = [
@@ -1759,15 +1524,15 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'attribute'  => 'background-color',
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-nav button',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_color',
-            ],
         ];
 
-        $this->options['st_dots_active_heading'] = [
-            'type'    => 'heading',
+        $this->options['st_dots_general_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_dots',
+        ];
+
+        $this->options['st_dots_active_tab_start'] = [
+            'type'    => 'control_tab_start',
             'title'   => esc_html__( 'Active', 'jeg-elementor-kit' ),
             'segment' => 'style_dots',
         ];
@@ -1784,11 +1549,6 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-nav button.tns-nav-active',
             'attribute'  => 'width',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_active_width',
-            ],
         ];
 
         $this->options['st_dots_active_height'] = [
@@ -1803,11 +1563,15 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-nav button.tns-nav-active',
             'attribute'  => 'height',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_active_height',
-            ],
+        ];
+
+        $this->options['st_dots_active_border_radius'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'segment'   => 'style_dots',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-nav button.tns-nav-active',
+            'attribute' => 'border-radius',
         ];
 
         $this->options['st_dots_active_color'] = [
@@ -1817,11 +1581,18 @@ class Testimonials_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-nav button.tns-nav-active',
             'attribute'  => 'background-color',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_active_color',
-            ],
         ];
+
+        $this->options['st_dots_active_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_dots',
+        ];
+
+        $this->options['st_dots_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_dots',
+        ];
+
+        parent::additional_style();
     }
 }

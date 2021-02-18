@@ -2,13 +2,11 @@
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
-use Jeg\Element\Elements\Elements_Option_Abstract;
-
 /**
  * Class Post_Block_Option
  * @package Jeg\Elementor_Kit\Elements\Options
  */
-class Post_Block_Option extends Elements_Option_Abstract {
+class Post_Block_Option extends Option_Abstract {
     /**
      * Default number of post
      *
@@ -74,7 +72,7 @@ class Post_Block_Option extends Elements_Option_Abstract {
         $this->set_style_option();
         $this->set_element_options();
 
-        unset( $this->options['column_width'] );
+        parent::set_options();
     }
 
     /**
@@ -101,7 +99,7 @@ class Post_Block_Option extends Elements_Option_Abstract {
      */
     public function set_style_segment() {
         $this->segments['style_wrapper'] = [
-            'name'      => esc_html__( 'Wrapper', 'jeg-elementor-kit' ),
+            'name'      => esc_html__( 'Container', 'jeg-elementor-kit' ),
             'priority'  => 11,
             'kit_style' => true,
         ];
@@ -239,12 +237,12 @@ class Post_Block_Option extends Elements_Option_Abstract {
      * Set element option
      */
     public function set_element_options() {
-        $this->options['sg_content_type'] = [
-            'type'     => 'radio',
-            'title'    => esc_html__( 'Block Type', 'jeg-elementor-kit' ),
-            'segment'  => 'segment_content',
-            'default'  => 'type-1',
-            'options'  => [
+        $this->options['sg_content_postblock_type'] = [
+            'type'    => 'radio',
+            'title'   => esc_html__( 'Block Type', 'jeg-elementor-kit' ),
+            'segment' => 'segment_content',
+            'default' => 'type-1',
+            'options' => [
                 'type-1' => [
                     'title' => esc_html__( 'Type 1', 'jeg-elementor-kit' ),
                     'icon'  => 'jkit-postblock-type-1',
@@ -266,11 +264,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                     'icon'  => 'jkit-postblock-type-5',
                 ],
             ],
-            'position' => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_content_type',
-            ],
         ];
 
         $this->options['sg_content_breakpoint'] = [
@@ -285,7 +278,7 @@ class Post_Block_Option extends Elements_Option_Abstract {
             ],
             'dependency' => [
                 [
-                    'field'    => 'sg_content_type',
+                    'field'    => 'sg_content_postblock_type',
                     'operator' => 'in',
                     'value'    => ['type-1', 'type-4'],
                 ],
@@ -293,14 +286,9 @@ class Post_Block_Option extends Elements_Option_Abstract {
         ];
 
         $this->options['sg_content_image_size'] = [
-            'type'     => 'imagesize',
-            'title'    => esc_html__( 'Image Thumbnail Size', 'jeg-elementor-kit' ),
-            'segment'  => 'segment_content',
-            'position' => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_content_image_size',
-            ],
+            'type'    => 'imagesize',
+            'title'   => esc_html__( 'Image Thumbnail Size', 'jeg-elementor-kit' ),
+            'segment' => 'segment_content',
         ];
 
         $this->options['sg_content_column'] = [
@@ -318,11 +306,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                 'custom' => [
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-posts' => 'grid-template-columns: repeat({{SIZE}}, minmax(0, 1fr));',
                 ],
-            ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_content_column',
             ],
         ];
 
@@ -345,9 +328,10 @@ class Post_Block_Option extends Elements_Option_Abstract {
         ];
 
         $this->options['sg_content_category_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Category', 'jeg-elementor-kit' ),
-            'segment' => 'segment_content',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Category', 'jeg-elementor-kit' ),
+            'segment'   => 'segment_content',
+            'separator' => 'before',
         ];
 
         $this->options['sg_content_category_enable'] = [
@@ -358,9 +342,10 @@ class Post_Block_Option extends Elements_Option_Abstract {
         ];
 
         $this->options['sg_content_excerpt_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Excerpt', 'jeg-elementor-kit' ),
-            'segment' => 'segment_content',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Excerpt', 'jeg-elementor-kit' ),
+            'segment'   => 'segment_content',
+            'separator' => 'before',
         ];
 
         $this->options['sg_content_excerpt_enable'] = [
@@ -379,11 +364,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                 'min'  => 0,
                 'max'  => 200,
                 'step' => 1,
-            ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_content_excerpt_length',
             ],
             'dependency' => [
                 [
@@ -409,9 +389,10 @@ class Post_Block_Option extends Elements_Option_Abstract {
         ];
 
         $this->options['sg_content_readmore_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Read More', 'jeg-elementor-kit' ),
-            'segment' => 'segment_content',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Read More', 'jeg-elementor-kit' ),
+            'segment'   => 'segment_content',
+            'separator' => 'before',
         ];
 
         $this->options['sg_content_readmore_enable'] = [
@@ -425,10 +406,28 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Read More Icon', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-arrow-right',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-arrow-right',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_content',
+            'dependency' => [
+                [
+                    'field'    => 'sg_content_readmore_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
+        ];
+
+        $this->options['sg_content_readmore_icon_position'] = [
+            'type'       => 'select',
+            'title'      => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
+            'default'    => 'after',
+            'segment'    => 'segment_content',
+            'options'    => [
+                'before' => esc_html__( 'Before', 'jeg-elementor-kit' ),
+                'after'  => esc_html__( 'After', 'jeg-elementor-kit' ),
+            ],
             'dependency' => [
                 [
                     'field'    => 'sg_content_readmore_enable',
@@ -453,9 +452,10 @@ class Post_Block_Option extends Elements_Option_Abstract {
         ];
 
         $this->options['sg_content_comment_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Comment Icon', 'jeg-elementor-kit' ),
-            'segment' => 'segment_content',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Comment Icon', 'jeg-elementor-kit' ),
+            'segment'   => 'segment_content',
+            'separator' => 'before',
         ];
 
         $this->options['sg_content_comment_enable'] = [
@@ -469,8 +469,8 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Comment Icon', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-comment',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-comment',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_content',
             'dependency' => [
@@ -482,10 +482,29 @@ class Post_Block_Option extends Elements_Option_Abstract {
             ],
         ];
 
+        $this->options['sg_content_comment_icon_position'] = [
+            'type'       => 'select',
+            'title'      => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
+            'default'    => 'before',
+            'segment'    => 'segment_content',
+            'options'    => [
+                'before' => esc_html__( 'Before', 'jeg-elementor-kit' ),
+                'after'  => esc_html__( 'After', 'jeg-elementor-kit' ),
+            ],
+            'dependency' => [
+                [
+                    'field'    => 'sg_content_comment_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
+        ];
+
         $this->options['sg_content_meta_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Post Meta', 'jeg-elementor-kit' ),
-            'segment' => 'segment_content',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Post Meta', 'jeg-elementor-kit' ),
+            'segment'   => 'segment_content',
+            'separator' => 'before',
         ];
 
         $this->options['sg_content_meta_enable'] = [
@@ -711,6 +730,37 @@ class Post_Block_Option extends Elements_Option_Abstract {
                 ],
             ],
         ];
+
+        $this->options['pagination_icon'] = [
+            'type'       => 'iconpicker',
+            'title'      => esc_html__( 'Button Icon', 'jeg-elementor-kit' ),
+            'segment'    => 'segment_pagination',
+            'dependency' => [
+                [
+                    'field'    => 'pagination_mode',
+                    'operator' => '==',
+                    'value'    => ['loadmore', 'scrollload'],
+                ],
+            ],
+        ];
+
+        $this->options['pagination_icon_position'] = [
+            'type'       => 'select',
+            'title'      => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
+            'default'    => 'before',
+            'segment'    => 'segment_pagination',
+            'options'    => [
+                'before' => esc_html__( 'Before', 'jeg-elementor-kit' ),
+                'after'  => esc_html__( 'After', 'jeg-elementor-kit' ),
+            ],
+            'dependency' => [
+                [
+                    'field'    => 'pagination_mode',
+                    'operator' => '==',
+                    'value'    => ['loadmore', 'scrollload'],
+                ],
+            ],
+        ];
     }
 
     /**
@@ -726,11 +776,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_background',
-            ],
         ];
 
         $this->options['st_wrapper_padding'] = [
@@ -740,11 +785,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_padding',
-            ],
         ];
 
         $this->options['st_wrapper_margin'] = [
@@ -754,11 +794,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_margin',
-            ],
         ];
 
         $this->options['st_wrapper_border_radius'] = [
@@ -768,11 +803,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_border_radius',
-            ],
         ];
 
         $this->options['st_wrapper_border'] = [
@@ -780,11 +810,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_wrapper',
             'selectors' => '.jeg-elementor-kit.jkit-postblock',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_border',
-            ],
         ];
 
         $this->options['st_wrapper_boxshadow'] = [
@@ -792,11 +817,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_wrapper',
             'selectors' => '.jeg-elementor-kit.jkit-postblock',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_boxshadow',
-            ],
         ];
 
         $this->options['st_post_item_gap'] = [
@@ -812,11 +832,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-posts',
             'attribute'  => 'grid-column-gap',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_post_item_gap',
-            ],
         ];
 
         $this->options['st_post_item_background'] = [
@@ -828,11 +843,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_post_item_background',
-            ],
         ];
 
         $this->options['st_post_item_padding'] = [
@@ -842,11 +852,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_post_item_padding',
-            ],
         ];
 
         $this->options['st_post_item_margin'] = [
@@ -856,11 +861,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_post_item_margin',
-            ],
         ];
 
         $this->options['st_post_item_border_radius'] = [
@@ -870,11 +870,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_post_item_border_radius',
-            ],
         ];
 
         $this->options['st_post_item_border'] = [
@@ -882,11 +877,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_post_item',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_post_item_border',
-            ],
         ];
 
         $this->options['st_post_item_boxshadow'] = [
@@ -894,11 +884,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_post_item',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_post_item_boxshadow',
-            ],
         ];
 
         $this->options['st_thumbnail_background'] = [
@@ -910,11 +895,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_background',
-            ],
         ];
 
         $this->options['st_thumbnail_padding'] = [
@@ -924,11 +904,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-thumb',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_padding',
-            ],
         ];
 
         $this->options['st_thumbnail_margin'] = [
@@ -938,11 +913,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-thumb',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_margin',
-            ],
         ];
 
         $this->options['st_thumbnail_border_radius'] = [
@@ -952,11 +922,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-thumb',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_border_radius',
-            ],
         ];
 
         $this->options['st_thumbnail_border'] = [
@@ -964,11 +929,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_thumbnail',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-thumb',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_border',
-            ],
         ];
 
         $this->options['st_thumbnail_boxshadow'] = [
@@ -976,11 +936,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_thumbnail',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-thumb',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_boxshadow',
-            ],
         ];
 
         $this->options['st_thumbnail_width'] = [
@@ -1002,14 +957,9 @@ class Post_Block_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-4 .jkit-thumb' => 'flex: 0 0 {{SIZE}}%;',
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_width',
-            ],
             'dependency' => [
                 [
-                    'field'    => 'sg_content_type',
+                    'field'    => 'sg_content_postblock_type',
                     'operator' => 'in',
                     'value'    => ['type-1', 'type-4'],
                 ],
@@ -1029,11 +979,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-thumb .thumbnail-container',
             'attribute'  => 'height',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_container_height',
-            ],
         ];
 
         $this->options['st_thumbnail_container_background'] = [
@@ -1045,11 +990,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_container_background',
-            ],
         ];
 
         $this->options['st_thumbnail_container_border_radius'] = [
@@ -1059,11 +999,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-thumb .thumbnail-container',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_container_border_radius',
-            ],
         ];
 
         $this->options['st_thumbnail_container_boxshadow'] = [
@@ -1071,11 +1006,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_thumbnail_container',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-thumb .thumbnail-container',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_container_boxshadow',
-            ],
         ];
 
         $this->options['st_content_alignment'] = [
@@ -1085,26 +1015,21 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'options'    => [
                 'left'   => [
                     'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-left',
+                    'icon'  => 'fas fa-align-left',
                 ],
                 'center' => [
                     'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-center',
+                    'icon'  => 'fas fa-align-center',
                 ],
                 'right'  => [
                     'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-right',
+                    'icon'  => 'fas fa-align-right',
                 ],
             ],
             'responsive' => true,
             'default'    => 'left',
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-postblock-content',
             'attribute'  => 'text-align',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_alignment',
-            ],
         ];
 
         $this->options['st_content_background'] = [
@@ -1116,14 +1041,9 @@ class Post_Block_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_background',
-            ],
             'dependency' => [
                 [
-                    'field'    => 'sg_content_type!',
+                    'field'    => 'sg_content_postblock_type!',
                     'operator' => '==',
                     'value'    => 'type-5',
                 ],
@@ -1137,11 +1057,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-postblock-content',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_padding',
-            ],
         ];
 
         $this->options['st_content_margin'] = [
@@ -1151,11 +1066,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-postblock-content',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_margin',
-            ],
         ];
 
         $this->options['st_content_border_radius'] = [
@@ -1165,14 +1075,9 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'      => ['px', '%', 'em'],
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-postblock-content',
             'attribute'  => 'border-radius',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_border_radius',
-            ],
             'dependency' => [
                 [
-                    'field'    => 'sg_content_type!',
+                    'field'    => 'sg_content_postblock_type!',
                     'operator' => '==',
                     'value'    => 'type-5',
                 ],
@@ -1184,14 +1089,9 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'      => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'    => 'style_content',
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-postblock-content',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_border',
-            ],
             'dependency' => [
                 [
-                    'field'    => 'sg_content_type!',
+                    'field'    => 'sg_content_postblock_type!',
                     'operator' => '==',
                     'value'    => 'type-5',
                 ],
@@ -1203,14 +1103,9 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'      => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'    => 'style_content',
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-postblock-content',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_boxshadow',
-            ],
             'dependency' => [
                 [
-                    'field'    => 'sg_content_type!',
+                    'field'    => 'sg_content_postblock_type!',
                     'operator' => '==',
                     'value'    => 'type-5',
                 ],
@@ -1223,11 +1118,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'segment'   => 'style_category',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-category, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-3 .jkit-post-category',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_typography',
             ],
         ];
 
@@ -1243,11 +1133,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-5 .jkit-post-category a' => 'color: {{VALUE}};',
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_color',
-            ],
         ];
 
         $this->options['st_category_background'] = [
@@ -1261,11 +1146,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_background',
-            ],
         ];
 
         $this->options['st_category_padding'] = [
@@ -1278,11 +1158,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-category'                  => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-3 .jkit-post-category' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_padding',
             ],
         ];
 
@@ -1298,11 +1173,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-5 .jkit-post-category' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_margin',
-            ],
         ];
 
         $this->options['st_category_border_radius'] = [
@@ -1312,11 +1182,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post-category',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_border_radius',
-            ],
         ];
 
         $this->options['st_category_border'] = [
@@ -1324,11 +1189,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_category',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post-category',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_border',
-            ],
         ];
 
         $this->options['st_category_boxshadow'] = [
@@ -1336,11 +1196,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_category',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post-category',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_boxshadow',
-            ],
         ];
 
         $this->options['st_title_background'] = [
@@ -1352,14 +1207,9 @@ class Post_Block_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_background',
-            ],
             'dependency' => [
                 [
-                    'field'    => 'sg_content_type',
+                    'field'    => 'sg_content_postblock_type',
                     'operator' => '==',
                     'value'    => 'type-4',
                 ],
@@ -1377,77 +1227,72 @@ class Post_Block_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-4 .jkit-post-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_margin',
-            ],
         ];
 
-        $this->options['st_title_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Normal Title', 'jeg-elementor-kit' ),
+        $this->options['st_title_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_title',
+        ];
+
+        $this->options['st_title_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_title',
         ];
 
         $this->options['st_title_normal_typography'] = [
             'type'      => 'typography',
-            'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-title, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-4 .jkit-post-title',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_normal_typography',
             ],
         ];
 
         $this->options['st_title_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_title',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-post-title a',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_normal_color',
-            ],
         ];
 
-        $this->options['st_title_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hover Title', 'jeg-elementor-kit' ),
+        $this->options['st_title_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_title',
+        ];
+
+        $this->options['st_title_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_title',
         ];
 
         $this->options['st_title_hover_typography'] = [
             'type'      => 'typography',
-            'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-title:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-4 .jkit-post-title:hover',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_hover_typography',
             ],
         ];
 
         $this->options['st_title_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_title',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-post-title a:hover',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_hover_color',
-            ],
+        ];
+
+        $this->options['st_title_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_title',
+        ];
+
+        $this->options['st_title_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_title',
         ];
 
         $this->options['st_excerpt_typography'] = [
@@ -1455,11 +1300,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_excerpt',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post-excerpt',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_excerpt_typography',
-            ],
         ];
 
         $this->options['st_excerpt_color'] = [
@@ -1468,11 +1308,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'segment'    => 'style_excerpt',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-post-excerpt p',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_excerpt_color',
-            ],
         ];
 
         $this->options['st_excerpt_margin'] = [
@@ -1482,11 +1317,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post-excerpt',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_excerpt_margin',
-            ],
         ];
 
         $this->options['st_readmore_typography'] = [
@@ -1494,11 +1324,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_readmore',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-readmore',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_typography',
-            ],
         ];
 
         $this->options['st_readmore_padding'] = [
@@ -1508,11 +1333,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-readmore',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_padding',
-            ],
         ];
 
         $this->options['st_readmore_margin'] = [
@@ -1522,157 +1342,141 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-readmore',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_margin',
+        ];
+
+        $this->options['st_readmore_icon_spacing'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Icon Spacing', 'jeg-elementor-kit' ),
+            'segment'    => 'style_readmore',
+            'default'    => 5,
+            'options'    => [
+                'min'  => 0,
+                'max'  => 100,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
+                ],
             ],
         ];
 
-        $this->options['st_readmore_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Normal Read More', 'jeg-elementor-kit' ),
+        $this->options['st_readmore_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_readmore',
+        ];
+
+        $this->options['st_readmore_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_readmore',
         ];
 
         $this->options['st_readmore_normal_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_readmore',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-readmore',
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_normal_background',
             ],
         ];
 
         $this->options['st_readmore_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_readmore',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-readmore',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_normal_color',
-            ],
         ];
 
         $this->options['st_readmore_normal_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_readmore',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-readmore',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_normal_border_radius',
-            ],
         ];
 
         $this->options['st_readmore_normal_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_readmore',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-readmore',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_normal_border',
-            ],
         ];
 
         $this->options['st_readmore_normal_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_readmore',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-readmore',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_normal_boxshadow',
-            ],
         ];
 
-        $this->options['st_readmore_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hover Read More', 'jeg-elementor-kit' ),
+        $this->options['st_readmore_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_readmore',
+        ];
+
+        $this->options['st_readmore_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_readmore',
         ];
 
         $this->options['st_readmore_hover_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_readmore',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-readmore:hover',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_hover_background',
-            ],
         ];
 
         $this->options['st_readmore_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_readmore',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-readmore:hover',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_hover_color',
-            ],
         ];
 
         $this->options['st_readmore_hover_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_readmore',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-readmore:hover',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_hover_border_radius',
-            ],
         ];
 
         $this->options['st_readmore_hover_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_readmore',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-readmore:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_hover_border',
-            ],
         ];
 
         $this->options['st_readmore_hover_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_readmore',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-readmore:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_readmore_hover_boxshadow',
-            ],
+        ];
+
+        $this->options['st_readmore_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_readmore',
+        ];
+
+        $this->options['st_readmore_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_readmore',
         ];
 
         $this->options['st_comment_color'] = [
@@ -1681,11 +1485,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'segment'    => 'style_comment',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment a',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_comment_color',
-            ],
         ];
 
         $this->options['st_comment_size'] = [
@@ -1700,10 +1499,24 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_comment_size',
+        ];
+
+        $this->options['st_comment_icon_spacing'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Icon Spacing', 'jeg-elementor-kit' ),
+            'segment'    => 'style_comment',
+            'default'    => 5,
+            'options'    => [
+                'min'  => 0,
+                'max'  => 100,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
+                ],
             ],
         ];
 
@@ -1714,11 +1527,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_comment_padding',
-            ],
         ];
 
         $this->options['st_comment_margin'] = [
@@ -1728,11 +1536,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_comment_margin',
-            ],
         ];
 
         $this->options['st_meta_typography'] = [
@@ -1740,11 +1543,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_meta',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post-meta',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_meta_typography',
-            ],
         ];
 
         $this->options['st_meta_color'] = [
@@ -1753,11 +1551,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'segment'    => 'style_meta',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-post-meta',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_meta_color',
-            ],
         ];
 
         $this->options['st_meta_author_name_typography'] = [
@@ -1765,11 +1558,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'      => esc_html__( 'Author Name Typography', 'jeg-elementor-kit' ),
             'segment'    => 'style_meta',
             'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-post-meta a',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_meta_author_name_typography',
-            ],
             'dependency' => [
                 [
                     'field'    => 'sg_content_meta_author_enable',
@@ -1792,11 +1580,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
                     'value'    => true,
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_meta_author_name_color',
-            ],
         ];
 
         $this->options['st_meta_margin'] = [
@@ -1806,11 +1589,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post-meta',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_meta_margin',
-            ],
         ];
 
         $this->options['st_pagination_margin'] = [
@@ -1820,11 +1598,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_margin',
-            ],
         ];
 
         $this->options['st_pagination_padding'] = [
@@ -1834,11 +1607,6 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'units'     => ['px', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_padding',
-            ],
         ];
 
         $this->options['st_pagination_typography'] = [
@@ -1846,178 +1614,207 @@ class Post_Block_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_pagination',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_typography',
+        ];
+
+        $this->options['st_pagination_width'] = [
+            'type'         => 'slider',
+            'title'        => esc_html__( 'Width', 'jeg-elementor-kit' ),
+            'segment'      => 'style_pagination',
+            'default'      => 100,
+            'options'      => [
+                'min'  => 0,
+                'max'  => 100,
+                'step' => 1,
+            ],
+            'units'        => ['%'],
+            'default_unit' => '%',
+            'responsive'   => true,
+            'selectors'    => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore',
+            'attribute'    => 'width',
+        ];
+
+        $this->options['st_pagination_icon_spacing'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Icon Spacing', 'jeg-elementor-kit' ),
+            'segment'    => 'style_pagination',
+            'default'    => 5,
+            'options'    => [
+                'min'  => 0,
+                'max'  => 100,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore.icon-position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore.icon-position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
+                ],
             ],
         ];
 
-        $this->options['sg_pagination_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Normal Pagination', 'jeg-elementor-kit' ),
+        $this->options['st_pagination_alignment'] = [
+            'type'       => 'radio',
+            'title'      => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
+            'segment'    => 'style_pagination',
+            'options'    => [
+                'left'   => [
+                    'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-left',
+                ],
+                'center' => [
+                    'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-center',
+                ],
+                'right'  => [
+                    'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-right',
+                ],
+            ],
+            'responsive' => true,
+            'default'    => 'center',
+            'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination',
+            'attribute'  => 'text-align',
+        ];
+
+        $this->options['st_pagination_tabs_start'] = [
+            'type'    => 'control_tabs_start',
             'segment' => 'style_pagination',
         ];
 
+        $this->options['st_pagination_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
+            'segment' => 'style_pagination',
+        ];
         $this->options['st_pagination_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_pagination',
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore a',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_normal_color',
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore a' => 'color: {{VALUE}}',
+                ],
             ],
         ];
 
         $this->options['st_pagination_normal_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_pagination',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore',
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_normal_background',
             ],
         ];
 
         $this->options['st_pagination_normal_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_pagination',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_normal_border_radius',
-            ],
         ];
 
         $this->options['st_pagination_normal_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_pagination',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_normal_border',
-            ],
         ];
 
         $this->options['st_pagination_normal_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_pagination',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_normal_boxshadow',
-            ],
         ];
 
-        $this->options['sg_pagination_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Normal Pagination', 'jeg-elementor-kit' ),
+        $this->options['st_pagination_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_pagination',
+        ];
+
+        $this->options['st_pagination_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_pagination',
         ];
 
         $this->options['st_pagination_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_pagination',
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore:hover a',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_hover_color',
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore:hover a' => 'color: {{VALUE}}',
+                ],
             ],
         ];
 
         $this->options['st_pagination_hover_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_pagination',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore:hover',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_hover_background',
-            ],
         ];
 
         $this->options['st_pagination_hover_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_pagination',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore:hover',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_hover_border_radius',
-            ],
         ];
 
         $this->options['st_pagination_hover_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_pagination',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_hover_border',
-            ],
         ];
 
         $this->options['st_pagination_hover_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_pagination',
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-block-loadmore:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_pagination_hover_boxshadow',
-            ],
+        ];
+
+        $this->options['st_pagination_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_pagination',
+        ];
+
+        $this->options['st_pagination_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_pagination',
         ];
 
         $this->options['st_meta_bottom_alignment'] = [
-            'type'        => 'select',
-            'title'       => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
-            'segment'     => 'style_meta_bottom',
-            'options'     => [
+            'type'       => 'select',
+            'title'      => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
+            'segment'    => 'style_meta_bottom',
+            'options'    => [
                 'flex-start'    => esc_html__( 'Left', 'jeg-elementor-kit' ),
                 'center'        => esc_html__( 'Center', 'jeg-elementor-kit' ),
                 'flex-end'      => esc_html__( 'Right', 'jeg-elementor-kit' ),
                 'space-between' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
             ],
-            'responsive'  => true,
-            'default'     => 'space-between',
-            'selectors'   => '.jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom',
-            'attribute'   => 'justify-content',
-            'position'    => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_meta_bottom_alignment',
-            ],
+            'responsive' => true,
+            'default'    => 'space-between',
+            'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom',
+            'attribute'  => 'justify-content',
         ];
+
+        parent::additional_style();
     }
 }

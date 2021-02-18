@@ -2,13 +2,11 @@
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
-use Jeg\Element\Elements\Elements_Option_Abstract;
-
 /**
  * Class Gallery_Option
  * @package Jeg\Elementor_Kit\Elements\Options
  */
-class Gallery_Option extends Elements_Option_Abstract {
+class Gallery_Option extends Option_Abstract {
     /**
      * Show color scheme flag for element.
      *
@@ -58,7 +56,7 @@ class Gallery_Option extends Elements_Option_Abstract {
         $this->set_style_option();
         $this->set_element_options();
 
-        unset( $this->options['column_width'] );
+        parent::set_options();
     }
 
     /**
@@ -104,9 +102,9 @@ class Gallery_Option extends Elements_Option_Abstract {
             'kit_style'  => true,
             'dependency' => [
                 [
-                    'field'    => 'sg_setting_layout!',
+                    'field'    => 'sg_setting_filter',
                     'operator' => '==',
-                    'value'    => 'search',
+                    'value'    => 'filter',
                 ],
             ],
         ];
@@ -200,36 +198,26 @@ class Gallery_Option extends Elements_Option_Abstract {
      */
     public function set_element_options() {
         $this->options['sg_setting_item_show'] = [
-            'type'     => 'slider',
-            'title'    => esc_html__( 'Item to Show', 'jeg-elementor-kit' ),
-            'segment'  => 'segment_setting',
-            'default'  => 6,
-            'options'  => [
+            'type'    => 'slider',
+            'title'   => esc_html__( 'Item to Show', 'jeg-elementor-kit' ),
+            'segment' => 'segment_setting',
+            'default' => 6,
+            'options' => [
                 'min'  => 0,
                 'max'  => 50,
                 'step' => 1,
             ],
-            'position' => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_item_show',
-            ],
         ];
 
         $this->options['sg_setting_duration'] = [
-            'type'     => 'slider',
-            'title'    => esc_html__( 'Animation Duration', 'jeg-elementor-kit' ),
-            'segment'  => 'segment_setting',
-            'default'  => 500,
-            'options'  => [
+            'type'    => 'slider',
+            'title'   => esc_html__( 'Animation Duration', 'jeg-elementor-kit' ),
+            'segment' => 'segment_setting',
+            'default' => 500,
+            'options' => [
                 'min'  => 100,
                 'max'  => 10000,
                 'step' => 1,
-            ],
-            'position' => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_duration',
             ],
         ];
 
@@ -244,11 +232,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'step' => 1,
             ],
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_column',
-            ],
         ];
 
         $this->options['sg_setting_grid'] = [
@@ -275,11 +258,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery[data-layout="grid"] .gallery-items .gallery-item-wrap .grid-item .thumbnail-wrap',
             'attribute'  => 'height',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_image_height',
-            ],
             'dependency' => [
                 [
                     'field'    => 'sg_setting_grid',
@@ -349,11 +327,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-overlay.overlay-zoom .item-caption-over'                => 'transition: {{SIZE}}ms',
                 ],
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_hover_transition',
-            ],
         ];
 
         $this->options['sg_setting_link_to'] = [
@@ -370,12 +343,52 @@ class Gallery_Option extends Elements_Option_Abstract {
             ],
         ];
 
+        $this->options['sg_setting_link_media_open_tab'] = [
+            'type'       => 'checkbox',
+            'title'      => esc_html__( 'Open New Tab', 'jeg-elementor-kit' ),
+            'segment'    => 'segment_setting',
+            'dependency' => [
+                [
+                    'field'    => 'sg_setting_link_to',
+                    'operator' => '==',
+                    'value'    => 'media',
+                ],
+            ],
+        ];
+
+        $this->options['sg_setting_link_media_nofollow'] = [
+            'type'       => 'checkbox',
+            'title'      => esc_html__( 'Add Nofollow', 'jeg-elementor-kit' ),
+            'segment'    => 'segment_setting',
+            'dependency' => [
+                [
+                    'field'    => 'sg_setting_link_to',
+                    'operator' => '==',
+                    'value'    => 'media',
+                ],
+            ],
+        ];
+
+        $this->options['sg_setting_link_media_attribute'] = [
+            'type'        => 'text',
+            'title'       => esc_html__( 'Custom Attributes', 'jeg-elementor-kit' ),
+            'segment'     => 'segment_setting',
+            'description' => esc_html__( 'Set custom attributes for the link element. Separate attribute keys from values using the | (pipe) character. Separate key-value pairs with a comma.', 'jeg-element-kit' ),
+            'dependency'  => [
+                [
+                    'field'    => 'sg_setting_link_to',
+                    'operator' => '==',
+                    'value'    => 'media',
+                ],
+            ],
+        ];
+
         $this->options['sg_setting_icon_lightbox'] = [
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Lightbox Icon', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-search-plus',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-search-plus',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_setting',
             'dependency' => [
@@ -391,8 +404,8 @@ class Gallery_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Link Icon', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-link',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-link',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_setting',
             'dependency' => [
@@ -483,6 +496,7 @@ class Gallery_Option extends Elements_Option_Abstract {
         $this->options['sg_gallery_enable'] = [
             'type'    => 'checkbox',
             'title'   => esc_html__( 'Enable Photo Gallery', 'jeg-elementor-kit' ),
+            'default' => 'yes',
             'segment' => 'segment_gallery',
         ];
 
@@ -490,11 +504,7 @@ class Gallery_Option extends Elements_Option_Abstract {
             'type'       => 'imagesize',
             'title'      => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
             'segment'    => 'segment_gallery',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_gallery_image_size',
-            ],
+            'default'    => 'large',
             'dependency' => [
                 [
                     'field'    => 'sg_gallery_enable',
@@ -505,16 +515,17 @@ class Gallery_Option extends Elements_Option_Abstract {
         ];
 
         $this->options['sg_gallery_list'] = [
-            'type'       => 'repeater',
-            'title'      => esc_html__( 'Gallery List', 'jeg-elementor-kit' ),
-            'segment'    => 'segment_gallery',
-            'fields'     => [
-                'sg_gallery_list_enable_video'    => [
+            'type'        => 'repeater',
+            'title'       => esc_html__( 'Gallery List', 'jeg-elementor-kit' ),
+            'segment'     => 'segment_gallery',
+            'title_field' => '{{ sg_gallery_list_item_name }}',
+            'fields'      => [
+                'sg_gallery_list_enable_video'     => [
                     'type'    => 'checkbox',
                     'title'   => esc_html__( 'Enable Video Gallery', 'jeg-elementor-kit' ),
                     'segment' => 'sg_gallery_list',
                 ],
-                'sg_gallery_list_video_link'      => [
+                'sg_gallery_list_video_link'       => [
                     'type'       => 'link',
                     'segment'    => 'sg_gallery_list',
                     'title'      => esc_html__( 'Video Link', 'jeg-elementor-kit' ),
@@ -526,7 +537,7 @@ class Gallery_Option extends Elements_Option_Abstract {
                         ],
                     ],
                 ],
-                'sg_gallery_list_video_to'        => [
+                'sg_gallery_list_video_to'         => [
                     'type'       => 'select',
                     'title'      => esc_html__( 'Video Play Link to', 'jeg-elementor-kit' ),
                     'default'    => 'lightbox',
@@ -543,11 +554,11 @@ class Gallery_Option extends Elements_Option_Abstract {
                         ],
                     ],
                 ],
-                'sg_gallery_list_video_icon'      => [
+                'sg_gallery_list_video_icon'       => [
                     'type'       => 'iconpicker',
                     'title'      => esc_html__( 'Video Play Icon', 'jeg-elementor-kit' ),
                     'default'    => [
-                        'value'   => 'fa fa-play-circle-o',
+                        'value'   => 'far fa-play-circle',
                         'library' => 'fa-regular',
                     ],
                     'segment'    => 'sg_gallery_list',
@@ -559,22 +570,22 @@ class Gallery_Option extends Elements_Option_Abstract {
                         ],
                     ],
                 ],
-                'sg_gallery_list_control_name'    => [
+                'sg_gallery_list_control_name'     => [
                     'type'    => 'text',
                     'segment' => 'sg_gallery_list',
                     'title'   => esc_html__( 'Control Name', 'jeg-elementor-kit' ),
                 ],
-                'sg_gallery_list_item_name'       => [
+                'sg_gallery_list_item_name'        => [
                     'type'    => 'text',
                     'segment' => 'sg_gallery_list',
                     'title'   => esc_html__( 'Item Name', 'jeg-elementor-kit' ),
                 ],
-                'sg_gallery_list_enable_price'    => [
+                'sg_gallery_list_enable_price'     => [
                     'type'    => 'checkbox',
                     'title'   => esc_html__( 'Enable Price', 'jeg-elementor-kit' ),
                     'segment' => 'sg_gallery_list',
                 ],
-                'sg_gallery_list_price'           => [
+                'sg_gallery_list_price'            => [
                     'type'       => 'text',
                     'segment'    => 'sg_gallery_list',
                     'title'      => esc_html__( 'Price', 'jeg-elementor-kit' ),
@@ -586,12 +597,44 @@ class Gallery_Option extends Elements_Option_Abstract {
                         ],
                     ],
                 ],
-                'sg_gallery_list_enable_rating'   => [
+                'sg_gallery_list_enable_rating'    => [
                     'type'    => 'checkbox',
                     'title'   => esc_html__( 'Enable Rating', 'jeg-elementor-kit' ),
                     'segment' => 'sg_gallery_list',
                 ],
-                'sg_gallery_list_rating'          => [
+                'sg_gallery_list_rating_icon_full' => [
+                    'type'       => 'iconpicker',
+                    'title'      => esc_html__( 'Star Rating Full', 'jeg-elementor-kit' ),
+                    'segment'    => 'sg_gallery_list',
+                    'default'    => [
+                        'value'   => 'fas fa-star',
+                        'library' => 'fa-solid',
+                    ],
+                    'dependency' => [
+                        [
+                            'field'    => 'sg_gallery_list_enable_rating',
+                            'operator' => '==',
+                            'value'    => true,
+                        ],
+                    ],
+                ],
+                'sg_gallery_list_rating_icon_half' => [
+                    'type'       => 'iconpicker',
+                    'title'      => esc_html__( 'Star Rating Half', 'jeg-elementor-kit' ),
+                    'segment'    => 'sg_gallery_list',
+                    'default'    => [
+                        'value'   => 'fas fa-star-half',
+                        'library' => 'fa-solid',
+                    ],
+                    'dependency' => [
+                        [
+                            'field'    => 'sg_gallery_list_enable_rating',
+                            'operator' => '==',
+                            'value'    => true,
+                        ],
+                    ],
+                ],
+                'sg_gallery_list_rating'           => [
                     'type'       => 'slider',
                     'title'      => esc_html__( 'Rating', 'jeg-elementor-kit' ),
                     'default'    => 5,
@@ -609,12 +652,12 @@ class Gallery_Option extends Elements_Option_Abstract {
                         ],
                     ],
                 ],
-                'sg_gallery_list_enable_category' => [
+                'sg_gallery_list_enable_category'  => [
                     'type'    => 'checkbox',
                     'title'   => esc_html__( 'Enable Category', 'jeg-elementor-kit' ),
                     'segment' => 'sg_gallery_list',
                 ],
-                'sg_gallery_list_category'        => [
+                'sg_gallery_list_category'         => [
                     'type'       => 'text',
                     'segment'    => 'sg_gallery_list',
                     'title'      => esc_html__( 'Category', 'jeg-elementor-kit' ),
@@ -626,17 +669,17 @@ class Gallery_Option extends Elements_Option_Abstract {
                         ],
                     ],
                 ],
-                'sg_gallery_list_content'         => [
+                'sg_gallery_list_content'          => [
                     'type'    => 'wysiwyg',
                     'segment' => 'sg_gallery_list',
                     'title'   => esc_html__( 'Item Content', 'jeg-elementor-kit' ),
                 ],
-                'sg_gallery_list_image'           => [
+                'sg_gallery_list_image'            => [
                     'type'    => 'image',
                     'segment' => 'sg_gallery_list',
                     'title'   => esc_html__( 'Image', 'jeg-elementor-kit' ),
                 ],
-                'sg_gallery_list_enable_lightbox' => [
+                'sg_gallery_list_enable_lightbox'  => [
                     'type'       => 'checkbox',
                     'title'      => esc_html__( 'Enable Lightbox', 'jeg-elementor-kit' ),
                     'default'    => 'yes',
@@ -649,7 +692,7 @@ class Gallery_Option extends Elements_Option_Abstract {
                         ],
                     ],
                 ],
-                'sg_gallery_list_enable_link'     => [
+                'sg_gallery_list_enable_link'      => [
                     'type'       => 'checkbox',
                     'title'      => esc_html__( 'Link Button', 'jeg-elementor-kit' ),
                     'default'    => 'yes',
@@ -662,7 +705,7 @@ class Gallery_Option extends Elements_Option_Abstract {
                         ],
                     ],
                 ],
-                'sg_gallery_list_link'            => [
+                'sg_gallery_list_link'             => [
                     'type'       => 'link',
                     'segment'    => 'sg_gallery_list',
                     'title'      => esc_html__( 'Link Button', 'jeg-elementor-kit' ),
@@ -680,7 +723,34 @@ class Gallery_Option extends Elements_Option_Abstract {
                     ],
                 ],
             ],
-            'dependency' => [
+            'default'     => [
+                [
+                    'sg_gallery_list_image' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_gallery_list_image' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_gallery_list_image' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_gallery_list_image' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_gallery_list_image' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+            ],
+            'dependency'  => [
                 [
                     'field'    => 'sg_gallery_enable',
                     'operator' => '==',
@@ -704,11 +774,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'min'  => 0,
                 'max'  => 50,
                 'step' => 1,
-            ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_loadmore_item_show',
             ],
             'dependency' => [
                 [
@@ -785,26 +850,21 @@ class Gallery_Option extends Elements_Option_Abstract {
             'options'    => [
                 'left'   => [
                     'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-left',
+                    'icon'  => 'fas fa-align-left',
                 ],
                 'center' => [
                     'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-center',
+                    'icon'  => 'fas fa-align-center',
                 ],
                 'right'  => [
                     'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-right',
+                    'icon'  => 'fas fa-align-right',
                 ],
             ],
             'responsive' => true,
             'default'    => 'center',
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .load-more-items',
             'attribute'  => 'text-align',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_loadmore_alignment',
-            ],
             'dependency' => [
                 [
                     'field'    => 'sg_loadmore_enable',
@@ -828,11 +888,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_container_background',
-            ],
         ];
 
         $this->options['st_container_padding'] = [
@@ -842,11 +897,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_container_padding',
-            ],
         ];
 
         $this->options['st_container_margin'] = [
@@ -856,11 +906,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_container_margin',
-            ],
         ];
 
         $this->options['st_container_border_radius'] = [
@@ -870,11 +915,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_container_border_radius',
-            ],
         ];
 
         $this->options['st_container_border'] = [
@@ -882,11 +922,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
             'selectors' => '.jeg-elementor-kit.jkit-gallery',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_container_border',
-            ],
         ];
 
         $this->options['st_container_boxshadow'] = [
@@ -894,11 +929,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
             'selectors' => '.jeg-elementor-kit.jkit-gallery',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_container_boxshadow',
-            ],
         ];
 
         $this->options['st_control_padding'] = [
@@ -908,11 +938,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_padding',
-            ],
         ];
 
         $this->options['st_control_margin'] = [
@@ -922,11 +947,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_margin',
-            ],
         ];
 
         $this->options['st_control_typography'] = [
@@ -934,30 +954,25 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_control',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_typography',
-            ],
         ];
 
-        $this->options['st_control_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Normal Control', 'jeg-elementor-kit' ),
+        $this->options['st_control_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_control',
+        ];
+
+        $this->options['st_control_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'General', 'jeg-elementor-kit' ),
             'segment' => 'style_control',
         ];
 
         $this->options['st_control_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Text Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'General Text Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_control',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_normal_color',
-            ],
         ];
 
         $this->options['st_control_normal_background'] = [
@@ -969,11 +984,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_normal_background',
-            ],
         ];
 
         $this->options['st_control_normal_border_radius'] = [
@@ -983,108 +993,83 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_normal_border_radius',
-            ],
         ];
 
         $this->options['st_control_normal_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_control',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_normal_border',
-            ],
         ];
 
         $this->options['st_control_normal_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_control',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_normal_boxshadow',
-            ],
         ];
 
-        $this->options['st_control_active_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Active Control', 'jeg-elementor-kit' ),
+        $this->options['st_control_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_control',
+        ];
+
+        $this->options['st_control_active_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Active', 'jeg-elementor-kit' ),
             'segment' => 'style_control',
         ];
 
         $this->options['st_control_active_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Text Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Active Text Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_control',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li.active',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_active_color',
-            ],
         ];
 
         $this->options['st_control_active_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Active Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_control',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li.active',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_active_background',
-            ],
         ];
 
         $this->options['st_control_active_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Active Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_control',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li.active',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_active_border_radius',
-            ],
         ];
 
         $this->options['st_control_active_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Active Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_control',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li.active',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_active_border',
-            ],
         ];
 
         $this->options['st_control_active_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Active Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_control',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .filter-controls ul li.active',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_control_active_boxshadow',
-            ],
+        ];
+
+        $this->options['st_control_active_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_control',
+        ];
+
+        $this->options['st_control_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_control',
         ];
 
         $this->options['st_item_padding'] = [
@@ -1094,11 +1079,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_padding',
-            ],
         ];
 
         $this->options['st_item_margin'] = [
@@ -1108,11 +1088,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_margin',
-            ],
         ];
 
         $this->options['st_item_border_radius'] = [
@@ -1122,11 +1097,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_border_radius',
-            ],
         ];
 
         $this->options['st_item_border'] = [
@@ -1134,11 +1104,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_item',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_border',
-            ],
         ];
 
         $this->options['st_item_background'] = [
@@ -1150,11 +1115,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_background',
-            ],
         ];
 
         $this->options['st_item_boxshadow'] = [
@@ -1162,11 +1122,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_item',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_boxshadow',
-            ],
         ];
 
         $this->options['st_item_hover_background'] = [
@@ -1179,11 +1134,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_hover_background',
             ],
         ];
 
@@ -1203,11 +1153,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-hover-bg'      => 'opacity: {{SIZE}};',
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_hover_opacity',
-            ],
         ];
 
         $this->options['st_item_hover_padding'] = [
@@ -1221,11 +1166,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                 ],
             ],
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_hover_padding',
-            ],
         ];
 
         $this->options['st_item_hover_border'] = [
@@ -1234,11 +1174,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'   => 'style_item_hover',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-hover-bg',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_hover_border',
             ],
         ];
 
@@ -1249,15 +1184,15 @@ class Gallery_Option extends Elements_Option_Abstract {
             'options'    => [
                 'left'   => [
                     'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-left',
+                    'icon'  => 'fas fa-align-left',
                 ],
                 'center' => [
                     'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-center',
+                    'icon'  => 'fas fa-align-center',
                 ],
                 'right'  => [
                     'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-right',
+                    'icon'  => 'fas fa-align-right',
                 ],
             ],
             'responsive' => true,
@@ -1267,17 +1202,13 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-overlay .item-caption-over' => 'text-align: {{VALUE}};',
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_hover_alignment',
-            ],
         ];
 
         $this->options['st_item_title_typography_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Title Typography', 'jeg-elementor-kit' ),
-            'segment' => 'style_item_hover',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Title Typography', 'jeg-elementor-kit' ),
+            'segment'   => 'style_item_hover',
+            'separator' => 'before',
         ];
 
         $this->options['st_item_title_typography_color'] = [
@@ -1289,11 +1220,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'custom' => [
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-overlay .item-caption-over .item-title' => 'color: {{VALUE}};',
                 ],
-            ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_title_typography_color',
             ],
         ];
 
@@ -1307,11 +1233,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-overlay .item-caption-over .item-title:hover' => 'color: {{VALUE}};',
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_title_typography_hover_color',
-            ],
         ];
 
         $this->options['st_item_title_typography_typography'] = [
@@ -1321,17 +1242,13 @@ class Gallery_Option extends Elements_Option_Abstract {
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-overlay .item-caption-over .item-title',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_title_typography_typography',
-            ],
         ];
 
         $this->options['st_item_content_typography_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Content Typography', 'jeg-elementor-kit' ),
-            'segment' => 'style_item_hover',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Content Typography', 'jeg-elementor-kit' ),
+            'segment'   => 'style_item_hover',
+            'separator' => 'before',
         ];
 
         $this->options['st_item_content_typography_color'] = [
@@ -1343,11 +1260,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'custom' => [
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-overlay .item-caption-over .item-content' => 'color: {{VALUE}};',
                 ],
-            ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_content_typography_color',
             ],
         ];
 
@@ -1361,11 +1273,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-overlay .item-caption-over .item-content:hover' => 'color: {{VALUE}};',
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_content_typography_hover_color',
-            ],
         ];
 
         $this->options['st_item_content_typography_typography'] = [
@@ -1374,11 +1281,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'   => 'style_item_hover',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-overlay .item-caption-over .item-content',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_content_typography_typography',
             ],
         ];
 
@@ -1395,11 +1297,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .video-wrap a',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_video_play_icon_size',
-            ],
         ];
 
         $this->options['st_video_play_icon_size_hover'] = [
@@ -1415,11 +1312,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap:hover .grid-item .video-wrap a',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_video_play_icon_size_hover',
-            ],
         ];
 
         $this->options['st_video_play_icon_transition'] = [
@@ -1437,11 +1329,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap:hover .grid-item .video-wrap a' => 'transition: {{SIZE}}ms',
                 ],
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_video_play_icon_transition',
-            ],
         ];
 
         $this->options['st_video_play_icon_color'] = [
@@ -1450,22 +1337,22 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_video_play',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .video-wrap a',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_video_play_icon_color',
-            ],
         ];
 
-        $this->options['st_icon_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Normal Icon', 'jeg-elementor-kit' ),
+        $this->options['st_icon_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_icon',
+        ];
+
+        $this->options['st_icon_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_icon',
         ];
 
         $this->options['st_icon_normal_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-caption-over .item-buttons a span, {{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span',
@@ -1474,16 +1361,11 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_normal_background',
-            ],
         ];
 
         $this->options['st_icon_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_icon',
             'responsive' => true,
             'selectors'  => [
@@ -1492,16 +1374,11 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span'                  => 'color: {{VALUE}};',
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_normal_color',
-            ],
         ];
 
         $this->options['st_icon_normal_padding'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'units'     => ['px', '%', 'em'],
             'selectors' => [
@@ -1510,16 +1387,11 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span'                  => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_normal_padding',
-            ],
         ];
 
         $this->options['st_icon_normal_margin'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Margin', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'units'     => ['px', '%', 'em'],
             'selectors' => [
@@ -1528,16 +1400,11 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a'                  => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_normal_margin',
-            ],
         ];
 
         $this->options['st_icon_normal_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'units'     => ['px', '%', 'em'],
             'selectors' => [
@@ -1546,30 +1413,20 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span'                  => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_normal_border_radius',
-            ],
         ];
 
         $this->options['st_icon_normal_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-caption-over .item-buttons a span, {{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_normal_border',
             ],
         ];
 
         $this->options['st_icon_normal_font_size'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Icon Font Size', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Icon Font Size', 'jeg-elementor-kit' ),
             'segment'    => 'style_icon',
             'options'    => [
                 'min'  => 0,
@@ -1580,22 +1437,22 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'      => ['px', 'em'],
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .item-buttons a span',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_normal_font_size',
-            ],
         ];
 
-        $this->options['st_icon_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hover Icon', 'jeg-elementor-kit' ),
+        $this->options['st_icon_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_icon',
+        ];
+
+        $this->options['st_icon_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_icon',
         ];
 
         $this->options['st_icon_hover_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-caption-over .item-buttons a span:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span:hover',
@@ -1604,16 +1461,11 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_hover_background',
-            ],
         ];
 
         $this->options['st_icon_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_icon',
             'responsive' => true,
             'selectors'  => [
@@ -1622,16 +1474,11 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span:hover'                  => 'color: {{VALUE}};',
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_hover_color',
-            ],
         ];
 
         $this->options['st_icon_hover_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'units'     => ['px', '%', 'em'],
             'selectors' => [
@@ -1641,25 +1488,25 @@ class Gallery_Option extends Elements_Option_Abstract {
                 ],
             ],
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_hover_border_radius',
-            ],
         ];
 
         $this->options['st_icon_hover_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-caption-over .item-buttons a span:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span:hover',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_hover_border',
-            ],
+        ];
+
+        $this->options['st_icon_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_icon',
+        ];
+
+        $this->options['st_icon_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_icon',
         ];
 
         $this->options['st_loadmore_margin_top'] = [
@@ -1674,89 +1521,64 @@ class Gallery_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .load-more-items',
             'attribute'  => 'margin-top',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_margin_top',
-            ],
         ];
 
-        $this->options['st_loadmore_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Normal Load More', 'jeg-elementor-kit' ),
+        $this->options['st_loadmore_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_loadmore',
+        ];
+
+        $this->options['st_loadmore_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_loadmore',
         ];
 
         $this->options['st_loadmore_normal_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_loadmore',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_normal_background',
-            ],
         ];
 
         $this->options['st_loadmore_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Text Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Text Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_loadmore',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_normal_color',
-            ],
         ];
 
         $this->options['st_loadmore_normal_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_loadmore',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_normal_border_radius',
-            ],
         ];
 
         $this->options['st_loadmore_normal_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_loadmore',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_normal_border',
-            ],
         ];
 
         $this->options['st_loadmore_normal_typography'] = [
             'type'      => 'typography',
-            'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_loadmore',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_normal_typography',
-            ],
         ];
 
         $this->options['st_loadmore_normal_icon_size'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Icon Size', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Icon Size', 'jeg-elementor-kit' ),
             'segment'    => 'style_loadmore',
             'options'    => [
                 'min'  => 0,
@@ -1766,16 +1588,11 @@ class Gallery_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more .load-more-icon',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_normal_icon_size',
-            ],
         ];
 
         $this->options['st_loadmore_normal_icon_spacing'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Icon Spacing', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Icon Spacing', 'jeg-elementor-kit' ),
             'segment'    => 'style_loadmore',
             'units'      => ['px', 'em'],
             'options'    => [
@@ -1790,98 +1607,78 @@ class Gallery_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more .load-more-icon.icon-position-after'  => 'margin-left: {{SIZE}}{{UNIT}};',
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_normal_icon_spacing',
-            ],
         ];
 
         $this->options['st_loadmore_normal_padding'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_loadmore',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_normal_padding',
-            ],
         ];
 
         $this->options['st_loadmore_normal_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_loadmore',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_normal_boxshadow',
-            ],
         ];
 
-        $this->options['st_loadmore_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hover Load More', 'jeg-elementor-kit' ),
+        $this->options['st_loadmore_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_loadmore',
+        ];
+
+        $this->options['st_loadmore_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_loadmore',
         ];
 
         $this->options['st_loadmore_hover_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_loadmore',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more:hover',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_hover_background',
-            ],
         ];
 
         $this->options['st_loadmore_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Text Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Text Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_loadmore',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more:hover',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_hover_color',
-            ],
         ];
 
         $this->options['st_loadmore_hover_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_loadmore',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more:hover',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_hover_border_radius',
-            ],
         ];
 
         $this->options['st_loadmore_hover_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_loadmore',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_loadmore_hover_border',
-            ],
+        ];
+
+        $this->options['st_loadmore_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_loadmore',
+        ];
+
+        $this->options['st_loadmore_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_loadmore',
         ];
 
         $this->options['st_thumbnail_border_radius'] = [
@@ -1891,11 +1688,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery.layout-card .gallery-items .gallery-item-wrap .grid-item .thumbnail-wrap',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_border_radius',
-            ],
         ];
 
         $this->options['st_thumbnail_border'] = [
@@ -1903,11 +1695,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_thumbnail',
             'selectors' => '.jeg-elementor-kit.jkit-gallery.layout-card .gallery-items .gallery-item-wrap .grid-item .thumbnail-wrap',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_thumbnail_border',
-            ],
         ];
 
         $this->options['st_item_card_background'] = [
@@ -1919,11 +1706,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_background',
-            ],
         ];
 
         $this->options['st_item_card_padding'] = [
@@ -1933,11 +1715,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-card',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_padding',
-            ],
         ];
 
         $this->options['st_item_card_border_radius'] = [
@@ -1947,11 +1724,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-card',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_border_radius',
-            ],
         ];
 
         $this->options['st_item_card_border'] = [
@@ -1959,11 +1731,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_item_card',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-card',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_border',
-            ],
         ];
 
         $this->options['st_item_card_boxshadow'] = [
@@ -1971,11 +1738,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_item_card',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-card',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_boxshadow',
-            ],
         ];
 
         $this->options['st_item_card_alignment'] = [
@@ -1985,26 +1747,21 @@ class Gallery_Option extends Elements_Option_Abstract {
             'options'    => [
                 'left'   => [
                     'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-left',
+                    'icon'  => 'fas fa-align-left',
                 ],
                 'center' => [
                     'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-center',
+                    'icon'  => 'fas fa-align-center',
                 ],
                 'right'  => [
                     'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-right',
+                    'icon'  => 'fas fa-align-right',
                 ],
             ],
             'responsive' => true,
             'default'    => 'left',
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-card',
             'attribute'  => 'text-align',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_alignment',
-            ],
         ];
 
         $this->options['st_item_card_title_heading'] = [
@@ -2019,11 +1776,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_item_card',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-card .item-caption-over .item-title',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_title_color',
-            ],
         ];
 
         $this->options['st_item_card_title_hover_color'] = [
@@ -2032,11 +1784,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_item_card',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-card .item-caption-over .item-title:hover',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_title_hover_color',
-            ],
         ];
 
         $this->options['st_item_card_title_typography'] = [
@@ -2044,11 +1791,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_item_card',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-card .item-caption-over .item-title',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_title_typography',
-            ],
         ];
 
         $this->options['st_item_card_content_heading'] = [
@@ -2063,11 +1805,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_item_card',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-card .item-caption-over .item-content',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_content_color',
-            ],
         ];
 
         $this->options['st_item_card_content_hover_color'] = [
@@ -2076,11 +1813,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_item_card',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-card .item-caption-over .item-content:hover',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_content_hover_color',
-            ],
         ];
 
         $this->options['st_item_card_content_typography'] = [
@@ -2088,11 +1820,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_item_card',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap.style-card .item-caption-over .item-content',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_item_card_content_typography',
-            ],
         ];
 
         $this->options['st_price_rating_padding'] = [
@@ -2102,17 +1829,13 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_price_rating_padding',
-            ],
         ];
 
         $this->options['st_price_rating_price_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Price', 'jeg-elementor-kit' ),
-            'segment' => 'style_price_rating',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Price', 'jeg-elementor-kit' ),
+            'segment'   => 'style_price_rating',
+            'separator' => 'before',
         ];
 
         $this->options['st_price_rating_price_color'] = [
@@ -2121,11 +1844,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_price_rating',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head .item-price',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_price_rating_price_color',
-            ],
         ];
 
         $this->options['st_price_rating_price_typography'] = [
@@ -2133,17 +1851,13 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_price_rating',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head .item-price',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_price_rating_price_typography',
-            ],
         ];
 
         $this->options['st_price_rating_rating_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Rating', 'jeg-elementor-kit' ),
-            'segment' => 'style_price_rating',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Rating', 'jeg-elementor-kit' ),
+            'segment'   => 'style_price_rating',
+            'separator' => 'before',
         ];
 
         $this->options['st_price_rating_rating_color'] = [
@@ -2152,11 +1866,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_price_rating',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head .item-rating',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_price_rating_rating_color',
-            ],
         ];
 
         $this->options['st_price_rating_rating_star_color'] = [
@@ -2165,11 +1874,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_price_rating',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head .item-rating li',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_price_rating_rating_star_color',
-            ],
         ];
 
         $this->options['st_price_rating_rating_typography'] = [
@@ -2177,11 +1881,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_price_rating',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head .item-rating',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_price_rating_rating_typography',
-            ],
         ];
 
         $this->options['st_category_color'] = [
@@ -2190,11 +1889,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_category',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-category span',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_color',
-            ],
         ];
 
         $this->options['st_category_typography'] = [
@@ -2202,11 +1896,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_category',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-category span',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_typography',
-            ],
         ];
 
         $this->options['st_category_background'] = [
@@ -2218,11 +1907,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_background',
-            ],
         ];
 
         $this->options['st_category_margin'] = [
@@ -2232,11 +1916,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-category span',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_margin',
-            ],
         ];
 
         $this->options['st_category_padding'] = [
@@ -2246,11 +1925,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-category span',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_padding',
-            ],
         ];
 
         $this->options['st_category_border_radius'] = [
@@ -2260,11 +1934,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-category span',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_category_border_radius',
-            ],
         ];
 
         $this->options['st_search_control_heading'] = [
@@ -2278,10 +1947,26 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_search',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger span',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_control_typography',
+        ];
+
+        $this->options['st_search_control_icon'] = [
+            'type'    => 'iconpicker',
+            'title'   => esc_html__( 'Icon', 'jeg-elementor-kit' ),
+            'default' => [
+                'value'   => 'fas fa-angle-down',
+                'library' => 'fa-solid',
+            ],
+            'segment' => 'style_search',
+        ];
+
+        $this->options['st_search_control_icon_position'] = [
+            'type'    => 'select',
+            'title'   => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
+            'default' => 'after',
+            'segment' => 'style_search',
+            'options' => [
+                'before' => esc_html__( 'Before', 'jeg-elementor-kit' ),
+                'after'  => esc_html__( 'After', 'jeg-elementor-kit' ),
             ],
         ];
 
@@ -2290,18 +1975,18 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'      => esc_html__( 'Icon Spacing', 'jeg-elementor-kit' ),
             'segment'    => 'style_search',
             'units'      => ['px', 'em'],
+            'default'    => 10,
             'options'    => [
                 'min'  => 0,
                 'max'  => 100,
                 'step' => 1,
             ],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger i',
-            'attribute'  => 'margin-left',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_control_icon_spacing',
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger.icon-position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger.icon-position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
+                ],
             ],
         ];
 
@@ -2318,11 +2003,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger i',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_control_icon_size',
-            ],
         ];
 
         $this->options['st_search_control_width'] = [
@@ -2338,11 +2018,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap',
             'attribute'  => 'flex-basis',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_control_width',
-            ],
         ];
 
         $this->options['st_search_control_color'] = [
@@ -2351,11 +2026,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_search',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_control_color',
-            ],
         ];
 
         $this->options['st_search_control_border_radius'] = [
@@ -2365,11 +2035,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_control_border_radius',
-            ],
         ];
 
         $this->options['st_search_control_margin'] = [
@@ -2379,11 +2044,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_control_margin',
-            ],
         ];
 
         $this->options['st_search_control_boxshadow'] = [
@@ -2391,17 +2051,13 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_search',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_control_boxshadow',
-            ],
         ];
 
         $this->options['st_search_separator_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Separator', 'jeg-elementor-kit' ),
-            'segment' => 'style_search',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Separator', 'jeg-elementor-kit' ),
+            'segment'   => 'style_search',
+            'separator' => 'before',
         ];
 
         $this->options['st_search_separator_size'] = [
@@ -2416,11 +2072,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger',
             'attribute'  => 'border-right-width',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_separator_size',
-            ],
         ];
 
         $this->options['st_search_separator_color'] = [
@@ -2430,17 +2081,13 @@ class Gallery_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger',
             'attribute'  => 'border-right-color',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_separator_color',
-            ],
         ];
 
         $this->options['st_search_form_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Form', 'jeg-elementor-kit' ),
-            'segment' => 'style_search',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Form', 'jeg-elementor-kit' ),
+            'segment'   => 'style_search',
+            'separator' => 'before',
         ];
 
         $this->options['st_search_form_background'] = [
@@ -2451,11 +2098,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_form_background',
             ],
         ];
 
@@ -2472,11 +2114,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_search',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .jkit-gallery-search-box input::placeholder',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_form_placeholder_color',
-            ],
         ];
 
         $this->options['st_search_form_width'] = [
@@ -2492,11 +2129,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .jkit-gallery-search-box',
             'attribute'  => 'flex-basis',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_form_width',
-            ],
         ];
 
         $this->options['st_search_form_border_radius'] = [
@@ -2506,11 +2138,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .jkit-gallery-search-box',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_form_border_radius',
-            ],
         ];
 
         $this->options['st_search_form_boxshadow'] = [
@@ -2518,17 +2145,13 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_search',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .jkit-gallery-search-box',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_form_boxshadow',
-            ],
         ];
 
         $this->options['st_search_dropdown_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Dropdown', 'jeg-elementor-kit' ),
-            'segment' => 'style_search',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Dropdown', 'jeg-elementor-kit' ),
+            'segment'   => 'style_search',
+            'separator' => 'before',
         ];
 
         $this->options['st_search_dropdown_color'] = [
@@ -2537,11 +2160,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_search',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap ul.search-filter-controls li',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_dropdown_color',
-            ],
         ];
 
         $this->options['st_search_dropdown_hover_color'] = [
@@ -2550,11 +2168,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'segment'    => 'style_search',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap ul.search-filter-controls li:hover',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_dropdown_hover_color',
-            ],
         ];
 
         $this->options['st_search_dropdown_background'] = [
@@ -2566,11 +2179,6 @@ class Gallery_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_dropdown_background',
-            ],
         ];
 
         $this->options['st_search_dropdown_border'] = [
@@ -2578,11 +2186,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_search',
             'selectors' => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap ul.search-filter-controls li',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_dropdown_border',
-            ],
         ];
 
         $this->options['st_search_dropdown_padding'] = [
@@ -2592,11 +2195,6 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap ul.search-filter-controls li',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_dropdown_padding',
-            ],
         ];
 
         $this->options['st_search_dropdown_border_radius'] = [
@@ -2606,11 +2204,8 @@ class Gallery_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%'],
             'selectors' => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap ul.search-filter-controls',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_search_dropdown_border_radius',
-            ],
         ];
+
+        parent::additional_style();
     }
 }

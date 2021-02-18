@@ -2,46 +2,11 @@
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
-use Jeg\Element\Elements\Elements_View_Abstract;
-
 /**
  * Class Post_Block_View
  * @package Jeg\Elementor_Kit\Elements\Views
  */
-class Post_Block_View extends Elements_View_Abstract {
-    /**
-     * Render element for frontend site
-     *
-     * @param  $attr
-     * @param  $column_class
-     * @return mixed
-     */
-    public function render_frontend( $attr, $column_class ) {
-        return $this->build_content( $attr );
-    }
-
-    /**
-     * Render element for backend editor
-     *
-     * @param  $attr
-     * @param  $column_class
-     * @return mixed
-     */
-    public function render_backend( $attr, $column_class ) {
-        return $this->build_content( $attr );
-    }
-
-    /**
-     * Build block content
-     *
-     * @param  $attr
-     * @return bool
-     */
-    public function build_content( $attr ) {
-        $output = '';
-        return $output;
-    }
-
+class Post_Block_View extends View_Abstract {
     /**
      * Render Module
      *
@@ -50,33 +15,31 @@ class Post_Block_View extends Elements_View_Abstract {
      * @return string
      */
     public function render_element( $attr, $column_class ) {
-        wp_enqueue_script( 'jkit-element-postblock' );
+        $this->enqueue_scripts();
+        $this->set_attribute( $attr );
 
-        $content    = $this->render_block_element( $attr );
-        $breakpoint = 'type-1' === $attr['sg_content_type'] || 'type-4' === $attr['sg_content_type'] ? 'break-point-' . esc_attr( $attr['sg_content_breakpoint'] ) : '';
-        $settings   = $this->render_settings();
+        $content        = $this->render_block_element();
+        $settings       = $this->render_settings();
+        $breakpoint     = 'type-1' === $this->attribute['sg_content_postblock_type'] || 'type-4' === $this->attribute['sg_content_postblock_type'] ? 'break-point-' . esc_attr( $this->attribute['sg_content_breakpoint'] ) : '';
+        $postblock_type = 'postblock-' . esc_attr( $this->attribute['sg_content_postblock_type'] );
+        $pagination     = 'jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] );
 
-        $output =
-        '<div ' . $this->element_id( $attr ) . ' class="jeg-elementor-kit jkit-postblock postblock-' . esc_attr( $attr['sg_content_type'] ) . ' jkit-pagination-' . esc_attr( $attr['pagination_mode'] ) . ' ' . $breakpoint . ' ' . $this->unique_id . ' ' . esc_attr( $attr['el_class'] ) . ' ' . $this->color_scheme() . '"
-            data-id="' . $this->unique_id . '"
-            data-settings="' . $settings . '">
-            ' . $content . '
-        </div>';
-
-        return $output;
+        return $this->render_wrapper( 'postblock', $content, [$postblock_type, $pagination, $breakpoint ], [
+            'id'       => $this->unique_id,
+            'settings' => $settings,
+        ] );
     }
 
     /**
      * Render block element
      *
-     * @param  array   $attr Array of attribute.
      * @return mixed
      */
-    public function render_block_element( $attr ) {
-        if ( isset( $attr['results'] ) ) {
-            $results = $attr['results'];
+    public function render_block_element() {
+        if ( isset( $this->attribute['results'] ) ) {
+            $results = $this->attribute['results'];
         } else {
-            $results = $this->build_query( $attr );
+            $results = $this->build_query( $this->attribute );
         }
 
         if ( ! empty( $results['result'] ) ) {
@@ -85,15 +48,15 @@ class Post_Block_View extends Elements_View_Abstract {
             $content = $this->empty_content();
         }
 
-        $pagination       = $this->render_pagination( $attr, $results['next'], $results['total_page'] );
-        $pagination_align = isset( $attr['pagination_align'] ) ? esc_attr( $attr['pagination_align'] ) : '';
+        $pagination       = $this->render_pagination( $results['next'], $results['total_page'] );
+        $pagination_align = isset( $this->attribute['pagination_align'] ) ? esc_attr( $this->attribute['pagination_align'] ) : '';
 
         return
         '<div class="jkit-block-container">
-            ' . apply_filters( 'jkit_module_block_container_extend', $content, $attr ) . '
+            ' . apply_filters( 'jkit_module_block_container_extend', $content, $this->attribute ) . '
         </div>
 		<div class="jkit-block-pagination jkit-align' . $pagination_align . '">
-            ' . apply_filters( 'jkit_module_block_pagination_extend', $pagination, $attr ) . '
+            ' . apply_filters( 'jkit_module_block_pagination_extend', $pagination, $this->attribute ) . '
         </div>';
     }
 
@@ -103,11 +66,13 @@ class Post_Block_View extends Elements_View_Abstract {
      * @return mixed
      */
     public function render_result_element( $results, $attr ) {
-        $content  = $this->render_result_block_element( $results, $attr );
+        $this->set_attribute( $attr );
+
+        $content  = $this->render_result_block_element( $results );
         $settings = $this->render_settings();
 
         $output =
-        '<div ' . $this->element_id( $attr ) . ' class="jeg-elementor-kit jkit-postblock postblock-' . esc_attr( $attr['sg_content_type'] ) . ' jkit-pagination-' . esc_attr( $attr['pagination_mode'] ) . ' ' . $this->unique_id . ' ' . esc_attr( $attr['el_class'] ) . ' ' . $this->color_scheme() . ' ' . $this->get_vc_class_name() . '"
+        '<div class="jeg-elementor-kit jkit-postblock postblock-' . esc_attr( $this->attribute['sg_content_postblock_type'] ) . ' jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] ) . ' ' . $this->unique_id . '"
             data-id="' . $this->unique_id . '"
             data-settings="' . $settings . '">
             ' . $content . '
@@ -118,11 +83,10 @@ class Post_Block_View extends Elements_View_Abstract {
 
     /**
      * @param $results
-     * @param $attr
      */
-    public function render_result_block_element( $results, $attr ) {
-        $pagination       = $this->render_pagination( $attr, true, intval( $attr['max_num_pages'] ) );
-        $pagination_align = isset( $attr['pagination_align'] ) ? esc_attr( $attr['pagination_align'] ) : '';
+    public function render_result_block_element( $results ) {
+        $pagination       = $this->render_pagination( true, intval( $this->attribute['max_num_pages'] ) );
+        $pagination_align = isset( $this->attribute['pagination_align'] ) ? esc_attr( $this->attribute['pagination_align'] ) : '';
 
         if ( ! empty( $results ) ) {
             $content = $this->build_column( $results );
@@ -131,53 +95,37 @@ class Post_Block_View extends Elements_View_Abstract {
         }
 
         return
-        '<div class="jkit-block-container">
-            ' . apply_filters( 'jkit_module_block_container_extend', $content, $attr ) . '
-        </div>
-		<div class="jkit-block-pagination jkit-align' . $pagination_align . '">
-            ' . apply_filters( 'jkit_module_block_pagination_extend', $pagination, $attr ) . '
-        </div>';
+        '<div class="jkit-block-container">' . apply_filters( 'jkit_module_block_container_extend', $content, $this->attribute ) . '</div>
+		<div class="jkit-block-pagination jkit-align' . $pagination_align . '">' . apply_filters( 'jkit_module_block_pagination_extend', $pagination, $this->attribute ) . '</div>';
     }
 
     /**
      * Render pagination
      *
-     * @param  $attr
      * @param  bool     $next
      * @param  int      $total_page
      * @return string
      */
-    protected function render_pagination( $attr, $next = false, $total = 1 ) {
-        $output = '';
+    protected function render_pagination( $next = false, $total = 1 ) {
+        $output        = '';
+        $icon          = esc_attr( $this->attribute['pagination_icon']['value'] );
+        $icon_position = esc_attr( $this->attribute['pagination_icon_position'] );
 
-        if ( in_array( $attr['pagination_mode'], ['loadmore', 'scrollload'] ) && $next ) {
-            $output = '<div class="jkit-block-loadmore"><a href="#" data-load="' . esc_attr( $attr['pagination_loadmore_text'] ) . '" data-loading="' . esc_attr( $attr['pagination_loading_text'] ) . '"> ' . esc_attr( $attr['pagination_loadmore_text'] ) . '</a></div>';
-        }
+        if ( in_array( $this->attribute['pagination_mode'], ['loadmore', 'scrollload'] ) && $next ) {
+            $output = '<a href="#" data-load="' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '" data-loading="' . esc_attr( $this->attribute['pagination_loading_text'] ) . '"> ' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '</a>';
 
-        if ( 'normal' === $attr['pagination_mode'] ) {
-            if ( $total > 1 ) {
-                $current = $this->get_current_page();
-                $output  = $this->render_normal_navigation( $attr, $total, $current );
+            if ( ! empty( $icon ) ) {
+                if ( 'before' === $icon_position ) {
+                    $output = '<i aria-hidden="true" class="' . $icon . '"></i>' . $output;
+                } else {
+                    $output = $output . '<i aria-hidden="true" class="' . $icon . '"></i>';
+                }
             }
+
+            $output = '<div class="jkit-block-loadmore icon-position-' . $icon_position . '">' . $output . '</div>';
         }
 
         return $output;
-    }
-
-    /**
-     * @param $attr
-     * @param $total
-     * @param $page
-     */
-    protected function render_normal_navigation( $attr, $total, $current ) {
-        $pagination = paginate_links( [
-            'total'     => $total,
-            'current'   => $current,
-            'next_text' => sprintf( '<span>%s</span><i class="jkit-icon-arrow-right"></i>', esc_html__( 'Next', 'jeg-elementor-kit' ) ),
-            'prev_text' => sprintf( '<i class="jkit-icon-arrow-left"></i><span>%s</span>', esc_html__( 'Previous', 'jeg-elementor-kit' ) ),
-        ] );
-
-        return '<div class="jkit-pagination-normal">' . $pagination . '</div>';
     }
 
     /**
@@ -206,7 +154,7 @@ class Post_Block_View extends Elements_View_Abstract {
         $this->set_attribute( $attr['attr'] );
 
         if ( ! empty( $results['result'] ) ) {
-            if ( 1 === intval( $attr['current_page'] ) ) {
+            if ( 1 === intval( $this->attribute['current_page'] ) ) {
                 $content = $this->render_column( $results['result'] );
             } else {
                 $content = $this->render_column_alt( $results['result'] );
@@ -285,7 +233,7 @@ class Post_Block_View extends Elements_View_Abstract {
      */
     protected function get_excerpt( $post ) {
         $excerpt        = null;
-        $excerpt_enable = $this->attribute['sg_content_excerpt_enable'];
+        $excerpt_enable = 'yes' === $this->attribute['sg_content_excerpt_enable'];
 
         if ( $excerpt_enable ) {
             $excerpt = $post->post_excerpt;
@@ -311,14 +259,22 @@ class Post_Block_View extends Elements_View_Abstract {
      */
     protected function get_readmore( $post ) {
         $readmore        = null;
-        $readmore_enable = $this->attribute['sg_content_readmore_enable'];
-        $icon            = esc_attr( $this->attribute['sg_content_readmore_icon']['value'] );
-        $text            = esc_attr( $this->attribute['sg_content_readmore_text'] );
+        $readmore_enable = 'yes' === $this->attribute['sg_content_readmore_enable'];
 
         if ( $readmore_enable ) {
+            $icon          = esc_attr( $this->attribute['sg_content_readmore_icon']['value'] );
+            $icon_position = esc_attr( $this->attribute['sg_content_readmore_icon_position'] );
+            $text          = esc_attr( $this->attribute['sg_content_readmore_text'] );
+
+            if ( 'before' === $icon_position ) {
+                $readmore = '<i aria-hidden="true" class="' . $icon . '"></i>' . $text;
+            } else {
+                $readmore = $text . '<i aria-hidden="true" class="' . $icon . '"></i>';
+            }
+ 
             $readmore =
-            '<div class="jkit-meta-readmore">
-                <a href="' . esc_url( get_the_permalink( $post ) ) . '" class="jkit-readmore">' . $text . ' <i class="' . $icon . '"></i></a>
+            '<div class="jkit-meta-readmore icon-position-' . $icon_position . '">
+                <a href="' . esc_url( get_the_permalink( $post ) ) . '" class="jkit-readmore">' . $readmore . '</a>
             </div>';
         }
 
@@ -333,15 +289,23 @@ class Post_Block_View extends Elements_View_Abstract {
      */
     protected function get_comment_bubble( $post ) {
         $comment        = null;
-        $number         = jkit_get_comments_number( $post->ID );
-        $comment_enable = $this->attribute['sg_content_comment_enable'];
-        $icon           = esc_attr( $this->attribute['sg_content_comment_icon']['value'] );
+        $comment_enable = 'yes' === $this->attribute['sg_content_comment_enable'];
 
         if ( $comment_enable ) {
+            $number        = jkit_get_comments_number( $post->ID );
+            $icon          = esc_attr( $this->attribute['sg_content_comment_icon']['value'] );
+            $icon_position = esc_attr( $this->attribute['sg_content_comment_icon_position'] );
+
+            if ( 'before' === $icon_position ) {
+                $comment = '<i aria-hidden="true" class="' . $icon . '"></i><span>' . $number . '</span>';
+            } else {
+                $comment = '<span>' . $number . '</span><i aria-hidden="true" class="' . $icon . '"></i>';
+            }
+
             $comment =
-            '<div class="jkit-meta-comment">
+            '<div class="jkit-meta-comment icon-position-' . $icon_position . '">
                 <a href="' . jkit_get_respond_link( $post->ID ) . '" >
-                    <i class="' . $icon . '"></i> <span>' . $number . '</span>
+                    ' . $comment . '
                 </a>
             </div>';
         }
@@ -383,7 +347,7 @@ class Post_Block_View extends Elements_View_Abstract {
      */
     public function get_primary_category( $post_id ) {
         $cat_id          = jeg_get_primary_category( $post_id );
-        $category_enable = $this->attribute['sg_content_category_enable'];
+        $category_enable = 'yes' === $this->attribute['sg_content_category_enable'];
         $category        = '';
 
         if ( $category_enable && $cat_id ) {
@@ -521,63 +485,37 @@ class Post_Block_View extends Elements_View_Abstract {
      */
     public function build_column( $results ) {
         $block      = '';
-        $size       = count( $results );
         $image_size = esc_attr( $this->attribute['sg_content_image_size_imagesize_size'] );
         $html_tag   = esc_attr( $this->attribute['sg_content_title_html_tag'] );
+        $type       = esc_attr( $this->attribute['sg_content_postblock_type'] );
 
-        if ( 'type-3' === $this->attribute['sg_content_type'] ) {
-            for ( $i = 0; $i < $size; $i++ ) {
-                $post             = $results[$i];
-                $thumbnail        = $this->get_thumbnail( $post->ID, $image_size );
-                $primary_category = $this->get_primary_category( $post->ID );
-                $post_url         = esc_url( get_the_permalink( $post ) );
-                $post_title       = esc_attr( get_the_title( $post ) );
-                $block            = $block .
-                    '<article ' . jeg_post_class( 'jkit-post', $post->ID ) . '>
-                        <div class="jkit-thumb">
-                            ' . jkit_edit_post( $post->ID ) . '
-                            <a href="' . $post_url . '">' . $thumbnail . '</a>
-                            ' . $primary_category . '
-                        </div>
-                        <div class="jkit-postblock-content">
-                            <' . $html_tag . ' class="jkit-post-title">
-                                <a href="' . $post_url . '">' . $post_title . '</a>
-                            </' . $html_tag . '>
-                            ' . $this->post_meta( $post ) . '
-                            ' . $this->get_excerpt( $post ) . '
-                            <div class="jkit-post-meta-bottom">
-                                ' . $this->get_readmore( $post ) . '
-                                ' . $this->get_comment_bubble( $post ) . '
-                            </div>
-                        </div>
-                    </article>';
-            }
-        } else {
-            for ( $i = 0; $i < $size; $i++ ) {
-                $post             = $results[$i];
-                $thumbnail        = $this->get_thumbnail( $post->ID, $image_size );
-                $primary_category = $this->get_primary_category( $post->ID );
-                $post_url         = esc_url( get_the_permalink( $post ) );
-                $post_title       = esc_attr( get_the_title( $post ) );
-                $block            = $block .
-                    '<article ' . jeg_post_class( 'jkit-post', $post->ID ) . '>
-                        <div class="jkit-thumb">
-                            ' . jkit_edit_post( $post->ID ) . '
-                            <a href="' . $post_title . '">' . $thumbnail . '</a>
-                        </div>
-                        <div class="jkit-postblock-content">
-                            ' . $primary_category . '
-                            <' . $html_tag . ' class="jkit-post-title">
-                                <a href="' . $post_title . '">' . $post_title . '</a>
-                            </' . $html_tag . '>
-                            ' . $this->post_meta( $post ) . '
-                            ' . $this->get_excerpt( $post ) . '
-                            <div class="jkit-post-meta-bottom">
-                                ' . $this->get_readmore( $post ) . '
-                                ' . $this->get_comment_bubble( $post ) . '
-                            </div>
-                        </div>
-                    </article>';
+        foreach ( $results as $post ) {
+            $thumbnail        = $this->get_thumbnail( $post->ID, $image_size );
+            $primary_category = $this->get_primary_category( $post->ID );
+            $post_url         = esc_url( get_the_permalink( $post ) );
+            $post_title       = esc_attr( get_the_title( $post ) );
+
+            $content =
+            '<' . $html_tag . ' class="jkit-post-title"><a href="' . $post_title . '">' . $post_title . '</a></' . $html_tag . '>
+                ' . $this->post_meta( $post ) . $this->get_excerpt( $post ) . '
+            <div class="jkit-post-meta-bottom">
+                ' . $this->get_readmore( $post ) . $this->get_comment_bubble( $post ) . '
+            </div>';
+
+            $thumb = jkit_edit_post( $post->ID ) . '<a href="' . $post_url . '">' . $thumbnail . '</a>';
+
+            if ( 'type-3' === $type ) {
+                $block = $block .
+                '<article ' . jeg_post_class( 'jkit-post', $post->ID ) . '>
+                    <div class="jkit-thumb">' . $thumb . $primary_category . '</div>
+                    <div class="jkit-postblock-content">' . $content . '</div>
+                </article>';
+            } else {
+                $block = $block .
+                '<article ' . jeg_post_class( 'jkit-post', $post->ID ) . '>
+                    <div class="jkit-thumb">' . $thumb . '</div>
+                    <div class="jkit-postblock-content">' . $primary_category . $content . '</div>
+                </article>';
             }
         }
 

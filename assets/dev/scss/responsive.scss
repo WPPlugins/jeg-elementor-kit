@@ -1172,4 +1172,30 @@
             }
         }
     }
+    &.jkit-team {
+        .jkit-modal-dialog {
+            @media (min-width: 481px) {
+                .team-modal-img {
+                    flex: 0 0 33.333333%;
+                    max-width: 33.333333%;
+                    margin-bottom: 0;
+                }
+                .team-modal-info.has-img {
+                    flex: 0 0 66.666667%;
+                    max-width: 66.666667%;
+                    padding-left: 30px;
+                }
+            }
+            @media (min-width: 576px) {
+                max-width: 500px;
+                margin: 1.75rem auto;
+                min-height: calc(100% - (1.75rem * 2));
+            }
+            @media (min-width: 992px) {
+                .team-modal-info.has-img {
+                    padding-left: 50px;
+                }
+            }
+        }
+    }
 }

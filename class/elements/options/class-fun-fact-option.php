@@ -2,13 +2,11 @@
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
-use Jeg\Element\Elements\Elements_Option_Abstract;
-
 /**
  * Class Fun_Fact_Option
  * @package Jeg\Elementor_Kit\Elements\Options
  */
-class Fun_Fact_Option extends Elements_Option_Abstract {
+class Fun_Fact_Option extends Option_Abstract {
     /**
      * Show color scheme flag for element.
      *
@@ -58,7 +56,7 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
         $this->set_style_option();
         $this->set_element_options();
 
-        unset( $this->options['column_width'] );
+        parent::set_options();
     }
 
     /**
@@ -125,26 +123,21 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'options'    => [
                 'left'   => [
                     'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-left',
+                    'icon'  => 'fas fa-align-left',
                 ],
                 'center' => [
                     'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-center',
+                    'icon'  => 'fas fa-align-center',
                 ],
                 'right'  => [
                     'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-right',
+                    'icon'  => 'fas fa-align-right',
                 ],
             ],
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact',
             'attribute'  => 'text-align',
             'default'    => 'center',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_alignment',
-            ],
         ];
 
         $this->options['sg_setting_html_tag'] = [
@@ -185,11 +178,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
                     'value'    => true,
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_hover_border_bottom_color',
-            ],
         ];
 
         $this->options['sg_setting_hover_direction'] = [
@@ -219,11 +207,11 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'options' => [
                 'icon'  => [
                     'title' => esc_html__( 'Icon', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-icons',
+                    'icon'  => 'fas fa-icons',
                 ],
                 'image' => [
                     'title' => esc_html__( 'Image', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-image',
+                    'icon'  => 'fas fa-image',
                 ],
             ],
         ];
@@ -233,7 +221,7 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'title'      => esc_html__( 'Choose Icon', 'jeg-elementor-kit' ),
             'default'    => [
                 'value'   => 'fas fa-grip-horizontal',
-                'library' => 'fa-regular',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_icon',
             'dependency' => [
@@ -259,10 +247,10 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
         ];
 
         $this->options['sg_icon_image_size'] = [
-            'type'       => 'select',
+            'type'       => 'imagesize',
             'title'      => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
             'segment'    => 'segment_icon',
-            'options'    => jkit_get_image_sizes_option(),
+            'default'    => 'thumbnail',
             'dependency' => [
                 [
                     'field'    => 'sg_icon_type',
@@ -296,7 +284,7 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
         $this->options['sg_content_title'] = [
             'type'    => 'text',
             'title'   => esc_html__( 'Title', 'jeg-elementor-kit' ),
-            'default' => esc_html__( 'Dummy Text', 'jeg-elementor-kit' ),
+            'default' => esc_html__( 'Fun Fact', 'jeg-elementor-kit' ),
             'segment' => 'segment_content',
         ];
 
@@ -325,62 +313,58 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
      * Add Additional Style.
      */
     public function additional_style() {
+        $this->options['st_icon_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_icon',
+        ];
+
+        $this->options['st_icon_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
+            'segment' => 'style_icon',
+        ];
+
         $this->options['st_icon_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_icon',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_color',
-            ],
         ];
 
         $this->options['st_icon_bg_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Background Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_icon',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon',
             'attribute'  => 'background-color',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_bg_color',
-            ],
         ];
 
         $this->options['st_icon_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_border',
-            ],
         ];
 
         $this->options['st_icon_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'units'     => ['px', '%'],
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_border_radius',
-            ],
         ];
 
-        $this->options['st_icon_hover'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hover Icon', 'jeg-elementor-kit' ),
+        $this->options['st_icon_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_icon',
+        ];
+
+        $this->options['st_icon_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_icon',
         ];
 
@@ -389,12 +373,7 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_icon',
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon:hover',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_hover_color',
-            ],
+            'selectors'  => '.jeg-elementor-kit.jkit-fun-fact:hover .fun-fact-inner > .icon',
         ];
 
         $this->options['st_icon_hover_bg_color'] = [
@@ -402,25 +381,15 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'title'      => esc_html__( 'Hover Background Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_icon',
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon:hover',
+            'selectors'  => '.jeg-elementor-kit.jkit-fun-fact:hover .fun-fact-inner > .icon',
             'attribute'  => 'background-color',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_hover_bg_color',
-            ],
         ];
 
         $this->options['st_icon_hover_border'] = [
             'type'      => 'border',
             'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
-            'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_hover_border',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-fun-fact:hover .fun-fact-inner > .icon',
         ];
 
         $this->options['st_icon_hover_border_radius'] = [
@@ -428,13 +397,18 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'units'     => ['px', '%'],
-            'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-fun-fact:hover .fun-fact-inner > .icon',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_hover_border_radius',
-            ],
+        ];
+
+        $this->options['st_icon_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_icon',
+        ];
+
+        $this->options['st_icon_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_icon',
         ];
 
         $this->options['st_icon_size'] = [
@@ -450,11 +424,7 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon',
             'attribute'  => 'font-size',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_size',
-            ],
+            'separator'  => 'before',
         ];
 
         $this->options['st_icon_rotate'] = [
@@ -468,15 +438,31 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             ],
             'selectors'  => [
                 'custom' => [
-                    '{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon' => ' transform: rotate({{SIZE}}deg);',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon' => '-webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -moz-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);',
                 ],
             ],
             'attribute'  => 'rotation',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_rotate',
+        ];
+
+        $this->options['st_icon_image_width'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Image Width', 'jeg-elementor-kit' ),
+            'segment'    => 'style_icon',
+            'options'    => [
+                'min'  => 0,
+                'max'  => 500,
+                'step' => 1,
+            ],
+            'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon img',
+            'attribute'  => 'width',
+            'responsive' => true,
+            'dependency' => [
+                [
+                    'field'    => 'sg_icon_type',
+                    'operator' => '==',
+                    'value'    => 'image',
+                ],
             ],
         ];
 
@@ -487,11 +473,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_margin',
-            ],
         ];
 
         $this->options['st_icon_padding'] = [
@@ -501,11 +482,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_padding',
-            ],
         ];
 
         $this->options['st_icon_boxshadow'] = [
@@ -513,11 +489,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_boxshadow',
-            ],
         ];
 
         $this->options['st_content_number_heading'] = [
@@ -532,11 +503,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'segment'    => 'style_content',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_number_color',
-            ],
         ];
 
         $this->options['st_content_number_typography'] = [
@@ -544,11 +510,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Number Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_content',
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_number_typography',
-            ],
         ];
 
         $this->options['st_content_number_spacing'] = [
@@ -563,11 +524,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper',
             'attribute'  => 'margin-bottom',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_number_spacing',
-            ],
         ];
 
         $this->options['st_content_number_right_spacing'] = [
@@ -582,17 +538,13 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .number',
             'attribute'  => 'margin-right',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_number_right_spacing',
-            ],
         ];
 
         $this->options['st_content_title_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Title', 'jeg-elementor-kit' ),
-            'segment' => 'style_content',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Title', 'jeg-elementor-kit' ),
+            'segment'   => 'style_content',
+            'separator' => 'before',
         ];
 
         $this->options['st_content_title_spacing'] = [
@@ -607,11 +559,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .title',
             'attribute'  => 'margin-bottom',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_title_spacing',
-            ],
         ];
 
         $this->options['st_content_title_color'] = [
@@ -620,11 +567,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'segment'    => 'style_content',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .title',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_title_color',
-            ],
         ];
 
         $this->options['st_content_title_typography'] = [
@@ -632,17 +574,13 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Title Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_content',
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .title',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_title_typography',
-            ],
         ];
 
         $this->options['st_content_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Content', 'jeg-elementor-kit' ),
-            'segment' => 'style_content',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Content', 'jeg-elementor-kit' ),
+            'segment'   => 'style_content',
+            'separator' => 'before',
         ];
 
         $this->options['st_content_padding'] = [
@@ -652,11 +590,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_content_padding',
-            ],
         ];
 
         $this->options['st_super_color'] = [
@@ -665,11 +598,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'segment'    => 'style_super',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .super',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_super_color',
-            ],
         ];
 
         $this->options['st_super_typography'] = [
@@ -677,11 +605,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_super',
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .super',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_super_typography',
-            ],
         ];
 
         $this->options['st_super_top'] = [
@@ -697,11 +620,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .super',
             'attribute'  => 'top',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_super_top',
-            ],
         ];
 
         $this->options['st_super_left'] = [
@@ -717,11 +635,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .super',
             'attribute'  => 'left',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_super_left',
-            ],
         ];
 
         $this->options['st_super_vertical_position'] = [
@@ -748,11 +661,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_background_type',
-            ],
         ];
 
         $this->options['st_background_padding'] = [
@@ -762,11 +670,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%'],
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_background_padding',
-            ],
         ];
 
         $this->options['st_background_boxshadow'] = [
@@ -774,11 +677,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_background',
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_background_boxshadow',
-            ],
         ];
 
         $this->options['st_background_border'] = [
@@ -786,11 +684,6 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_background',
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_background_border',
-            ],
         ];
 
         $this->options['st_background_border_radius'] = [
@@ -800,54 +693,56 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%'],
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_background_border_radius',
-            ],
         ];
 
         $this->options['st_background_overlay_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Background Overlay', 'jeg-elementor-kit' ),
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Background Overlay', 'jeg-elementor-kit' ),
+            'segment'   => 'style_background',
+            'separator' => 'before',
+        ];
+
+        $this->options['st_background_overlay_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_background',
+        ];
+
+        $this->options['st_background_overlay_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_background',
         ];
 
         $this->options['st_background_overlay_color'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_background',
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact:before',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_background_overlay_color',
-            ],
         ];
 
-        $this->options['st_background_overlay_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hover Background Overlay', 'jeg-elementor-kit' ),
+        $this->options['st_background_overlay_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_background',
+        ];
+
+        $this->options['st_background_overlay_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_background',
         ];
 
         $this->options['st_background_overlay_hover_color'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Hover Background Overlay', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_background',
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact:hover:before',
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_background_overlay_hover_color',
             ],
         ];
 
@@ -864,5 +759,17 @@ class Fun_Fact_Option extends Elements_Option_Abstract {
                 'arise'  => esc_html__( 'Arise', 'jeg-elementor-kit' ),
             ],
         ];
+
+        $this->options['st_background_overlay_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_background',
+        ];
+
+        $this->options['st_background_overlay_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_background',
+        ];
+
+        parent::additional_style();
     }
 }

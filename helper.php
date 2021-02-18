@@ -22,36 +22,6 @@ if ( ! function_exists( 'jkit_get_menu_option' ) ) {
     }
 }
 
-if ( ! function_exists( 'jkit_get_image_sizes_option' ) ) {
-    /**
-     * @return mixed
-     */
-    function jkit_get_image_sizes_option() {
-        if ( ! $image_sizes = wp_cache_get( 'image_size', 'jeg-elementor-kit' ) ) {
-            $image_sizes = [];
-
-            $default_image_sizes    = get_intermediate_image_sizes();
-            $additional_image_sizes = wp_get_additional_image_sizes();
-
-            foreach ( $default_image_sizes as $size ) {
-                $size_name          = str_replace( '_', ' ', $size );
-                $size_name          = ucwords( $size_name );
-                $image_sizes[$size] = $size_name . ' - ' . strval( get_option( $size . '_size_w' ) . 'x' . ( get_option( $size . '_size_h' ) ) );
-            }
-
-            foreach ( $additional_image_sizes as $key => $size ) {
-                $size_name         = str_replace( '_', ' ', $key );
-                $size_name         = ucwords( $size_name );
-                $image_sizes[$key] = $size_name . ' - ' . strval( $size['width'] ) . 'x' . strval( $size['height'] );
-            }
-
-            wp_cache_set( 'image_size', $image_sizes, 'jeg-elementor-kit' );
-        }
-
-        return $image_sizes;
-    }
-}
-
 if ( ! function_exists( 'jkit_edit_post' ) ) {
     /**
      * Get post edit link
@@ -66,7 +36,7 @@ if ( ! function_exists( 'jkit_edit_post' ) ) {
 
             return
             '<a class="jkit-edit-post ' . $position . '" href="' . $url . '" target="_blank">
-				<i class="fa fa-pencil"></i>
+				<i class="fas fa-pencil-alt"></i>
 				<span>' . esc_html__( 'edit post', 'jeg-elementor-kit' ) . '</span>
 			</a>';
         }

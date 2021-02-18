@@ -2,13 +2,11 @@
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
-use Jeg\Element\Elements\Elements_Option_Abstract;
-
 /**
  * Class Client_Logo_Option
  * @package Jeg\Elementor_Kit\Elements\Options
  */
-class Client_Logo_Option extends Elements_Option_Abstract {
+class Client_Logo_Option extends Option_Abstract {
     /**
      * Show color scheme flag for element.
      *
@@ -58,7 +56,7 @@ class Client_Logo_Option extends Elements_Option_Abstract {
         $this->set_style_option();
         $this->set_element_options();
 
-        unset( $this->options['column_width'] );
+        parent::set_options();
     }
 
     /**
@@ -124,11 +122,6 @@ class Client_Logo_Option extends Elements_Option_Abstract {
                 'step' => 1,
             ],
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_margin',
-            ],
         ];
 
         $this->options['sg_setting_slide_show'] = [
@@ -142,11 +135,6 @@ class Client_Logo_Option extends Elements_Option_Abstract {
                 'step' => 1,
             ],
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_slide_show',
-            ],
         ];
 
         $this->options['sg_setting_autoplay'] = [
@@ -164,11 +152,6 @@ class Client_Logo_Option extends Elements_Option_Abstract {
                 'min'  => 1000,
                 'max'  => 15000,
                 'step' => 100,
-            ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_setting_autoplay_speed',
             ],
             'dependency' => [
                 [
@@ -207,6 +190,8 @@ class Client_Logo_Option extends Elements_Option_Abstract {
                 'bottom-middle' => esc_html__( 'Bottom Middle', 'jeg-elementor-kit' ),
                 'bottom-edge'   => esc_html__( 'Bottom Edge', 'jeg-elementor-kit' ),
                 'middle-edge'   => esc_html__( 'Middle Edge', 'jeg-elementor-kit' ),
+                'top-left'      => esc_html__( 'Top Left', 'jeg-elementor-kit' ),
+                'top-right'     => esc_html__( 'Top Right', 'jeg-elementor-kit' ),
             ],
             'dependency' => [
                 [
@@ -221,8 +206,8 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Arrow Left', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-angle-left',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-angle-left',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_setting',
             'dependency' => [
@@ -238,8 +223,8 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Arrow Right', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-angle-right',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-angle-right',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_setting',
             'dependency' => [
@@ -258,26 +243,23 @@ class Client_Logo_Option extends Elements_Option_Abstract {
         ];
 
         $this->options['sg_logo_image_size'] = [
-            'type'     => 'imagesize',
-            'title'    => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
-            'segment'  => 'segment_logo',
-            'position' => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_logo_image_size',
-            ],
+            'type'    => 'imagesize',
+            'title'   => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
+            'segment' => 'segment_logo',
+            'default' => 'medium',
         ];
 
         $this->options['sg_logo_list'] = [
-            'type'    => 'repeater',
-            'title'   => esc_html__( 'Repeater List', 'jeg-elementor-kit' ),
-            'segment' => 'segment_logo',
-            'fields'  => [
+            'type'        => 'repeater',
+            'title'       => esc_html__( 'Repeater List', 'jeg-elementor-kit' ),
+            'segment'     => 'segment_logo',
+            'title_field' => '{{ sg_logo_list_title }}',
+            'fields'      => [
                 'sg_logo_list_title'        => [
                     'type'    => 'text',
                     'segment' => 'sg_logo_list',
                     'title'   => esc_html__( 'Title', 'jeg-elementor-kit' ),
-                    'default' => esc_html__( 'Text', 'jeg-elementor-kit' ),
+                    'default' => esc_html__( 'Title', 'jeg-elementor-kit' ),
                 ],
                 'sg_logo_list_image'        => [
                     'type'    => 'image',
@@ -319,6 +301,33 @@ class Client_Logo_Option extends Elements_Option_Abstract {
                     ],
                 ],
             ],
+            'default'     => [
+                [
+                    'sg_logo_list_image' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_logo_list_image' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_logo_list_image' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_logo_list_image' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+                [
+                    'sg_logo_list_image' => [
+                        'url' => \Elementor\Utils::get_placeholder_image_src(),
+                    ],
+                ],
+            ],
         ];
     }
 
@@ -336,11 +345,6 @@ class Client_Logo_Option extends Elements_Option_Abstract {
                 'gradient',
                 'video',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_container_background',
-            ],
         ];
 
         $this->options['st_container_padding'] = [
@@ -350,11 +354,6 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-client-logo',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_container_padding',
-            ],
         ];
 
         $this->options['st_container_margin'] = [
@@ -364,11 +363,6 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-client-logo',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_container_margin',
-            ],
         ];
 
         $this->options['st_container_min_height'] = [
@@ -378,17 +372,12 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'default'    => 0,
             'options'    => [
                 'min'  => 0,
-                'max'  => 100,
+                'max'  => 500,
                 'step' => 1,
             ],
-            'selectors'  => '.jeg-elementor-kit.jkit-client-logo',
+            'selectors'  => '.jeg-elementor-kit.jkit-client-logo .client-track .image-list',
             'attribute'  => 'min-height',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_container_min_height',
-            ],
         ];
 
         $this->options['st_logo_fix_height'] = [
@@ -410,11 +399,6 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-item img',
             'attribute'  => 'height',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_fix_height_height',
-            ],
             'dependency' => [
                 [
                     'field'    => 'st_logo_fix_height',
@@ -433,20 +417,12 @@ class Client_Logo_Option extends Elements_Option_Abstract {
                 'cover'      => esc_html__( 'Cover', 'jeg-elementor-kit' ),
                 'contain'    => esc_html__( 'Contain', 'jeg-elementor-kit' ),
                 'fill'       => esc_html__( 'Fill', 'jeg-elementor-kit' ),
-                'inherit'    => esc_html__( 'Inherit', 'jeg-elementor-kit' ),
-                'none'       => esc_html__( 'None', 'jeg-elementor-kit' ),
-                'revert'     => esc_html__( 'Revert', 'jeg-elementor-kit' ),
                 'scale-down' => esc_html__( 'Scale Down', 'jeg-elementor-kit' ),
-                'unset'      => esc_html__( 'Unset', 'jeg-elementor-kit' ),
+                'none'       => esc_html__( 'None', 'jeg-elementor-kit' ),
             ],
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-item img',
             'attribute'  => 'object-fit',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_fix_height_object_fit',
-            ],
             'dependency' => [
                 [
                     'field'    => 'st_logo_fix_height',
@@ -456,97 +432,72 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             ],
         ];
 
-        $this->options['st_logo_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Normal Logo', 'jeg-elementor-kit' ),
+        $this->options['st_logo_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_logo',
+        ];
+
+        $this->options['st_logo_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_logo',
         ];
 
         $this->options['st_logo_normal_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider .image-list',
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_normal_background',
             ],
         ];
 
         $this->options['st_logo_normal_padding'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider .image-list',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_normal_padding',
-            ],
         ];
 
         $this->options['st_logo_normal_margin'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Margin', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider .image-list',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_normal_margin',
-            ],
         ];
 
         $this->options['st_logo_normal_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider .image-list',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_normal_border_radius',
-            ],
         ];
 
         $this->options['st_logo_normal_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_normal_boxshadow',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider.tns-slide-active .image-list',
         ];
 
         $this->options['st_logo_normal_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_normal_border',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider .image-list',
         ];
 
         $this->options['st_logo_normal_opacity'] = [
             'type'         => 'slider',
-            'title'        => esc_html__( 'Opacity', 'jeg-elementor-kit' ),
+            'title'        => esc_html__( 'Normal Opacity', 'jeg-elementor-kit .image-list' ),
             'segment'      => 'style_logo',
             'default'      => 100,
             'default_unit' => '%',
@@ -556,107 +507,77 @@ class Client_Logo_Option extends Elements_Option_Abstract {
                 'max'  => 100,
                 'step' => 1,
             ],
-            'selectors'    => '.jeg-elementor-kit.jkit-client-logo .client-slider',
+            'selectors'    => '.jeg-elementor-kit.jkit-client-logo .client-slider .image-list',
             'attribute'    => 'opacity',
             'units'        => ['%'],
-            'position'     => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_normal_opacity',
-            ],
         ];
 
-        $this->options['st_logo_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hover Logo', 'jeg-elementor-kit' ),
+        $this->options['st_logo_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_logo',
+        ];
+
+        $this->options['st_logo_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_logo',
         ];
 
         $this->options['st_logo_hover_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover .image-list',
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_hover_background',
             ],
         ];
 
         $this->options['st_logo_hover_padding'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover .image-list',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_hover_padding',
-            ],
         ];
 
         $this->options['st_logo_hover_margin'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Margin', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover .image-list',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_hover_margin',
-            ],
         ];
 
         $this->options['st_logo_hover_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover .image-list',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_hover_border_radius',
-            ],
         ];
 
         $this->options['st_logo_hover_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_hover_boxshadow',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider.tns-slide-active:hover .image-list',
         ];
 
         $this->options['st_logo_hover_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_logo',
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_hover_border',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover .image-list',
         ];
 
         $this->options['st_logo_hover_opacity'] = [
             'type'         => 'slider',
-            'title'        => esc_html__( 'Opacity', 'jeg-elementor-kit' ),
+            'title'        => esc_html__( 'Hover Opacity', 'jeg-elementor-kit' ),
             'segment'      => 'style_logo',
             'default'      => 100,
             'default_unit' => '%',
@@ -667,13 +588,18 @@ class Client_Logo_Option extends Elements_Option_Abstract {
                 'max'  => 100,
                 'step' => 1,
             ],
-            'selectors'    => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover',
+            'selectors'    => '.jeg-elementor-kit.jkit-client-logo .client-slider:hover .image-list',
             'attribute'    => 'opacity',
-            'position'     => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_logo_hover_opacity',
-            ],
+        ];
+
+        $this->options['st_logo_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_logo',
+        ];
+
+        $this->options['st_logo_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_logo',
         ];
 
         $this->options['st_arrow_font_size'] = [
@@ -688,117 +614,82 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_font_size',
-            ],
         ];
 
-        $this->options['st_arrow_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Normal Arrow', 'jeg-elementor-kit' ),
+        $this->options['st_arrow_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_arrow',
+        ];
+
+        $this->options['st_arrow_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_arrow',
         ];
 
         $this->options['st_arrow_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_arrow',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_color',
-            ],
         ];
 
         $this->options['st_arrow_normal_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_background',
-            ],
         ];
 
         $this->options['st_arrow_normal_padding'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_padding',
-            ],
         ];
 
         $this->options['st_arrow_normal_margin'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Margin', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_margin',
-            ],
         ];
 
         $this->options['st_arrow_normal_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_border_radius',
-            ],
         ];
 
         $this->options['st_arrow_normal_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_boxshadow',
-            ],
         ];
 
         $this->options['st_arrow_normal_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_border',
-            ],
         ];
 
         $this->options['st_arrow_normal_opacity'] = [
             'type'         => 'slider',
-            'title'        => esc_html__( 'Opacity', 'jeg-elementor-kit' ),
+            'title'        => esc_html__( 'Normal Opacity', 'jeg-elementor-kit' ),
             'segment'      => 'style_arrow',
             'default'      => 100,
             'default_unit' => '%',
@@ -811,117 +702,82 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'selectors'    => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i',
             'attribute'    => 'opacity',
             'units'        => ['%'],
-            'position'     => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_normal_opacity',
-            ],
         ];
 
-        $this->options['st_arrow_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hover Arrow', 'jeg-elementor-kit' ),
+        $this->options['st_arrow_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_arrow',
+        ];
+
+        $this->options['st_arrow_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_arrow',
         ];
 
         $this->options['st_arrow_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_arrow',
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-client-logo:hover .tns-controls button i',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_color',
-            ],
+            'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover',
         ];
 
         $this->options['st_arrow_hover_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo:hover .tns-controls button i',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover',
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_background',
             ],
         ];
 
         $this->options['st_arrow_hover_padding'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo:hover .tns-controls button i',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_padding',
-            ],
         ];
 
         $this->options['st_arrow_hover_margin'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Margin', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo:hover .tns-controls button i',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_margin',
-            ],
         ];
 
         $this->options['st_arrow_hover_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo:hover .tns-controls button i',
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_border_radius',
-            ],
         ];
 
         $this->options['st_arrow_hover_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo:hover .tns-controls button i',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_boxshadow',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover',
         ];
 
         $this->options['st_arrow_hover_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_arrow',
-            'selectors' => '.jeg-elementor-kit.jkit-client-logo:hover .tns-controls button i',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_border',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover',
         ];
 
         $this->options['st_arrow_hover_opacity'] = [
             'type'         => 'slider',
-            'title'        => esc_html__( 'Opacity', 'jeg-elementor-kit' ),
+            'title'        => esc_html__( 'Hover Opacity', 'jeg-elementor-kit' ),
             'segment'      => 'style_arrow',
             'default'      => 100,
             'default_unit' => '%',
@@ -934,11 +790,16 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'selectors'    => '.jeg-elementor-kit.jkit-client-logo:hover .tns-controls button i',
             'attribute'    => 'opacity',
             'units'        => ['%'],
-            'position'     => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_arrow_hover_opacity',
-            ],
+        ];
+
+        $this->options['st_arrow_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_arrow',
+        ];
+
+        $this->options['st_arrow_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_arrow',
         ];
 
         $this->options['st_dots_spacing_horizontal'] = [
@@ -956,11 +817,6 @@ class Client_Logo_Option extends Elements_Option_Abstract {
                 ],
             ],
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_spacing_horizontal',
-            ],
         ];
 
         $this->options['st_dots_spacing_vertical'] = [
@@ -975,11 +831,17 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-nav button',
             'attribute'  => 'margin-top',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_spacing_vertical',
-            ],
+        ];
+
+        $this->options['st_dots_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_dots',
+        ];
+
+        $this->options['st_dots_general_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'General', 'jeg-elementor-kit' ),
+            'segment' => 'style_dots',
         ];
 
         $this->options['st_dots_width'] = [
@@ -994,11 +856,6 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-nav button',
             'attribute'  => 'width',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_width',
-            ],
         ];
 
         $this->options['st_dots_height'] = [
@@ -1013,11 +870,6 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-nav button',
             'attribute'  => 'height',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_height',
-            ],
         ];
 
         $this->options['st_dots_border_radius'] = [
@@ -1027,11 +879,6 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-nav button',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_border_radius',
-            ],
         ];
 
         $this->options['st_dots_color'] = [
@@ -1041,22 +888,22 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'attribute'  => 'background-color',
             'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-nav button',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_color',
-            ],
         ];
 
-        $this->options['st_dots_active_heading'] = [
-            'type'    => 'heading',
+        $this->options['st_dots_general_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_dots',
+        ];
+
+        $this->options['st_dots_active_tab_start'] = [
+            'type'    => 'control_tab_start',
             'title'   => esc_html__( 'Active', 'jeg-elementor-kit' ),
             'segment' => 'style_dots',
         ];
 
         $this->options['st_dots_active_width'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Width', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Active Width', 'jeg-elementor-kit' ),
             'segment'    => 'style_dots',
             'options'    => [
                 'min'  => 0,
@@ -1066,16 +913,11 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-nav button.tns-nav-active',
             'attribute'  => 'width',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_active_width',
-            ],
         ];
 
         $this->options['st_dots_active_height'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Height', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Active Height', 'jeg-elementor-kit' ),
             'segment'    => 'style_dots',
             'options'    => [
                 'min'  => 0,
@@ -1085,25 +927,36 @@ class Client_Logo_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-nav button.tns-nav-active',
             'attribute'  => 'height',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_active_height',
-            ],
+        ];
+
+        $this->options['st_dots_active_border_radius'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Active Border Radius', 'jeg-elementor-kit' ),
+            'segment'   => 'style_dots',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-client-logo .tns-nav button.tns-nav-active',
+            'attribute' => 'border-radius',
         ];
 
         $this->options['st_dots_active_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Active Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_dots',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-client-logo .tns-nav button.tns-nav-active',
             'attribute'  => 'background-color',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_dots_active_color',
-            ],
         ];
+
+        $this->options['st_dots_active_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_dots',
+        ];
+
+        $this->options['st_dots_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_dots',
+        ];
+
+        parent::additional_style();
     }
 }

@@ -2,13 +2,11 @@
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
-use Jeg\Element\Elements\Elements_Option_Abstract;
-
 /**
  * Class Accordion_Option
  * @package Jeg\Elementor_Kit\Elements\Options
  */
-class Accordion_Option extends Elements_Option_Abstract {
+class Accordion_Option extends Option_Abstract {
     /**
      * Show color scheme flag for element.
      *
@@ -58,7 +56,7 @@ class Accordion_Option extends Elements_Option_Abstract {
         $this->set_style_option();
         $this->set_element_options();
 
-        unset( $this->options['column_width'] );
+        parent::set_options();
     }
 
     /**
@@ -114,10 +112,11 @@ class Accordion_Option extends Elements_Option_Abstract {
      */
     public function set_element_options() {
         $this->options['sg_accordion_list'] = [
-            'type'    => 'repeater',
-            'title'   => esc_html__( 'Content List', 'jeg-elementor-kit' ),
-            'segment' => 'segment_accordion',
-            'fields'  => [
+            'type'        => 'repeater',
+            'title'       => esc_html__( 'Content List', 'jeg-elementor-kit' ),
+            'segment'     => 'segment_accordion',
+            'title_field' => '{{ sg_accordion_list_title }}',
+            'fields'      => [
                 'sg_accordion_list_title'   => [
                     'type'    => 'text',
                     'segment' => 'sg_accordion_list',
@@ -135,18 +134,18 @@ class Accordion_Option extends Elements_Option_Abstract {
                     'segment'     => 'sg_accordion_list',
                 ],
             ],
-            'default' => [
+            'default'     => [
                 [
-                    'sg_accordion_list_title'   => esc_html__( 'The quick, brown fox jumps over a lazy dog.', 'jeg-elementor-kit' ),
-                    'sg_accordion_list_content' => esc_html__( 'DJs flock by when MTV ax quiz prog. Junk MTV quiz graced by fox whelps. Bawds jog, flick quartz, vex nymphs. Waltz, bad nymph, for quick jigs vex! Fox nymphs grab quick-jived waltz. Brick quiz whangs jumpy veldt fox. Bright vixens jump; dozy fowl quack. Quick wafting zephyrs vex bold Jim. Quick zephyrs blow, vexing daft Jim. Sex-charged fop blew my junk TV quiz. How quickly daft jumping zebras vex. Two driven jocks help fax my big quiz.', 'jeg-elementor-kit' ),
+                    'sg_accordion_list_title'   => esc_html__( 'Lorem ipsum dolor sit amet', 'jeg-elementor-kit' ),
+                    'sg_accordion_list_content' => esc_html__( 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu.', 'jeg-elementor-kit' ),
                 ],
                 [
-                    'sg_accordion_list_title'   => esc_html__( 'One morning, when Gregor Samsa woke from troubled dreams.', 'jeg-elementor-kit' ),
-                    'sg_accordion_list_content' => esc_html__( 'He found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections. The bedding was hardly able to cover it and seemed ready to slide off any moment. His many legs, pitifully thin compared with the size of the rest of him, waved about helplessly as he looked.', 'jeg-elementor-kit' ),
+                    'sg_accordion_list_title'   => esc_html__( 'Far far away, behind the word mountains', 'jeg-elementor-kit' ),
+                    'sg_accordion_list_content' => esc_html__( 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu.', 'jeg-elementor-kit' ),
                 ],
                 [
-                    'sg_accordion_list_title'   => esc_html__( 'A wonderful serenity has taken possession of my entire soul.', 'jeg-elementor-kit' ),
-                    'sg_accordion_list_content' => esc_html__( 'Like these sweet mornings of spring which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot, which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of mere tranquil existence, that I neglect my talents. I should be incapable of drawing a single stroke at the present moment; and yet I feel that I never was a greater artist than now.', 'jeg-elementor-kit' ),
+                    'sg_accordion_list_title'   => esc_html__( 'The quick, brown fox jumps over a lazy dog', 'jeg-elementor-kit' ),
+                    'sg_accordion_list_content' => esc_html__( 'Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu.', 'jeg-elementor-kit' ),
                 ],
             ],
         ];
@@ -200,8 +199,8 @@ class Accordion_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Right Icon', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-chevron-down',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-chevron-down',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_icon',
             'dependency' => [
@@ -217,8 +216,8 @@ class Accordion_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Right Icon Active', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-chevron-up',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-chevron-up',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_icon',
             'dependency' => [
@@ -234,8 +233,8 @@ class Accordion_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Left Icon', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-chevron-down',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-chevron-down',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_icon',
             'dependency' => [
@@ -251,8 +250,8 @@ class Accordion_Option extends Elements_Option_Abstract {
             'type'       => 'iconpicker',
             'title'      => esc_html__( 'Left Icon Active', 'jeg-elementor-kit' ),
             'default'    => [
-                'value'   => 'fa fa-chevron-up',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-chevron-up',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_icon',
             'dependency' => [
@@ -273,159 +272,124 @@ class Accordion_Option extends Elements_Option_Abstract {
             'type'      => 'typography',
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
-            'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.expand) .card-header .card-header-button',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_typography',
-            ],
+            'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button',
         ];
 
-        $this->options['st_title_open_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Open Title', 'jeg-elementor-kit' ),
+        $this->options['st_title_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_title',
+        ];
+
+        $this->options['st_title_open_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Open', 'jeg-elementor-kit' ),
             'segment' => 'style_title',
         ];
 
         $this->options['st_title_open_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Open Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_title',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-header .card-header-button',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_open_color',
-            ],
         ];
 
         $this->options['st_title_open_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Open Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-header .card-header-button',
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_open_background',
             ],
         ];
 
         $this->options['st_title_open_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Open Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-header .card-header-button',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_open_border',
-            ],
         ];
 
         $this->options['st_title_open_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Open Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-header .card-header-button',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_open_border_radius',
-            ],
         ];
 
         $this->options['st_title_open_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Open Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-header .card-header-button',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_open_boxshadow',
-            ],
         ];
 
-        $this->options['st_title_close_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Close Title', 'jeg-elementor-kit' ),
+        $this->options['st_title_open_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_title',
+        ];
+
+        $this->options['st_title_close_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Close', 'jeg-elementor-kit' ),
             'segment' => 'style_title',
         ];
 
         $this->options['st_title_close_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Close Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_title',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.expand) .card-header .card-header-button',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_close_color',
-            ],
 
         ];
 
         $this->options['st_title_close_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Close Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.expand) .card-header .card-header-button',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_close_background',
-            ],
         ];
 
         $this->options['st_title_close_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Close Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.expand) .card-header .card-header-button',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_close_border',
-            ],
         ];
 
         $this->options['st_title_close_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Close Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.expand) .card-header .card-header-button',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_close_border_radius',
-            ],
         ];
 
         $this->options['st_title_close_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Close Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.expand) .card-header .card-header-button',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_close_boxshadow',
-            ],
+        ];
+
+        $this->options['st_title_close_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_title',
+        ];
+
+        $this->options['st_title_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_title',
         ];
 
         $this->options['st_title_padding'] = [
@@ -435,11 +399,7 @@ class Accordion_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_padding',
-            ],
+            'separator' => 'before',
         ];
 
         $this->options['st_title_margin_bottom'] = [
@@ -454,11 +414,6 @@ class Accordion_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button',
             'attribute'  => 'margin-bottom',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_margin_bottom',
-            ],
         ];
 
         $this->options['st_description_color'] = [
@@ -467,11 +422,6 @@ class Accordion_Option extends Elements_Option_Abstract {
             'segment'    => 'style_description',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-expand .card-body',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_description_color',
-            ],
         ];
 
         $this->options['st_description_typography'] = [
@@ -479,11 +429,6 @@ class Accordion_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_description',
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-expand .card-body',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_description_typography',
-            ],
         ];
 
         $this->options['st_description_background'] = [
@@ -495,11 +440,6 @@ class Accordion_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_description_background',
-            ],
         ];
 
         $this->options['st_description_border_radius'] = [
@@ -509,11 +449,6 @@ class Accordion_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-expand .card-body',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_description_border_radius',
-            ],
         ];
 
         $this->options['st_description_padding'] = [
@@ -523,11 +458,6 @@ class Accordion_Option extends Elements_Option_Abstract {
             'units'     => ['px', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-expand .card-body',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_description_padding',
-            ],
         ];
 
         $this->options['st_border_border'] = [
@@ -535,11 +465,6 @@ class Accordion_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_border',
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_border_border',
-            ],
         ];
 
         $this->options['st_border_border_radius'] = [
@@ -549,11 +474,6 @@ class Accordion_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_border_border_radius',
-            ],
         ];
 
         $this->options['st_border_boxshadow'] = [
@@ -561,11 +481,6 @@ class Accordion_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_border',
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_border_boxshadow',
-            ],
         ];
 
         $this->options['st_icon_margin'] = [
@@ -575,73 +490,30 @@ class Accordion_Option extends Elements_Option_Abstract {
             'units'     => ['px', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"]',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_margin',
-            ],
         ];
 
-        $this->options['st_icon_close_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Close Icon', 'jeg-elementor-kit' ),
+        $this->options['st_icon_tabs_start'] = [
+            'type'    => 'control_tabs_start',
             'segment' => 'style_icon',
         ];
 
-        $this->options['st_icon_close_color'] = [
-            'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
-            'segment'    => 'style_icon',
-            'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_close_color',
-            ],
-        ];
-
-        $this->options['st_icon_close_size'] = [
-            'type'       => 'slider',
-            'title'      => esc_html__( 'Size', 'jeg-elementor-kit' ),
-            'segment'    => 'style_icon',
-            'options'    => [
-                'min'  => 0,
-                'max'  => 300,
-                'step' => 1,
-            ],
-            'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon',
-            'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_close_size',
-            ],
-        ];
-
-        $this->options['st_icon_open_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Open Icon', 'jeg-elementor-kit' ),
+        $this->options['st_icon_open_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Open', 'jeg-elementor-kit' ),
             'segment' => 'style_icon',
         ];
 
         $this->options['st_icon_open_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Open Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_icon',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_open_color',
-            ],
         ];
 
         $this->options['st_icon_open_size'] = [
             'type'       => 'slider',
-            'title'      => esc_html__( 'Size', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Open Size', 'jeg-elementor-kit' ),
             'segment'    => 'style_icon',
             'options'    => [
                 'min'  => 0,
@@ -651,11 +523,49 @@ class Accordion_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon',
             'attribute'  => 'font-size',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_open_size',
+        ];
+
+        $this->options['st_icon_open_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_icon',
+        ];
+
+        $this->options['st_icon_close_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Close', 'jeg-elementor-kit' ),
+            'segment' => 'style_icon',
+        ];
+
+        $this->options['st_icon_close_color'] = [
+            'type'       => 'color',
+            'title'      => esc_html__( 'Close Color', 'jeg-elementor-kit' ),
+            'segment'    => 'style_icon',
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon',
+        ];
+
+        $this->options['st_icon_close_size'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Close Size', 'jeg-elementor-kit' ),
+            'segment'    => 'style_icon',
+            'options'    => [
+                'min'  => 0,
+                'max'  => 300,
+                'step' => 1,
             ],
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon',
+            'attribute'  => 'font-size',
+        ];
+
+        $this->options['st_icon_close_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_icon',
+        ];
+
+        $this->options['st_icon_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_icon',
         ];
 
         $this->options['st_icon_background'] = [
@@ -663,14 +573,10 @@ class Accordion_Option extends Elements_Option_Abstract {
             'title'      => esc_html__( 'Background', 'jeg-elementor-kit' ),
             'segment'    => 'style_icon',
             'selectors'  => '.jeg-elementor-kit.jkit-accordion.style-box .card-wrapper .card-header .card-header-button:before',
+            'separator'  => 'before',
             'options'    => [
                 'classic',
                 'gradient',
-            ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_icon_background',
             ],
             'dependency' => [
                 [
@@ -680,5 +586,7 @@ class Accordion_Option extends Elements_Option_Abstract {
                 ],
             ],
         ];
+
+        parent::additional_style();
     }
 }

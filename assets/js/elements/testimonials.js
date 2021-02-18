@@ -36,7 +36,7 @@ class JKitTestimonials extends elementorModules.frontend.handlers.Base {
             autoplayTimeout: options.autoplay_speed,
             autoplayHoverPause: options.autoplay_hover_pause,
             navPosition: 'bottom',
-            controlsPosition: 'bottom',
+            controlsPosition: options.arrow_position,
             controlsText: ['<i class="' + options.navigation_left + '" aria-hidden="true"></i>', '<i class="' + options.navigation_right + '" aria-hidden="true"></i>'],
             responsiveClass: true,
             responsive: {

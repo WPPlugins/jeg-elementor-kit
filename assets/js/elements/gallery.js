@@ -169,8 +169,8 @@ class JKitGallery extends elementorModules.frontend.handlers.Base {
           $this.elements.$wrapper.attr('data-current-loaded', count_items)
           $this.elements.$load_more.find('.load-more-text').text(no_more_text)
           setTimeout(function() { 
-            $this.elements.$load_more.hide()
-          }, 3000)
+            $this.elements.$load_more.fadeOut('slow');
+          }, 600);
         }
       }
     })

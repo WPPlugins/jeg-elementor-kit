@@ -2,13 +2,11 @@
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
-use Jeg\Element\Elements\Elements_Option_Abstract;
-
 /**
  * Class Contact_Form_7_Option
  * @package Jeg\Elementor_Kit\Elements\Options
  */
-class Contact_Form_7_Option extends Elements_Option_Abstract {
+class Contact_Form_7_Option extends Option_Abstract {
     /**
      * Show color scheme flag for element.
      *
@@ -78,7 +76,7 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
         $this->set_style_option();
         $this->set_element_options();
 
-        unset( $this->options['column_width'] );
+        parent::set_options();
     }
 
     /**
@@ -98,7 +96,7 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
      */
     public function set_style_segment() {
         $this->segments['style_wrapper'] = [
-            'name'      => esc_html__( 'Wrapper', 'jeg-elementor-kit' ),
+            'name'      => esc_html__( 'Container', 'jeg-elementor-kit' ),
             'priority'  => 11,
             'kit_style' => true,
         ];
@@ -161,26 +159,21 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'options'    => [
                 'left'   => [
                     'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-left',
+                    'icon'  => 'fas fa-align-left',
                 ],
                 'center' => [
                     'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-center',
+                    'icon'  => 'fas fa-align-center',
                 ],
                 'right'  => [
                     'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-right',
+                    'icon'  => 'fas fa-align-right',
                 ],
             ],
             'responsive' => true,
             'default'    => 'left',
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7',
             'attribute'  => 'text-align',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_alignment',
-            ],
         ];
 
         $this->options['st_wrapper_background'] = [
@@ -192,11 +185,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_background',
-            ],
         ];
 
         $this->options['st_wrapper_border'] = [
@@ -204,11 +192,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_wrapper',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_border',
-            ],
         ];
 
         $this->options['st_wrapper_boxshadow'] = [
@@ -216,11 +199,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_wrapper',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_boxshadow',
-            ],
         ];
 
         $this->options['st_wrapper_margin'] = [
@@ -230,11 +208,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_margin',
-            ],
         ];
 
         $this->options['st_wrapper_padding'] = [
@@ -244,11 +217,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_padding',
-            ],
         ];
 
         $this->options['st_wrapper_border_radius'] = [
@@ -258,11 +226,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_wrapper_border_radius',
-            ],
         ];
 
         $this->options['st_label_alignment'] = [
@@ -272,26 +235,21 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'options'    => [
                 'left'   => [
                     'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-left',
+                    'icon'  => 'fas fa-align-left',
                 ],
                 'center' => [
                     'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-center',
+                    'icon'  => 'fas fa-align-center',
                 ],
                 'right'  => [
                     'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-right',
+                    'icon'  => 'fas fa-align-right',
                 ],
             ],
             'responsive' => true,
             'default'    => 'left',
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7 form label',
             'attribute'  => 'text-align',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_label_alignment',
-            ],
         ];
 
         $this->options['st_label_typography'] = [
@@ -299,11 +257,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_label',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form label',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_label_typography',
-            ],
         ];
 
         $this->options['st_label_color'] = [
@@ -312,11 +265,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'segment'    => 'style_label',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7 form label',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_label_color',
-            ],
         ];
 
         $this->options['st_label_margin'] = [
@@ -326,17 +274,13 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form label',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_label_margin',
-            ],
         ];
 
         $this->options['st_label_hint_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hint', 'jeg-elementor-kit' ),
-            'segment' => 'style_label',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Hint', 'jeg-elementor-kit' ),
+            'separator' => 'before',
+            'segment'   => 'style_label',
         ];
 
         $this->options['st_label_hint_typography'] = [
@@ -344,11 +288,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_label',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form label span',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_label_hint_typography',
-            ],
         ];
 
         $this->options['st_label_hint_color'] = [
@@ -357,11 +296,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'segment'    => 'style_label',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7 form label span',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_label_hint_color',
-            ],
         ];
 
         $this->options['st_input_padding'] = [
@@ -374,11 +308,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]), {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_padding',
-            ],
         ];
 
         $this->options['st_input_margin'] = [
@@ -390,11 +319,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                 'custom' => [
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]), {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_margin',
             ],
         ];
 
@@ -412,11 +336,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7 form label',
             'attribute'  => 'max-width',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_width',
-            ],
         ];
 
         $this->options['st_input_height'] = [
@@ -435,17 +354,13 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                 ],
             ],
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_height',
-            ],
         ];
 
         $this->options['st_input_textarea_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Text Area', 'jeg-elementor-kit' ),
-            'segment' => 'style_input',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Text Area', 'jeg-elementor-kit' ),
+            'separator' => 'before',
+            'segment'   => 'style_input',
         ];
 
         $this->options['st_input_textarea_height'] = [
@@ -461,11 +376,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7 form textarea',
             'attribute'  => 'height',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_textarea_height',
-            ],
         ];
 
         $this->options['st_input_textarea_padding'] = [
@@ -475,22 +385,22 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form textarea',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_textarea_padding',
-            ],
         ];
 
-        $this->options['st_input_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Input Normal', 'jeg-elementor-kit' ),
+        $this->options['st_input_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_input',
+        ];
+
+        $this->options['st_input_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_input',
         ];
 
         $this->options['st_input_normal_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]), {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select',
@@ -499,16 +409,11 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_normal_background',
-            ],
         ];
 
         $this->options['st_input_normal_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'units'     => ['px', '%', 'em'],
             'selectors' => [
@@ -516,50 +421,40 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]), {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_normal_border_radius',
-            ],
         ];
 
         $this->options['st_input_normal_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]), {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_normal_border',
             ],
         ];
 
         $this->options['st_input_normal_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]), {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_normal_boxshadow',
-            ],
         ];
 
-        $this->options['st_input_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Input Hover', 'jeg-elementor-kit' ),
+        $this->options['st_input_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_input',
+        ];
+
+        $this->options['st_input_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_input',
         ];
 
         $this->options['st_input_hover_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]):hover, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select:hover',
@@ -568,16 +463,11 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_hover_background',
-            ],
         ];
 
         $this->options['st_input_hover_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'units'     => ['px', '%', 'em'],
             'selectors' => [
@@ -585,50 +475,40 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]):hover, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_hover_border_radius',
-            ],
         ];
 
         $this->options['st_input_hover_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]):hover, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select:hover',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_hover_border',
             ],
         ];
 
         $this->options['st_input_hover_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]):hover, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select:hover',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_hover_boxshadow',
-            ],
         ];
 
-        $this->options['st_input_textarea_focus_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Input Focus', 'jeg-elementor-kit' ),
+        $this->options['st_input_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_input',
+        ];
+
+        $this->options['st_input_focus_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Focus', 'jeg-elementor-kit' ),
             'segment' => 'style_input',
         ];
 
         $this->options['st_input_focus_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Focus Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]):focus, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea:focus, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select:focus',
@@ -637,16 +517,11 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_focus_background',
-            ],
         ];
 
         $this->options['st_input_focus_border_radius'] = [
             'type'      => 'dimension',
-            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Focus Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'units'     => ['px', '%', 'em'],
             'selectors' => [
@@ -654,45 +529,41 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]):focus, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea:focus, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select:focus' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_focus_border_radius',
-            ],
         ];
 
         $this->options['st_input_focus_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Focus Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]):focus, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea:focus, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select:focus',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_focus_border',
             ],
         ];
 
         $this->options['st_input_focus_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Focus Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_input',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]):focus, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea:focus, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select:focus',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_focus_boxshadow',
-            ],
+        ];
+
+        $this->options['st_input_focus_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_input',
+        ];
+
+        $this->options['st_input_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_input',
         ];
 
         $this->options['st_input_typography_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Typography', 'jeg-elementor-kit' ),
-            'segment' => 'style_input',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+            'separator' => 'before',
+            'segment'   => 'style_input',
         ];
 
         $this->options['st_input_typography_typography'] = [
@@ -701,11 +572,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'segment'   => 'style_input',
             'selectors' => [
                 'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]), {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_typography_typography',
             ],
         ];
 
@@ -719,17 +585,13 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]), {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select' => 'color: {{VALUE}};',
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_typography_color',
-            ],
         ];
 
         $this->options['st_input_placeholder_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Placeholder', 'jeg-elementor-kit' ),
-            'segment' => 'style_input',
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Placeholder', 'jeg-elementor-kit' ),
+            'separator' => 'before',
+            'segment'   => 'style_input',
         ];
 
         $this->options['st_input_placeholder_font_size'] = [
@@ -750,11 +612,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             ],
             'attribute'  => 'font-size',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_placeholder_font_size',
-            ],
         ];
 
         $this->options['st_input_placeholder_color'] = [
@@ -767,11 +624,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                     '{{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form input:not([type=submit]):not([type=checkbox]):not([type=radio])::placeholder, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form textarea::placeholder, {{WRAPPER}} .jeg-elementor-kit.jkit-contact-form-7 form select::placeholder' => 'color: {{VALUE}};',
                 ],
             ],
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_input_placeholder_color',
-            ],
         ];
 
         $this->options['st_button_typography'] = [
@@ -779,11 +631,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_button',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_typography',
-            ],
         ];
 
         $this->options['st_button_border_radius'] = [
@@ -793,11 +640,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_border_radius',
-            ],
         ];
 
         $this->options['st_button_padding'] = [
@@ -807,11 +649,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_padding',
-            ],
         ];
 
         $this->options['st_button_margin'] = [
@@ -821,11 +658,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_margin',
-            ],
         ];
 
         $this->options['st_button_height_width'] = [
@@ -847,11 +679,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
             'attribute'  => 'width',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_height_width_width',
-            ],
             'dependency' => [
                 [
                     'field'    => 'st_button_height_width',
@@ -873,11 +700,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
             'attribute'  => 'height',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_height_width_height',
-            ],
             'dependency' => [
                 [
                     'field'    => 'st_button_height_width',
@@ -899,11 +721,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
             'attribute'  => 'line-height',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_height_width_line_height',
-            ],
             'dependency' => [
                 [
                     'field'    => 'st_button_height_width',
@@ -913,146 +730,116 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             ],
         ];
 
-        $this->options['st_button_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Button Normal', 'jeg-elementor-kit' ),
+        $this->options['st_button_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_button',
+        ];
+
+        $this->options['st_button_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_button',
         ];
 
         $this->options['st_button_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_button',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_normal_color',
-            ],
         ];
 
         $this->options['st_button_normal_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_button',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_normal_background',
             ],
         ];
 
         $this->options['st_button_normal_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_button',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_normal_border',
-            ],
         ];
 
         $this->options['st_button_normal_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_button',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_normal_boxshadow',
-            ],
         ];
 
         $this->options['st_button_normal_textshadow'] = [
             'type'      => 'textshadow',
-            'title'     => esc_html__( 'Title Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Title Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_normal_textshadow',
-            ],
         ];
 
-        $this->options['st_button_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Button Hover', 'jeg-elementor-kit' ),
+        $this->options['st_button_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_button',
+        ];
+
+        $this->options['st_button_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_button',
         ];
 
         $this->options['st_button_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_button',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]:hover',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_hover_color',
-            ],
         ];
 
         $this->options['st_button_hover_background'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_button',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]:hover',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_hover_background',
-            ],
         ];
 
         $this->options['st_button_hover_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_button',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_hover_border',
-            ],
         ];
 
         $this->options['st_button_hover_boxshadow'] = [
             'type'      => 'boxshadow',
-            'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_button',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_hover_boxshadow',
-            ],
         ];
 
         $this->options['st_button_hover_textshadow'] = [
             'type'      => 'textshadow',
-            'title'     => esc_html__( 'Title Shadow', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Hover Title Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form input[type=submit]:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_button_hover_textshadow',
-            ],
+        ];
+
+        $this->options['st_button_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_button',
+        ];
+
+        $this->options['st_button_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_button',
         ];
 
         $this->options['st_message_typography'] = [
@@ -1060,11 +847,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_message',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form .wpcf7-response-output',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_message_typography',
-            ],
         ];
 
         $this->options['st_message_color'] = [
@@ -1073,11 +855,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'segment'    => 'style_message',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-contact-form-7 form .wpcf7-response-output',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_message_color',
-            ],
         ];
 
         $this->options['st_message_background'] = [
@@ -1089,11 +866,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_message_background',
-            ],
         ];
 
         $this->options['st_message_border_radius'] = [
@@ -1103,11 +875,6 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form .wpcf7-response-output',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_message_border_radius',
-            ],
         ];
 
         $this->options['st_message_boxshadow'] = [
@@ -1115,11 +882,8 @@ class Contact_Form_7_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_message',
             'selectors' => '.jeg-elementor-kit.jkit-contact-form-7 form .wpcf7-response-output',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_message_boxshadow',
-            ],
         ];
+
+        parent::additional_style();
     }
 }

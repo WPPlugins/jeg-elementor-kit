@@ -2,13 +2,11 @@
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
-use Jeg\Element\Elements\Elements_Option_Abstract;
-
 /**
  * Class Nav_Menu_Option
  * @package Jeg\Elementor_Kit\Elements\Options
  */
-class Nav_Menu_Option extends Elements_Option_Abstract {
+class Nav_Menu_Option extends Option_Abstract {
     /**
      * Show color scheme flag for element.
      *
@@ -58,7 +56,7 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
         $this->set_style_option();
         $this->set_element_options();
 
-        unset( $this->options['column_width'] );
+        parent::set_options();
     }
 
     /**
@@ -140,30 +138,25 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'options'     => [
                 'flex-start'    => [
                     'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-left',
+                    'icon'  => 'fas fa-align-left',
                 ],
                 'center'        => [
                     'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-center',
+                    'icon'  => 'fas fa-align-center',
                 ],
                 'flex-end'      => [
                     'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-right',
+                    'icon'  => 'fas fa-align-right',
                 ],
                 'space-between' => [
                     'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-justify',
+                    'icon'  => 'fas fa-align-justify',
                 ],
             ],
             'responsive'  => true,
             'default'     => 'flex-start',
             'selectors'   => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu',
             'attribute'   => 'justify-content',
-            'position'    => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_menu_alignment',
-            ],
         ];
 
         $this->options['sg_menu_breakpoint'] = [
@@ -184,14 +177,9 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
         ];
 
         $this->options['sg_mobile_menu_logo_size'] = [
-            'type'     => 'imagesize',
-            'title'    => esc_html__( 'Mobile Menu Logo Size', 'jeg-elementor-kit' ),
-            'segment'  => 'segment_mobile_menu',
-            'position' => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_mobile_menu_logo_size',
-            ],
+            'type'    => 'imagesize',
+            'title'   => esc_html__( 'Mobile Menu Logo Size', 'jeg-elementor-kit' ),
+            'segment' => 'segment_mobile_menu',
         ];
 
         $this->options['sg_mobile_menu_link'] = [
@@ -222,8 +210,8 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'type'    => 'iconpicker',
             'title'   => esc_html__( 'Mobile Menu Icon', 'jeg-elementor-kit' ),
             'default' => [
-                'value'   => 'fa fa-bars',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-bars',
+                'library' => 'fa-solid',
             ],
             'segment' => 'segment_mobile_menu',
         ];
@@ -232,8 +220,8 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'type'    => 'iconpicker',
             'title'   => esc_html__( 'Mobile Close Icon', 'jeg-elementor-kit' ),
             'default' => [
-                'value'   => 'fa fa-close',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-times',
+                'library' => 'fa-solid',
             ],
             'segment' => 'segment_mobile_menu',
         ];
@@ -264,11 +252,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper',
             'attribute'  => 'height',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_wrapper_height',
-            ],
         ];
 
         $this->options['st_menu_wrapper_background'] = [
@@ -279,11 +262,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'options'   => [
                 'classic',
                 'gradient',
-            ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_wrapper_background',
             ],
         ];
 
@@ -299,11 +277,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'devices'    => ['mobile', 'tablet'],
             'segment'    => 'style_menu_wrapper',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_wrapper_mobile_color_tablet',
-            ],
             'dependency' => [
                 [
                     'field'    => 'sg_menu_breakpoint',
@@ -324,11 +297,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'devices'    => ['mobile'],
             'segment'    => 'style_menu_wrapper',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_wrapper_mobile_color_mobile',
-            ],
             'dependency' => [
                 [
                     'field'    => 'sg_menu_breakpoint',
@@ -345,11 +313,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_wrapper_padding',
-            ],
         ];
 
         $this->options['st_menu_wrapper_margin'] = [
@@ -359,11 +322,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_wrapper_margin',
-            ],
         ];
 
         $this->options['st_menu_wrapper_border_radius'] = [
@@ -373,11 +331,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_wrapper_border_radius',
-            ],
         ];
 
         $this->options['st_menu_item_typography'] = [
@@ -385,51 +338,54 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Menu Item Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_menu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_item_typography',
-            ],
         ];
 
-        $this->options['st_menu_item_text_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Item Text', 'jeg-elementor-kit' ),
+        $this->options['st_menu_item_spacing'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Item Spacing', 'jeg-elementor-kit' ),
+            'segment'   => 'style_menu_item',
+            'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a',
+            'attribute' => 'padding',
+        ];
+
+        $this->options['st_menu_item_text_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_menu_item',
+        ];
+
+        $this->options['st_menu_item_text_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_menu_item',
         ];
 
         $this->options['st_menu_item_text_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Item Text Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Item Text Normal Color', 'jeg-elementor-kit' ),
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a',
             'responsive' => true,
             'segment'    => 'style_menu_item',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_item_text_normal_color',
-            ],
         ];
 
         $this->options['st_menu_item_text_normal_bg'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Item Text Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Item Text Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_menu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_item_text_normal_bg',
-            ],
         ];
 
-        $this->options['st_menu_item_text_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Item Text Hover', 'jeg-elementor-kit' ),
+        $this->options['st_menu_item_text_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_menu_item',
+        ];
+
+        $this->options['st_menu_item_text_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_menu_item',
         ];
 
@@ -439,11 +395,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li:hover > a',
             'segment'    => 'style_menu_item',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_item_text_hover_color',
-            ],
         ];
 
         $this->options['st_menu_item_text_hover_bg'] = [
@@ -455,16 +406,16 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_item_text_hover_bg',
-            ],
         ];
 
-        $this->options['st_menu_item_text_active_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Item Text Active', 'jeg-elementor-kit' ),
+        $this->options['st_menu_item_text_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_menu_item',
+        ];
+
+        $this->options['st_menu_item_text_active_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Active', 'jeg-elementor-kit' ),
             'segment' => 'style_menu_item',
         ];
 
@@ -474,11 +425,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-ancestor > a',
             'segment'    => 'style_menu_item',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_item_text_active_color',
-            ],
         ];
 
         $this->options['st_menu_item_text_active_bg'] = [
@@ -490,32 +436,24 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_item_text_active_bg',
-            ],
         ];
 
-        $this->options['st_menu_item_spacing'] = [
-            'type'      => 'dimension',
-            'title'     => esc_html__( 'Item Spacing', 'jeg-elementor-kit' ),
-            'segment'   => 'style_menu_item',
-            'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a',
-            'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_menu_item_spacing',
-            ],
+        $this->options['st_menu_item_text_active_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_menu_item',
+        ];
+
+        $this->options['st_menu_item_text_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_menu_item',
         ];
 
         $this->options['st_submenu_item_indicator'] = [
             'type'    => 'iconpicker',
             'title'   => esc_html__( 'Indicator Item', 'jeg-elementor-kit' ),
             'default' => [
-                'value'   => 'fa fa-angle-down',
-                'library' => 'fa-regular',
+                'value'   => 'fas fa-angle-down',
+                'library' => 'fa-solid',
             ],
             'segment' => 'style_submenu_item',
         ];
@@ -526,11 +464,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i',
             'segment'    => 'style_submenu_item',
             'responsive' => true,
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_indicator_color',
-            ],
         ];
 
         $this->options['st_submenu_item_indicator_margin'] = [
@@ -539,11 +472,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_submenu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_indicator_margin',
-            ],
         ];
 
         $this->options['st_submenu_item_indicator_padding'] = [
@@ -552,11 +480,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_submenu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_indicator_padding',
-            ],
         ];
 
         $this->options['st_submenu_item_indicator_border_radius'] = [
@@ -565,11 +488,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_submenu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_indicator_border_radius',
-            ],
         ];
 
         $this->options['st_submenu_item_indicator_border'] = [
@@ -577,11 +495,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Indicator Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_submenu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_indicator_border',
-            ],
         ];
 
         $this->options['st_submenu_item_typography'] = [
@@ -589,11 +502,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Sub Menu Item Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_submenu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li a',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_typography',
-            ],
         ];
 
         $this->options['st_submenu_item_spacing'] = [
@@ -602,51 +510,46 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_submenu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li a',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_spacing',
-            ],
         ];
 
-        $this->options['st_submenu_item_text_normal_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Item Text', 'jeg-elementor-kit' ),
+        $this->options['st_submenu_item_text_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_submenu_item',
+        ];
+
+        $this->options['st_submenu_item_text_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_submenu_item',
         ];
 
         $this->options['st_submenu_item_text_normal_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Item Text Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Item Text Normal Color', 'jeg-elementor-kit' ),
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li a',
             'segment'    => 'style_submenu_item',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_text_normal_color',
-            ],
         ];
 
         $this->options['st_submenu_item_text_normal_bg'] = [
             'type'      => 'background',
-            'title'     => esc_html__( 'Item Text Background', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Item Text Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_submenu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li',
             'options'   => [
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_text_normal_bg',
-            ],
         ];
 
-        $this->options['st_submenu_item_text_hover_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Item Text Hover', 'jeg-elementor-kit' ),
+        $this->options['st_submenu_item_text_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_submenu_item',
+        ];
+
+        $this->options['st_submenu_item_text_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_submenu_item',
         ];
 
@@ -656,11 +559,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:hover a',
             'segment'    => 'style_submenu_item',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_text_hover_color',
-            ],
         ];
 
         $this->options['st_submenu_item_text_hover_bg'] = [
@@ -672,16 +570,16 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_text_hover_bg',
-            ],
         ];
 
-        $this->options['st_submenu_item_text_active_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Item Text Active', 'jeg-elementor-kit' ),
+        $this->options['st_submenu_item_text_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_submenu_item',
+        ];
+
+        $this->options['st_submenu_item_text_active_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
             'segment' => 'style_submenu_item',
         ];
 
@@ -691,11 +589,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li.current-menu-item a',
             'segment'    => 'style_submenu_item',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_text_active_color',
-            ],
         ];
 
         $this->options['st_submenu_item_text_active_bg'] = [
@@ -707,11 +600,16 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_text_active_bg',
-            ],
+        ];
+
+        $this->options['st_submenu_item_text_active_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_submenu_item',
+        ];
+
+        $this->options['st_submenu_item_text_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_submenu_item',
         ];
 
         $this->options['st_submenu_item_border'] = [
@@ -719,11 +617,7 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Items Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_submenu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_border',
-            ],
+            'separator' => 'before',
         ];
 
         $this->options['st_submenu_item_border_first'] = [
@@ -731,11 +625,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'First Child Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_submenu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:first-child',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_border_first',
-            ],
         ];
 
         $this->options['st_submenu_item_border_last'] = [
@@ -743,11 +632,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Last Child Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_submenu_item',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:last-child',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_item_border_last',
-            ],
         ];
 
         $this->options['st_submenu_panel_padding'] = [
@@ -756,11 +640,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_submenu_panel',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children .sub-menu',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_panel_padding',
-            ],
         ];
 
         $this->options['st_submenu_panel_border'] = [
@@ -768,11 +647,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_submenu_panel',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children .sub-menu',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_panel_border',
-            ],
         ];
 
         $this->options['st_submenu_panel_background'] = [
@@ -784,11 +658,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_panel_background',
-            ],
         ];
 
         $this->options['st_submenu_panel_border_radius'] = [
@@ -797,11 +666,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_submenu_panel',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children .sub-menu',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_panel_border_radius',
-            ],
         ];
 
         $this->options['st_submenu_panel_container_width'] = [
@@ -817,11 +681,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children .sub-menu',
             'attribute'  => 'min-width',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_panel_container_width',
-            ],
         ];
 
         $this->options['st_submenu_panel_box_shadow'] = [
@@ -829,11 +688,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_submenu_panel',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children .sub-menu',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_submenu_panel_box_shadow',
-            ],
         ];
 
         $this->options['st_hamburger_menu_position'] = [
@@ -843,22 +697,17 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'options'    => [
                 'left'  => [
                     'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-left',
+                    'icon'  => 'fas fa-align-left',
                 ],
                 'right' => [
                     'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-                    'icon'  => 'fa fa-align-right',
+                    'icon'  => 'fas fa-align-right',
                 ],
             ],
             'responsive' => true,
             'default'    => 'right',
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu',
             'attribute'  => 'float',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_position',
-            ],
         ];
 
         $this->options['st_hamburger_menu_icon_heading'] = [
@@ -876,11 +725,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_icon_background',
-            ],
         ];
 
         $this->options['st_hamburger_menu_icon_border'] = [
@@ -888,11 +732,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Icon Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_hamburger_menu',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_icon_border',
-            ],
         ];
 
         $this->options['st_hamburger_menu_icon_border_radius'] = [
@@ -902,11 +741,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_icon_border_radius',
-            ],
         ];
 
         $this->options['st_hamburger_menu_icon_color'] = [
@@ -915,11 +749,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu',
             'segment'    => 'style_hamburger_menu',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_icon_color',
-            ],
         ];
 
         $this->options['st_hamburger_menu_icon_background_hover'] = [
@@ -931,11 +760,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_icon_background_hover',
-            ],
         ];
 
         $this->options['st_hamburger_menu_icon_border_hover'] = [
@@ -943,11 +767,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Icon Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_hamburger_menu',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_icon_border_hover',
-            ],
         ];
 
         $this->options['st_hamburger_menu_icon_border_radius_hover'] = [
@@ -957,11 +776,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu:hover',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_icon_border_radius_hover',
-            ],
         ];
 
         $this->options['st_hamburger_menu_icon_color_hover'] = [
@@ -970,11 +784,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu:hover',
             'segment'    => 'style_hamburger_menu',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_icon_color_hover',
-            ],
         ];
 
         $this->options['st_hamburger_menu_icon_margin'] = [
@@ -983,11 +792,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_hamburger_menu',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_icon_margin',
-            ],
         ];
 
         $this->options['st_hamburger_menu_icon_padding'] = [
@@ -996,11 +800,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_hamburger_menu',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_icon_padding',
-            ],
         ];
 
         $this->options['st_hamburger_menu_close_heading'] = [
@@ -1018,11 +817,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_close_background',
-            ],
         ];
 
         $this->options['st_hamburger_menu_close_border'] = [
@@ -1030,11 +824,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Close Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_hamburger_menu',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_close_border',
-            ],
         ];
 
         $this->options['st_hamburger_menu_close_border_radius'] = [
@@ -1044,11 +833,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_close_border_radius',
-            ],
         ];
 
         $this->options['st_hamburger_menu_close_color'] = [
@@ -1057,11 +841,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu',
             'segment'    => 'style_hamburger_menu',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_close_color',
-            ],
         ];
 
         $this->options['st_hamburger_menu_close_background_hover'] = [
@@ -1073,11 +852,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_close_background_hover',
-            ],
         ];
 
         $this->options['st_hamburger_menu_close_border_hover'] = [
@@ -1085,11 +859,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Close Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_hamburger_menu',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu:hover',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_close_border_hover',
-            ],
         ];
 
         $this->options['st_hamburger_menu_close_border_radius_hover'] = [
@@ -1099,11 +868,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu:hover',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_close_border_radius_hover',
-            ],
         ];
 
         $this->options['st_hamburger_menu_close_color_hover'] = [
@@ -1112,11 +876,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu:hover',
             'segment'    => 'style_hamburger_menu',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_close_color_hover',
-            ],
         ];
 
         $this->options['st_hamburger_menu_close_margin'] = [
@@ -1125,11 +884,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_hamburger_menu',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_close_margin',
-            ],
         ];
 
         $this->options['st_hamburger_menu_close_padding'] = [
@@ -1138,11 +892,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_hamburger_menu',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_hamburger_menu_close_padding',
-            ],
         ];
 
         $this->options['st_mobile_menu_width'] = [
@@ -1157,11 +906,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-nav-site-title .jkit-nav-logo img',
             'attribute'  => 'width',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_mobile_menu_width',
-            ],
         ];
 
         $this->options['st_mobile_menu_height'] = [
@@ -1176,11 +920,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-nav-site-title .jkit-nav-logo img',
             'attribute'  => 'height',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_mobile_menu_height',
-            ],
         ];
 
         $this->options['st_mobile_menu_object_fit'] = [
@@ -1192,20 +931,12 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
                 'cover'      => esc_html__( 'Cover', 'jeg-elementor-kit' ),
                 'contain'    => esc_html__( 'Contain', 'jeg-elementor-kit' ),
                 'fill'       => esc_html__( 'Fill', 'jeg-elementor-kit' ),
-                'inherit'    => esc_html__( 'Inherit', 'jeg-elementor-kit' ),
-                'none'       => esc_html__( 'None', 'jeg-elementor-kit' ),
-                'revert'     => esc_html__( 'Revert', 'jeg-elementor-kit' ),
                 'scale-down' => esc_html__( 'Scale Down', 'jeg-elementor-kit' ),
-                'unset'      => esc_html__( 'Unset', 'jeg-elementor-kit' ),
+                'none'       => esc_html__( 'None', 'jeg-elementor-kit' ),
             ],
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-nav-site-title .jkit-nav-logo img',
             'attribute'  => 'object-fit',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_mobile_menu_object_fit',
-            ],
         ];
 
         $this->options['st_mobile_menu_margin'] = [
@@ -1214,11 +945,6 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_mobile_menu',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-nav-site-title .jkit-nav-logo',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_mobile_menu_margin',
-            ],
         ];
 
         $this->options['st_mobile_menu_padding'] = [
@@ -1227,11 +953,8 @@ class Nav_Menu_Option extends Elements_Option_Abstract {
             'segment'   => 'style_mobile_menu',
             'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-nav-site-title .jkit-nav-logo',
             'attribute' => 'padding',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_mobile_menu_padding',
-            ],
         ];
+
+        parent::additional_style();
     }
 }

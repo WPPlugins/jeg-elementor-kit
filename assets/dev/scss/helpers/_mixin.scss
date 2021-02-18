@@ -82,3 +82,16 @@
     -ms-flex-align: center;
     align-items: center;
 }
+
+@mixin alignitemsstart {
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+}
+
+@mixin userselect($value) {
+    -webkit-user-select: $value;
+    -moz-user-select: $value;
+    -ms-user-select: $value;
+    user-select: $value;
+}

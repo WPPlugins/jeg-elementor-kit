@@ -36,7 +36,7 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
         $settings  = jeg_sort_segment( $segments );
         $kit_style = [];
 
-        foreach ( $settings as $setting ) {
+        foreach ( $settings as $key => $setting ) {
             if ( isset( $setting['kit_style'] ) && $setting['kit_style'] ) {
                 array_push( $kit_style, $setting );
             }
@@ -69,286 +69,225 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
      * @param bool   $repeater_options Repeater Check.
      */
     public function parse_control_option( $options, $segment, $repeater_options = false ) {
-        $parent = parent::parse_control_option( $options, $segment, $repeater_options );
+        $repeater = new Repeater();
 
         foreach ( $options as $id => $option ) {
             if ( $option['segment'] === $segment ) {
                 switch ( $option['type'] ) {
-                    case 'heading':
-                        $args = [
-                            'label'     => $option['title'],
-                            'type'      => Controls_Manager::HEADING,
-                            'separator' => 'before',
-                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                        ];
-                        $this->add_control( $id, $args, ['overwrite' => true] );
+                    case 'control_tabs_start':
+                        if ( $repeater_options ) {
+                            $repeater->start_controls_tabs( $id );
+                        } else {
+                            $this->start_controls_tabs( $id );
+                        }
+
                         break;
 
-                    case 'imagesize':
-                        $args = [
-                            'label'     => $option['title'],
-                            'name'      => $id . '_imagesize',
-                            'exclude'   => ['custom'],
-                            'include'   => [],
-                            'default'   => 'thumbnail',
-                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                        ];
-                        $this->add_group_control( Group_Control_Image_Size::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                        $this->remove_control( $id );
+                    case 'control_tab_start':
+                        if ( $repeater_options ) {
+                            $repeater->start_controls_tab( $id, ['label' => $option['title']] );
+                        } else {
+                            $this->start_controls_tab( $id, ['label' => $option['title']] );
+                        }
+
                         break;
 
-                    case 'dimension':
-                        $selectors = isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : ['{{WRAPPER}} ' . $option['selectors'] => $option['attribute'] . ': {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'];
-                        $args      = [
+                    case 'control_tabs_end':
+                        if ( $repeater_options ) {
+                            $repeater->end_controls_tabs();
+                        } else {
+                            $this->end_controls_tabs();
+                        }
+
+                        break;
+
+                    case 'control_tab_end':
+                        if ( $repeater_options ) {
+                            $repeater->end_controls_tab();
+                        } else {
+                            $this->end_controls_tab();
+                        }
+
+                        break;
+
+                    case 'textarea':
+                        $args = [
                             'label'       => $option['title'],
-                            'type'        => Controls_Manager::DIMENSIONS,
-                            'size_units'  => isset( $option['units'] ) ? $option['units'] : [],
+                            'type'        => Controls_Manager::TEXTAREA,
+                            'default'     => isset( $option['default'] ) ? $option['default'] : 0,
                             'label_block' => true,
                             'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
                             'description' => isset( $option['description'] ) ? $option['description'] : '',
-                            'selectors'   => $selectors,
-                        ];
-                        $this->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                        $this->remove_control( $id );
-                        break;
-
-                    case 'background':
-                        $args = [
-                            'name'      => $id . '_background',
-                            'label'     => $option['title'],
-                            'types'     => isset( $option['options'] ) ? $option['options'] : [],
-                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                            'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
                         ];
 
                         if ( $repeater_options ) {
-                            $repeater = new Repeater();
-
-                            $repeater->add_group_control( Group_Control_Background::get_type(), $args, );
-                            $controls = $repeater->get_controls();
-
-                            unset( $controls['_id'] );
-                            unset( $parent[$id] );
-
-                            $parent = array_merge( $parent, $controls );
-                        } else {
-                            $this->update_control( $id, [
-                                'label' => $option['title'],
-                                'type'  => Controls_Manager::HEADING,
-                            ] );
-                            $this->add_group_control( Group_Control_Background::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                        }
-
-                        break;
-
-                    case 'link':
-                        $args = [
-                            'label'         => $option['title'],
-                            'type'          => Controls_Manager::URL,
-                            'placeholder'   => isset( $option['placeholder'] ) ? $option['placeholder'] : '',
-                            'show_external' => isset( $option['show_external'] ) ? $option['show_external'] : false,
-                            'condition'     => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                            'default'       => [
-                                'url'         => isset( $option['url'] ) ? $option['url'] : '',
-                                'is_external' => isset( $option['is_external'] ) ? $option['is_external'] : false,
-                                'nofollow'    => isset( $option['nofollow'] ) ? $option['nofollow'] : false,
-                            ],
-                        ];
-
-                        if ( $repeater_options ) {
-                            $repeater = new Repeater();
                             $repeater->add_control( $id, $args );
-                            $controls    = $repeater->get_controls();
-                            $parent[$id] = $controls[$id];
                         } else {
-                            $this->update_control( $id, $args );
+                            $this->add_control( $id, $args );
                         }
 
                         break;
 
-                    case 'typography':
+                    case 'color':
                         $args = [
-                            'name'      => $id . '_content_typography',
-                            'label'     => $option['title'],
-                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                            'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
-                        ];
-                        $this->update_control( $id, [
-                            'label' => $option['title'],
-                            'type'  => Controls_Manager::HEADING,
-                        ] );
-                        $this->add_group_control( Group_Control_Typography::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                        break;
-
-                    case 'border':
-                        $args = [
-                            'name'      => $id . '_border',
-                            'label'     => $option['title'],
-                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                            'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
-                        ];
-                        $this->update_control( $id, [
-                            'label' => $option['title'],
-                            'type'  => Controls_Manager::HEADING,
-                        ] );
-                        $this->add_group_control( Group_Control_Border::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                        break;
-
-                    case 'boxshadow':
-                        $args = [
-                            'name'      => $id . '_box_shadow',
-                            'label'     => $option['title'],
-                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                            'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
-                        ];
-                        $this->update_control( $id, [
-                            'label' => $option['title'],
-                            'type'  => Controls_Manager::HEADING,
-                        ] );
-                        $this->add_group_control( Group_Control_Box_Shadow::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                        break;
-
-                    case 'textshadow':
-                        $args = [
-                            'name'      => $id . '_text_shadow',
-                            'label'     => $option['title'],
-                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                            'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
-                        ];
-                        $this->update_control( $id, [
-                            'label' => $option['title'],
-                            'type'  => Controls_Manager::HEADING,
-                        ] );
-                        $this->add_group_control( Group_Control_Text_Shadow::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                        break;
-
-                    case 'select':
-                        if ( isset( $option['responsive'] ) || isset( $option['attribute'] ) || isset( $option['selectors'] ) ) {
-                            $options  = jeg_field_select_option( $option );
-                            $multiple = isset( $option['multiple'] ) ? $option['multiple'] : 1;
-
-                            if ( ! isset( $option['ajax'] ) && 1 === $multiple ) {
-                                $args = [
-                                    'label'       => $option['title'],
-                                    'type'        => Controls_Manager::SELECT,
-                                    'default'     => isset( $option['default'] ) ? $option['default'] : '',
-                                    'options'     => $options,
-                                    'label_block' => true,
-                                    'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                                    'description' => isset( $option['description'] ) ? $option['description'] : '',
-                                ];
-                            } else {
-                                if ( isset( $option['options'] ) && 'jeg_get_custom_term_option' === $option['options'] ) {
-                                    $options = call_user_func_array( $option['options'], ['', $option['slug']] );
-                                }
-
-                                $args = [
-                                    'label'       => $option['title'],
-                                    'type'        => 'dynamic-select',
-                                    'default'     => isset( $option['default'] ) ? $option['default'] : '',
-                                    'label_block' => true,
-                                    'multiple'    => $multiple,
-                                    'ajax'        => isset( $option['ajax'] ) ? $option['ajax'] : '',
-                                    'slug'        => isset( $option['slug'] ) ? $option['slug'] : '',
-                                    'nonce'       => isset( $option['nonce'] ) ? $option['nonce'] : '',
-                                    'retriever'   => isset( $option['options'] ) ? $option['options'] : '',
-                                    'options'     => wp_json_encode( $options ),
-                                    'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                                    'description' => isset( $option['description'] ) ? $option['description'] : '',
-                                ];
-                            }
-
-                            if ( isset( $option['selectors'] ) ) {
-                                if ( isset( $option['attribute'] ) ) {
-                                    $args['selectors'] = [
-                                        '{{WRAPPER}} ' . $option['selectors'] => $option['attribute'] . ': {{VALUE}}',
-                                    ];
-                                } elseif ( isset( $option['selectors']['custom'] ) ) {
-                                    $args['selectors'] = $option['selectors']['custom'];
-                                }
-                            }
-
-                            if ( isset( $option['responsive'] ) && $option['responsive'] ) {
-                                $this->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                                $this->remove_control( $id );
-                            } else {
-                                $this->update_control( $id, $args );
-                            }
-                        }
-
-                        break;
-
-                    case 'radio':
-                        $args = [
-                            'label'     => $option['title'],
-                            'type'      => Controls_Manager::CHOOSE,
-                            'options'   => isset( $option['options'] ) ? $option['options'] : [],
-                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                            'default'   => isset( $option['default'] ) ? $option['default'] : '',
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::COLOR,
+                            'default'     => isset( $option['default'] ) ? $option['default'] : '',
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'description' => isset( $option['description'] ) ? $option['description'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
                         ];
 
                         if ( isset( $option['selectors'] ) ) {
-                            if ( isset( $option['attribute'] ) ) {
-                                $args['selectors'] = [
-                                    '{{WRAPPER}} ' . $option['selectors'] => $option['attribute'] . ': {{VALUE}}',
-                                ];
-                            } elseif ( isset( $option['selectors']['custom'] ) ) {
-                                $args['selectors'] = $option['selectors']['custom'];
+                            $attr              = isset( $option['attribute'] ) ? $option['attribute'] : 'color';
+                            $args['selectors'] = isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : ['{{WRAPPER}} ' . $option['selectors'] => $attr . ': {{VALUE}};'];
+                        }
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            if ( isset( $option['responsive'] ) && $option['responsive'] ) {
+                                $args['devices'] = isset( $option['devices'] ) ? $option['devices'] : ['mobile', 'tablet', 'desktop'];
+                                $this->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                            } else {
+                                $this->add_control( $id, $args );
                             }
                         }
 
-                        if ( isset( $option['responsive'] ) && $option['responsive'] ) {
-                            $this->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                            $this->remove_control( $id );
+                        break;
+
+                    case 'radioimage':
+                        $args = [
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::CHOOSE,
+                            'default'     => isset( $option['default'] ) ? $option['default'] : '',
+                            'options'     => $this->parse_radioimage_option( $option['options'], $id ),
+                            'label_block' => true,
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'description' => isset( $option['description'] ) ? $option['description'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
                         } else {
-                            $this->update_control( $id, $args );
+                            $this->add_control( $id, $args );
+                        }
+
+                        break;
+
+                    case 'image':
+                    case 'attach_image':
+                        $multiple = isset( $option['multiple'] ) ? $option['multiple'] : 1;
+
+                        if ( 1 === $multiple ) {
+                            $args = [
+                                'label'       => $option['title'],
+                                'type'        => Controls_Manager::MEDIA,
+                                'default'     => [
+                                    'url' => isset( $option['default'] ) ? $option['default'] : '',
+                                ],
+                                'label_block' => true,
+                                'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                                'description' => isset( $option['description'] ) ? $option['description'] : '',
+                                'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                            ];
+                        } else {
+                            $args = [
+                                'label'       => $option['title'],
+                                'type'        => Controls_Manager::GALLERY,
+                                'default'     => isset( $option['default'] ) ? $option['default'] : [],
+                                'label_block' => true,
+                                'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                                'description' => isset( $option['description'] ) ? $option['description'] : '',
+                                'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                            ];
+                        }
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            $this->add_control( $id, $args );
+                        }
+
+                        break;
+
+                    case 'checkbox':
+                        $default = isset( $option['default'] ) ? $option['default'] : 0;
+
+                        if ( $default ) {
+                            $default = 'yes';
+                        }
+
+                        $args = [
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::SWITCHER,
+                            'default'     => $default,
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'description' => isset( $option['description'] ) ? $option['description'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+
+                        if ( isset( $option['selectors'] ) && ( isset( $option['attribute'] ) || isset( $option['selectors']['custom'] ) ) ) {
+                            $args['selectors'] = isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : ['{{WRAPPER}} ' . $option['selectors'] => $option['attribute'] . ': {{SIZE}}{{UNIT}};'];
+                        }
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            $this->add_control( $id, $args );
                         }
 
                         break;
 
                     case 'slider':
-                        if ( isset( $option['selectors'] ) && ( isset( $option['attribute'] ) || isset( $option['selectors']['custom'] ) ) ) {
-                            $selectors = isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : ['{{WRAPPER}} ' . $option['selectors'] => $option['attribute'] . ': {{SIZE}}{{UNIT}};'];
-
-                            $args = [
-                                'label'       => $option['title'],
-                                'type'        => Controls_Manager::SLIDER,
-                                'size_units'  => isset( $option['units'] ) ? $option['units'] : ['px'],
-                                'default'     => [
-                                    'unit' => isset( $option['default_unit'] ) ? $option['default_unit'] : 'px',
-                                    'size' => isset( $option['default'] ) ? $option['default'] : '',
+                        $args = [
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::SLIDER,
+                            'size_units'  => isset( $option['units'] ) ? $option['units'] : ['px'],
+                            'default'     => [
+                                'unit' => isset( $option['default_unit'] ) ? $option['default_unit'] : 'px',
+                                'size' => isset( $option['default'] ) ? $option['default'] : '',
+                            ],
+                            'range'       => [
+                                'px' => [
+                                    'min'  => $option['options']['min'],
+                                    'max'  => $option['options']['max'],
+                                    'step' => $option['options']['step'],
                                 ],
-                                'range'       => [
-                                    'px' => [
-                                        'min'  => $option['options']['min'],
-                                        'max'  => $option['options']['max'],
-                                        'step' => $option['options']['step'],
-                                    ],
-                                    '%'  => [
-                                        'min' => 0,
-                                        'max' => 100,
-                                    ],
-                                    'em' => [
-                                        'min'  => $option['options']['min'],
-                                        'max'  => $option['options']['max'],
-                                        'step' => $option['options']['step'],
-                                    ],
+                                '%'  => [
+                                    'min' => 0,
+                                    'max' => 100,
                                 ],
-                                'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                                'description' => isset( $option['description'] ) ? $option['description'] : '',
-                                'selectors'   => $selectors,
-                            ];
+                                'em' => [
+                                    'min'  => intval( $option['options']['min'] / 10 ),
+                                    'max'  => intval( $option['options']['max'] / 10 ),
+                                    'step' => 0.1,
+                                ],
+                            ],
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'description' => isset( $option['description'] ) ? $option['description'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
 
-                            foreach ( $args['size_units'] as $unit ) {
-                                if ( ! in_array( $unit, ['px', '%', 'em'] ) ) {
-                                    $args['range'][$unit] = [
-                                        'min'  => $option['options']['min'],
-                                        'max'  => $option['options']['max'],
-                                        'step' => $option['options']['step'],
-                                    ];
-                                }
+                        foreach ( $args['size_units'] as $unit ) {
+                            if ( ! in_array( $unit, ['px', '%', 'em'] ) ) {
+                                $args['range'][$unit] = [
+                                    'min'  => $option['options']['min'],
+                                    'max'  => $option['options']['max'],
+                                    'step' => $option['options']['step'],
+                                ];
                             }
+                        }
 
+                        if ( isset( $option['selectors'] ) && ( isset( $option['attribute'] ) || isset( $option['selectors']['custom'] ) ) ) {
+                            $args['selectors'] = isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : ['{{WRAPPER}} ' . $option['selectors'] => $option['attribute'] . ': {{SIZE}}{{UNIT}};'];
+                        }
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
                             if ( isset( $option['responsive'] ) && $option['responsive'] ) {
                                 $args['devices']         = ['desktop', 'tablet', 'mobile'];
                                 $args['desktop_default'] = [
@@ -364,64 +303,356 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
                                     'size' => isset( $option['default'] ) ? $option['default'] : '',
                                 ];
                                 $this->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                                $this->remove_control( $id );
                             } else {
-                                $this->update_control( $id, $args );
+                                $this->add_control( $id, $args );
                             }
-                        } elseif ( isset( $option['responsive'] ) && $option['responsive'] ) {
-                            $args = [
-                                'label'           => $option['title'],
-                                'type'            => Controls_Manager::SLIDER,
-                                'devices'         => ['desktop', 'tablet', 'mobile'],
-                                'desktop_default' => [
-                                    'unit' => isset( $option['default_unit'] ) ? $option['default_unit'] : 'px',
-                                    'size' => isset( $option['default'] ) ? $option['default'] : '',
-                                ],
-                                'tablet_default'  => [
-                                    'unit' => isset( $option['default_unit'] ) ? $option['default_unit'] : 'px',
-                                    'size' => isset( $option['default'] ) ? $option['default'] : '',
-                                ],
-                                'mobile_default'  => [
-                                    'unit' => isset( $option['default_unit'] ) ? $option['default_unit'] : 'px',
-                                    'size' => isset( $option['default'] ) ? $option['default'] : '',
-                                ],
-                                'range'           => [
-                                    'px' => [
-                                        'min'  => $option['options']['min'],
-                                        'max'  => $option['options']['max'],
-                                        'step' => $option['options']['step'],
-                                    ],
-                                ],
-                                'condition'       => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                                'description'     => isset( $option['description'] ) ? $option['description'] : '',
-                            ];
-
-                            $this->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                            $this->remove_control( $id );
                         }
 
                         break;
 
-                    case 'color':
-                        if ( isset( $option['selectors'] ) ) {
-                            $attr      = isset( $option['attribute'] ) ? $option['attribute'] : 'color';
-                            $selectors = isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : ['{{WRAPPER}} ' . $option['selectors'] => $attr . ': {{VALUE}};'];
-                            $args      = [
+                    case 'number':
+                        $args = [
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::NUMBER,
+                            'default'     => isset( $option['default'] ) ? $option['default'] : 0,
+                            'min'         => $option['options']['min'],
+                            'max'         => $option['options']['max'],
+                            'step'        => $option['options']['step'],
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'description' => isset( $option['description'] ) ? $option['description'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            $this->add_control( $id, $args );
+                        }
+
+                        break;
+
+                    case 'html':
+                        $args = [
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::CODE,
+                            'default'     => isset( $option['default'] ) ? $option['default'] : '',
+                            'language'    => 'html',
+                            'label_block' => true,
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'description' => isset( $option['description'] ) ? $option['description'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            $this->add_control( $id, $args );
+                        }
+
+                        break;
+
+                    case 'alert':
+                        $args = [
+                            'label'       => $option['title'],
+                            'type'        => 'alert',
+                            'default'     => isset( $option['default'] ) ? $option['default'] : '',
+                            'label_block' => true,
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'description' => isset( $option['description'] ) ? $option['description'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            $this->add_control( $id, $args );
+                        }
+
+                        break;
+
+                    case 'iconpicker':
+                        $args = [
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::ICONS,
+                            'default'     => isset( $option['default'] ) ? $option['default'] : [],
+                            'label_block' => true,
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'description' => isset( $option['description'] ) ? $option['description'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            $this->add_control( $id, $args );
+                        }
+
+                        break;
+
+                    case 'repeater':
+                        $args = [
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::REPEATER,
+                            'fields'      => $this->parse_control_option( $option['fields'], $id, true ),
+                            'default'     => isset( $option['default'] ) ? $option['default'] : [],
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                            'title_field' => isset( $option['title_field'] ) ? $option['title_field'] : '',
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            $this->add_control( $id, $args );
+                        }
+
+                        break;
+
+                    case 'select':
+                        $options  = jeg_field_select_option( $option );
+                        $multiple = isset( $option['multiple'] ) ? $option['multiple'] : 1;
+
+                        if ( ! isset( $option['ajax'] ) && 1 === $multiple ) {
+                            $args = [
                                 'label'       => $option['title'],
-                                'type'        => Controls_Manager::COLOR,
+                                'type'        => Controls_Manager::SELECT,
                                 'default'     => isset( $option['default'] ) ? $option['default'] : '',
+                                'options'     => $options,
+                                'label_block' => false,
                                 'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
                                 'description' => isset( $option['description'] ) ? $option['description'] : '',
-                                'selectors'   => $selectors,
+                                'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
                             ];
-
-                            if ( isset( $option['responsive'] ) && $option['responsive'] ) {
-                                $args['devices'] = isset( $option['devices'] ) ? $option['devices'] : ['mobile', 'tablet', 'desktop'];
-                                $this->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
-                                $this->remove_control( $id );
-                            } else {
-                                $this->update_control( $id, $args );
+                        } else {
+                            if ( isset( $option['options'] ) && 'jeg_get_custom_term_option' === $option['options'] ) {
+                                $options = call_user_func_array( $option['options'], ['', $option['slug']] );
                             }
+
+                            $args = [
+                                'label'       => $option['title'],
+                                'type'        => 'dynamic-select',
+                                'default'     => isset( $option['default'] ) ? $option['default'] : '',
+                                'label_block' => false,
+                                'multiple'    => $multiple,
+                                'ajax'        => isset( $option['ajax'] ) ? $option['ajax'] : '',
+                                'slug'        => isset( $option['slug'] ) ? $option['slug'] : '',
+                                'nonce'       => isset( $option['nonce'] ) ? $option['nonce'] : '',
+                                'retriever'   => isset( $option['options'] ) ? $option['options'] : '',
+                                'options'     => wp_json_encode( $options ),
+                                'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                                'description' => isset( $option['description'] ) ? $option['description'] : '',
+                                'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                            ];
+                        }
+
+                        if ( isset( $option['selectors'] ) ) {
+                            if ( isset( $option['prefix_class'] ) ) {
+                                $args['prefix_class'] = $option['prefix_class'];
+                            }
+
+                            if ( isset( $option['attribute'] ) ) {
+                                $args['selectors'] = [
+                                    '{{WRAPPER}} ' . $option['selectors'] => $option['attribute'] . ': {{VALUE}}',
+                                ];
+                            } elseif ( isset( $option['selectors']['custom'] ) ) {
+                                $args['selectors'] = $option['selectors']['custom'];
+                            }
+                        }
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            if ( isset( $option['responsive'] ) && $option['responsive'] ) {
+                                $this->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                            } else {
+                                $this->add_control( $id, $args );
+                            }
+                        }
+
+                        break;
+
+                    case 'heading':
+                        $args = [
+                            'label'     => $option['title'],
+                            'type'      => Controls_Manager::HEADING,
+                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            $this->add_control( $id, $args );
+                        }
+
+                        break;
+
+                    case 'imagesize':
+                        $args = [
+                            'label'     => $option['title'],
+                            'name'      => $id . '_imagesize',
+                            'exclude'   => ['custom'],
+                            'include'   => [],
+                            'default'   => isset( $option['default'] ) ? $option['default'] : 'thumbnail',
+                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+                        $this->add_group_control( Group_Control_Image_Size::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                        break;
+
+                    case 'dimension':
+                        $selectors = isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : ['{{WRAPPER}} ' . $option['selectors'] => $option['attribute'] . ': {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'];
+                        $args      = [
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::DIMENSIONS,
+                            'size_units'  => isset( $option['units'] ) ? $option['units'] : [],
+                            'label_block' => true,
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'description' => isset( $option['description'] ) ? $option['description'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                            'selectors'   => $selectors,
+                        ];
+                        $this->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                        break;
+
+                    case 'background':
+                        $args = [
+                            'name'      => $id . '_background',
+                            'label'     => $option['title'],
+                            'types'     => isset( $option['options'] ) ? $option['options'] : [],
+                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_group_control( Group_Control_Background::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                        } else {
+                            $this->add_control( $id, [
+                                'label'     => $option['title'],
+                                'type'      => Controls_Manager::HEADING,
+                                'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                                'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
+                            ] );
+                            $this->add_group_control( Group_Control_Background::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                        }
+
+                        break;
+
+                    case 'link':
+                        $args = [
+                            'label'         => $option['title'],
+                            'type'          => Controls_Manager::URL,
+                            'placeholder'   => isset( $option['placeholder'] ) ? $option['placeholder'] : '',
+                            'show_external' => isset( $option['show_external'] ) ? $option['show_external'] : false,
+                            'condition'     => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'separator'     => isset( $option['separator'] ) ? $option['separator'] : '',
+                            'default'       => [
+                                'url'         => isset( $option['url'] ) ? $option['url'] : '',
+                                'is_external' => isset( $option['is_external'] ) ? $option['is_external'] : false,
+                                'nofollow'    => isset( $option['nofollow'] ) ? $option['nofollow'] : false,
+                            ],
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            $this->add_control( $id, $args );
+                        }
+
+                        break;
+
+                    case 'typography':
+                        $args = [
+                            'name'      => $id . '_content_typography',
+                            'label'     => $option['title'],
+                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+                            'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+
+                        $this->add_group_control( Group_Control_Typography::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+
+                        break;
+
+                    case 'border':
+                        $args = [
+                            'name'      => $id . '_border',
+                            'label'     => $option['title'],
+                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_group_control( Group_Control_Border::get_type(), $args );
+                        } else {
+                            $this->add_control( $id, [
+                                'label'     => $option['title'],
+                                'type'      => Controls_Manager::HEADING,
+                                'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                                'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
+                            ] );
+                            $this->add_group_control( Group_Control_Border::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                        }
+
+                        break;
+
+                    case 'boxshadow':
+                        $args = [
+                            'name'      => $id . '_box_shadow',
+                            'label'     => $option['title'],
+                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+                            'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_group_control( Group_Control_Box_Shadow::get_type(), $args );
+                        } else {
+                            $this->add_group_control( Group_Control_Box_Shadow::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                        }
+
+                        break;
+
+                    case 'textshadow':
+                        $args = [
+                            'name'      => $id . '_text_shadow',
+                            'label'     => $option['title'],
+                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_group_control( Group_Control_Text_Shadow::get_type(), $args );
+                        } else {
+                            $this->add_group_control( Group_Control_Text_Shadow::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                        }
+
+                        break;
+
+                    case 'radio':
+                        $args = [
+                            'label'     => $option['title'],
+                            'type'      => Controls_Manager::CHOOSE,
+                            'options'   => isset( $option['options'] ) ? $option['options'] : [],
+                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'default'   => isset( $option['default'] ) ? $option['default'] : '',
+                            'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+
+                        if ( isset( $option['selectors'] ) ) {
+                            if ( isset( $option['attribute'] ) ) {
+                                $args['selectors'] = [
+                                    '{{WRAPPER}} ' . $option['selectors'] => $option['attribute'] . ': {{VALUE}}',
+                                ];
+                            } elseif ( isset( $option['selectors']['custom'] ) ) {
+                                $args['selectors'] = $option['selectors']['custom'];
+                            }
+                        }
+
+                        if ( isset( $option['responsive'] ) && $option['responsive'] ) {
+                            $this->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                        } else {
+                            $this->add_control( $id, $args );
                         }
 
                         break;
@@ -433,34 +664,102 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
                             'placeholder' => isset( $option['placeholder'] ) ? $option['placeholder'] : '',
                             'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
                             'default'     => isset( $option['default'] ) ? $option['default'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
                         ];
 
                         if ( $repeater_options ) {
-                            $repeater = new Repeater();
                             $repeater->add_control( $id, $args );
-                            $controls    = $repeater->get_controls();
-                            $parent[$id] = $controls[$id];
                         } else {
-                            $this->update_control( $id, $args );
+                            $this->add_control( $id, $args );
                         }
 
                         break;
 
-                    case 'iconpicker':
+                    case 'hoveranimation':
                         $args = [
-                            'label'     => $option['title'],
-                            'type'      => Controls_Manager::ICONS,
-                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
-                            'default'   => isset( $option['default'] ) ? $option['default'] : [],
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::HOVER_ANIMATION,
+                            'placeholder' => isset( $option['placeholder'] ) ? $option['placeholder'] : '',
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'default'     => isset( $option['default'] ) ? $option['default'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
                         ];
 
                         if ( $repeater_options ) {
-                            $repeater = new Repeater();
                             $repeater->add_control( $id, $args );
-                            $controls    = $repeater->get_controls();
-                            $parent[$id] = $controls[$id];
                         } else {
-                            $this->update_control( $id, $args );
+                            $this->add_control( $id, $args );
+                        }
+
+                        break;
+
+                    case 'css_editor':
+                        $args = [
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::CODE,
+                            'placeholder' => isset( $option['placeholder'] ) ? $option['placeholder'] : '',
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'default'     => isset( $option['default'] ) ? $option['default'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                            'language'    => 'css',
+                            'render_type' => 'ui',
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            $this->add_control( $id, $args );
+                        }
+
+                    default:
+                        $args = [
+                            'label'       => $option['title'],
+                            'type'        => Controls_Manager::TEXT,
+                            'default'     => isset( $option['default'] ) ? $option['default'] : '',
+                            'label_block' => true,
+                            'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'description' => isset( $option['description'] ) ? $option['description'] : '',
+                            'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+                        $custom_option = apply_filters( 'jeg_custom_control_elementor', [] );
+
+                        if ( ! empty( $custom_option ) ) {
+                            foreach ( $custom_option as $type ) {
+                                if ( $option['type'] === $type ) {
+                                    $args = [
+                                        'label'       => $option['title'],
+                                        'type'        => $type,
+                                        'default'     => isset( $option['default'] ) ? $option['default'] : '',
+                                        'label_block' => true,
+                                        'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                                        'description' => isset( $option['description'] ) ? $option['description'] : '',
+                                    ];
+
+                                    if ( isset( $option['nonce'] ) ) {
+                                        $args['nonce'] = $option['nonce'];
+                                    }
+
+                                    if ( isset( $option['ajax'] ) ) {
+                                        $args['ajax'] = $option['ajax'];
+                                    }
+
+                                    if ( $repeater_options ) {
+                                        $repeater->add_control( $id, $args );
+                                    } else {
+                                        $this->add_control( $id, $args );
+                                    }
+
+                                    $args = [];
+                                }
+                            }
+                        }
+
+                        if ( ! empty( $args ) ) {
+                            if ( $repeater_options ) {
+                                $repeater->add_control( $id, $args );
+                            } else {
+                                $this->add_control( $id, $args );
+                            }
                         }
 
                         break;
@@ -468,6 +767,8 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
             }
         }
 
-        return $parent;
+        if ( $repeater_options ) {
+            return $repeater->get_controls();
+        }
     }
 }

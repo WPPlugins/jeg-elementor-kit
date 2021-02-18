@@ -2,86 +2,34 @@
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
-use Jeg\Element\Elements\Elements_View_Abstract;
-
 /**
  * Class Icon_Box_View
  * @package Jeg\Elementor_Kit\Elements\Views
  */
-class Icon_Box_View extends Elements_View_Abstract {
-    /**
-     * Render element for frontend site
-     *
-     * @param  $attr
-     * @param  $column_class
-     * @return mixed
-     */
-    public function render_frontend( $attr, $column_class ) {
-        return $this->build_content( $attr );
-    }
-
-    /**
-     * Render element for backend editor
-     *
-     * @param  $attr
-     * @param  $column_class
-     * @return mixed
-     */
-    public function render_backend( $attr, $column_class ) {
-        return $this->build_content( $attr );
-    }
-
+class Icon_Box_View extends View_Abstract {
     /**
      * Build block content
      *
-     * @param  $attr
      * @return bool
      */
-    public function build_content( $attr ) {
+    public function build_content() {
+        $hover_direction           = esc_attr( $this->attribute['st_background_hover_direction'] );
+        $container_hover_animation = esc_attr( $this->attribute['st_container_hover_animation'] );
+        $icon_hover_animation      = esc_attr( $this->attribute['st_icon_hover_animation'] );
+        $icon_description          = esc_attr( $this->attribute['sg_icon_description'] );
+        $icon_position             = esc_attr( $this->attribute['sg_setting_icon_position'] );
+
         $icon_box =
-        '<div class="icon-box header hover-' . $attr['st_icon_hover_animation'] . '">
-			<div class="icon">
-				' . $this->render_icon( $attr ) . '
-			</div>
+        '<div class="icon-box icon-box-header elementor-animation-' . $icon_hover_animation . '">
+			<div class="icon">' . $this->render_icon() . '</div>
 		</div>
-		<div class="icon-box body">
-			' . $this->render_title( $attr ) . '
-			<p class="description">
-				' . esc_attr( $attr['sg_icon_description'] ) . '
-            </p>
-            ' . $this->render_button( $attr ) . '
+		<div class="icon-box icon-box-body">
+			' . $this->render_title() . '<p class="icon-box-description">' . $icon_description . '</p>' . $this->render_button() . '
 		</div>
-        ' . $this->render_badge( $attr ) . '
-        ' . $this->render_hover_watermark( $attr );
+        ' . $this->render_badge() . '
+        ' . $this->render_hover_watermark();
 
-        $output =
-        '<div class="jeg-elementor-kit jkit-icon-box icon-position-' . esc_attr( $attr['sg_setting_icon_position'] ) . ' hover-' . esc_attr( $attr['st_container_hover_animation'] ) . ' hover-from-' . esc_attr( $attr['st_background_hover_direction'] ) . ' ' . $this->unique_id . '">
-			' . $this->render_global_link( $attr, $icon_box ) . '
-		</div>';
-
-        return $output;
-    }
-
-    /**
-     * Render Element
-     *
-     * @param  $attr
-     * @param  $column_class
-     * @return mixed
-     */
-    public function render_element( $attr, $column_class ) {
-        return $this->build_content( $attr );
-    }
-
-    /**
-     * Render Result Element
-     *
-     * @param  $result
-     * @param  $attr
-     * @return mixed
-     */
-    public function render_result_element( $result, $attr ) {
-        return $this->build_content( $attr );
+        return $this->render_wrapper( 'icon-box', $this->render_global_link( $icon_box ), ['icon-position-' . $icon_position, 'elementor-animation-' . $container_hover_animation, 'hover-from-' . $hover_direction] );
     }
 
     /**
@@ -90,9 +38,9 @@ class Icon_Box_View extends Elements_View_Abstract {
      * @param  $attr
      * @return mixed
      */
-    private function render_title( $attr ) {
-        $title_tag = isset( $attr['sg_setting_html_tag'] ) && ! empty( $attr['sg_setting_html_tag'] ) ? esc_attr( $attr['sg_setting_html_tag'] ) : 'h2';
-        $title     = '<' . $title_tag . ' class="title">' . esc_attr( $attr['sg_icon_text'] ) . '</' . $title_tag . '>';
+    private function render_title() {
+        $title_tag = isset( $this->attribute['sg_setting_html_tag'] ) && ! empty( $this->attribute['sg_setting_html_tag'] ) ? esc_attr( $this->attribute['sg_setting_html_tag'] ) : 'h2';
+        $title     = '<' . $title_tag . ' class="title">' . esc_attr( $this->attribute['sg_icon_text'] ) . '</' . $title_tag . '>';
 
         return $title;
     }
@@ -100,18 +48,16 @@ class Icon_Box_View extends Elements_View_Abstract {
     /**
      * Render Icon
      *
-     * @param  $attr
      * @return mixed
      */
-    private function render_icon( $attr ) {
+    private function render_icon() {
         $icon = null;
 
-        if ( 'icon' === $attr['sg_icon_type'] ) {
-            $icon = '<i class="' . esc_attr( $attr['sg_icon_header']['value'] ) . '"></i>';
-        } elseif ( 'image' === $attr['sg_icon_type'] ) {
-            if ( isset( $attr['sg_icon_image']['url'] ) && ! empty( $attr['sg_icon_image']['url'] ) ) {
-                $icon = '<img src="' . esc_url( $attr['sg_icon_image']['url'] ) . '" alt="' . esc_attr( $attr['sg_icon_text'] ) . '">';
-            }
+        if ( 'icon' === $this->attribute['sg_icon_type'] ) {
+            $icon = '<i class="' . esc_attr( $this->attribute['sg_icon_header']['value'] ) . '"></i>';
+        } elseif ( 'image' === $this->attribute['sg_icon_type'] ) {
+            $image_size = $this->attribute['sg_icon_image_size_imagesize_size'];
+            $icon       = $this->render_image_element( $this->attribute['sg_icon_image'], $image_size, null, null, esc_attr( $this->attribute['sg_icon_text'] ) );
         }
 
         return $icon;
@@ -120,17 +66,16 @@ class Icon_Box_View extends Elements_View_Abstract {
     /**
      * Render Badge
      *
-     * @param  $attr
      * @return mixed
      */
-    private function render_badge( $attr ) {
+    private function render_badge() {
         $badge = null;
 
-        if ( 'yes' === $attr['sg_badge_show'] ) {
+        if ( 'yes' === $this->attribute['sg_badge_show'] ) {
             $badge =
-            '<div class="badge ' . esc_attr( $attr['sg_badge_position'] ) . '">
-					<span class="badge-text">' . esc_attr( $attr['sg_badge_text'] ) . '</span>
-				</div>';
+            '<div class="icon-box-badge ' . esc_attr( $this->attribute['sg_badge_position'] ) . '">
+                <span class="badge-text">' . esc_attr( $this->attribute['sg_badge_text'] ) . '</span>
+            </div>';
         }
 
         return $badge;
@@ -142,23 +87,9 @@ class Icon_Box_View extends Elements_View_Abstract {
      * @param  $icon_box
      * @return mixed
      */
-    private function render_global_link( $attr, $icon_box ) {
-        $target            = 'on' === $attr['sg_readmore_globallink']['is_external'] ? ' target="_blank" ' : '';
-        $nofollow          = 'on' === $attr['sg_readmore_globallink']['nofollow'] ? ' rel="nofollow" ' : '';
-        $custom_attributes = '';
-
-        foreach ( explode( ',', $attr['sg_readmore_globallink']['custom_attributes'] ) as $attribute ) {
-            if ( $attribute ) {
-                $value             = explode( '|', $attribute );
-                $custom_attributes = $custom_attributes . ' ' . $value[0] . '="' . $value[1] . '" ';
-            }
-        }
-
-        if ( 'yes' === $attr['sg_readmore_enable_globallink'] && ( 'no' === $attr['sg_readmore_enable_button'] || ! $attr['sg_readmore_enable_button'] ) ) {
-            return
-            '<a href="' . esc_url( $attr['sg_readmore_globallink']['url'] ) . '" ' . $target . $nofollow . $custom_attributes . ' class="icon-box-link">
-                ' . $icon_box . '
-            </a>';
+    private function render_global_link( $icon_box ) {
+        if ( 'yes' === $this->attribute['sg_readmore_enable_globallink'] && ( 'no' === $this->attribute['sg_readmore_enable_button'] || ! $this->attribute['sg_readmore_enable_button'] ) ) {
+            return $this->render_url_element( $this->attribute['sg_readmore_globallink'], null, 'icon-box-link', $icon_box );
         }
 
         return $icon_box;
@@ -166,36 +97,20 @@ class Icon_Box_View extends Elements_View_Abstract {
 
     /**
      * Render Button
-     *
-     * @param $attr
      */
-    private function render_button( $attr ) {
-        $button            = null;
-        $target            = 'on' === $attr['sg_readmore_globallink']['is_external'] ? ' target="_blank" ' : '';
-        $nofollow          = 'on' === $attr['sg_readmore_globallink']['nofollow'] ? ' rel="nofollow" ' : '';
-        $icon              = 'yes' === $attr['sg_readmore_button_enable_icon'] ? '<i aria-hidden="true" class="' . esc_attr( $attr['sg_readmore_button_icon']['value'] ) . '"></i>' : '';
-        $icon_before       = 'before' === $attr['sg_readmore_button_icon_position'] ? $icon : '';
-        $icon_after        = 'after' === $attr['sg_readmore_button_icon_position'] ? $icon : '';
-        $hover             = 'yes' === $attr['sg_readmore_enable_hover_button'] ? 'hover' : '';
-        $hover_alignment   = ! empty( $hover ) ? $attr['sg_readmore_hover_button_alignment'] : '';
-        $custom_attributes = '';
+    private function render_button() {
+        $button          = null;
+        $icon_position   = esc_attr( $this->attribute['sg_readmore_button_icon_position'] );
+        $icon            = 'yes' === $this->attribute['sg_readmore_button_enable_icon'] ? '<i aria-hidden="true" class="' . esc_attr( $this->attribute['sg_readmore_button_icon']['value'] ) . '"></i>' : '';
+        $icon_before     = 'before' === $icon_position ? $icon : '';
+        $icon_after      = 'after' === $icon_position ? $icon : '';
+        $hover           = 'yes' === $this->attribute['sg_readmore_enable_hover_button'] ? 'hover' : '';
 
-        foreach ( explode( ',', $attr['sg_readmore_globallink']['custom_attributes'] ) as $attribute ) {
-            if ( $attribute ) {
-                $value             = explode( '|', $attribute );
-                $custom_attributes = $custom_attributes . ' ' . $value[0] . '="' . $value[1] . '" ';
-            }
-        }
-
-        if ( 'yes' === $attr['sg_readmore_enable_button'] ) {
+        if ( 'yes' === $this->attribute['sg_readmore_enable_button'] ) {
             $button =
-            '<div class="button ' . $hover . ' ' . $hover_alignment . '">
-                <div class="btn-wrapper">
-                    <a href="' . esc_url( $attr['sg_readmore_globallink']['url'] ) . '" ' . $target . $nofollow . $custom_attributes . ' class="icon-box-link">
-                        ' . $icon_before . '
-                        ' . esc_attr( $attr['sg_readmore_button_label'] ) . '
-                        ' . $icon_after . '
-                    </a>
+            '<div class="icon-box-button ' . $hover . '">
+                <div class="btn-wrapper icon-position-' . $icon_position . '">
+                    ' . $this->render_url_element( $this->attribute['sg_readmore_globallink'], null, 'icon-box-link', $icon_before . esc_attr( $this->attribute['sg_readmore_button_label'] ) . $icon_after ) . '
                 </div>
             </div>';
         }
@@ -206,16 +121,15 @@ class Icon_Box_View extends Elements_View_Abstract {
     /**
      * Render Hover Watermark
      *
-     * @param  $attr
      * @return mixed
      */
-    private function render_hover_watermark( $attr ) {
+    private function render_hover_watermark() {
         $watermark = null;
 
-        if ( 'yes' === $attr['sg_setting_enable_hover_watermark'] ) {
+        if ( 'yes' === $this->attribute['sg_setting_enable_hover_watermark'] ) {
             $watermark =
             '<div class=hover-watermark>
-                <i class="' . esc_attr( $attr['sg_setting_hover_watermark_icon']['value'] ) . '"></i>
+                <i class="' . esc_attr( $this->attribute['sg_setting_hover_watermark_icon']['value'] ) . '"></i>
             </div>';
         }
 

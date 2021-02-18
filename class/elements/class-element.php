@@ -69,12 +69,15 @@ class Element {
         add_action( 'elementor/editor/after_enqueue_styles', [$this, 'load_backend_assets'] );
         add_action( 'elementor/editor/after_enqueue_scripts', [$this, 'load_scripts'] );
         add_action( 'elementor/frontend/after_enqueue_scripts', [$this, 'load_scripts'] );
+        add_action( 'elementor/element/parse_css', [$this, 'add_post_css'], 10, 2 );
         add_action( 'wp_enqueue_scripts', [$this, 'load_frontend_scripts'], 98 );
 
         // Ajax Request
-        // add_action( 'wp_head', [$this, 'ajax_url'], 1 );
         add_action( 'parse_request', [$this, 'ajax_parse_request'] );
         add_filter( 'query_vars', [$this, 'ajax_query_vars'] );
+
+        // Register Additional Icons
+        add_filter( 'elementor/icons_manager/additional_tabs', [$this, 'register_icons'] );
     }
 
     /**
@@ -104,21 +107,31 @@ class Element {
 
         if ( $is_preview_mode ) {
             wp_enqueue_style( 'tiny-slider', JEG_ELEMENTOR_KIT_URL . '/assets/js/tiny-slider/tiny-slider.css', null );
+            wp_enqueue_style( 'magnific-popup', JEG_ELEMENTOR_KIT_URL . '/assets/js/magnific-popup/magnific-popup.css', null );
 
-            wp_enqueue_script( 'tiny-slider', JEG_ELEMENTOR_KIT_URL . '/assets/js/tiny-slider/tiny-slider.js', null, JEG_ELEMENTOR_TNS_VERSION, true );
-            wp_enqueue_script( 'isotope', JEG_ELEMENTOR_KIT_URL . '/assets/js/isotope/isotope.min.js', null, JEG_ELEMENTOR_ISOTOPE_VERSION, true );
+            wp_enqueue_script( 'imagesloaded' );
+            wp_enqueue_script( 'tiny-slider', JEG_ELEMENTOR_KIT_URL . '/assets/js/tiny-slider/tiny-slider.js', null, JEG_ELEMENTOR_KIT_TNS_VERSION, true );
+            wp_enqueue_script( 'isotope', JEG_ELEMENTOR_KIT_URL . '/assets/js/isotope/isotope.min.js', null, JEG_ELEMENTOR_KIT_ISOTOPE_VERSION, true );
+            wp_enqueue_script( 'magnific-popup', JEG_ELEMENTOR_KIT_URL . '/assets/js/magnific-popup/jquery.magnific-popup.min.js', null, JEG_ELEMENTOR_KIT_MAGNIFIC_POPUP_VERSION, true );
+            wp_enqueue_script( 'chartjs', JEG_ELEMENTOR_KIT_URL . '/assets/js/chartjs/chart.min.js', null, JEG_ELEMENTOR_KIT_CHARTJS_VERSION, true );
 
-            wp_enqueue_script( 'jkit-element-navmenu', JEG_ELEMENTOR_KIT_URL . '/assets/js/nav-menu.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-            wp_enqueue_script( 'jkit-element-funfact', JEG_ELEMENTOR_KIT_URL . '/assets/js/fun-fact.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-            wp_enqueue_script( 'jkit-element-progressbar', JEG_ELEMENTOR_KIT_URL . '/assets/js/progress-bar.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-            wp_enqueue_script( 'jkit-element-clientlogo', JEG_ELEMENTOR_KIT_URL . '/assets/js/client-logo.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-            wp_enqueue_script( 'jkit-element-testimonials', JEG_ELEMENTOR_KIT_URL . '/assets/js/testimonials.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-            wp_enqueue_script( 'jkit-element-accordion', JEG_ELEMENTOR_KIT_URL . '/assets/js/accordion.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-            wp_enqueue_script( 'jkit-element-gallery', JEG_ELEMENTOR_KIT_URL . '/assets/js/gallery.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-editor-support', JEG_ELEMENTOR_KIT_URL . '/assets/js/elementor/editor-support.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
 
-            wp_register_script( 'jkit-element-postblock', JEG_ELEMENTOR_KIT_URL . '/assets/js/post-block.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-element-navmenu', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/nav-menu.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-element-funfact', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/fun-fact.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-element-progressbar', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/progress-bar.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-element-clientlogo', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/client-logo.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-element-testimonials', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/testimonials.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-element-accordion', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/accordion.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-element-gallery', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/gallery.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-element-team', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/team.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-element-piechart', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/pie-chart.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-element-portfoliogallery', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/portfolio-gallery.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+            wp_enqueue_script( 'jkit-element-animatedtext', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/animated-text.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+
+            wp_register_script( 'jkit-element-postblock', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/post-block.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
             wp_localize_script( 'jkit-element-postblock', 'jkit_element_postblock_option', $this->localize_script() );
-            
+
             wp_add_inline_script( 'jkit-element-postblock', $this->ajax_url() );
             wp_enqueue_script( 'jkit-element-postblock' );
         }
@@ -129,23 +142,29 @@ class Element {
      */
     public function load_frontend_scripts() {
         wp_register_style( 'tiny-slider', JEG_ELEMENTOR_KIT_URL . '/assets/js/tiny-slider/tiny-slider.css', null );
+        wp_register_style( 'magnific-popup', JEG_ELEMENTOR_KIT_URL . '/assets/js/magnific-popup/magnific-popup.css', null );
 
-        wp_register_script( 'tiny-slider', JEG_ELEMENTOR_KIT_URL . '/assets/js/tiny-slider/tiny-slider.js', null, JEG_ELEMENTOR_KIT_VERSION, true );
-        wp_register_script( 'isotope', JEG_ELEMENTOR_KIT_URL . '/assets/js/isotope/isotope.min.js', null, '3.0.6', true );
+        wp_register_script( 'tiny-slider', JEG_ELEMENTOR_KIT_URL . '/assets/js/tiny-slider/tiny-slider.js', null, JEG_ELEMENTOR_KIT_TNS_VERSION, true );
+        wp_register_script( 'isotope', JEG_ELEMENTOR_KIT_URL . '/assets/js/isotope/isotope.min.js', null, JEG_ELEMENTOR_KIT_ISOTOPE_VERSION, true );
+        wp_register_script( 'magnific-popup', JEG_ELEMENTOR_KIT_URL . '/assets/js/magnific-popup/jquery.magnific-popup.min.js', null, JEG_ELEMENTOR_KIT_MAGNIFIC_POPUP_VERSION, true );
+        wp_register_script( 'chartjs', JEG_ELEMENTOR_KIT_URL . '/assets/js/chartjs/chart.min.js', null, JEG_ELEMENTOR_KIT_CHARTJS_VERSION, true );
 
-        wp_register_script( 'jkit-element-navmenu', JEG_ELEMENTOR_KIT_URL . '/assets/js/nav-menu.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-        wp_register_script( 'jkit-element-funfact', JEG_ELEMENTOR_KIT_URL . '/assets/js/fun-fact.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-        wp_register_script( 'jkit-element-progressbar', JEG_ELEMENTOR_KIT_URL . '/assets/js/progress-bar.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-        wp_register_script( 'jkit-element-clientlogo', JEG_ELEMENTOR_KIT_URL . '/assets/js/client-logo.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-        wp_register_script( 'jkit-element-testimonials', JEG_ELEMENTOR_KIT_URL . '/assets/js/testimonials.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-        wp_register_script( 'jkit-element-accordion', JEG_ELEMENTOR_KIT_URL . '/assets/js/accordion.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
-        wp_register_script( 'jkit-element-gallery', JEG_ELEMENTOR_KIT_URL . '/assets/js/gallery.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-navmenu', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/nav-menu.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-funfact', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/fun-fact.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-progressbar', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/progress-bar.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-clientlogo', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/client-logo.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-testimonials', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/testimonials.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-accordion', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/accordion.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-gallery', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/gallery.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-team', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/team.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-piechart', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/pie-chart.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-portfoliogallery', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/portfolio-gallery.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-animatedtext', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/animated-text.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
 
-        wp_register_script( 'jkit-element-postblock', JEG_ELEMENTOR_KIT_URL . '/assets/js/post-block.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-postblock', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/post-block.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
         wp_localize_script( 'jkit-element-postblock', 'jkit_element_postblock_option', $this->localize_script() );
-        
+
         wp_add_inline_script( 'jkit-element-postblock', $this->ajax_url() );
-        wp_enqueue_script( 'jkit-element-postblock' );
     }
 
     /**
@@ -176,6 +195,7 @@ class Element {
         return [
             'Nav_Menu',
             'Icon_Box',
+            'Image_Box',
             'Fun_Fact',
             'Progress_Bar',
             'Client_Logo',
@@ -184,7 +204,37 @@ class Element {
             'Gallery',
             'Contact_Form_7',
             'Post_Block',
+            'Team',
+            'Pie_Chart',
+            'Portfolio_Gallery',
+            'Animated_Text',
         ];
+    }
+
+    /**
+     * Add Jeg Element Kit Custom CSS
+     *
+     * @param $post_css Post
+     * @param $element  Element_Base
+     */
+    public function add_post_css( $post_css, $element ) {
+        if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+            return;
+        }
+
+        $element_settings = $element->get_settings();
+
+        if ( empty( $element_settings['st_css_custom'] ) ) {
+            return;
+        }
+
+        $css = trim( $element_settings['st_css_custom'] );
+
+        if ( empty( $css ) ) {
+            return;
+        }
+
+        $post_css->get_stylesheet()->add_raw_css( $css );
     }
 
     /**
@@ -289,5 +339,25 @@ class Element {
         $option['element_prefix'] = self::$element_ajax_prefix;
 
         return $option;
+    }
+
+    /**
+     * Register Additional Icons
+     */
+    public function register_icons( $icons ) {
+        $icons['jkiticon'] = [
+            'name'          => 'jkiticon',
+            'label'         => esc_html__( 'JKit - Icons', 'jeg-elementor-kit' ),
+            'url'           => JEG_ELEMENTOR_KIT_URL . '/assets/fonts/jkiticon/jkiticon.css',
+            'enqueue'       => [],
+            'prefix'        => 'jki-',
+            'displayPrefix' => '',
+            'labelIcon'     => 'jki jki-icons-solid',
+            'ver'           => JEG_ELEMENTOR_KIT_REMIXICON_VERSION,
+            'fetchJson'     => JEG_ELEMENTOR_KIT_URL . '/assets/fonts/jkiticon/jkiticon.js',
+            'native'        => true,
+        ];
+
+        return $icons;
     }
 }

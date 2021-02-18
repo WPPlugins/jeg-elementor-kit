@@ -62,7 +62,6 @@ class Init {
      * Load frontend assets
      */
     public function load_frontend_assets() {
-        wp_enqueue_style( 'font-awesome', JEG_ELEMENTOR_KIT_URL . '/assets/fonts/font-awesome/font-awesome.css', null, JEG_ELEMENTOR_KIT_VERSION );
         wp_enqueue_style( 'jkit-element-main', JEG_ELEMENTOR_KIT_URL . '/assets/css/main.css', [], JEG_ELEMENTOR_KIT_VERSION );
     }
 

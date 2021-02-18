@@ -2,13 +2,11 @@
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
-use Jeg\Element\Elements\Elements_Option_Abstract;
-
 /**
  * Class Progress_Bar_Option
  * @package Jeg\Elementor_Kit\Elements\Options
  */
-class Progress_Bar_Option extends Elements_Option_Abstract {
+class Progress_Bar_Option extends Option_Abstract {
     /**
      * Show color scheme flag for element.
      *
@@ -58,7 +56,7 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
         $this->set_style_option();
         $this->set_element_options();
 
-        unset( $this->options['column_width'] );
+        parent::set_options();
     }
 
     /**
@@ -131,7 +129,7 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'title'      => esc_html__( 'Add Icon', 'jeg-elementor-kit' ),
             'default'    => [
                 'value'   => 'fas fa-arrow-right',
-                'library' => 'fa-regular',
+                'library' => 'fa-solid',
             ],
             'segment'    => 'segment_progress',
             'dependency' => [
@@ -146,41 +144,31 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
         $this->options['sg_progress_title'] = [
             'type'    => 'text',
             'title'   => esc_html__( 'Title', 'jeg-elementor-kit' ),
-            'default' => 'Title',
+            'default' => 'Progress Bar',
             'segment' => 'segment_progress',
         ];
 
         $this->options['sg_progress_percentage'] = [
-            'type'     => 'slider',
-            'title'    => esc_html__( 'Percentage', 'jeg-elementor-kit' ),
-            'segment'  => 'segment_progress',
-            'default'  => 80,
-            'options'  => [
+            'type'    => 'slider',
+            'title'   => esc_html__( 'Percentage', 'jeg-elementor-kit' ),
+            'segment' => 'segment_progress',
+            'default' => 80,
+            'options' => [
                 'min'  => 0,
                 'max'  => 100,
                 'step' => 1,
             ],
-            'position' => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_progress_percentage',
-            ],
         ];
 
         $this->options['sg_progress_duration'] = [
-            'type'     => 'slider',
-            'title'    => esc_html__( 'Animation Duration', 'jeg-elementor-kit' ),
-            'segment'  => 'segment_progress',
-            'default'  => 3500,
-            'options'  => [
+            'type'    => 'slider',
+            'title'   => esc_html__( 'Animation Duration', 'jeg-elementor-kit' ),
+            'segment' => 'segment_progress',
+            'default' => 3500,
+            'options' => [
                 'min'  => 100,
                 'max'  => 10000,
                 'step' => 1,
-            ],
-            'position' => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'sg_progress_duration',
             ],
         ];
     }
@@ -198,11 +186,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_bar_background',
-            ],
         ];
 
         $this->options['st_bar_height'] = [
@@ -217,11 +200,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar',
             'attribute'  => 'height',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_bar_height',
-            ],
             'dependency' => [
                 [
                     'field'    => 'sg_progress_style!',
@@ -236,11 +214,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_bar',
             'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_bar_boxshadow',
-            ],
         ];
 
         $this->options['st_bar_border_radius'] = [
@@ -250,11 +223,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%'],
             'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_bar_border_radius',
-            ],
         ];
 
         $this->options['st_bar_padding'] = [
@@ -264,11 +232,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'units'      => ['px', '%'],
             'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar',
             'attribute'  => 'padding',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_bar_padding',
-            ],
             'dependency' => [
                 [
                     'field'    => 'sg_progress_style!',
@@ -285,11 +248,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%'],
             'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar',
             'attribute' => 'margin',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_bar_margin',
-            ],
         ];
 
         $this->options['st_track_background'] = [
@@ -301,11 +259,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
                 'classic',
                 'gradient',
             ],
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_track_background',
-            ],
         ];
 
         $this->options['st_track_boxshadow'] = [
@@ -313,11 +266,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_track',
             'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar .skill-track',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_track_boxshadow',
-            ],
         ];
 
         $this->options['st_track_border_radius'] = [
@@ -327,11 +275,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'units'     => ['px', '%'],
             'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar .skill-track',
             'attribute' => 'border-radius',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_track_border_radius',
-            ],
         ];
 
         $this->options['st_title_color'] = [
@@ -340,11 +283,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'segment'    => 'style_title',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar-content .skill-title',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_color',
-            ],
         ];
 
         $this->options['st_title_typography'] = [
@@ -352,11 +290,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Title Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar-content .skill-title',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_typography',
-            ],
         ];
 
         $this->options['st_title_textshadow'] = [
@@ -364,11 +297,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Title Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_title',
             'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar-content .skill-title',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_title_textshadow',
-            ],
         ];
 
         $this->options['st_percent_color'] = [
@@ -377,11 +305,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'segment'    => 'style_percent',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .number-percentage',
-            'position'   => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_percent_color',
-            ],
         ];
 
         $this->options['st_percent_typography'] = [
@@ -389,11 +312,6 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Percentage Typography', 'jeg-elementor-kit' ),
             'segment'   => 'style_percent',
             'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .number-percentage',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_percent_typography',
-            ],
         ];
 
         $this->options['st_percent_textshadow'] = [
@@ -401,12 +319,8 @@ class Progress_Bar_Option extends Elements_Option_Abstract {
             'title'     => esc_html__( 'Percentage Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_percent',
             'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .number-percentage',
-            'position'  => [
-                'type' => 'control',
-                'at'   => 'after',
-                'of'   => 'st_percent_textshadow',
-            ],
         ];
 
+        parent::additional_style();
     }
 }

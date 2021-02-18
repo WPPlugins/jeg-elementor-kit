@@ -4,19 +4,19 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Additional widgets for Elementor page builder. It has 10 huge customizable widgets.
+Additional widgets for Elementor page builder. It has 15 huge customizable widgets.
 
 == Essential Widgets ==
 We include widgets that you can customize to your as you want.
 
 - **Accordion**. Add collapsable content. Suitable for FAQ content.
-- **Icon Box**. A box that includes icon, title and description.
+- **Icon Box**. A box that includes icon, title, and description.
 - **Testimonial Slider**. Add testimonials on your site. Useful to increase users belief in your products or services.
 - **Image Gallery**. Display images as grid and masonry gallery. Add additional filterable feature.
 - **Progress Bar**. Progress bar element with escalating animation.
@@ -25,6 +25,14 @@ We include widgets that you can customize to your as you want.
 - **Client Logo Slider**. A logo image slider.
 - **Navigation Menu**. Create dropdown navigation menu. Allow your users navigate to another page.
 - **Post Block Module**. Display list of your posts on page.
+
+New Widgets
+
+- **Team**. Show your team members with name, position, bio, picture, and social media links.
+- **Pie Chart**. Create data pie charts and show it on your page. You can change styles, content, and percentage.
+- **Portfolio Gallery**. Add portfolio gallery with hover effect.
+- **Image Box**. A box that includes image, title, and description with hover scale animation.
+- **Animated Text**. Text widget that using rotating, highlight, and gradient animation.
 
 == Frequently Asked Questions ==
 
@@ -37,6 +45,13 @@ Yes. Since this plugin extend widget from Elementor. Elementor is required. Also
 Yes, you can. This plugin works with any themes as long you use Elementor and the theme compatible with Elementor.
 
 == Changelog ==
+
+= 1.1.0 - 2021-02-18 =
+* Add new widgets: Team, Pie Chart, Portfolio Gallery, Image Box, and Animated Text
+* Add new font icons
+* Fix syntax error on PHP 7.2 or below
+* Fix CSS Box
+* Improvement: Use tab on widget style settings
 
 = 1.0.0 - 2021-01-18 =
 * Initial Release

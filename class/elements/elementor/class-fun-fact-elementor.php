@@ -7,7 +7,6 @@ namespace Jeg\Elementor_Kit\Elements\Elementor;
  * @package Jeg\Elementor_Kit\Elements\Elementor
  */
 class Fun_Fact_Elementor extends Elementor_Kit_Abstract {
-
 	/**
 	 * Element ID
 	 *
