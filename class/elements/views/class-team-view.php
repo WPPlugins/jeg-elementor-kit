@@ -44,7 +44,7 @@ class Team_View extends View_Abstract {
             </div>';
         }
 
-        return $this->render_wrapper( 'team', $output . $this->render_popup(), [$style, $overlay_style] );
+        return $this->render_wrapper( 'team', $output . $this->render_popup(), ['style-' . $style, $overlay_style] );
     }
 
     /**

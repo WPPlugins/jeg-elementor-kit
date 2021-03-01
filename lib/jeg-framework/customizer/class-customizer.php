@@ -751,6 +751,9 @@ class Customizer {
 				case 'jeg-lazy-section':
 					$section_class = 'Jeg\Customizer\Section\Lazy_Section';
 					break;
+				case 'jeg-link-section':
+					$section_class = 'Jeg\Customizer\Section\Link_Section';
+					break;
 				default:
 					$section_class = 'Jeg\Customizer\Section\Default_Section';
 					break;
@@ -938,6 +941,7 @@ class Customizer {
 
 		$wp_customize->register_section_type( 'Jeg\Customizer\Section\Helper_Section' );
 		$wp_customize->register_section_type( 'Jeg\Customizer\Section\Lazy_Section' );
+		$wp_customize->register_section_type( 'Jeg\Customizer\Section\Link_Section' );
 		$wp_customize->register_section_type( 'Jeg\Customizer\Section\Default_Section' );
 	}
 
@@ -1498,6 +1502,12 @@ class Customizer {
 		$in_footer = 1;
 		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
 
+		$handle    = 'jeg-link-section';
+		$src       = JEG_URL . '/assets/js/customizer-section/link-section.js';
+		$deps      = array( 'jquery' );
+		$in_footer = 1;
+		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
+
 		$handle    = 'jeg-lazy-section';
 		$src       = JEG_URL . '/assets/js/customizer-section/lazy-section.js';
 		$deps      = array(
@@ -1565,6 +1575,7 @@ class Customizer {
 		wp_enqueue_script( 'jeg-active-callback' );
 		wp_enqueue_script( 'jeg-previewer-sync' );
 		wp_enqueue_script( 'jeg-lazy-section' );
+		wp_enqueue_script( 'jeg-link-section' );
 		wp_enqueue_script( 'jeg-search-customizer' );
 		wp_enqueue_script( 'jeg-extend-widget' );
 

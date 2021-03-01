@@ -2316,6 +2316,29 @@ li.customize-control a.tooltip.hint--left {
   z-index: 5;
 }
 
+/** customize link section **/
+.control-section-link .accordion-section-title {
+  background-color: #3498DB !important;
+  border-left-color: #006f8d;
+  color: #fff !important;
+  padding: 0
+}
+.control-section-link .accordion-section-title a{
+  color: #fff;
+  display: block;
+  padding: 12px 15px 15px;
+  text-decoration: none
+}
+.control-section-link .accordion-section-title a:hover{
+  background-color: #3498DB !important
+}
+.control-section-link .accordion-section-title:after{
+  color: #fff !important
+}
+.control-section-link  h3 a:after{
+  color: #fff
+}
+
 /** customizer search **/
 #customize-header-actions {
   position: relative;

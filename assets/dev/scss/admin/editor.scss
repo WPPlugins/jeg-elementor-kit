@@ -96,6 +96,13 @@ i[class^=jkit_animated_text] {
     margin-right: auto;
 }
 
+i[class^=jkit-option-transform] {
+    background-size: auto !important;
+    width: 12px !important;
+    height: 12px !important;
+    display: inline-block;
+}
+
 i[class^=jkit_nav_menu] {
     background-image: url('../../img/admin/block-icon/nav-menu.svg');
 }
@@ -154,4 +161,8 @@ i[class^=jkit_portfolio_gallery] {
 
 i[class^=jkit_animated_text] {
     background-image: url('../../img/admin/block-icon/animated-text.svg');
+}
+
+i[class^=jkit-option-transform] {
+    background-image: url('../../img/admin/icon.svg');
 }

@@ -29,7 +29,9 @@ class Icon_Box_View extends View_Abstract {
         ' . $this->render_badge() . '
         ' . $this->render_hover_watermark();
 
-        return $this->render_wrapper( 'icon-box', $this->render_global_link( $icon_box ), ['icon-position-' . $icon_position, 'elementor-animation-' . $container_hover_animation, 'hover-from-' . $hover_direction] );
+        $icon_box = $this->render_global_link( $icon_box );
+
+        return $this->render_wrapper( 'icon-box', $icon_box, ['icon-position-' . $icon_position, 'elementor-animation-' . $container_hover_animation, 'hover-from-' . $hover_direction] );
     }
 
     /**
@@ -99,12 +101,12 @@ class Icon_Box_View extends View_Abstract {
      * Render Button
      */
     private function render_button() {
-        $button          = null;
-        $icon_position   = esc_attr( $this->attribute['sg_readmore_button_icon_position'] );
-        $icon            = 'yes' === $this->attribute['sg_readmore_button_enable_icon'] ? '<i aria-hidden="true" class="' . esc_attr( $this->attribute['sg_readmore_button_icon']['value'] ) . '"></i>' : '';
-        $icon_before     = 'before' === $icon_position ? $icon : '';
-        $icon_after      = 'after' === $icon_position ? $icon : '';
-        $hover           = 'yes' === $this->attribute['sg_readmore_enable_hover_button'] ? 'hover' : '';
+        $button        = null;
+        $icon_position = esc_attr( $this->attribute['sg_readmore_button_icon_position'] );
+        $icon          = 'yes' === $this->attribute['sg_readmore_button_enable_icon'] ? '<i aria-hidden="true" class="' . esc_attr( $this->attribute['sg_readmore_button_icon']['value'] ) . '"></i>' : '';
+        $icon_before   = 'before' === $icon_position ? $icon : '';
+        $icon_after    = 'after' === $icon_position ? $icon : '';
+        $hover         = 'yes' === $this->attribute['sg_readmore_enable_hover_button'] ? 'hover' : '';
 
         if ( 'yes' === $this->attribute['sg_readmore_enable_button'] ) {
             $button =

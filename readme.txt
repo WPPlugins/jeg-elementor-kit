@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -45,6 +45,10 @@ Yes. Since this plugin extend widget from Elementor. Elementor is required. Also
 Yes, you can. This plugin works with any themes as long you use Elementor and the theme compatible with Elementor.
 
 == Changelog ==
+
+= 1.1.1 - 2021-03-01 =
+* Add global rotate option
+* Fix team widget style option
 
 = 1.1.0 - 2021-02-18 =
 * Add new widgets: Team, Pie Chart, Portfolio Gallery, Image Box, and Animated Text

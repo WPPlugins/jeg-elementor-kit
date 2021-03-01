@@ -839,6 +839,23 @@ class Team_Option extends Option_Abstract {
             ],
         ];
 
+        $this->options['st_image_rotation'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Image Rotation', 'jeg-elementor-kit' ),
+            'segment'    => 'style_image',
+            'options'    => [
+                'min'  => 0,
+                'max'  => 360,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-team .profile-box .profile-card .profile-header img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-overlay .profile-card > img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-hover-social .profile-card > img' => '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);',
+                ],
+            ],
+        ];
+
         $this->options['st_image_background'] = [
             'type'       => 'background',
             'title'      => esc_html__( 'Background', 'jeg-elementor-kit' ),

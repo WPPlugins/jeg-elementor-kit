@@ -9,6 +9,7 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Css_Filter;
 use Elementor\Repeater;
 use Jeg\Element\Elementor\Elementor_Abstract;
 
@@ -534,6 +535,23 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
                                 'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
                             ] );
                             $this->add_group_control( Group_Control_Background::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                        }
+
+                        break;
+
+                    case 'css_filter':
+                        $args = [
+                            'name'      => $id . '_css_filter',
+                            'label'     => $option['title'],
+                            'types'     => isset( $option['options'] ) ? $option['options'] : [],
+                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_group_control( Group_Control_Css_Filter::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                        } else {
+                            $this->add_group_control( Group_Control_Css_Filter::get_type(), $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
                         }
 
                         break;

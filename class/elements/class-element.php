@@ -11,6 +11,7 @@
 
 namespace Jeg\Elementor_Kit\Elements;
 
+use Elementor\Controls_Manager;
 use Jeg\Element\Element as Jeg_Element;
 use Jeg\Element\Elements\Elements_View_Abstract;
 
@@ -71,6 +72,7 @@ class Element {
         add_action( 'elementor/frontend/after_enqueue_scripts', [$this, 'load_scripts'] );
         add_action( 'elementor/element/parse_css', [$this, 'add_post_css'], 10, 2 );
         add_action( 'wp_enqueue_scripts', [$this, 'load_frontend_scripts'], 98 );
+        add_action( 'elementor/element/common/_section_style/after_section_end', [$this, 'add_options'], 10 );
 
         // Ajax Request
         add_action( 'parse_request', [$this, 'ajax_parse_request'] );
@@ -359,5 +361,36 @@ class Element {
         ];
 
         return $icons;
+    }
+
+    /**
+     * Add custom option to elementor widgets
+     */
+    public function add_options( $element ) {
+        $element->start_controls_section(
+            'jkit_transform_section', [
+                'label' => __( '<i class="jkit-option-transform"></i> Transform', 'jeg-elementor-kit' ),
+                'tab'   => Controls_Manager::TAB_ADVANCED,
+            ]
+        );
+
+        $element->add_responsive_control(
+            'jkit_transform_rotate', [
+                'label'      => esc_html__( 'Rotate', 'jeg-elementor-kit' ),
+                'type'       => Controls_Manager::SLIDER,
+                'range'      => [
+                    'px' => [
+                        'min'  => 0,
+                        'max'  => 360,
+                        'step' => 1,
+                    ],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}}' => '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);',
+                ],
+            ]
+        );
+
+        $element->end_controls_section();
     }
 }

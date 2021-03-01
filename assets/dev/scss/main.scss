@@ -331,7 +331,6 @@ html.jkit-nav-menu-loaded body {
         border: 1px solid var(--jkit-border-color);
         border-radius: 5px;
         @include transition(false, false, all .4s ease);
-        background-color: var(--jkit-bg-color);
         overflow: hidden;
         background-repeat: no-repeat;
         background-size: cover;
@@ -342,6 +341,9 @@ html.jkit-nav-menu-loaded body {
         .icon-box-link {
             color: unset;
         }
+        .jkit-background-filter {
+            background-color: var(--jkit-bg-color);
+        }
         &:before {
             position: absolute;
             content: "";
@@ -349,6 +351,7 @@ html.jkit-nav-menu-loaded body {
             width: 100%;
             @include transition(false, false, all .6s ease);
             background-size: 101% 101%;
+            z-index: 1;
         }
         &.icon-position-left {
             @include displayflex();
@@ -503,6 +506,7 @@ html.jkit-nav-menu-loaded body {
             width: 100%;
             @include transition(false, false, all .6s ease);
             background-size: 101% 101%;
+            z-index: 1;
         }
         .fun-fact-inner {
             position: relative;
@@ -783,8 +787,8 @@ html.jkit-nav-menu-loaded body {
                             top: 0;
                             left: -10px;
                             color: #1a1a1a;
-                            border-top: solid #FFF;
-                            border-left: solid #FFF;
+                            border-top: solid #00000000;
+                            border-left: solid #00000000;
                             border-right: solid var(--jkit-txt-color);
                             border-bottom: solid var(--jkit-txt-color);
                             border-width: 5px;
@@ -811,6 +815,10 @@ html.jkit-nav-menu-loaded body {
         display: inline-block;
         overflow: hidden;
         width: 100%;
+        .client-list {
+            position: relative;
+            z-index: 1;
+        }
         .client-track {
             .image-list {
                 @include displayflex();
@@ -2242,6 +2250,13 @@ html.jkit-nav-menu-loaded body {
                     -webkit-backface-visibility: hidden;
                     backface-visibility: hidden;
                 }
+            }
+        }
+        &.style-default {
+            .profile-body,
+            .profile-footer {
+                position: relative;
+                z-index: 2;
             }
         }
         &.style-hover-social {

@@ -89,7 +89,7 @@ class Animated_Text_Option extends Option_Abstract {
 
         $this->segments['style_highlight'] = [
             'name'       => esc_html__( 'Highlight', 'jeg-elementor-kit' ),
-            'priority'   => 13,
+            'priority'   => 14,
             'kit_style'  => true,
             'dependency' => [
                 [
@@ -102,7 +102,7 @@ class Animated_Text_Option extends Option_Abstract {
 
         $this->segments['style_typing'] = [
             'name'       => esc_html__( 'Typing', 'jeg-elementor-kit' ),
-            'priority'   => 14,
+            'priority'   => 15,
             'kit_style'  => true,
             'dependency' => [
                 [
@@ -120,7 +120,7 @@ class Animated_Text_Option extends Option_Abstract {
 
         $this->segments['style_clip'] = [
             'name'       => esc_html__( 'Clip', 'jeg-elementor-kit' ),
-            'priority'   => 15,
+            'priority'   => 16,
             'kit_style'  => true,
             'dependency' => [
                 [
