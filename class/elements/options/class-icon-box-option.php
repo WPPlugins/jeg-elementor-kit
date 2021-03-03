@@ -98,16 +98,31 @@ class Icon_Box_Option extends Option_Abstract {
             'priority'  => 11,
             'kit_style' => true,
         ];
+
         $this->segments['style_icon'] = [
-            'name'      => esc_html__( 'Icon', 'jeg-elementor-kit' ),
-            'priority'  => 12,
-            'kit_style' => true,
+            'name'       => esc_html__( 'Icon', 'jeg-elementor-kit' ),
+            'priority'   => 12,
+            'kit_style'  => true,
+            'dependency' => [
+                [
+                    'field'    => 'sg_icon_type!',
+                    'operator' => '==',
+                    'value'    => 'none',
+                ],
+            ],
 
         ];
         $this->segments['style_button'] = [
-            'name'      => esc_html__( 'Button', 'jeg-elementor-kit' ),
-            'priority'  => 13,
-            'kit_style' => true,
+            'name'       => esc_html__( 'Button', 'jeg-elementor-kit' ),
+            'priority'   => 13,
+            'kit_style'  => true,
+            'dependency' => [
+                [
+                    'field'    => 'sg_readmore_enable_button',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
 
         ];
         $this->segments['style_background'] = [
@@ -116,9 +131,16 @@ class Icon_Box_Option extends Option_Abstract {
             'kit_style' => true,
         ];
         $this->segments['style_badge'] = [
-            'name'      => esc_html__( 'Badge', 'jeg-elementor-kit' ),
-            'priority'  => 15,
-            'kit_style' => true,
+            'name'       => esc_html__( 'Badge', 'jeg-elementor-kit' ),
+            'priority'   => 15,
+            'kit_style'  => true,
+            'dependency' => [
+                [
+                    'field'    => 'sg_badge_show',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
         ];
 
         parent::set_style_segment();
@@ -209,7 +231,12 @@ class Icon_Box_Option extends Option_Abstract {
             'type'    => 'radio',
             'title'   => esc_html__( 'Icon Type', 'jeg-elementor-kit' ),
             'segment' => 'segment_icon',
+            'default' => 'icon',
             'options' => [
+                'none'  => [
+                    'title' => esc_html__( 'None', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-ban',
+                ],
                 'icon'  => [
                     'title' => esc_html__( 'Icon', 'jeg-elementor-kit' ),
                     'icon'  => 'fas fa-icons',
@@ -219,7 +246,6 @@ class Icon_Box_Option extends Option_Abstract {
                     'icon'  => 'fas fa-image',
                 ],
             ],
-            'default' => 'icon',
         ];
 
         $this->options['sg_icon_header'] = [

@@ -352,8 +352,9 @@ class Post_Block_View extends View_Abstract {
 
         if ( $category_enable && $cat_id ) {
             $category = get_category( $cat_id );
+            $position = 'type-3' === $this->attribute['sg_content_postblock_type'] ? 'position-' . esc_attr( $this->attribute['st_category_position'] ) : '';
             $class    = 'class="category-' . esc_attr( $category->slug ) . '"';
-            $category = '<div class="jkit-post-category"><span><a href="' . esc_url( get_category_link( $cat_id ) ) . '" ' . $class . '>' . esc_attr( $category->name ) . '</a></span></div>';
+            $category = '<div class="jkit-post-category ' . $position . '"><span><a href="' . esc_url( get_category_link( $cat_id ) ) . '" ' . $class . '>' . esc_attr( $category->name ) . '</a></span></div>';
         }
 
         return $category;
@@ -414,11 +415,26 @@ class Post_Block_View extends View_Abstract {
                 $author_url    = esc_url( get_author_posts_url( $author ) );
                 $author_name   = esc_attr( get_the_author_meta( 'display_name', $author ) );
                 $author_by     = esc_attr( $this->attribute['sg_content_meta_author_by_text'] );
-                $author_output = '<div class="jkit-meta-author"><span class="by">' . $author_by . '</span><a href="' . $author_url . '">' . $author_name . '</a></div>';
+
+                $icon          = esc_attr( $this->attribute['sg_content_meta_author_icon']['value'] );
+                $icon_position = esc_attr( $this->attribute['sg_content_meta_author_icon_position'] );
+
+                if ( 'before' === $icon_position ) {
+                    $author_output = '<div class="jkit-meta-author icon-position-' . $icon_position . '"><i class="' . $icon . '"></i><span class="by">' . $author_by . '</span><a href="' . $author_url . '">' . $author_name . '</a></div>';
+                } else {
+                    $author_output = '<div class="jkit-meta-author icon-position-' . $icon_position . '"><span class="by">' . $author_by . '</span><a href="' . $author_url . '">' . $author_name . '</a><i class="' . $icon . '"></i></div>';
+                }
             }
 
             if ( $date_enable ) {
-                $date_output = '<div class="jkit-meta-date">' . $this->format_date( $post ) . '</div>';
+                $icon          = esc_attr( $this->attribute['sg_content_meta_date_icon']['value'] );
+                $icon_position = esc_attr( $this->attribute['sg_content_meta_date_icon_position'] );
+                
+                if ( 'before' === $icon_position ) {
+                    $date_output = '<div class="jkit-meta-date icon-position-' . $icon_position . '"><i class="' . $icon . '"></i>' . $this->format_date( $post ) . '</div>';
+                } else {
+                    $date_output = '<div class="jkit-meta-date icon-position-' . $icon_position . '">' . $this->format_date( $post ) . '<i class="' . $icon . '"></i></div>';
+                }
             }
 
             $meta = '<div class="jkit-post-meta">' . $author_output . $date_output . '</div>';

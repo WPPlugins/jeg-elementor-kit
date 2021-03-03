@@ -401,6 +401,12 @@ class Fun_Fact_Option extends Option_Abstract {
             'attribute' => 'border-radius',
         ];
 
+        $this->options['st_icon_hover_animation'] = [
+            'type'    => 'hoveranimation',
+            'title'   => esc_html__( 'Hover Animation', 'jeg-elementor-kit' ),
+            'segment' => 'style_icon',
+        ];
+
         $this->options['st_icon_hover_tab_end'] = [
             'type'    => 'control_tab_end',
             'segment' => 'style_icon',
@@ -693,6 +699,12 @@ class Fun_Fact_Option extends Option_Abstract {
             'units'     => ['px', '%'],
             'selectors' => '.jeg-elementor-kit.jkit-fun-fact',
             'attribute' => 'border-radius',
+        ];
+
+        $this->options['st_background_hover_animation'] = [
+            'type'    => 'hoveranimation',
+            'title'   => esc_html__( 'Hover Animation', 'jeg-elementor-kit' ),
+            'segment' => 'style_background',
         ];
 
         $this->options['st_background_overlay_heading'] = [

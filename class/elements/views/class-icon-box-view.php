@@ -19,11 +19,10 @@ class Icon_Box_View extends View_Abstract {
         $icon_description          = esc_attr( $this->attribute['sg_icon_description'] );
         $icon_position             = esc_attr( $this->attribute['sg_setting_icon_position'] );
 
-        $icon_box =
-        '<div class="icon-box icon-box-header elementor-animation-' . $icon_hover_animation . '">
-			<div class="icon">' . $this->render_icon() . '</div>
-		</div>
-		<div class="icon-box icon-box-body">
+        $header = 'none' !== $this->attribute['sg_icon_type'] ? '<div class="icon-box icon-box-header elementor-animation-' . $icon_hover_animation . '"><div class="icon">' . $this->render_icon() . '</div></div>' : '';
+
+        $icon_box = $header .
+        '<div class="icon-box icon-box-body">
 			' . $this->render_title() . '<p class="icon-box-description">' . $icon_description . '</p>' . $this->render_button() . '
 		</div>
         ' . $this->render_badge() . '

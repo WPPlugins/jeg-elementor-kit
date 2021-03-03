@@ -547,6 +547,51 @@ class Post_Block_Option extends Option_Abstract {
             ],
         ];
 
+        $this->options['sg_content_meta_author_icon'] = [
+            'type'       => 'iconpicker',
+            'title'      => esc_html__( 'Meta Author Icon', 'jeg-elementor-kit' ),
+            'default'    => [
+                'value'   => 'fas fa-user',
+                'library' => 'fa-solid',
+            ],
+            'segment'    => 'segment_content',
+            'dependency' => [
+                [
+                    'field'    => 'sg_content_meta_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+                [
+                    'field'    => 'sg_content_meta_author_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
+        ];
+
+        $this->options['sg_content_meta_author_icon_position'] = [
+            'type'       => 'select',
+            'title'      => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
+            'default'    => 'before',
+            'segment'    => 'segment_content',
+            'options'    => [
+                'before' => esc_html__( 'Before', 'jeg-elementor-kit' ),
+                'after'  => esc_html__( 'After', 'jeg-elementor-kit' ),
+            ],
+            'dependency' => [
+                [
+                    'field'    => 'sg_content_meta_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+                [
+                    'field'    => 'sg_content_meta_author_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
+        ];
+
         $this->options['sg_content_meta_date_enable'] = [
             'type'       => 'checkbox',
             'title'      => esc_html__( 'Enable Post Meta Date', 'jeg-elementor-kit' ),
@@ -639,6 +684,51 @@ class Post_Block_Option extends Option_Abstract {
                     'field'    => 'sg_content_meta_date_format',
                     'operator' => '==',
                     'value'    => 'custom',
+                ],
+            ],
+        ];
+
+        $this->options['sg_content_meta_date_icon'] = [
+            'type'       => 'iconpicker',
+            'title'      => esc_html__( 'Meta Date Icon', 'jeg-elementor-kit' ),
+            'default'    => [
+                'value'   => 'fas fa-clock',
+                'library' => 'fa-solid',
+            ],
+            'segment'    => 'segment_content',
+            'dependency' => [
+                [
+                    'field'    => 'sg_content_meta_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+                [
+                    'field'    => 'sg_content_meta_date_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
+        ];
+
+        $this->options['sg_content_meta_date_icon_position'] = [
+            'type'       => 'select',
+            'title'      => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
+            'default'    => 'before',
+            'segment'    => 'segment_content',
+            'options'    => [
+                'before' => esc_html__( 'Before', 'jeg-elementor-kit' ),
+                'after'  => esc_html__( 'After', 'jeg-elementor-kit' ),
+            ],
+            'dependency' => [
+                [
+                    'field'    => 'sg_content_meta_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+                [
+                    'field'    => 'sg_content_meta_date_enable',
+                    'operator' => '==',
+                    'value'    => true,
                 ],
             ],
         ];
@@ -1108,6 +1198,34 @@ class Post_Block_Option extends Option_Abstract {
                     'field'    => 'sg_content_postblock_type!',
                     'operator' => '==',
                     'value'    => 'type-5',
+                ],
+            ],
+        ];
+
+        $this->options['st_category_position'] = [
+            'type'       => 'radio',
+            'title'      => esc_html__( 'Position', 'jeg-elementor-kit' ),
+            'segment'    => 'style_category',
+            'options'    => [
+                'left'   => [
+                    'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-left',
+                ],
+                'center' => [
+                    'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-center',
+                ],
+                'right'  => [
+                    'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-right',
+                ],
+            ],
+            'default'    => 'center',
+            'dependency' => [
+                [
+                    'field'    => 'sg_content_postblock_type',
+                    'operator' => '==',
+                    'value'    => 'type-3',
                 ],
             ],
         ];
@@ -1589,6 +1707,44 @@ class Post_Block_Option extends Option_Abstract {
             'units'     => ['px', 'em'],
             'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-post-meta',
             'attribute' => 'margin',
+        ];
+
+        $this->options['st_meta_author_icon_spacing'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Author Icon Spacing', 'jeg-elementor-kit' ),
+            'segment'    => 'style_meta',
+            'default'    => 5,
+            'options'    => [
+                'min'  => 0,
+                'max'  => 100,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
+                ],
+            ],
+        ];
+
+        $this->options['st_meta_date_icon_spacing'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Date Icon Spacing', 'jeg-elementor-kit' ),
+            'segment'    => 'style_meta',
+            'default'    => 5,
+            'options'    => [
+                'min'  => 0,
+                'max'  => 100,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
+                ],
+            ],
         ];
 
         $this->options['st_pagination_margin'] = [

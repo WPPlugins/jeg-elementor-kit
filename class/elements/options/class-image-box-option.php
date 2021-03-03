@@ -97,9 +97,15 @@ class Image_Box_Option extends Option_Abstract {
             'kit_style' => true,
         ];
 
+        $this->segments['style_container'] = [
+            'name'      => esc_html__( 'Container', 'jeg-elementor-kit' ),
+            'priority'  => 12,
+            'kit_style' => true,
+        ];
+
         $this->segments['style_button'] = [
             'name'       => esc_html__( 'Button', 'jeg-elementor-kit' ),
-            'priority'   => 12,
+            'priority'   => 13,
             'kit_style'  => true,
             'dependency' => [
                 [
@@ -112,7 +118,7 @@ class Image_Box_Option extends Option_Abstract {
 
         $this->segments['style_floating'] = [
             'name'       => esc_html__( 'Floating', 'jeg-elementor-kit' ),
-            'priority'   => 13,
+            'priority'   => 14,
             'kit_style'  => true,
             'dependency' => [
                 [
@@ -505,6 +511,12 @@ class Image_Box_Option extends Option_Abstract {
             ],
         ];
 
+        $this->options['st_image_hover_animation'] = [
+            'type'    => 'hoveranimation',
+            'title'   => esc_html__( 'Hover Animation', 'jeg-elementor-kit' ),
+            'segment' => 'style_image',
+        ];
+
         $this->options['st_image_hover_tab_end'] = [
             'type'    => 'control_tab_end',
             'segment' => 'style_image',
@@ -747,6 +759,12 @@ class Image_Box_Option extends Option_Abstract {
         $this->options['st_body_description_tabs_end'] = [
             'type'    => 'control_tabs_end',
             'segment' => 'style_body',
+        ];
+
+        $this->options['st_container_hover_animation'] = [
+            'type'    => 'hoveranimation',
+            'title'   => esc_html__( 'Hover Animation', 'jeg-elementor-kit' ),
+            'segment' => 'style_container',
         ];
 
         $this->options['st_button_typography'] = [

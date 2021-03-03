@@ -13,9 +13,10 @@ class Image_Box_View extends View_Abstract {
      * @return bool
      */
     public function build_content() {
-        $style = esc_attr( $this->attribute['sg_image_content_style'] );
+        $style           = esc_attr( $this->attribute['sg_image_content_style'] );
+        $hover_animation = esc_attr( $this->attribute['st_container_hover_animation'] );
 
-        return $this->render_wrapper( 'image-box', $this->render_image() . $this->render_body(), ['style-' . $style] );
+        return $this->render_wrapper( 'image-box', $this->render_image() . $this->render_body(), ['style-' . $style, 'elementor-animation-' . $hover_animation] );
     }
 
     /**
@@ -24,13 +25,14 @@ class Image_Box_View extends View_Abstract {
      * @return mixed
      */
     private function render_image() {
-        $link             = $this->attribute['sg_image_link'];
-        $link_enable      = $this->attribute['sg_image_link_enable'];
-        $image_size       = $this->attribute['sg_image_image_size_imagesize_size'];
-        $image_attachment = $this->attribute['sg_image_choose'];
-        $image            = $this->render_image_element( $image_attachment, $image_size );
+        $link                  = $this->attribute['sg_image_link'];
+        $link_enable           = $this->attribute['sg_image_link_enable'];
+        $image_size            = $this->attribute['sg_image_image_size_imagesize_size'];
+        $image_attachment      = $this->attribute['sg_image_choose'];
+        $image_hover_animation = esc_attr( $this->attribute['st_image_hover_animation'] );
+        $image                 = $this->render_image_element( $image_attachment, $image_size );
 
-        $image = '<div class="image-box-header">' . $image . '</div>';
+        $image = '<div class="image-box-header elementor-animation-' . $image_hover_animation . '">' . $image . '</div>';
         $image = 'yes' === $link_enable ? $this->render_url_element( $link, null, null, $image ) : $image;
 
         return $image;

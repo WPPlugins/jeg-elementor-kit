@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -45,6 +45,15 @@ Yes. Since this plugin extend widget from Elementor. Elementor is required. Also
 Yes, you can. This plugin works with any themes as long you use Elementor and the theme compatible with Elementor.
 
 == Changelog ==
+
+= 1.1.2 - 2021-03-03 =
+* Fix element icons not show on light mode editor
+* Fix accordion white background
+* Improvement: Add no icon option icon box
+* Improvement: Add hover animation on fun fact and image box
+* Improvement: Add icon post block meta
+* Improvement: Add category position option on postblock style 3
+* Improvement: Use locale number format on fun fact
 
 = 1.1.1 - 2021-03-01 =
 * Add global rotate option

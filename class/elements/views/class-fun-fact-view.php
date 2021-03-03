@@ -13,21 +13,23 @@ class Fun_Fact_View extends View_Abstract {
      * @return bool
      */
     public function build_content() {
-        $title_tag       = isset( $this->attribute['sg_setting_html_tag'] ) && ! empty( $this->attribute['sg_setting_html_tag'] ) ? esc_attr( $this->attribute['sg_setting_html_tag'] ) : 'h2';
-        $title           = esc_attr( $this->attribute['sg_content_title'] );
-        $alignment       = esc_attr( $this->attribute['sg_setting_alignment'] );
-        $hover_direction = esc_attr( $this->attribute['st_background_hover_direction'] );
+        $title_tag            = isset( $this->attribute['sg_setting_html_tag'] ) && ! empty( $this->attribute['sg_setting_html_tag'] ) ? esc_attr( $this->attribute['sg_setting_html_tag'] ) : 'h2';
+        $title                = esc_attr( $this->attribute['sg_content_title'] );
+        $alignment            = esc_attr( $this->attribute['sg_setting_alignment'] );
+        $hover_direction      = esc_attr( $this->attribute['st_background_hover_direction'] );
+        $hover_animation      = esc_attr( $this->attribute['st_background_hover_animation'] );
+        $icon_hover_animation = esc_attr( $this->attribute['st_icon_hover_animation'] );
 
         $output =
         '<div class=fun-fact-inner>
-            <div class="icon">' . $this->render_icon() . '</div>
+            <div class="icon elementor-animation-' . $icon_hover_animation . '">' . $this->render_icon() . '</div>
             <div class="content">
                 <div class="number-wrapper">' . $this->render_number() . '</div>
                 <' . $title_tag . ' class="title">' . $title . '</' . $title_tag . '>
             </div>
         </div>' . $this->render_border_bottom();
 
-        return $this->render_wrapper( 'fun-fact', $output, ['align-' . $alignment, 'hover-from-' . $hover_direction] );
+        return $this->render_wrapper( 'fun-fact', $output, ['align-' . $alignment, 'hover-from-' . $hover_direction, 'elementor-animation-' . $hover_animation] );
     }
 
     /**

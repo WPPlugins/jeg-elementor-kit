@@ -35,7 +35,10 @@ class JKitFunFact extends elementorModules.frontend.handlers.Base {
         duration: el.data('animation-duration'),
         easing: 'swing',
         step: function(now) {
-          el.text(Math.ceil(now))
+          el.text(Math.ceil(now).toLocaleString())
+        },
+        complete: function() {
+          el.text(el.data('value').toLocaleString())
         }
       })
       el.addClass('loaded')

@@ -579,7 +579,7 @@ class Nav_Menu_Option extends Option_Abstract {
 
         $this->options['st_submenu_item_text_active_tab_start'] = [
             'type'    => 'control_tab_start',
-            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+            'title'   => esc_html__( 'Active', 'jeg-elementor-kit' ),
             'segment' => 'style_submenu_item',
         ];
 
@@ -711,8 +711,20 @@ class Nav_Menu_Option extends Option_Abstract {
         ];
 
         $this->options['st_hamburger_menu_icon_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Hamburger Icon', 'jeg-elementor-kit' ),
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Hamburger Icon', 'jeg-elementor-kit' ),
+            'segment'   => 'style_hamburger_menu',
+            'separator' => 'before',
+        ];
+
+        $this->options['st_hamburger_menu_icon_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_hamburger_menu',
+        ];
+
+        $this->options['st_hamburger_menu_icon_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_hamburger_menu',
         ];
 
@@ -751,6 +763,17 @@ class Nav_Menu_Option extends Option_Abstract {
             'segment'    => 'style_hamburger_menu',
         ];
 
+        $this->options['st_hamburger_menu_icon_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_hamburger_menu',
+        ];
+
+        $this->options['st_hamburger_menu_icon_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+            'segment' => 'style_hamburger_menu',
+        ];
+
         $this->options['st_hamburger_menu_icon_background_hover'] = [
             'type'      => 'background',
             'title'     => esc_html__( 'Icon Hover Background', 'jeg-elementor-kit' ),
@@ -786,6 +809,16 @@ class Nav_Menu_Option extends Option_Abstract {
             'segment'    => 'style_hamburger_menu',
         ];
 
+        $this->options['st_hamburger_menu_icon_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_hamburger_menu',
+        ];
+
+        $this->options['st_hamburger_menu_icon_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_hamburger_menu',
+        ];
+
         $this->options['st_hamburger_menu_icon_margin'] = [
             'type'      => 'dimension',
             'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
@@ -803,8 +836,20 @@ class Nav_Menu_Option extends Option_Abstract {
         ];
 
         $this->options['st_hamburger_menu_close_heading'] = [
-            'type'    => 'heading',
-            'title'   => esc_html__( 'Close Icon', 'jeg-elementor-kit' ),
+            'type'      => 'heading',
+            'title'     => esc_html__( 'Close Icon', 'jeg-elementor-kit' ),
+            'segment'   => 'style_hamburger_menu',
+            'separator' => 'before',
+        ];
+
+        $this->options['st_hamburger_menu_close_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_hamburger_menu',
+        ];
+
+        $this->options['st_hamburger_menu_close_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
             'segment' => 'style_hamburger_menu',
         ];
 
@@ -843,6 +888,17 @@ class Nav_Menu_Option extends Option_Abstract {
             'segment'    => 'style_hamburger_menu',
         ];
 
+        $this->options['st_hamburger_menu_close_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_hamburger_menu',
+        ];
+
+        $this->options['st_hamburger_menu_close_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+            'segment' => 'style_hamburger_menu',
+        ];
+
         $this->options['st_hamburger_menu_close_background_hover'] = [
             'type'      => 'background',
             'title'     => esc_html__( 'Close Hover Background', 'jeg-elementor-kit' ),
@@ -876,6 +932,16 @@ class Nav_Menu_Option extends Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu:hover',
             'segment'    => 'style_hamburger_menu',
+        ];
+
+        $this->options['st_hamburger_menu_close_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_hamburger_menu',
+        ];
+
+        $this->options['st_hamburger_menu_close_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_hamburger_menu',
         ];
 
         $this->options['st_hamburger_menu_close_margin'] = [

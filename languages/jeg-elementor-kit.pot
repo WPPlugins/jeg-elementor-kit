@@ -31,7 +31,7 @@ msgstr ""
 msgid "<i class=\"jkit-option-transform\"></i> Transform"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/class-element.php:379, jeg-elementor-kit/class/elements/options/class-option-abstract.php:91
+#: jeg-elementor-kit/class/elements/class-element.php:379
 msgid "Rotate"
 msgstr ""
 
@@ -47,19 +47,19 @@ msgstr ""
 msgid "Accordion"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:72, jeg-elementor-kit/class/elements/options/class-accordion-option.php:102, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:72, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:89, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:209, jeg-elementor-kit/class/elements/options/class-gallery-option.php:157, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1954, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:102, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:214, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:352, jeg-elementor-kit/class/elements/options/class-image-box-option.php:350, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:122, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:133, jeg-elementor-kit/class/elements/options/class-team-option.php:355
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:72, jeg-elementor-kit/class/elements/options/class-accordion-option.php:102, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:72, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:89, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:209, jeg-elementor-kit/class/elements/options/class-gallery-option.php:157, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1954, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:103, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:241, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:378, jeg-elementor-kit/class/elements/options/class-image-box-option.php:356, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:122, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:133, jeg-elementor-kit/class/elements/options/class-team-option.php:355
 msgid "Icon"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:84, jeg-elementor-kit/class/elements/options/class-accordion-option.php:123, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:261, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:262, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:286, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:545, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:270, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:571, jeg-elementor-kit/class/elements/options/class-image-box-option.php:204, jeg-elementor-kit/class/elements/options/class-image-box-option.php:563, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:266, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:517, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:90, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:183, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:184, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:385, jeg-elementor-kit/class/elements/options/class-post-block-option.php:145, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:91, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:146
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:84, jeg-elementor-kit/class/elements/options/class-accordion-option.php:123, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:261, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:262, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:286, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:551, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:296, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:597, jeg-elementor-kit/class/elements/options/class-image-box-option.php:210, jeg-elementor-kit/class/elements/options/class-image-box-option.php:575, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:266, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:517, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:90, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:183, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:184, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:385, jeg-elementor-kit/class/elements/options/class-post-block-option.php:145, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:91, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:146
 msgid "Title"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:90, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:277, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:618, jeg-elementor-kit/class/elements/options/class-image-box-option.php:246, jeg-elementor-kit/class/elements/options/class-image-box-option.php:683, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:280, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:576, jeg-elementor-kit/class/elements/options/class-team-option.php:113, jeg-elementor-kit/class/elements/options/class-team-option.php:271, jeg-elementor-kit/class/elements/options/class-team-option.php:1372, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:95
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:90, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:303, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:644, jeg-elementor-kit/class/elements/options/class-image-box-option.php:252, jeg-elementor-kit/class/elements/options/class-image-box-option.php:695, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:280, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:576, jeg-elementor-kit/class/elements/options/class-team-option.php:113, jeg-elementor-kit/class/elements/options/class-team-option.php:271, jeg-elementor-kit/class/elements/options/class-team-option.php:1385, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:95
 msgid "Description"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:96, jeg-elementor-kit/class/elements/options/class-accordion-option.php:465, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:192, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:684, jeg-elementor-kit/class/elements/options/class-gallery-option.php:922, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1104, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1173, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1695, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1731, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2186, jeg-elementor-kit/class/elements/options/class-image-box-option.php:531, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:647, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:664, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:309, jeg-elementor-kit/class/elements/options/class-post-block-option.php:810, jeg-elementor-kit/class/elements/options/class-post-block-option.php:877, jeg-elementor-kit/class/elements/options/class-post-block-option.php:929, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1089, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1189, jeg-elementor-kit/class/elements/options/class-team-option.php:647, jeg-elementor-kit/class/elements/options/class-team-option.php:914, jeg-elementor-kit/class/elements/options/class-team-option.php:1739, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:575, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1143
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:96, jeg-elementor-kit/class/elements/options/class-accordion-option.php:465, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:192, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:690, jeg-elementor-kit/class/elements/options/class-gallery-option.php:922, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1104, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1173, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1695, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1731, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2186, jeg-elementor-kit/class/elements/options/class-image-box-option.php:543, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:647, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:664, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:309, jeg-elementor-kit/class/elements/options/class-post-block-option.php:900, jeg-elementor-kit/class/elements/options/class-post-block-option.php:967, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1019, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1179, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1307, jeg-elementor-kit/class/elements/options/class-team-option.php:647, jeg-elementor-kit/class/elements/options/class-team-option.php:914, jeg-elementor-kit/class/elements/options/class-team-option.php:1752, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:575, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1143
 msgid "Border"
 msgstr ""
 
@@ -107,7 +107,7 @@ msgstr ""
 msgid "Style"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:166, jeg-elementor-kit/class/elements/options/class-image-box-option.php:152, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:114, jeg-elementor-kit/class/elements/options/class-team-option.php:176
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:166, jeg-elementor-kit/class/elements/options/class-image-box-option.php:158, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:114, jeg-elementor-kit/class/elements/options/class-team-option.php:176
 msgid "Default"
 msgstr ""
 
@@ -119,19 +119,19 @@ msgstr ""
 msgid "Box Icon"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:169, jeg-elementor-kit/class/elements/options/class-accordion-option.php:481, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:199, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:882, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:489, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:677, jeg-elementor-kit/class/elements/options/class-gallery-option.php:929, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1122, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1738, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2051, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2145, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1181, jeg-elementor-kit/class/elements/options/class-image-box-option.php:538, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:688, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:671, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:316, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:632, jeg-elementor-kit/class/elements/options/class-post-block-option.php:817, jeg-elementor-kit/class/elements/options/class-post-block-option.php:884, jeg-elementor-kit/class/elements/options/class-post-block-option.php:936, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1006, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1103, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1196, jeg-elementor-kit/class/elements/options/class-team-option.php:928, jeg-elementor-kit/class/elements/options/class-team-option.php:1450, jeg-elementor-kit/class/elements/options/class-team-option.php:1746, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:568, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1159
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:169, jeg-elementor-kit/class/elements/options/class-accordion-option.php:481, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:199, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:882, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:495, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:683, jeg-elementor-kit/class/elements/options/class-gallery-option.php:929, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1122, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1738, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2051, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2145, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1207, jeg-elementor-kit/class/elements/options/class-image-box-option.php:550, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:688, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:671, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:316, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:632, jeg-elementor-kit/class/elements/options/class-post-block-option.php:907, jeg-elementor-kit/class/elements/options/class-post-block-option.php:974, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1026, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1096, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1193, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1314, jeg-elementor-kit/class/elements/options/class-team-option.php:928, jeg-elementor-kit/class/elements/options/class-team-option.php:1463, jeg-elementor-kit/class/elements/options/class-team-option.php:1759, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:568, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1159
 msgid "Box Shadow"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:175, jeg-elementor-kit/class/elements/options/class-gallery-option.php:830, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1964, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:156, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:374, jeg-elementor-kit/class/elements/options/class-image-box-option.php:363, jeg-elementor-kit/class/elements/options/class-post-block-option.php:424, jeg-elementor-kit/class/elements/options/class-post-block-option.php:487, jeg-elementor-kit/class/elements/options/class-post-block-option.php:749
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:175, jeg-elementor-kit/class/elements/options/class-gallery-option.php:830, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1964, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:178, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:400, jeg-elementor-kit/class/elements/options/class-image-box-option.php:369, jeg-elementor-kit/class/elements/options/class-post-block-option.php:424, jeg-elementor-kit/class/elements/options/class-post-block-option.php:487, jeg-elementor-kit/class/elements/options/class-post-block-option.php:574, jeg-elementor-kit/class/elements/options/class-post-block-option.php:715, jeg-elementor-kit/class/elements/options/class-post-block-option.php:839
 msgid "Icon Position"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:179, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:391, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:161, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:237, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:125, jeg-elementor-kit/class/elements/options/class-gallery-option.php:852, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1186, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1749, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:161, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:172, jeg-elementor-kit/class/elements/options/class-image-box-option.php:256, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:140, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:699, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:323, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:347, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:344, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1017, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1661, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1807, jeg-elementor-kit/class/elements/options/class-team-option.php:561, jeg-elementor-kit/class/elements/options/class-team-option.php:596, jeg-elementor-kit/class/elements/options/class-team-option.php:1138, jeg-elementor-kit/class/elements/options/class-team-option.php:1468, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:507, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:710
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:179, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:391, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:161, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:237, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:125, jeg-elementor-kit/class/elements/options/class-gallery-option.php:852, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1186, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1749, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:183, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:194, jeg-elementor-kit/class/elements/options/class-image-box-option.php:262, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:140, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:699, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:323, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:347, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:344, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1107, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1211, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1817, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1963, jeg-elementor-kit/class/elements/options/class-team-option.php:561, jeg-elementor-kit/class/elements/options/class-team-option.php:596, jeg-elementor-kit/class/elements/options/class-team-option.php:1151, jeg-elementor-kit/class/elements/options/class-team-option.php:1481, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:507, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:710
 msgid "Left"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:180, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:399, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:169, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:245, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:133, jeg-elementor-kit/class/elements/options/class-gallery-option.php:860, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1194, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1757, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:162, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:180, jeg-elementor-kit/class/elements/options/class-image-box-option.php:264, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:148, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:703, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:331, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:355, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:352, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1025, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1669, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1809, jeg-elementor-kit/class/elements/options/class-team-option.php:565, jeg-elementor-kit/class/elements/options/class-team-option.php:604, jeg-elementor-kit/class/elements/options/class-team-option.php:1146, jeg-elementor-kit/class/elements/options/class-team-option.php:1476, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:515
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:180, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:399, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:169, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:245, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:133, jeg-elementor-kit/class/elements/options/class-gallery-option.php:860, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1194, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1757, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:184, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:202, jeg-elementor-kit/class/elements/options/class-image-box-option.php:270, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:148, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:703, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:331, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:355, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:352, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1115, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1219, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1825, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1965, jeg-elementor-kit/class/elements/options/class-team-option.php:565, jeg-elementor-kit/class/elements/options/class-team-option.php:604, jeg-elementor-kit/class/elements/options/class-team-option.php:1159, jeg-elementor-kit/class/elements/options/class-team-option.php:1489, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:515
 msgid "Right"
 msgstr ""
 
@@ -159,7 +159,7 @@ msgstr ""
 msgid "Left Icon Active"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:273, jeg-elementor-kit/class/elements/options/class-accordion-option.php:429, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:416, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:540, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:257, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:288, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:564, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:571, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:631, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:847, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:605, jeg-elementor-kit/class/elements/options/class-gallery-option.php:954, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1240, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1280, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1791, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1820, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1851, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1881, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1896, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1947, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:611, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:641, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:919, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1188, jeg-elementor-kit/class/elements/options/class-image-box-option.php:579, jeg-elementor-kit/class/elements/options/class-image-box-option.php:699, jeg-elementor-kit/class/elements/options/class-image-box-option.php:754, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:482, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1117, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1300, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1324, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1543, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1614, jeg-elementor-kit/class/elements/options/class-team-option.php:1003, jeg-elementor-kit/class/elements/options/class-team-option.php:1051, jeg-elementor-kit/class/elements/options/class-team-option.php:1096, jeg-elementor-kit/class/elements/options/class-team-option.php:1315, jeg-elementor-kit/class/elements/options/class-team-option.php:1351, jeg-elementor-kit/class/elements/options/class-team-option.php:1387, jeg-elementor-kit/class/elements/options/class-team-option.php:1415, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:651
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:273, jeg-elementor-kit/class/elements/options/class-accordion-option.php:429, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:416, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:540, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:257, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:288, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:564, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:571, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:631, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:847, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:611, jeg-elementor-kit/class/elements/options/class-gallery-option.php:954, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1240, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1280, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1791, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1820, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1851, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1881, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1896, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1947, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:637, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:667, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:945, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1214, jeg-elementor-kit/class/elements/options/class-image-box-option.php:591, jeg-elementor-kit/class/elements/options/class-image-box-option.php:711, jeg-elementor-kit/class/elements/options/class-image-box-option.php:772, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:482, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1235, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1418, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1442, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1661, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1770, jeg-elementor-kit/class/elements/options/class-team-option.php:1016, jeg-elementor-kit/class/elements/options/class-team-option.php:1064, jeg-elementor-kit/class/elements/options/class-team-option.php:1109, jeg-elementor-kit/class/elements/options/class-team-option.php:1328, jeg-elementor-kit/class/elements/options/class-team-option.php:1364, jeg-elementor-kit/class/elements/options/class-team-option.php:1400, jeg-elementor-kit/class/elements/options/class-team-option.php:1428, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:651
 msgid "Typography"
 msgstr ""
 
@@ -191,19 +191,19 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:344, jeg-elementor-kit/class/elements/options/class-accordion-option.php:541, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:840
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:344, jeg-elementor-kit/class/elements/options/class-accordion-option.php:541, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:885
 msgid "Close Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:353, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:813
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:353, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:858
 msgid "Close Background"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:364, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:824
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:364, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:869
 msgid "Close Border"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:371, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:831
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:371, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:876
 msgid "Close Border Radius"
 msgstr ""
 
@@ -211,27 +211,27 @@ msgstr ""
 msgid "Close Box Shadow"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:397, jeg-elementor-kit/class/elements/options/class-accordion-option.php:456, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:352, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:215, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:303, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:383, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:647, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:480, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:588, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:668, jeg-elementor-kit/class/elements/options/class-gallery-option.php:895, jeg-elementor-kit/class/elements/options/class-gallery-option.php:936, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1077, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1160, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1713, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1827, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1923, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2193, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:586, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1152, jeg-elementor-kit/class/elements/options/class-image-box-option.php:386, jeg-elementor-kit/class/elements/options/class-image-box-option.php:545, jeg-elementor-kit/class/elements/options/class-image-box-option.php:795, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:311, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:639, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:799, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:891, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:952, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:378, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:646, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:280, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:364, jeg-elementor-kit/class/elements/options/class-post-block-option.php:783, jeg-elementor-kit/class/elements/options/class-post-block-option.php:850, jeg-elementor-kit/class/elements/options/class-post-block-option.php:902, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1055, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1153, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1331, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1525, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1605, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:230, jeg-elementor-kit/class/elements/options/class-team-option.php:616, jeg-elementor-kit/class/elements/options/class-team-option.php:879, jeg-elementor-kit/class/elements/options/class-team-option.php:1181, jeg-elementor-kit/class/elements/options/class-team-option.php:1525, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:190, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:546, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1175
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:397, jeg-elementor-kit/class/elements/options/class-accordion-option.php:456, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:352, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:215, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:303, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:383, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:647, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:486, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:594, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:674, jeg-elementor-kit/class/elements/options/class-gallery-option.php:895, jeg-elementor-kit/class/elements/options/class-gallery-option.php:936, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1077, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1160, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1713, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1827, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1923, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2193, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:612, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1178, jeg-elementor-kit/class/elements/options/class-image-box-option.php:392, jeg-elementor-kit/class/elements/options/class-image-box-option.php:557, jeg-elementor-kit/class/elements/options/class-image-box-option.php:813, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:311, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:639, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:832, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:957, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:1018, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:378, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:646, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:280, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:364, jeg-elementor-kit/class/elements/options/class-post-block-option.php:873, jeg-elementor-kit/class/elements/options/class-post-block-option.php:940, jeg-elementor-kit/class/elements/options/class-post-block-option.php:992, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1145, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1271, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1449, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1643, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1761, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:230, jeg-elementor-kit/class/elements/options/class-team-option.php:616, jeg-elementor-kit/class/elements/options/class-team-option.php:879, jeg-elementor-kit/class/elements/options/class-team-option.php:1194, jeg-elementor-kit/class/elements/options/class-team-option.php:1538, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:190, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:546, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1175
 msgid "Padding"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:407, jeg-elementor-kit/class/elements/options/class-team-option.php:942, jeg-elementor-kit/class/elements/options/class-team-option.php:1036, jeg-elementor-kit/class/elements/options/class-team-option.php:1081, jeg-elementor-kit/class/elements/options/class-team-option.php:1119, jeg-elementor-kit/class/elements/options/class-team-option.php:1322, jeg-elementor-kit/class/elements/options/class-team-option.php:1358, jeg-elementor-kit/class/elements/options/class-team-option.php:1394
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:407, jeg-elementor-kit/class/elements/options/class-team-option.php:942, jeg-elementor-kit/class/elements/options/class-team-option.php:1049, jeg-elementor-kit/class/elements/options/class-team-option.php:1094, jeg-elementor-kit/class/elements/options/class-team-option.php:1132, jeg-elementor-kit/class/elements/options/class-team-option.php:1335, jeg-elementor-kit/class/elements/options/class-team-option.php:1371, jeg-elementor-kit/class/elements/options/class-team-option.php:1407
 msgid "Margin Bottom"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:421, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:679, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:886, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:264, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:295, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:580, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:619, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:854, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:597, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1216, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1256, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1336, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1843, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1865, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1888, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2025, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2113, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2159, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:595, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:625, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1126, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1307, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1484, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1550, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:282, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:304, jeg-elementor-kit/class/elements/options/class-team-option.php:1307, jeg-elementor-kit/class/elements/options/class-team-option.php:1343, jeg-elementor-kit/class/elements/options/class-team-option.php:1379, jeg-elementor-kit/class/elements/options/class-team-option.php:1422, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:667, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:893, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:901, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1522, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1579
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:421, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:679, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:886, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:264, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:295, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:580, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:619, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:854, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:603, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1216, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1256, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1336, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1843, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1865, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1888, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2025, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2113, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2159, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:621, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:651, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1244, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1425, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1602, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1668, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:282, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:304, jeg-elementor-kit/class/elements/options/class-team-option.php:1320, jeg-elementor-kit/class/elements/options/class-team-option.php:1356, jeg-elementor-kit/class/elements/options/class-team-option.php:1392, jeg-elementor-kit/class/elements/options/class-team-option.php:1435, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:667, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:893, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:901, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1522, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1579
 msgid "Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:436, jeg-elementor-kit/class/elements/options/class-accordion-option.php:573, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:340, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:181, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:862, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:107, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:657, jeg-elementor-kit/class/elements/options/class-gallery-option.php:884, jeg-elementor-kit/class/elements/options/class-gallery-option.php:980, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1111, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1129, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1702, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1903, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2095, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2175, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1170, jeg-elementor-kit/class/elements/options/class-image-box-option.php:520, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:654, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:635, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:298, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:373, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:656, jeg-elementor-kit/class/elements/options/class-post-block-option.php:772, jeg-elementor-kit/class/elements/options/class-post-block-option.php:839, jeg-elementor-kit/class/elements/options/class-post-block-option.php:891, jeg-elementor-kit/class/elements/options/class-post-block-option.php:986, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1037, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1140, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1203, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:182, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:255, jeg-elementor-kit/class/elements/options/class-team-option.php:861, jeg-elementor-kit/class/elements/options/class-team-option.php:980, jeg-elementor-kit/class/elements/options/class-team-option.php:1289, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:458, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:526, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:596, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1132
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:436, jeg-elementor-kit/class/elements/options/class-accordion-option.php:573, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:340, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:181, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:862, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:107, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:663, jeg-elementor-kit/class/elements/options/class-gallery-option.php:884, jeg-elementor-kit/class/elements/options/class-gallery-option.php:980, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1111, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1129, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1702, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1903, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2095, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2175, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1196, jeg-elementor-kit/class/elements/options/class-image-box-option.php:532, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:654, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:635, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:298, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:373, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:656, jeg-elementor-kit/class/elements/options/class-post-block-option.php:862, jeg-elementor-kit/class/elements/options/class-post-block-option.php:929, jeg-elementor-kit/class/elements/options/class-post-block-option.php:981, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1076, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1127, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1258, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1321, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:182, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:255, jeg-elementor-kit/class/elements/options/class-team-option.php:861, jeg-elementor-kit/class/elements/options/class-team-option.php:980, jeg-elementor-kit/class/elements/options/class-team-option.php:1302, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:458, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:526, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:596, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1132
 msgid "Background"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:447, jeg-elementor-kit/class/elements/options/class-accordion-option.php:472, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:877, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:224, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:638, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:873, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:691, jeg-elementor-kit/class/elements/options/class-gallery-option.php:913, jeg-elementor-kit/class/elements/options/class-gallery-option.php:991, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1095, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1686, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1722, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1932, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2033, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2136, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2202, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1161, jeg-elementor-kit/class/elements/options/class-image-box-option.php:395, jeg-elementor-kit/class/elements/options/class-image-box-option.php:554, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:329, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:665, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:396, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:655, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:289, jeg-elementor-kit/class/elements/options/class-post-block-option.php:801, jeg-elementor-kit/class/elements/options/class-post-block-option.php:868, jeg-elementor-kit/class/elements/options/class-post-block-option.php:920, jeg-elementor-kit/class/elements/options/class-post-block-option.php:997, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1073, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1180, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:221, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:273, jeg-elementor-kit/class/elements/options/class-team-option.php:634, jeg-elementor-kit/class/elements/options/class-team-option.php:895, jeg-elementor-kit/class/elements/options/class-team-option.php:1190, jeg-elementor-kit/class/elements/options/class-team-option.php:1730, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:555, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1150, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1184, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1513, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1570
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:447, jeg-elementor-kit/class/elements/options/class-accordion-option.php:472, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:877, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:224, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:638, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:873, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:697, jeg-elementor-kit/class/elements/options/class-gallery-option.php:913, jeg-elementor-kit/class/elements/options/class-gallery-option.php:991, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1095, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1686, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1722, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1932, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2033, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2136, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2202, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1187, jeg-elementor-kit/class/elements/options/class-image-box-option.php:401, jeg-elementor-kit/class/elements/options/class-image-box-option.php:566, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:329, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:665, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:396, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:655, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:289, jeg-elementor-kit/class/elements/options/class-post-block-option.php:891, jeg-elementor-kit/class/elements/options/class-post-block-option.php:958, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1010, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1087, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1163, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1298, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:221, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:273, jeg-elementor-kit/class/elements/options/class-team-option.php:634, jeg-elementor-kit/class/elements/options/class-team-option.php:895, jeg-elementor-kit/class/elements/options/class-team-option.php:1203, jeg-elementor-kit/class/elements/options/class-team-option.php:1743, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:555, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1150, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1184, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1513, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1570
 msgid "Border Radius"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:488, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:361, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:206, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:272, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:315, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:656, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:471, jeg-elementor-kit/class/elements/options/class-gallery-option.php:904, jeg-elementor-kit/class/elements/options/class-gallery-option.php:945, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1086, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1914, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2042, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:577, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:648, jeg-elementor-kit/class/elements/options/class-image-box-option.php:570, jeg-elementor-kit/class/elements/options/class-image-box-option.php:690, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:320, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:791, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:883, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:944, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:387, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:271, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:473, jeg-elementor-kit/class/elements/options/class-post-block-option.php:792, jeg-elementor-kit/class/elements/options/class-post-block-option.php:859, jeg-elementor-kit/class/elements/options/class-post-block-option.php:911, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1064, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1166, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1221, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1315, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1340, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1534, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1587, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1596, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:246, jeg-elementor-kit/class/elements/options/class-team-option.php:1172, jeg-elementor-kit/class/elements/options/class-team-option.php:1502, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:537, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:658, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:937, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1166
+#: jeg-elementor-kit/class/elements/options/class-accordion-option.php:488, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:361, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:206, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:272, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:315, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:656, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:477, jeg-elementor-kit/class/elements/options/class-gallery-option.php:904, jeg-elementor-kit/class/elements/options/class-gallery-option.php:945, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1086, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1914, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2042, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:603, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:674, jeg-elementor-kit/class/elements/options/class-image-box-option.php:582, jeg-elementor-kit/class/elements/options/class-image-box-option.php:702, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:320, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:824, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:949, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:1010, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:387, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:271, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:473, jeg-elementor-kit/class/elements/options/class-post-block-option.php:882, jeg-elementor-kit/class/elements/options/class-post-block-option.php:949, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1001, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1154, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1284, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1339, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1433, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1458, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1652, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1705, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1752, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:246, jeg-elementor-kit/class/elements/options/class-team-option.php:1185, jeg-elementor-kit/class/elements/options/class-team-option.php:1515, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:537, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:658, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:937, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1166
 msgid "Margin"
 msgstr ""
 
@@ -247,7 +247,7 @@ msgstr ""
 msgid "JKit - Animated Text"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:67, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:335, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:403
+#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:67, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:335, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:429
 msgid "Text"
 msgstr ""
 
@@ -327,7 +327,7 @@ msgstr ""
 msgid " text"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:362, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:294, jeg-elementor-kit/class/elements/options/class-gallery-option.php:339, jeg-elementor-kit/class/elements/options/class-gallery-option.php:546, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:305, jeg-elementor-kit/class/elements/options/class-image-box-option.php:190, jeg-elementor-kit/class/elements/options/class-image-box-option.php:337, jeg-elementor-kit/class/elements/options/class-team-option.php:366
+#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:362, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:294, jeg-elementor-kit/class/elements/options/class-gallery-option.php:339, jeg-elementor-kit/class/elements/options/class-gallery-option.php:546, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:331, jeg-elementor-kit/class/elements/options/class-image-box-option.php:196, jeg-elementor-kit/class/elements/options/class-image-box-option.php:343, jeg-elementor-kit/class/elements/options/class-team-option.php:366
 msgid "Link"
 msgstr ""
 
@@ -335,11 +335,11 @@ msgstr ""
 msgid "HTML Tag"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:387, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:157, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:233, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:121, jeg-elementor-kit/class/elements/options/class-gallery-option.php:848, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1182, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1745, jeg-elementor-kit/class/elements/options/class-image-box-option.php:252, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:135, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:319, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:340, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1013, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1657, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1804, jeg-elementor-kit/class/elements/options/class-team-option.php:557, jeg-elementor-kit/class/elements/options/class-team-option.php:592, jeg-elementor-kit/class/elements/options/class-team-option.php:1134, jeg-elementor-kit/class/elements/options/class-team-option.php:1464, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:503
+#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:387, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:157, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:233, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:121, jeg-elementor-kit/class/elements/options/class-gallery-option.php:848, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1182, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1745, jeg-elementor-kit/class/elements/options/class-image-box-option.php:258, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:135, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:319, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:340, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1103, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1813, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1960, jeg-elementor-kit/class/elements/options/class-team-option.php:557, jeg-elementor-kit/class/elements/options/class-team-option.php:592, jeg-elementor-kit/class/elements/options/class-team-option.php:1147, jeg-elementor-kit/class/elements/options/class-team-option.php:1477, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:503
 msgid "Alignment"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:395, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:165, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:241, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:129, jeg-elementor-kit/class/elements/options/class-gallery-option.php:856, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1190, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1753, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:176, jeg-elementor-kit/class/elements/options/class-image-box-option.php:260, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:144, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:327, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:351, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:348, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1021, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1665, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1808, jeg-elementor-kit/class/elements/options/class-team-option.php:206, jeg-elementor-kit/class/elements/options/class-team-option.php:600, jeg-elementor-kit/class/elements/options/class-team-option.php:1142, jeg-elementor-kit/class/elements/options/class-team-option.php:1472, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:511
+#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:395, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:165, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:241, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:129, jeg-elementor-kit/class/elements/options/class-gallery-option.php:856, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1190, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1753, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:198, jeg-elementor-kit/class/elements/options/class-image-box-option.php:266, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:144, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:327, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:351, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:348, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1111, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1215, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1821, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1964, jeg-elementor-kit/class/elements/options/class-team-option.php:206, jeg-elementor-kit/class/elements/options/class-team-option.php:600, jeg-elementor-kit/class/elements/options/class-team-option.php:1155, jeg-elementor-kit/class/elements/options/class-team-option.php:1485, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:511
 msgid "Center"
 msgstr ""
 
@@ -347,11 +347,11 @@ msgstr ""
 msgid "Color Style"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:439, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:563, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:442, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:626, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:397, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:740, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:323, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:712, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1349, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1533, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:450, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:692, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:965, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1081, jeg-elementor-kit/class/elements/options/class-image-box-option.php:441, jeg-elementor-kit/class/elements/options/class-image-box-option.php:624, jeg-elementor-kit/class/elements/options/class-image-box-option.php:711, jeg-elementor-kit/class/elements/options/class-image-box-option.php:809, jeg-elementor-kit/class/elements/options/class-image-box-option.php:957, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:358, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:522, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:434, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:706, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:513, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1239, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1373, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1686, jeg-elementor-kit/class/elements/options/class-team-option.php:374, jeg-elementor-kit/class/elements/options/class-team-option.php:702, jeg-elementor-kit/class/elements/options/class-team-option.php:1608, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:736, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:951, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1041, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1262
+#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:439, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:563, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:442, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:626, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:397, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:740, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:323, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:724, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1349, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1533, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:476, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:718, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:991, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1107, jeg-elementor-kit/class/elements/options/class-image-box-option.php:447, jeg-elementor-kit/class/elements/options/class-image-box-option.php:636, jeg-elementor-kit/class/elements/options/class-image-box-option.php:723, jeg-elementor-kit/class/elements/options/class-image-box-option.php:827, jeg-elementor-kit/class/elements/options/class-image-box-option.php:975, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:358, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:522, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:727, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:852, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:434, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:706, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:513, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1357, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1491, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1842, jeg-elementor-kit/class/elements/options/class-team-option.php:374, jeg-elementor-kit/class/elements/options/class-team-option.php:702, jeg-elementor-kit/class/elements/options/class-team-option.php:1621, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:736, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:951, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1041, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1262
 msgid "Normal"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:445, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:569, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:632, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:746, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:329, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1368, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:698, jeg-elementor-kit/class/elements/options/class-image-box-option.php:630, jeg-elementor-kit/class/elements/options/class-image-box-option.php:717, jeg-elementor-kit/class/elements/options/class-image-box-option.php:815, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:519, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1254, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1390, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1691, jeg-elementor-kit/class/elements/options/class-team-option.php:379, jeg-elementor-kit/class/elements/options/class-team-option.php:1010, jeg-elementor-kit/class/elements/options/class-team-option.php:1058, jeg-elementor-kit/class/elements/options/class-team-option.php:1103, jeg-elementor-kit/class/elements/options/class-team-option.php:1614, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:742, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:957, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1047, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1268
+#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:445, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:569, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:632, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:746, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:329, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1368, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:724, jeg-elementor-kit/class/elements/options/class-image-box-option.php:642, jeg-elementor-kit/class/elements/options/class-image-box-option.php:729, jeg-elementor-kit/class/elements/options/class-image-box-option.php:833, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:519, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1372, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1508, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1847, jeg-elementor-kit/class/elements/options/class-team-option.php:379, jeg-elementor-kit/class/elements/options/class-team-option.php:1023, jeg-elementor-kit/class/elements/options/class-team-option.php:1071, jeg-elementor-kit/class/elements/options/class-team-option.php:1116, jeg-elementor-kit/class/elements/options/class-team-option.php:1627, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:742, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:957, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1047, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1268
 msgid "Normal Color"
 msgstr ""
 
@@ -363,11 +363,11 @@ msgstr ""
 msgid "Normal Text Shadow"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:487, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:613, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:522, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:714, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:451, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:791, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:367, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:734, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1449, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1635, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:505, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:743, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1018, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1103, jeg-elementor-kit/class/elements/options/class-image-box-option.php:469, jeg-elementor-kit/class/elements/options/class-image-box-option.php:651, jeg-elementor-kit/class/elements/options/class-image-box-option.php:730, jeg-elementor-kit/class/elements/options/class-image-box-option.php:862, jeg-elementor-kit/class/elements/options/class-image-box-option.php:983, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:388, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:552, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:582, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:470, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:582, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1267, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1426, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1742, jeg-elementor-kit/class/elements/options/class-team-option.php:417, jeg-elementor-kit/class/elements/options/class-team-option.php:733, jeg-elementor-kit/class/elements/options/class-team-option.php:1661, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:812, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:991, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1081, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1350
+#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:487, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:613, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:522, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:714, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:451, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:791, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:367, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:746, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1449, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1635, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:531, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:769, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1044, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1129, jeg-elementor-kit/class/elements/options/class-image-box-option.php:475, jeg-elementor-kit/class/elements/options/class-image-box-option.php:663, jeg-elementor-kit/class/elements/options/class-image-box-option.php:742, jeg-elementor-kit/class/elements/options/class-image-box-option.php:880, jeg-elementor-kit/class/elements/options/class-image-box-option.php:1001, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:388, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:552, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:773, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:898, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:470, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:582, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1385, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1544, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1898, jeg-elementor-kit/class/elements/options/class-team-option.php:417, jeg-elementor-kit/class/elements/options/class-team-option.php:733, jeg-elementor-kit/class/elements/options/class-team-option.php:1674, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:812, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:991, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1081, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1350
 msgid "Hover"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:493, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:619, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:720, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:797, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:373, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1228, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1268, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1468, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2167, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:749, jeg-elementor-kit/class/elements/options/class-image-box-option.php:657, jeg-elementor-kit/class/elements/options/class-image-box-option.php:736, jeg-elementor-kit/class/elements/options/class-image-box-option.php:868, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:588, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1282, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1443, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1748, jeg-elementor-kit/class/elements/options/class-team-option.php:422, jeg-elementor-kit/class/elements/options/class-team-option.php:1023, jeg-elementor-kit/class/elements/options/class-team-option.php:1066, jeg-elementor-kit/class/elements/options/class-team-option.php:1111, jeg-elementor-kit/class/elements/options/class-team-option.php:1435, jeg-elementor-kit/class/elements/options/class-team-option.php:1667, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:675, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:818, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:997, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1087, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1356
+#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:493, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:619, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:720, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:797, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:373, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1228, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1268, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1468, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2167, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:775, jeg-elementor-kit/class/elements/options/class-image-box-option.php:669, jeg-elementor-kit/class/elements/options/class-image-box-option.php:748, jeg-elementor-kit/class/elements/options/class-image-box-option.php:886, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:588, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1400, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1561, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1904, jeg-elementor-kit/class/elements/options/class-team-option.php:422, jeg-elementor-kit/class/elements/options/class-team-option.php:1036, jeg-elementor-kit/class/elements/options/class-team-option.php:1079, jeg-elementor-kit/class/elements/options/class-team-option.php:1124, jeg-elementor-kit/class/elements/options/class-team-option.php:1448, jeg-elementor-kit/class/elements/options/class-team-option.php:1680, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:675, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:818, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:997, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1087, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1356
 msgid "Hover Color"
 msgstr ""
 
@@ -375,7 +375,7 @@ msgstr ""
 msgid "Hover Gradient"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:523, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:651, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:639, jeg-elementor-kit/class/elements/options/class-team-option.php:450, jeg-elementor-kit/class/elements/options/class-team-option.php:1074
+#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:523, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:651, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:639, jeg-elementor-kit/class/elements/options/class-team-option.php:450, jeg-elementor-kit/class/elements/options/class-team-option.php:1087
 msgid "Hover Text Shadow"
 msgstr ""
 
@@ -387,7 +387,7 @@ msgstr ""
 msgid "Gradient Color 2"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:727, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:815, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:849, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:327, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:671, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2010, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2121, jeg-elementor-kit/class/elements/options/class-image-box-option.php:935, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:899, jeg-elementor-kit/class/elements/options/class-post-block-option.php:943, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1621, jeg-elementor-kit/class/elements/options/class-team-option.php:1240, jeg-elementor-kit/class/elements/options/class-team-option.php:1561, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1193, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1485, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1542
+#: jeg-elementor-kit/class/elements/options/class-animated-text-option.php:727, jeg-elementor-kit/class/elements/options/class-animated-text-option.php:815, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:849, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:327, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:671, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2010, jeg-elementor-kit/class/elements/options/class-gallery-option.php:2121, jeg-elementor-kit/class/elements/options/class-image-box-option.php:953, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:965, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1033, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1777, jeg-elementor-kit/class/elements/options/class-team-option.php:1253, jeg-elementor-kit/class/elements/options/class-team-option.php:1574, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1193, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1485, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1542
 msgid "Width"
 msgstr ""
 
@@ -431,7 +431,7 @@ msgstr ""
 msgid "Logo"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:84, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:99, jeg-elementor-kit/class/elements/options/class-gallery-option.php:94, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:84, jeg-elementor-kit/class/elements/options/class-post-block-option.php:102
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:84, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:99, jeg-elementor-kit/class/elements/options/class-gallery-option.php:94, jeg-elementor-kit/class/elements/options/class-image-box-option.php:101, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:84, jeg-elementor-kit/class/elements/options/class-post-block-option.php:102
 msgid "Container"
 msgstr ""
 
@@ -443,7 +443,7 @@ msgstr ""
 msgid "Dots"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:116, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:517, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:552, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:509
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:116, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:523, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:558, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:509
 msgid "Spacing"
 msgstr ""
 
@@ -467,7 +467,7 @@ msgstr ""
 msgid "Show Arrow"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:186, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:417, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:695, jeg-elementor-kit/class/elements/options/class-team-option.php:107, jeg-elementor-kit/class/elements/options/class-team-option.php:258, jeg-elementor-kit/class/elements/options/class-team-option.php:1336, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:243
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:186, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:443, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:695, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1207, jeg-elementor-kit/class/elements/options/class-team-option.php:107, jeg-elementor-kit/class/elements/options/class-team-option.php:258, jeg-elementor-kit/class/elements/options/class-team-option.php:1349, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:243
 msgid "Position"
 msgstr ""
 
@@ -483,11 +483,11 @@ msgstr ""
 msgid "Middle Edge"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:193, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:421, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:250
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:193, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:447, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:250
 msgid "Top Left"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:194, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:422, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:251
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:194, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:448, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:251
 msgid "Top Right"
 msgstr ""
 
@@ -503,7 +503,7 @@ msgstr ""
 msgid "Show Dots"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:247, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:251, jeg-elementor-kit/class/elements/options/class-gallery-option.php:505, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:257, jeg-elementor-kit/class/elements/options/class-image-box-option.php:142, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:193, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:169, jeg-elementor-kit/class/elements/options/class-team-option.php:227, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:410
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:247, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:251, jeg-elementor-kit/class/elements/options/class-gallery-option.php:505, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:283, jeg-elementor-kit/class/elements/options/class-image-box-option.php:148, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:193, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:169, jeg-elementor-kit/class/elements/options/class-team-option.php:227, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:410
 msgid "Image Size"
 msgstr ""
 
@@ -523,7 +523,7 @@ msgstr ""
 msgid "Hover Logo"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:289, jeg-elementor-kit/class/elements/options/class-image-box-option.php:184
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:289, jeg-elementor-kit/class/elements/options/class-image-box-option.php:190
 msgid "Enable Link"
 msgstr ""
 
@@ -535,39 +535,39 @@ msgstr ""
 msgid "Fix Height"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:391, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:863, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:343, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:368, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:693, jeg-elementor-kit/class/elements/options/class-image-box-option.php:404, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:913, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:193, jeg-elementor-kit/class/elements/options/class-team-option.php:1219, jeg-elementor-kit/class/elements/options/class-team-option.php:1540, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:629, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1499, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1556
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:391, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:863, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:343, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:368, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:693, jeg-elementor-kit/class/elements/options/class-image-box-option.php:410, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:979, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:193, jeg-elementor-kit/class/elements/options/class-team-option.php:1232, jeg-elementor-kit/class/elements/options/class-team-option.php:1553, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:629, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1499, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1556
 msgid "Height"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:413, jeg-elementor-kit/class/elements/options/class-image-box-option.php:419, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:927
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:413, jeg-elementor-kit/class/elements/options/class-image-box-option.php:425, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:993
 msgid "Object Fit"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:417, jeg-elementor-kit/class/elements/options/class-image-box-option.php:423, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:931
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:417, jeg-elementor-kit/class/elements/options/class-image-box-option.php:429, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:997
 msgid "Cover"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:418, jeg-elementor-kit/class/elements/options/class-image-box-option.php:424, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:932
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:418, jeg-elementor-kit/class/elements/options/class-image-box-option.php:430, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:998
 msgid "Contain"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:419, jeg-elementor-kit/class/elements/options/class-image-box-option.php:425, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:933
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:419, jeg-elementor-kit/class/elements/options/class-image-box-option.php:431, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:999
 msgid "Fill"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:420, jeg-elementor-kit/class/elements/options/class-image-box-option.php:426, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:934
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:420, jeg-elementor-kit/class/elements/options/class-image-box-option.php:432, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:1000
 msgid "Scale Down"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:421, jeg-elementor-kit/class/elements/options/class-gallery-option.php:298, jeg-elementor-kit/class/elements/options/class-gallery-option.php:338, jeg-elementor-kit/class/elements/options/class-image-box-option.php:427, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:935
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:421, jeg-elementor-kit/class/elements/options/class-gallery-option.php:298, jeg-elementor-kit/class/elements/options/class-gallery-option.php:338, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:237, jeg-elementor-kit/class/elements/options/class-image-box-option.php:433, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:1001
 msgid "None"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:448, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:640, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:403, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:754, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:718, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1355, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1539, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:456, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:979, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1087, jeg-elementor-kit/class/elements/options/class-image-box-option.php:823, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:440, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:527, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1379, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1703, jeg-elementor-kit/class/elements/options/class-team-option.php:708, jeg-elementor-kit/class/elements/options/class-team-option.php:1622, jeg-elementor-kit/class/elements/options/class-team-option.php:1719, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:787, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1276
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:448, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:640, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:403, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:754, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:730, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1355, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1539, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:482, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1005, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1113, jeg-elementor-kit/class/elements/options/class-image-box-option.php:841, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:440, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:527, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1497, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1859, jeg-elementor-kit/class/elements/options/class-team-option.php:708, jeg-elementor-kit/class/elements/options/class-team-option.php:1635, jeg-elementor-kit/class/elements/options/class-team-option.php:1732, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:787, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1276
 msgid "Normal Background"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:459, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:651, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1381, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1614, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:468, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:538, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:778, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1287
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:459, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:651, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1381, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1614, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:494, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:538, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:778, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1287
 msgid "Normal Padding"
 msgstr ""
 
@@ -575,23 +575,23 @@ msgstr ""
 msgid "Normal Margin"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:477, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:669, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:416, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:353, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1407, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1558, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:491, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:722, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:997, jeg-elementor-kit/class/elements/options/class-image-box-option.php:848, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:547, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1398, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1714, jeg-elementor-kit/class/elements/options/class-team-option.php:1640, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:798, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1305
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:477, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:669, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:416, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:353, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1407, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1558, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:517, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:748, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1023, jeg-elementor-kit/class/elements/options/class-image-box-option.php:866, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:547, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1516, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1870, jeg-elementor-kit/class/elements/options/class-team-option.php:1653, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:798, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1305
 msgid "Normal Border Radius"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:486, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:678, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:437, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:772, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1007, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1623, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:477, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:731, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1006, jeg-elementor-kit/class/elements/options/class-image-box-option.php:841, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:451, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:563, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1414, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1730, jeg-elementor-kit/class/elements/options/class-team-option.php:401, jeg-elementor-kit/class/elements/options/class-team-option.php:721, jeg-elementor-kit/class/elements/options/class-team-option.php:1649, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1314
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:486, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:678, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:437, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:772, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1007, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1623, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:503, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:757, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1032, jeg-elementor-kit/class/elements/options/class-image-box-option.php:859, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:451, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:563, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1532, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1886, jeg-elementor-kit/class/elements/options/class-team-option.php:401, jeg-elementor-kit/class/elements/options/class-team-option.php:721, jeg-elementor-kit/class/elements/options/class-team-option.php:1662, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1314
 msgid "Normal Box Shadow"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:493, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:685, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:428, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:765, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:346, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1000, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1420, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1567, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:484, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:715, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:990, jeg-elementor-kit/class/elements/options/class-image-box-option.php:834, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:458, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1407, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1723, jeg-elementor-kit/class/elements/options/class-team-option.php:395, jeg-elementor-kit/class/elements/options/class-team-option.php:1633, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1321
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:493, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:685, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:428, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:765, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:346, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1000, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1420, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1567, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:510, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:741, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1016, jeg-elementor-kit/class/elements/options/class-image-box-option.php:852, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:458, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1525, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1879, jeg-elementor-kit/class/elements/options/class-team-option.php:395, jeg-elementor-kit/class/elements/options/class-team-option.php:1646, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1321
 msgid "Normal Border"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:528, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:728, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:457, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:805, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:740, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1455, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1641, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:511, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1032, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1109, jeg-elementor-kit/class/elements/options/class-image-box-option.php:876, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:476, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:596, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1432, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1760, jeg-elementor-kit/class/elements/options/class-team-option.php:739, jeg-elementor-kit/class/elements/options/class-team-option.php:1675, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:863, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1364
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:528, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:728, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:457, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:805, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:752, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1455, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1641, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:537, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1058, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1135, jeg-elementor-kit/class/elements/options/class-image-box-option.php:894, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:476, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:596, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1550, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1916, jeg-elementor-kit/class/elements/options/class-team-option.php:739, jeg-elementor-kit/class/elements/options/class-team-option.php:1688, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:863, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1364
 msgid "Hover Background"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:539, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:739, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:523, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:607, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:854, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1375
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:539, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:739, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:549, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:607, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:854, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1375
 msgid "Hover Padding"
 msgstr ""
 
@@ -599,27 +599,27 @@ msgstr ""
 msgid "Hover Margin"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:557, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:757, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:470, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:397, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1481, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1660, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:546, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:779, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1050, jeg-elementor-kit/class/elements/options/class-image-box-option.php:901, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:616, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1451, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1771, jeg-elementor-kit/class/elements/options/class-team-option.php:1693, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:874, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1393
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:557, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:757, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:470, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:397, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1481, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1660, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:572, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:805, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1076, jeg-elementor-kit/class/elements/options/class-image-box-option.php:919, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:616, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1569, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1927, jeg-elementor-kit/class/elements/options/class-team-option.php:1706, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:874, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1393
 msgid "Hover Border Radius"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:566, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:766, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:491, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:823, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:532, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:788, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1059, jeg-elementor-kit/class/elements/options/class-image-box-option.php:894, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:487, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1467, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1787, jeg-elementor-kit/class/elements/options/class-team-option.php:444, jeg-elementor-kit/class/elements/options/class-team-option.php:752, jeg-elementor-kit/class/elements/options/class-team-option.php:1702, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1402
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:566, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:766, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:491, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:823, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:558, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:814, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1085, jeg-elementor-kit/class/elements/options/class-image-box-option.php:912, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:487, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1585, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1943, jeg-elementor-kit/class/elements/options/class-team-option.php:444, jeg-elementor-kit/class/elements/options/class-team-option.php:752, jeg-elementor-kit/class/elements/options/class-team-option.php:1715, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1402
 msgid "Hover Box Shadow"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:573, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:773, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:482, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:816, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:390, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1495, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1669, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:539, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:766, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1043, jeg-elementor-kit/class/elements/options/class-image-box-option.php:887, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:494, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:625, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1460, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1780, jeg-elementor-kit/class/elements/options/class-team-option.php:438, jeg-elementor-kit/class/elements/options/class-team-option.php:1686, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:582, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1409
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:573, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:773, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:482, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:816, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:390, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1495, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1669, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:565, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:792, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1069, jeg-elementor-kit/class/elements/options/class-image-box-option.php:905, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:494, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:625, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1578, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1936, jeg-elementor-kit/class/elements/options/class-team-option.php:438, jeg-elementor-kit/class/elements/options/class-team-option.php:1699, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:582, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1409
 msgid "Hover Border"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:580, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:780, jeg-elementor-kit/class/elements/options/class-image-box-option.php:475, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1416
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:580, jeg-elementor-kit/class/elements/options/class-client-logo-option.php:780, jeg-elementor-kit/class/elements/options/class-image-box-option.php:481, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1416
 msgid "Hover Opacity"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:607, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:599, jeg-elementor-kit/class/elements/options/class-team-option.php:1511, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:909, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1243
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:607, jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:599, jeg-elementor-kit/class/elements/options/class-team-option.php:1524, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:909, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1243
 msgid "Font Size"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:692, jeg-elementor-kit/class/elements/options/class-image-box-option.php:447, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1328
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:692, jeg-elementor-kit/class/elements/options/class-image-box-option.php:453, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1328
 msgid "Normal Opacity"
 msgstr ""
 
@@ -635,7 +635,7 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:900, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1019, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:418, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1536
+#: jeg-elementor-kit/class/elements/options/class-client-logo-option.php:900, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1019, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:418, jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:582, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1536
 msgid "Active"
 msgstr ""
 
@@ -659,7 +659,7 @@ msgstr ""
 msgid "JKit - Contact Form 7"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:105, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:325, jeg-elementor-kit/class/elements/options/class-image-box-option.php:324, jeg-elementor-kit/class/elements/options/class-team-option.php:360
+#: jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:105, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:351, jeg-elementor-kit/class/elements/options/class-image-box-option.php:330, jeg-elementor-kit/class/elements/options/class-team-option.php:360
 msgid "Label"
 msgstr ""
 
@@ -667,7 +667,7 @@ msgstr ""
 msgid "Input"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:117, jeg-elementor-kit/class/elements/options/class-gallery-option.php:342, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:108, jeg-elementor-kit/class/elements/options/class-image-box-option.php:77, jeg-elementor-kit/class/elements/options/class-image-box-option.php:101
+#: jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:117, jeg-elementor-kit/class/elements/options/class-gallery-option.php:342, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:116, jeg-elementor-kit/class/elements/options/class-image-box-option.php:77, jeg-elementor-kit/class/elements/options/class-image-box-option.php:107
 msgid "Button"
 msgstr ""
 
@@ -719,7 +719,7 @@ msgstr ""
 msgid "Use Height Width"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:714, jeg-elementor-kit/class/elements/options/class-team-option.php:1261, jeg-elementor-kit/class/elements/options/class-team-option.php:1582
+#: jeg-elementor-kit/class/elements/options/class-contact-form-7-option.php:714, jeg-elementor-kit/class/elements/options/class-team-option.php:1274, jeg-elementor-kit/class/elements/options/class-team-option.php:1595
 msgid "Line Height"
 msgstr ""
 
@@ -735,7 +735,7 @@ msgstr ""
 msgid "JKit - Fun Fact"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:77, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:95, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:581, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:97, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:67, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:79, jeg-elementor-kit/class/elements/options/class-team-option.php:89
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:77, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:95, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:587, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:97, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:67, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:79, jeg-elementor-kit/class/elements/options/class-team-option.php:89
 msgid "Content"
 msgstr ""
 
@@ -743,35 +743,35 @@ msgstr ""
 msgid "Super"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:145, jeg-elementor-kit/class/elements/options/class-gallery-option.php:435, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:192, jeg-elementor-kit/class/elements/options/class-image-box-option.php:210, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:241, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:127, jeg-elementor-kit/class/elements/options/class-post-block-option.php:314
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:145, jeg-elementor-kit/class/elements/options/class-gallery-option.php:435, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:214, jeg-elementor-kit/class/elements/options/class-image-box-option.php:216, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:241, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:127, jeg-elementor-kit/class/elements/options/class-post-block-option.php:314
 msgid "Title HTML Tag"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:163, jeg-elementor-kit/class/elements/options/class-image-box-option.php:276, jeg-elementor-kit/class/elements/options/class-team-option.php:285
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:163, jeg-elementor-kit/class/elements/options/class-image-box-option.php:282, jeg-elementor-kit/class/elements/options/class-team-option.php:285
 msgid "Enable Hover Border Bottom"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:169, jeg-elementor-kit/class/elements/options/class-image-box-option.php:282, jeg-elementor-kit/class/elements/options/class-team-option.php:298
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:169, jeg-elementor-kit/class/elements/options/class-image-box-option.php:288, jeg-elementor-kit/class/elements/options/class-team-option.php:298
 msgid "Hover Border Bottom Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:185, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1120, jeg-elementor-kit/class/elements/options/class-image-box-option.php:298, jeg-elementor-kit/class/elements/options/class-team-option.php:319, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:609
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:185, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1146, jeg-elementor-kit/class/elements/options/class-image-box-option.php:304, jeg-elementor-kit/class/elements/options/class-team-option.php:319, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:609
 msgid "Hover Direction"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:190, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:755, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1124, jeg-elementor-kit/class/elements/options/class-image-box-option.php:303, jeg-elementor-kit/class/elements/options/class-team-option.php:324, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:613
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:190, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:767, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1150, jeg-elementor-kit/class/elements/options/class-image-box-option.php:309, jeg-elementor-kit/class/elements/options/class-team-option.php:324, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:613
 msgid "From Left"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:191, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:757, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1126, jeg-elementor-kit/class/elements/options/class-image-box-option.php:304, jeg-elementor-kit/class/elements/options/class-team-option.php:325, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:615
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:191, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:769, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1152, jeg-elementor-kit/class/elements/options/class-image-box-option.php:310, jeg-elementor-kit/class/elements/options/class-team-option.php:325, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:615
 msgid "From Right"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:204, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:210, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:128
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:204, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:232, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:128
 msgid "Icon Type"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:213, jeg-elementor-kit/class/elements/options/class-gallery-option.php:680, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:218, jeg-elementor-kit/class/elements/options/class-image-box-option.php:67, jeg-elementor-kit/class/elements/options/class-image-box-option.php:89, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:137, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:225, jeg-elementor-kit/class/elements/options/class-team-option.php:95, jeg-elementor-kit/class/elements/options/class-team-option.php:1443
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:213, jeg-elementor-kit/class/elements/options/class-gallery-option.php:680, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:245, jeg-elementor-kit/class/elements/options/class-image-box-option.php:67, jeg-elementor-kit/class/elements/options/class-image-box-option.php:89, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:137, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:225, jeg-elementor-kit/class/elements/options/class-team-option.php:95, jeg-elementor-kit/class/elements/options/class-team-option.php:1456
 msgid "Image"
 msgstr ""
 
@@ -779,7 +779,7 @@ msgstr ""
 msgid "Choose Icon"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:238, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:244, jeg-elementor-kit/class/elements/options/class-image-box-option.php:135, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:174, jeg-elementor-kit/class/elements/options/class-team-option.php:220
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:238, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:270, jeg-elementor-kit/class/elements/options/class-image-box-option.php:141, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:174, jeg-elementor-kit/class/elements/options/class-team-option.php:220
 msgid "Choose Image "
 msgstr ""
 
@@ -803,87 +803,91 @@ msgstr ""
 msgid "Enable Super"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:337, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:706, jeg-elementor-kit/class/elements/options/class-team-option.php:385
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:337, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:732, jeg-elementor-kit/class/elements/options/class-team-option.php:385
 msgid "Normal Background Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:381, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:757, jeg-elementor-kit/class/elements/options/class-team-option.php:428
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:381, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:783, jeg-elementor-kit/class/elements/options/class-team-option.php:428
 msgid "Hover Background Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:416, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1289, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1995, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:805, jeg-elementor-kit/class/elements/options/class-team-option.php:1199
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:406, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:706, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:581, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:799, jeg-elementor-kit/class/elements/options/class-image-box-option.php:516, jeg-elementor-kit/class/elements/options/class-image-box-option.php:766, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:501, jeg-elementor-kit/class/elements/options/class-team-option.php:792, jeg-elementor-kit/class/elements/options/class-team-option.php:1003
+msgid "Hover Animation"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:422, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1289, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1995, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:831, jeg-elementor-kit/class/elements/options/class-team-option.php:1212
 msgid "Icon Size"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:432, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:839
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:438, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:865
 msgid "Icon Rotate"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:450, jeg-elementor-kit/class/elements/options/class-team-option.php:808
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:456, jeg-elementor-kit/class/elements/options/class-team-option.php:808
 msgid "Image Width"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:496
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:502
 msgid "Number Count"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:502
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:508
 msgid "Number Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:510
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:516
 msgid "Number Typography"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:531
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:537
 msgid "Right Spacing"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:566, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1775, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:531, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:399
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:572, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1775, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:531, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:399
 msgid "Title Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:574, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1209, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1769, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:546, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:392, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:290
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:580, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1209, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1769, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:546, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:392, jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:290
 msgid "Title Typography"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:612, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:649, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:160, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:689
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:618, jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:655, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:182, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:689
 msgid "Top"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:627
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:633
 msgid "Horizontal Space"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:642
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:648
 msgid "Vertical Position"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:650
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:656
 msgid "Middle"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:651, jeg-elementor-kit/class/elements/options/class-team-option.php:207
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:657, jeg-elementor-kit/class/elements/options/class-team-option.php:207
 msgid "Bottom"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:700, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:114
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:712, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:129
 msgid "Background Overlay"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:751
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:763
 msgid "Hover Background Overlay Direction"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:756, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1125, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:614
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:768, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1151, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:614
 msgid "From Top"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:758, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1127, jeg-elementor-kit/class/elements/options/class-team-option.php:188, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:616
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:770, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1153, jeg-elementor-kit/class/elements/options/class-team-option.php:188, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:616
 msgid "From Bottom"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:759, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1128, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:617
+#: jeg-elementor-kit/class/elements/options/class-fun-fact-option.php:771, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1154, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:617
 msgid "Arise"
 msgstr ""
 
@@ -899,7 +903,7 @@ msgstr ""
 msgid "Gallery"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:82, jeg-elementor-kit/class/elements/options/class-gallery-option.php:163, jeg-elementor-kit/class/elements/options/class-gallery-option.php:791, jeg-elementor-kit/class/elements/options/class-post-block-option.php:661
+#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:82, jeg-elementor-kit/class/elements/options/class-gallery-option.php:163, jeg-elementor-kit/class/elements/options/class-gallery-option.php:791, jeg-elementor-kit/class/elements/options/class-post-block-option.php:751
 msgid "Load More"
 msgstr ""
 
@@ -955,7 +959,7 @@ msgstr ""
 msgid "Masonry"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:250, jeg-elementor-kit/class/elements/options/class-post-block-option.php:971, jeg-elementor-kit/class/elements/options/class-team-option.php:826
+#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:250, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1061, jeg-elementor-kit/class/elements/options/class-team-option.php:826
 msgid "Image Height"
 msgstr ""
 
@@ -1143,15 +1147,15 @@ msgstr ""
 msgid "No More Item"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:817, jeg-elementor-kit/class/elements/options/class-post-block-option.php:736
+#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:817, jeg-elementor-kit/class/elements/options/class-post-block-option.php:826
 msgid "Button Icon"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:834, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1968, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:378, jeg-elementor-kit/class/elements/options/class-image-box-option.php:238, jeg-elementor-kit/class/elements/options/class-image-box-option.php:367, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:218, jeg-elementor-kit/class/elements/options/class-post-block-option.php:428, jeg-elementor-kit/class/elements/options/class-post-block-option.php:491, jeg-elementor-kit/class/elements/options/class-post-block-option.php:753
+#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:834, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1968, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:404, jeg-elementor-kit/class/elements/options/class-image-box-option.php:244, jeg-elementor-kit/class/elements/options/class-image-box-option.php:373, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:218, jeg-elementor-kit/class/elements/options/class-post-block-option.php:428, jeg-elementor-kit/class/elements/options/class-post-block-option.php:491, jeg-elementor-kit/class/elements/options/class-post-block-option.php:578, jeg-elementor-kit/class/elements/options/class-post-block-option.php:719, jeg-elementor-kit/class/elements/options/class-post-block-option.php:843
 msgid "Before"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:835, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1969, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:379, jeg-elementor-kit/class/elements/options/class-image-box-option.php:239, jeg-elementor-kit/class/elements/options/class-image-box-option.php:368, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:219, jeg-elementor-kit/class/elements/options/class-post-block-option.php:429, jeg-elementor-kit/class/elements/options/class-post-block-option.php:492, jeg-elementor-kit/class/elements/options/class-post-block-option.php:754
+#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:835, jeg-elementor-kit/class/elements/options/class-gallery-option.php:1969, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:405, jeg-elementor-kit/class/elements/options/class-image-box-option.php:245, jeg-elementor-kit/class/elements/options/class-image-box-option.php:374, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:219, jeg-elementor-kit/class/elements/options/class-post-block-option.php:429, jeg-elementor-kit/class/elements/options/class-post-block-option.php:492, jeg-elementor-kit/class/elements/options/class-post-block-option.php:579, jeg-elementor-kit/class/elements/options/class-post-block-option.php:720, jeg-elementor-kit/class/elements/options/class-post-block-option.php:844
 msgid "After"
 msgstr ""
 
@@ -1195,15 +1199,15 @@ msgstr ""
 msgid "Normal Icon Font Size"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:1514, jeg-elementor-kit/class/elements/options/class-image-box-option.php:920
+#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:1514, jeg-elementor-kit/class/elements/options/class-image-box-option.php:938
 msgid "Margin Top"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:1550, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:971
+#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:1550, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:997
 msgid "Normal Text Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:1574, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1245, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:965, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1055
+#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:1574, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1363, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:965, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1055
 msgid "Normal Typography"
 msgstr ""
 
@@ -1215,7 +1219,7 @@ msgstr ""
 msgid "Normal Icon Spacing"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:1652, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1024
+#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:1652, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1050
 msgid "Hover Text Color"
 msgstr ""
 
@@ -1235,7 +1239,7 @@ msgstr ""
 msgid "Controls"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:1975, jeg-elementor-kit/class/elements/options/class-image-box-option.php:600, jeg-elementor-kit/class/elements/options/class-image-box-option.php:776, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:489, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1349, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1506, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1638
+#: jeg-elementor-kit/class/elements/options/class-gallery-option.php:1975, jeg-elementor-kit/class/elements/options/class-image-box-option.php:612, jeg-elementor-kit/class/elements/options/class-image-box-option.php:794, jeg-elementor-kit/class/elements/options/class-portfolio-gallery-option.php:489, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1467, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1624, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1794
 msgid "Icon Spacing"
 msgstr ""
 
@@ -1267,7 +1271,7 @@ msgstr ""
 msgid "JKit - Icon Box"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:71, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:272
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:71, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:298
 msgid "Icon Box"
 msgstr ""
 
@@ -1275,7 +1279,7 @@ msgstr ""
 msgid "Read More"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:80, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:119
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:80, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:134
 msgid "Badge"
 msgstr ""
 
@@ -1283,127 +1287,123 @@ msgstr ""
 msgid "Icon Box Container"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:133
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:155
 msgid "Enable Hover Water Mark"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:139
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:161
 msgid "Hover Watermark Icon"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:168
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:190
 msgid "Content Alignment"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:227
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:253
 msgid "Header Icon"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:284, jeg-elementor-kit/class/elements/options/class-image-box-option.php:317
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:310, jeg-elementor-kit/class/elements/options/class-image-box-option.php:323
 msgid "Enable Button"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:291
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:317
 msgid "Global Link"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:311
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:337
 msgid "Enable Hover Button"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:327, jeg-elementor-kit/class/elements/options/class-image-box-option.php:325
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:353, jeg-elementor-kit/class/elements/options/class-image-box-option.php:331
 msgid "Learn More"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:339
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:365
 msgid "Enable Icon"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:397
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:423
 msgid "Show Badge"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:405
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:431
 msgid "BADGE"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:423
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:449
 msgid "Top Center"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:424
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:450
 msgid "Center Left"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:425
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:451
 msgid "Bottom Left"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:426
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:452
 msgid "Bottom Center"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:427
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:453
 msgid "Bottom Right"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:555, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:773, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:501, jeg-elementor-kit/class/elements/options/class-team-option.php:792
-msgid "Hover Animation"
-msgstr ""
-
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:603, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:633
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:629, jeg-elementor-kit/class/elements/options/class-icon-box-option.php:659
 msgid "Color Hover"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:657
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:683
 msgid "Watermark"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:664
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:690
 msgid "Watermark Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:672
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:698
 msgid "Watermark Font Size"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:821
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:847
 msgid "Icon Margin"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:830
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:856
 msgid "Icon Padding"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:857
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:883
 msgid "Icon Height"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:872
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:898
 msgid "Icon Width"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:887
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:913
 msgid "Icon Line Height"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:901
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:927
 msgid "Button Padding"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:910
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:936
 msgid "Button Margin"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:926
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:952
 msgid "Button Icon Size"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:941
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:967
 msgid "Button Icon Spacing"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1144
+#: jeg-elementor-kit/class/elements/options/class-icon-box-option.php:1170
 msgid "Text Color"
 msgstr ""
 
@@ -1415,63 +1415,63 @@ msgstr ""
 msgid "Body"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:114, jeg-elementor-kit/class/elements/options/class-image-box-option.php:153
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:120, jeg-elementor-kit/class/elements/options/class-image-box-option.php:159
 msgid "Floating"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:148
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:154
 msgid "Content Style"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:159
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:165
 msgid "Equal Height"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:163
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:169
 msgid "Disable"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:164
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:170
 msgid "Enable"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:205
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:211
 msgid "Image Box"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:228
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:234
 msgid "Title Icon"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:234
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:240
 msgid "Title Icon Position"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:247, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:282, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:436
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:253, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:282, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:436
 msgid "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:492, jeg-elementor-kit/class/elements/options/class-team-option.php:759
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:498, jeg-elementor-kit/class/elements/options/class-team-option.php:759
 msgid "Hover Scale"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:586, jeg-elementor-kit/class/elements/options/class-image-box-option.php:761
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:598, jeg-elementor-kit/class/elements/options/class-image-box-option.php:779
 msgid "Icon Font Size"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:638
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:650
 msgid "Normal Icon Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:665
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:677
 msgid "Hover Icon Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:963
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:981
 msgid "Normal Height"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:989
+#: jeg-elementor-kit/class/elements/options/class-image-box-option.php:1007
 msgid "Hover Height"
 msgstr ""
 
@@ -1523,7 +1523,7 @@ msgstr ""
 msgid "Set menu alignment."
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:152, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1810
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:152, jeg-elementor-kit/class/elements/options/class-post-block-option.php:1966
 msgid "Justified"
 msgstr ""
 
@@ -1663,55 +1663,55 @@ msgstr ""
 msgid "Hamburger Icon"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:721
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:733
 msgid "Icon Background"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:732
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:744
 msgid "Icon Border"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:739
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:751
 msgid "Icon Border Radius"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:748
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:760
 msgid "Icon Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:756
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:779
 msgid "Icon Hover Background"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:767
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:790
 msgid "Icon Hover Border"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:774
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:797
 msgid "Icon Hover Border Radius"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:783
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:806
 msgid "Icon Hover Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:807, jeg-elementor-kit/class/elements/options/class-team-option.php:138, jeg-elementor-kit/class/elements/options/class-team-option.php:540
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:840, jeg-elementor-kit/class/elements/options/class-team-option.php:138, jeg-elementor-kit/class/elements/options/class-team-option.php:540
 msgid "Close Icon"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:848
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:904
 msgid "Close Hover Background"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:859
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:915
 msgid "Close Hover Border"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:866
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:922
 msgid "Close Hover Border Radius"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:875
+#: jeg-elementor-kit/class/elements/options/class-nav-menu-option.php:931
 msgid "Close Hover Color"
 msgstr ""
 
@@ -1720,14 +1720,10 @@ msgid "JKit - Elements"
 msgstr ""
 
 #: jeg-elementor-kit/class/elements/options/class-option-abstract.php:73
-msgid "Transform"
-msgstr ""
-
-#: jeg-elementor-kit/class/elements/options/class-option-abstract.php:79
 msgid "CSS Box"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-option-abstract.php:108
+#: jeg-elementor-kit/class/elements/options/class-option-abstract.php:85
 msgid "Custom CSS"
 msgstr ""
 
@@ -2032,115 +2028,131 @@ msgid "by"
 msgstr ""
 
 #: jeg-elementor-kit/class/elements/options/class-post-block-option.php:552
-msgid "Enable Post Meta Date"
-msgstr ""
-
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:566
-msgid "Post Date Type"
-msgstr ""
-
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:567
-msgid "Choose which post date type that you want to use."
-msgstr ""
-
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:571
-msgid "Published Date"
-msgstr ""
-
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:572
-msgid "Modified Date"
-msgstr ""
-
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:573
-msgid "Show Both"
-msgstr ""
-
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:591
-msgid "Post Date Format"
-msgstr ""
-
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:592
-msgid "Choose which date format you want to use for single post."
-msgstr ""
-
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:596
-msgid "Relative Date/Time Format (ago)"
+msgid "Meta Author Icon"
 msgstr ""
 
 #: jeg-elementor-kit/class/elements/options/class-post-block-option.php:597
-msgid "WordPress Default Format"
+msgid "Enable Post Meta Date"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:598
-msgid "Custom Format"
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:611
+msgid "Post Date Type"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:612
+msgid "Choose which post date type that you want to use."
 msgstr ""
 
 #: jeg-elementor-kit/class/elements/options/class-post-block-option.php:616
+msgid "Published Date"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:617
+msgid "Modified Date"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:618
+msgid "Show Both"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:636
+msgid "Post Date Format"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:637
+msgid "Choose which date format you want to use for single post."
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:641
+msgid "Relative Date/Time Format (ago)"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:642
+msgid "WordPress Default Format"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:643
+msgid "Custom Format"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:661
 msgid "Post Date Custom Format"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:620
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:665
 msgid "Insert custom date format for single post meta. For more detail about this format, please refer to <a href=\"%s\" target=\"_blank\">Developer Codex</a>."
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:655
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:693
+msgid "Meta Date Icon"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:745
 msgid "Pagination Mode"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:656
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:746
 msgid "Choose pagination that you want to use for this block."
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:660
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:750
 msgid "No Pagination"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:662
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:752
 msgid "Auto Load on Scroll"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:668
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:758
 msgid "Load More Text"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:682
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:772
 msgid "Loading Text"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:696
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:786
 msgid "Pagination Post"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:697
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:787
 msgid "Number of posts loaded for ajax pagination."
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:716
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:806
 msgid "Auto Load Limit"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:717
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:807
 msgid "Limit of auto load when scrolling, set to zero to always load until end of content."
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:824
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:914
 msgid "Column Gap"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:1273, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1005, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1095
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:1391, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1005, jeg-elementor-kit/class/elements/options/class-testimonials-option.php:1095
 msgid "Hover Typography"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:1492
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:1610
 msgid "Size"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:1558
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:1676
 msgid "Author Name Typography"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:1572
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:1690
 msgid "Author Name Color"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:1714
+msgid "Author Icon Spacing"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-post-block-option.php:1733
+msgid "Date Icon Spacing"
 msgstr ""
 
 #: jeg-elementor-kit/class/elements/options/class-progress-bar-option.php:40
@@ -2223,7 +2235,7 @@ msgstr ""
 msgid "Team Member"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-team-option.php:72, jeg-elementor-kit/class/elements/options/class-team-option.php:119, jeg-elementor-kit/class/elements/options/class-team-option.php:1457
+#: jeg-elementor-kit/class/elements/options/class-team-option.php:72, jeg-elementor-kit/class/elements/options/class-team-option.php:119, jeg-elementor-kit/class/elements/options/class-team-option.php:1470
 msgid "Social Profiles"
 msgstr ""
 
@@ -2231,7 +2243,7 @@ msgstr ""
 msgid "Pop Up Detail"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-team-option.php:101, jeg-elementor-kit/class/elements/options/class-team-option.php:1300
+#: jeg-elementor-kit/class/elements/options/class-team-option.php:101, jeg-elementor-kit/class/elements/options/class-team-option.php:1313
 msgid "Name"
 msgstr ""
 
@@ -2291,7 +2303,7 @@ msgstr ""
 msgid "Show Pop Up"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-team-option.php:512, jeg-elementor-kit/class/elements/views/class-team-view.php:100
+#: jeg-elementor-kit/class/elements/options/class-team-option.php:512, jeg-elementor-kit/class/elements/views/class-team-view.php:101
 msgid "Phone"
 msgstr ""
 
@@ -2299,7 +2311,7 @@ msgstr ""
 msgid "+1 (234) 567-879"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-team-option.php:526, jeg-elementor-kit/class/elements/views/class-team-view.php:101
+#: jeg-elementor-kit/class/elements/options/class-team-option.php:526, jeg-elementor-kit/class/elements/views/class-team-view.php:102
 msgid "Email"
 msgstr ""
 
@@ -2323,27 +2335,27 @@ msgstr ""
 msgid "Enable Overlay"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-team-option.php:1158, jeg-elementor-kit/class/elements/options/class-team-option.php:1488
+#: jeg-elementor-kit/class/elements/options/class-team-option.php:1171, jeg-elementor-kit/class/elements/options/class-team-option.php:1501
 msgid "Display"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-team-option.php:1162, jeg-elementor-kit/class/elements/options/class-team-option.php:1492
+#: jeg-elementor-kit/class/elements/options/class-team-option.php:1175, jeg-elementor-kit/class/elements/options/class-team-option.php:1505
 msgid "Horizontal"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-team-option.php:1163, jeg-elementor-kit/class/elements/options/class-team-option.php:1493
+#: jeg-elementor-kit/class/elements/options/class-team-option.php:1176, jeg-elementor-kit/class/elements/options/class-team-option.php:1506
 msgid "Vertical"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-team-option.php:1213, jeg-elementor-kit/class/elements/options/class-team-option.php:1534
+#: jeg-elementor-kit/class/elements/options/class-team-option.php:1226, jeg-elementor-kit/class/elements/options/class-team-option.php:1547
 msgid "Fix Height & Width"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-team-option.php:1282
+#: jeg-elementor-kit/class/elements/options/class-team-option.php:1295
 msgid "Modal"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-team-option.php:1408
+#: jeg-elementor-kit/class/elements/options/class-team-option.php:1421
 msgid "Phone and Email"
 msgstr ""
 
@@ -2463,10 +2475,10 @@ msgstr ""
 msgid "Bottom Position"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/views/class-post-block-view.php:390
+#: jeg-elementor-kit/class/elements/views/class-post-block-view.php:391
 msgid "No Content Available"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/views/class-post-block-view.php:441
+#: jeg-elementor-kit/class/elements/views/class-post-block-view.php:457
 msgid " - Updated on "
 msgstr ""

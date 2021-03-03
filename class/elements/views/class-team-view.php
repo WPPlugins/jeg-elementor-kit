@@ -14,14 +14,15 @@ class Team_View extends View_Abstract {
      * @return string
      */
     public function build_content() {
-        $output          = null;
-        $style           = esc_attr( $this->attribute['sg_member_style'] );
-        $overlay_style   = 'overlay' === $style ? 'overlay-' . esc_attr( $this->attribute['sg_member_overlay_style'] ) : '';
-        $border_bottom   = $this->render_border_bottom();
-        $image_size      = $this->attribute['sg_member_image_size_imagesize_size'];
-        $image           = $this->render_image_element( $this->attribute['sg_member_image'], $image_size, null, null, esc_attr( $this->attribute['sg_member_name'] ) );
-        $image           = 'yes' === $this->attribute['st_image_overlay_enable'] && ( 'default' === $style || 'hover-social' === $style ) ? $image . '<div class="image-hover-bg"></div>' : $image;
-        $hover_animation = ! empty( $this->attribute['st_content_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_content_hover_animation'] ) : '';
+        $output                = null;
+        $style                 = esc_attr( $this->attribute['sg_member_style'] );
+        $overlay_style         = 'overlay' === $style ? 'overlay-' . esc_attr( $this->attribute['sg_member_overlay_style'] ) : '';
+        $border_bottom         = $this->render_border_bottom();
+        $image_size            = $this->attribute['sg_member_image_size_imagesize_size'];
+        $image                 = $this->render_image_element( $this->attribute['sg_member_image'], $image_size, null, null, esc_attr( $this->attribute['sg_member_name'] ) );
+        $image                 = 'yes' === $this->attribute['st_image_overlay_enable'] && ( 'default' === $style || 'hover-social' === $style ) ? $image . '<div class="image-hover-bg"></div>' : $image;
+        $hover_animation       = ! empty( $this->attribute['st_content_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_content_hover_animation'] ) : '';
+        $image_hover_animation = ! empty( $this->attribute['st_image_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_image_hover_animation'] ) : '';
 
         if ( 'overlay' === $style ) {
             $overlay_alignment = esc_attr( $this->attribute['sg_member_overlay_content_alignment'] );
@@ -32,12 +33,12 @@ class Team_View extends View_Abstract {
             </div>';
         } else {
             $image       = 'yes' === $this->attribute['sg_popup_show'] ? '<a href="#jkit-team-modal-' . $this->unique_id . '" class="jkit-team-modal" data-effect="mfp-move-horizontal">' . $image . '</a>' : $image;
-            $image_class = 'yes' === $this->attribute['sg_popup_show'] ? 'data-toggle="modal" data-target="jkit-team-modal-' . $this->unique_id : '';
+            $image_class = 'yes' === $this->attribute['sg_popup_show'] ? 'data-toggle="modal" data-target="jkit-team-modal-' . $this->unique_id . '"' : '';
 
             $output =
             '<div class="profile-box">
                 <div class="profile-card ' . $hover_animation . '">
-                    <div class="profile-header jkit-team-img ' . $image_class . '">' . $image . '</div>
+                    <div class="profile-header jkit-team-img ' . $image_hover_animation . '"' . $image_class . '>' . $image . '</div>
                     ' . $this->render_team() . '
                     ' . $border_bottom . '
                 </div>

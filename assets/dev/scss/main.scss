@@ -1395,7 +1395,9 @@ html.jkit-nav-menu-loaded body {
     &.jkit-accordion {
         counter-reset: jkitNumber;
         .card-wrapper {
-            background-color: var(--jkit-bg-color);
+            background-color: transparent;
+            border: 0;
+            border-radius: 0;
             &:not(:last-child) {
                 margin-bottom: 10px;
             }
@@ -2147,13 +2149,24 @@ html.jkit-nav-menu-loaded body {
             .jkit-post-category {
                 position: absolute;
                 bottom: 0;
-                left: 50%;
                 line-height: 1;
-                @include transform(false, translateX(-50%));
                 background: var(--jkit-bg-color, #fff);
                 padding: 1rem 1.5rem 0;
                 margin-bottom: 0;
-                text-align: center;
+                max-width: 50%;
+                &.position-left {
+                    left: 0;
+                    text-align: left;
+                }
+                &.position-center {
+                    left: 50%;
+                    @include transform(false, translateX(-50%));
+                    text-align: center;
+                }
+                &.position-right {
+                    right: 0;
+                    text-align: right;
+                }
             }
         }
         &.postblock-type-4 {

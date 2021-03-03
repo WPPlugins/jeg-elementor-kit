@@ -998,6 +998,19 @@ class Team_Option extends Option_Abstract {
             ],
         ];
 
+        $this->options['st_image_hover_animation'] = [
+            'type'       => 'hoveranimation',
+            'title'      => esc_html__( 'Hover Animation', 'jeg-elementor-kit' ),
+            'segment'    => 'style_image',
+            'dependency' => [
+                [
+                    'field'    => 'sg_member_style',
+                    'operator' => 'in',
+                    'value'    => ['default', 'hover-social'],
+                ],
+            ],
+        ];
+
         $this->options['st_name_typography'] = [
             'type'      => 'typography',
             'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
