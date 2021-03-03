@@ -423,7 +423,7 @@ class Nav_Menu_Option extends Option_Abstract {
             'type'       => 'color',
             'title'      => esc_html__( 'Item Text Active Color', 'jeg-elementor-kit' ),
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-ancestor > a',
+            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-item > a',
             'segment'    => 'style_menu_item',
         ];
 
@@ -431,7 +431,7 @@ class Nav_Menu_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Item Text Active Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_menu_item',
-            'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-ancestor > a',
+            'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-item > a',
             'options'   => [
                 'classic',
                 'gradient',
@@ -587,7 +587,7 @@ class Nav_Menu_Option extends Option_Abstract {
             'type'       => 'color',
             'title'      => esc_html__( 'Item Text Active Color', 'jeg-elementor-kit' ),
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li.current-menu-item a',
+            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu > li.current-menu-item > a',
             'segment'    => 'style_submenu_item',
         ];
 
@@ -595,7 +595,7 @@ class Nav_Menu_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Item Text Active Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_submenu_item',
-            'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li.current-menu-item',
+            'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu > li.current-menu-item > a',
             'options'   => [
                 'classic',
                 'gradient',
