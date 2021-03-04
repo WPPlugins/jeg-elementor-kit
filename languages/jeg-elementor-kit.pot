@@ -23,15 +23,15 @@ msgstr ""
 msgid "%s ago"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/class-element.php:352
+#: jeg-elementor-kit/class/elements/class-element.php:340
 msgid "JKit - Icons"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/class-element.php:372
+#: jeg-elementor-kit/class/elements/class-element.php:360
 msgid "<i class=\"jkit-option-transform\"></i> Transform"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/class-element.php:379
+#: jeg-elementor-kit/class/elements/class-element.php:367
 msgid "Rotate"
 msgstr ""
 
