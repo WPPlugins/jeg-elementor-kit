@@ -8,6 +8,15 @@ html.jkit-nav-menu-loaded body {
     overflow-y: visible;
 }
 
+.jkit-magnific-popup {
+    .mfp-iframe-holder .mfp-close {
+        background: none;
+    }
+    button:focus {
+        outline: none;
+    }
+}
+
 .jkit-equal-height-enable {
     .jeg-elementor-kit {
         &.jkit-image-box {
@@ -2104,11 +2113,11 @@ html.jkit-nav-menu-loaded body {
                 background-size: cover;
                 img {
                     position: absolute;
-                    top: 0;
-                    bottom: 0;
-                    left: 0;
-                    width: 100%;
+                    top: 50%;
+                    left: 50%;
+                    min-width: 100%;
                     min-height: 100%;
+                    @include transform(false, translate(-50%, -50%));
                     object-fit: cover;
                     color: var(--jkit-txt-alt-color, #FAFCFF);
                     z-index: -1;
@@ -2226,6 +2235,67 @@ html.jkit-nav-menu-loaded body {
             }
         }
     }
+    // &.jkit-postlist {
+    //     article {
+    //         overflow: hidden;
+    //         position: relative;
+    //         a {
+    //             display: inline-flex;
+    //             @include alignitemscenter();
+    //             @include transition(false, false, all .4s ease);
+    //             position: relative;
+    //             color: var(--jkit-txt-h-color);
+    //             &:hover {
+    //                 color: var(--jkit-txt-h-color);
+    //             }
+    //             >img {
+    //                 margin-right: 15px;
+    //                 z-index: 2;
+    //                 position: relative;
+    //             }
+    //             .jkit-postlist-content {
+    //                 z-index: 2;
+    //                 width: 100%;
+    //             }
+    //             .jkit-postlist-title {
+    //                 display: block;
+    //                 margin-bottom: 0;
+    //             }
+    //             .meta-lists span {
+    //                 color: var(--jkit-txt-m-color);
+    //                 font-size: 12px;
+    //                 display: inline-block;
+    //                 @include transition(false, false, all .4s ease);
+    //             }
+    //         }
+    //     }
+    //     &.layout-horizontal {
+    //         article a {
+    //             @include displayflex();
+    //         }
+    //         .jkit-posts {
+    //             display: grid;
+    //         }
+    //     }
+    //     &.bg-image article a {
+    //         background-size: cover;
+    //         background-repeat: no-repeat;
+    //         position: relative;
+    //         background-position: center center;
+    //         overflow: hidden;
+    //         &:after {
+    //             content: "";
+    //             background-color: rgba(34, 34, 34, .7);
+    //             position: absolute;
+    //             left: 0;
+    //             top: 0;
+    //             width: 100%;
+    //             height: 100%;
+    //             display: block;
+    //             @include transition(false, false, all .4s ease);
+    //         }
+    //     }
+    // }
     &.jkit-team {
         text-align: center;
         &.style-default,
@@ -2682,9 +2752,10 @@ html.jkit-nav-menu-loaded body {
         .row-item-more {
             position: absolute;
             bottom: 0;
-            right: 0;
+            left: 0;
             color: #fff;
-            margin: 25px;
+            width: 100%;
+            padding: 25px;
             font-size: 13px;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -3245,4 +3316,137 @@ html.jkit-nav-menu-loaded body {
             }
         }
     }
+    // &.jkit-countdown {
+    //     position: relative;
+    //     z-index: 10;
+    //     text-align: center;
+    //     @include displayflex();
+    //     @include flexwrap();
+    //     &.separator-enable {
+    //         .timer-container:not(:last-child) .timer-inner-container::after {
+    //             position: absolute;
+    //             left: 100%;
+    //             z-index: 1;
+    //             color: var(--jkit-form-txt-color);
+    //             font-size: 45px;
+    //         }
+    //     }
+    //     .timer-container {
+    //         -webkit-box-flex: 0;
+    //         -ms-flex: 0 0 25%;
+    //         flex: 0 0 25%;
+    //         max-width: 25%;
+    //     }
+    //     .timer-inner-container {
+    //         position: relative;
+    //         margin: auto;
+    //         margin-bottom: 0;
+    //         width: 150px;
+    //         height: 150px;
+    //         background: var(--jkit-element-bg-color);
+    //         @include displayflex();
+    //         @include alignitemscenter();
+    //     }
+    //     .timer-content {
+    //         width: 100%;
+    //         >span {
+    //             display: block;
+    //             color: #fff;
+    //             line-height: 1;
+    //         }
+    //         &.label-inline>span {
+    //             display: inline-block;
+    //         }
+    //         .timer-count {
+    //             font-size: 36px;
+    //             font-weight: 700;
+    //             margin-top: 14px;
+    //             margin-bottom: 14px;
+    //             &.timer-loading {
+    //                 opacity: 0;
+    //                 visibility: hidden;
+    //             }
+    //         }
+    //         .timer-title {
+    //             font-size: 14px;
+    //             letter-spacing: 2.5px;
+    //         }
+    //     }
+    //     .expire-message {
+    //         .expire-title {
+    //             font-size: 24px;
+    //             font-weight: 600;
+    //             margin-bottom: 12px;
+    //             display: block;
+    //         }
+    //         .expire-content {
+    //             display: block;
+    //         }
+    //     }
+    // }
+    // &.jkit-button {
+    //     .jkit-button-wrapper {
+    //         border-radius: 5px;
+    //         font-size: 15px;
+    //         padding: 15px 30px;
+    //         display: inline-block;
+    //         color: var(--jkit-txt-alt-color);
+    //         position: relative;
+    //         display: inline-block;
+    //         line-height: 1;
+    //         -webkit-user-select: none;
+    //         -ms-user-select: none;
+    //         user-select: none;
+    //         white-space: nowrap;
+    //         vertical-align: middle;
+    //         text-align: center;
+    //         background-color: var(--jkit-btn-bg-color);
+    //         @include transition(false, false, all .4s ease);
+    //         &:hover {
+    //             background-color: var(--jkit-btn-bg-hover-color);
+    //         }
+    //         i {
+    //             display: inline-block;
+    //             vertical-align: middle;
+    //         }
+    //     }
+    // }
+    // &.jkit-video {
+    //     .jkit-video-popup-btn {
+    //         display: inline-block;
+    //         text-align: center;
+    //         font-size: 18px;
+    //         background-color: var(--jkit-btn-bg-color);
+    //         border-radius: 50%;
+    //         position: relative;
+    //         z-index: 6;
+    //         @include transition(false, false, all .4s ease);
+    //         &.glow-enable {
+    //             &:before,
+    //             &:after {
+    //                 content: " ";
+    //                 position: absolute;
+    //                 top: 0;
+    //                 left: 0;
+    //                 width: 100%;
+    //                 height: 100%;
+    //                 color: var(--jkit-element-bg-color);
+    //                 border-radius: 50%;
+    //                 box-shadow: 0 0 0 0 currentColor;
+    //                 -webkit-animation: jkit-ripple 3s infinite;
+    //                 animation: jkit-ripple 3s infinite;
+    //                 opacity: .6;
+    //                 z-index: -1;
+    //             }
+    //             &:after {
+    //                 -webkit-animation-delay: .3s;
+    //                 animation-delay: .3s;
+    //             }
+    //         }
+    //     }
+    //     i,
+    //     span {
+    //         color: var(--jkit-txt-alt-color);
+    //     }
+    // }
 }

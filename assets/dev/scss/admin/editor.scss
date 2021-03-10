@@ -87,7 +87,9 @@ i[class^=jkit_post_block],
 i[class^=jkit_team],
 i[class^=jkit_pie_chart],
 i[class^=jkit_portfolio_gallery],
-i[class^=jkit_animated_text] {
+i[class^=jkit_animated_text],
+i[class^=jkit_countdown],
+i[class^=jkit_button] {
     background-size: auto !important;
     width: 32px !important;
     height: 32px !important;
@@ -161,6 +163,14 @@ i[class^=jkit_portfolio_gallery] {
 
 i[class^=jkit_animated_text] {
     background-image: url('../../img/admin/block-icon/animated-text.svg');
+}
+
+i[class^=jkit_countdown] {
+    background-image: url('../../img/admin/block-icon/countdown.svg');
+}
+
+i[class^=jkit_button] {
+    background-image: url('../../img/admin/block-icon/button.svg');
 }
 
 i[class^=jkit-option-transform] {

@@ -76,6 +76,13 @@ class Option_Abstract extends Elements_Option_Abstract {
         ];
     }
 
+    public function set_pagination_segment() {
+        $this->segments['segment_pagination'] = [
+            'name'     => esc_html__( 'Pagination', 'jeg-elementor-kit' ),
+            'priority' => 50,
+        ];
+    }
+
     /**
      * Add Additional Style.
      */
@@ -84,6 +91,125 @@ class Option_Abstract extends Elements_Option_Abstract {
             'type'    => 'css_editor',
             'title'   => esc_html__( 'Custom CSS', 'jeg-elementor-kit' ),
             'segment' => 'style_css',
+        ];
+    }
+
+    /**
+     * Pagination option
+     *
+     * @param $number
+     */
+    public function pagination_option( $number ) {
+        $this->options['pagination_mode'] = [
+            'type'        => 'select',
+            'title'       => esc_html__( 'Pagination Mode', 'jeg-elementor-kit' ),
+            'description' => esc_html__( 'Choose pagination that you want to use for this block.', 'jeg-elementor-kit' ),
+            'segment'     => 'segment_pagination',
+            'default'     => 'disable',
+            'options'     => [
+                'disable'    => esc_html__( 'No Pagination', 'jeg-elementor-kit' ),
+                'loadmore'   => esc_html__( 'Load More', 'jeg-elementor-kit' ),
+                'scrollload' => esc_html__( 'Auto Load on Scroll', 'jeg-elementor-kit' ),
+            ],
+        ];
+
+        $this->options['pagination_loadmore_text'] = [
+            'type'       => 'text',
+            'title'      => esc_html__( 'Load More Text', 'jeg-elementor-kit' ),
+            'segment'    => 'segment_pagination',
+            'default'    => 'Load More',
+            'dependency' => [
+                [
+                    'field'    => 'pagination_mode',
+                    'operator' => 'in',
+                    'value'    => ['loadmore', 'scrollload'],
+                ],
+            ],
+        ];
+
+        $this->options['pagination_loading_text'] = [
+            'type'       => 'text',
+            'title'      => esc_html__( 'Loading Text', 'jeg-elementor-kit' ),
+            'segment'    => 'segment_pagination',
+            'default'    => 'Loading...',
+            'dependency' => [
+                [
+                    'field'    => 'pagination_mode',
+                    'operator' => 'in',
+                    'value'    => ['loadmore', 'scrollload'],
+                ],
+            ],
+        ];
+
+        $this->options['pagination_number_post'] = [
+            'type'        => 'slider',
+            'title'       => esc_html__( 'Pagination Post', 'jeg-elementor-kit' ),
+            'description' => esc_html__( 'Number of posts loaded for ajax pagination.', 'jeg-elementor-kit' ),
+            'segment'     => 'segment_pagination',
+            'options'     => [
+                'min'  => 1,
+                'max'  => 30,
+                'step' => 1,
+            ],
+            'default'     => $number,
+            'dependency'  => [
+                [
+                    'field'    => 'pagination_mode',
+                    'operator' => 'in',
+                    'value'    => ['loadmore', 'scrollload'],
+                ],
+            ],
+        ];
+
+        $this->options['pagination_scroll_limit'] = [
+            'type'        => 'number',
+            'title'       => esc_html__( 'Auto Load Limit', 'jeg-elementor-kit' ),
+            'description' => esc_html__( 'Limit of auto load when scrolling, set to zero to always load until end of content.', 'jeg-elementor-kit' ),
+            'segment'     => 'segment_pagination',
+            'options'     => [
+                'min'  => 0,
+                'max'  => 9999,
+                'step' => 1,
+            ],
+            'default'     => 0,
+            'dependency'  => [
+                [
+                    'field'    => 'pagination_mode',
+                    'operator' => '==',
+                    'value'    => ['scrollload'],
+                ],
+            ],
+        ];
+
+        $this->options['pagination_icon'] = [
+            'type'       => 'iconpicker',
+            'title'      => esc_html__( 'Button Icon', 'jeg-elementor-kit' ),
+            'segment'    => 'segment_pagination',
+            'dependency' => [
+                [
+                    'field'    => 'pagination_mode',
+                    'operator' => '==',
+                    'value'    => ['loadmore', 'scrollload'],
+                ],
+            ],
+        ];
+
+        $this->options['pagination_icon_position'] = [
+            'type'       => 'select',
+            'title'      => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
+            'default'    => 'before',
+            'segment'    => 'segment_pagination',
+            'options'    => [
+                'before' => esc_html__( 'Before', 'jeg-elementor-kit' ),
+                'after'  => esc_html__( 'After', 'jeg-elementor-kit' ),
+            ],
+            'dependency' => [
+                [
+                    'field'    => 'pagination_mode',
+                    'operator' => '==',
+                    'value'    => ['loadmore', 'scrollload'],
+                ],
+            ],
         ];
     }
 }

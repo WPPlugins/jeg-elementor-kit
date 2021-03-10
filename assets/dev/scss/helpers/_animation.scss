@@ -1057,3 +1057,25 @@
         transform: scaleX(1)
     }
 }
+
+@-webkit-keyframes jkit-ripple {
+    70% {
+        box-shadow: 0 0 0 15px currentColor;
+        opacity: 0;
+    }
+    100% {
+        box-shadow: 0 0 0 0 currentColor;
+        opacity: 0;
+    }
+}
+
+@keyframes jkit-ripple {
+    70% {
+        box-shadow: 0 0 0 15px currentColor;
+        opacity: 0;
+    }
+    100% {
+        box-shadow: 0 0 0 0 currentColor;
+        opacity: 0;
+    }
+}

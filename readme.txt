@@ -4,13 +4,13 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Additional widgets for Elementor page builder. It has 15 huge customizable widgets.
+Additional widgets for Elementor page builder. It has 15 highly customizable widgets.
 
 == Essential Widgets ==
 We include widgets that you can customize to your as you want.
@@ -25,9 +25,6 @@ We include widgets that you can customize to your as you want.
 - **Client Logo Slider**. A logo image slider.
 - **Navigation Menu**. Create dropdown navigation menu. Allow your users navigate to another page.
 - **Post Block Module**. Display list of your posts on page.
-
-New Widgets
-
 - **Team**. Show your team members with name, position, bio, picture, and social media links.
 - **Pie Chart**. Create data pie charts and show it on your page. You can change styles, content, and percentage.
 - **Portfolio Gallery**. Add portfolio gallery with hover effect.
@@ -45,6 +42,16 @@ Yes. Since this plugin extend widget from Elementor. Elementor is required. Also
 Yes, you can. This plugin works with any themes as long you use Elementor and the theme compatible with Elementor.
 
 == Changelog ==
+
+= 1.1.5 - 2021-03-10 =
+* Improvement: Add no icon option fun fact widget
+* Improvement: Add hamburger and icon size option navigation menu widget
+* Improvement: Remove pagination when not in use
+* Fix load more gallery widget
+* Fix broken link gallery widget
+* Fix image width and height post block widget
+* Fix image height gallery widget
+* Fix post block title link
 
 = 1.1.4 - 2021-03-04 =
 * Improvement: Use built JS files

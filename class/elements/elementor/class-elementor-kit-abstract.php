@@ -6,10 +6,10 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Css_Filter;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Typography;
-use Elementor\Group_Control_Css_Filter;
 use Elementor\Repeater;
 use Jeg\Element\Elementor\Elementor_Abstract;
 
@@ -286,6 +286,10 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
                             $args['selectors'] = isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : ['{{WRAPPER}} ' . $option['selectors'] => $option['attribute'] . ': {{SIZE}}{{UNIT}};'];
                         }
 
+                        if ( isset( $option['render_type'] ) ) {
+                            $args['render_type'] = $option['render_type'];
+                        }
+
                         if ( $repeater_options ) {
                             $repeater->add_control( $id, $args );
                         } else {
@@ -297,11 +301,11 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
                                 ];
                                 $args['tablet_default'] = [
                                     'unit' => isset( $option['default_unit'] ) ? $option['default_unit'] : 'px',
-                                    'size' => isset( $option['default'] ) ? $option['default'] : '',
+                                    'size' => isset( $option['tablet_default']['size'] ) ? $option['tablet_default']['size'] : ( isset( $option['default'] ) ? $option['default'] : '' ),
                                 ];
                                 $args['mobile_default'] = [
                                     'unit' => isset( $option['default_unit'] ) ? $option['default_unit'] : 'px',
-                                    'size' => isset( $option['default'] ) ? $option['default'] : '',
+                                    'size' => isset( $option['mobile_default']['size'] ) ? $option['mobile_default']['size'] : ( isset( $option['default'] ) ? $option['default'] : '' ),
                                 ];
                                 $this->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
                             } else {
@@ -316,13 +320,22 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
                             'label'       => $option['title'],
                             'type'        => Controls_Manager::NUMBER,
                             'default'     => isset( $option['default'] ) ? $option['default'] : 0,
-                            'min'         => $option['options']['min'],
-                            'max'         => $option['options']['max'],
-                            'step'        => $option['options']['step'],
                             'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
                             'description' => isset( $option['description'] ) ? $option['description'] : '',
                             'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
                         ];
+
+                        if ( isset( $option['options']['min'] ) ) {
+                            $args['min'] = $option['options']['min'];
+                        }
+
+                        if ( isset( $option['options']['max'] ) ) {
+                            $args['max'] = $option['options']['max'];
+                        }
+
+                        if ( isset( $option['options']['step'] ) ) {
+                            $args['step'] = $option['options']['step'];
+                        }
 
                         if ( $repeater_options ) {
                             $repeater->add_control( $id, $args );
@@ -444,6 +457,10 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
                                 'description' => isset( $option['description'] ) ? $option['description'] : '',
                                 'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
                             ];
+                        }
+
+                        if ( 'content-filter' === $segment ) {
+                            $args['label_block'] = true;
                         }
 
                         if ( isset( $option['selectors'] ) ) {
@@ -711,6 +728,23 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 
                         break;
 
+                    case 'datetime':
+                        $args = [
+                            'label'     => $option['title'],
+                            'type'      => Controls_Manager::DATE_TIME,
+                            'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+                            'default'   => isset( $option['default'] ) ? $option['default'] : '',
+                            'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
+                        ];
+
+                        if ( $repeater_options ) {
+                            $repeater->add_control( $id, $args );
+                        } else {
+                            $this->add_control( $id, $args );
+                        }
+
+                        break;
+
                     case 'css_editor':
                         $args = [
                             'label'       => $option['title'],
@@ -734,7 +768,7 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
                             'label'       => $option['title'],
                             'type'        => Controls_Manager::TEXT,
                             'default'     => isset( $option['default'] ) ? $option['default'] : '',
-                            'label_block' => true,
+                            'label_block' => isset( $option['label_block'] ) ? $option['label_block'] : true,
                             'condition'   => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
                             'description' => isset( $option['description'] ) ? $option['description'] : '',
                             'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',

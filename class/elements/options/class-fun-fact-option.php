@@ -86,9 +86,16 @@ class Fun_Fact_Option extends Option_Abstract {
      */
     public function set_style_segment() {
         $this->segments['style_icon'] = [
-            'name'      => esc_html__( 'Icon', 'jeg-elementor-kit' ),
-            'priority'  => 11,
-            'kit_style' => true,
+            'name'       => esc_html__( 'Icon', 'jeg-elementor-kit' ),
+            'priority'   => 11,
+            'kit_style'  => true,
+            'dependency' => [
+                [
+                    'field'    => 'sg_icon_type!',
+                    'operator' => '==',
+                    'value'    => 'none',
+                ],
+            ],
         ];
 
         $this->segments['style_content'] = [
@@ -205,6 +212,10 @@ class Fun_Fact_Option extends Option_Abstract {
             'segment' => 'segment_icon',
             'default' => 'icon',
             'options' => [
+                'none'  => [
+                    'title' => esc_html__( 'None', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-ban',
+                ],
                 'icon'  => [
                     'title' => esc_html__( 'Icon', 'jeg-elementor-kit' ),
                     'icon'  => 'fas fa-icons',

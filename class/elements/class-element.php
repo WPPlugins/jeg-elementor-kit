@@ -150,6 +150,8 @@ class Element {
         wp_register_script( 'jkit-element-piechart', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/pie-chart.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
         wp_register_script( 'jkit-element-portfoliogallery', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/portfolio-gallery.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
         wp_register_script( 'jkit-element-animatedtext', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/animated-text.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        // wp_register_script( 'jkit-element-countdown', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/countdown.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        // wp_register_script( 'jkit-element-video', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/video.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
 
         wp_register_script( 'jkit-element-postblock', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/post-block.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
         wp_localize_script( 'jkit-element-postblock', 'jkit_element_postblock_option', $this->localize_script() );
@@ -193,11 +195,15 @@ class Element {
             'Accordion',
             'Gallery',
             'Contact_Form_7',
-            'Post_Block',
             'Team',
             'Pie_Chart',
             'Portfolio_Gallery',
             'Animated_Text',
+            // 'Countdown',
+            // 'Button',
+            // 'Video',
+            'Post_Block',
+            // 'Post_List',
         ];
     }
 
@@ -234,7 +240,7 @@ class Element {
         if ( ! is_admin() ) {
             $ajax_url = add_query_arg( [$this->endpoint => 'jkit_elements'], esc_url( home_url( '/' ) ) );
 
-            return '<script type="text/javascript"> var jkit_ajax_url = "' . esc_url( $ajax_url ) . '";</script>';
+            return 'var jkit_ajax_url = "' . esc_url( $ajax_url ) . '";';
         }
 
         return null;
@@ -343,7 +349,7 @@ class Element {
             'prefix'        => 'jki-',
             'displayPrefix' => '',
             'labelIcon'     => 'jki jki-icons-solid',
-            'ver'           => JEG_ELEMENTOR_KIT_REMIXICON_VERSION,
+            'ver'           => JEG_ELEMENTOR_KIT_VERSION,
             'fetchJson'     => JEG_ELEMENTOR_KIT_URL . '/assets/fonts/jkiticon/jkiticon.js',
             'native'        => true,
         ];
@@ -364,16 +370,16 @@ class Element {
 
         $element->add_responsive_control(
             'jkit_transform_rotate', [
-                'label'      => esc_html__( 'Rotate', 'jeg-elementor-kit' ),
-                'type'       => Controls_Manager::SLIDER,
-                'range'      => [
+                'label'     => esc_html__( 'Rotate', 'jeg-elementor-kit' ),
+                'type'      => Controls_Manager::SLIDER,
+                'range'     => [
                     'px' => [
                         'min'  => 0,
                         'max'  => 360,
                         'step' => 1,
                     ],
                 ],
-                'selectors'  => [
+                'selectors' => [
                     '{{WRAPPER}}' => '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);',
                 ],
             ]

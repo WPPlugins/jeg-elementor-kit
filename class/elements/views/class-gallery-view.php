@@ -26,7 +26,7 @@ class Gallery_View extends View_Abstract {
         $current_loaded     = count( $item_list ) > $item_show ? $item_show : count( $item_list );
 
         $output =
-            $this->render_filter() . '
+        $this->render_filter() . '
             <div class="gallery-items">' . $this->render_items( $item_list, $item_show ) . '</div>
             <div class="load-more-items">' . $this->render_load_more() . '</div>';
 
@@ -39,7 +39,7 @@ class Gallery_View extends View_Abstract {
             'count-items'        => count( $item_list ),
             'animation-duration' => $animation_duration,
             'no-more'            => $no_more_text,
-            'data-items'         => $this->convert_list( $item_list ),
+            'items'              => $this->convert_list( $item_list ),
         ] );
     }
 
@@ -75,7 +75,7 @@ class Gallery_View extends View_Abstract {
                 }
 
                 $filter =
-                '<div class="search-filters-wrap">
+                    '<div class="search-filters-wrap">
                     <div class="filter-wrap">
                         <button id="search-filter-trigger" class="search-filter-trigger icon-position-' . $icon_position . '">' . $icon . '</button>
                         <ul class="search-filter-controls">' . $list_filter . '</ul>
@@ -139,7 +139,7 @@ class Gallery_View extends View_Abstract {
                         }
 
                         $thumbnail = $image .
-                        '<div class="video-wrap">' . $video_link . '</div>
+                            '<div class="video-wrap">' . $video_link . '</div>
                         <div class="caption-wrap search-hover-bg style-overlay">
                             <div class="caption-head">' . $price_rating . '</div>
                             <div class="caption-category">' . $category . '</div>
@@ -147,7 +147,7 @@ class Gallery_View extends View_Abstract {
                     } else {
                         $buttons   = $this->render_button( $list );
                         $thumbnail = $image .
-                        '<div class="caption-wrap search-hover-bg style-overlay">
+                            '<div class="caption-wrap search-hover-bg style-overlay">
                             <div class="caption-head">' . $price_rating . '</div>
                             <div class="caption-button">' . $buttons . '</div>
                             <div class="caption-category">' . $category . '</div>
@@ -186,8 +186,8 @@ class Gallery_View extends View_Abstract {
                         break;
                 }
 
-                $items[] = preg_replace( '~[\r\n\s?]+~', ' ',
-                '<div class="gallery-item-wrap ' . $filter_id . '">
+                $items[] = preg_replace( '~[\r\n\s]+~', ' ',
+                    '<div class="gallery-item-wrap ' . $filter_id . '">
                     <div class="grid-item"><div class="thumbnail-wrap">' . $thumbnail . '</div>' . $caption . '</div>
                 </div>' );
             }
@@ -308,7 +308,7 @@ class Gallery_View extends View_Abstract {
                     }
 
                     $caption =
-                    '<div class="video-wrap">' . $link . '</div>
+                        '<div class="video-wrap">' . $link . '</div>
                     <div class="caption-wrap style-overlay' . ' ' . $animation . '">
                         <div class="item-hover-bg"></div>
                         <div class="caption-head">' . $price_rating . '</div>
@@ -318,7 +318,7 @@ class Gallery_View extends View_Abstract {
                     $animation = ! empty( $this->attribute['sg_setting_hover'] ) ? 'overlay-' . esc_attr( $this->attribute['sg_setting_hover'] ) : '';
                     $buttons   = $this->render_button( $list );
                     $caption   =
-                    '<div class="caption-wrap style-overlay' . ' ' . $animation . '">
+                        '<div class="caption-wrap style-overlay' . ' ' . $animation . '">
                         <div class="item-hover-bg"></div>
                         <div class="item-caption-over">
                             <' . $html_tag . ' class="item-title">' . $title . '</' . $html_tag . '>
@@ -333,7 +333,7 @@ class Gallery_View extends View_Abstract {
             case 'card':
             default:
                 $caption =
-                '<div class="caption-wrap style-card">
+                    '<div class="caption-wrap style-card">
                     <div class="item-caption-over">
                         <' . $html_tag . ' class="item-title">' . $title . '</' . $html_tag . '>
                         <div class="item-content">' . $content . '</div>
@@ -399,16 +399,16 @@ class Gallery_View extends View_Abstract {
         if ( 'yes' === $loadmore_enable ) {
             if ( 'before' === $loadmore_icon_position ) {
                 $label =
-                '<span class="load-more-icon icon-position-before" aria-hidden="true"><i class="' . $loadmore_icon . '"></i></span>
+                    '<span class="load-more-icon icon-position-before" aria-hidden="true"><i class="' . $loadmore_icon . '"></i></span>
                 <span class="load-more-text">' . $loadmore_text . '</span>';
             } else {
                 $label =
-                '<span class="load-more-text">' . $loadmore_text . '</span>
+                    '<span class="load-more-text">' . $loadmore_text . '</span>
                 <span class="load-more-icon icon-position-after" aria-hidden="true"><i class="' . $loadmore_icon . '"></i></span>';
             }
 
             $load_more =
-            '<div class="jkit-gallery-loadmore">
+                '<div class="jkit-gallery-loadmore">
                 <a href="#" class="jkit-gallery-load-more">
                     <span class="btn-loader"></span>' . $label . '
                 </a>

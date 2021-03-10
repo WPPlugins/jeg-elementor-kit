@@ -717,6 +717,36 @@ class Nav_Menu_Option extends Option_Abstract {
             'separator' => 'before',
         ];
 
+        $this->options['st_hamburger_menu_width'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Width', 'jeg-elementor-kit' ),
+            'segment'    => 'style_hamburger_menu',
+            'units'      => ['px', '%'],
+            'options'    => [
+                'min'  => 0,
+                'max'  => 300,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu',
+            'attribute'  => 'width',
+        ];
+
+        $this->options['st_hamburger_menu_icon_size'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Icon Size', 'jeg-elementor-kit' ),
+            'segment'    => 'style_hamburger_menu',
+            'units'      => ['px'],
+            'options'    => [
+                'min'  => 0,
+                'max'  => 300,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu i',
+            'attribute'  => 'font-size',
+        ];
+
         $this->options['st_hamburger_menu_icon_tabs_start'] = [
             'type'    => 'control_tabs_start',
             'segment' => 'style_hamburger_menu',
@@ -840,6 +870,36 @@ class Nav_Menu_Option extends Option_Abstract {
             'title'     => esc_html__( 'Close Icon', 'jeg-elementor-kit' ),
             'segment'   => 'style_hamburger_menu',
             'separator' => 'before',
+        ];
+
+        $this->options['st_hamburger_menu_close_width'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Width', 'jeg-elementor-kit' ),
+            'segment'    => 'style_hamburger_menu',
+            'units'      => ['px', '%'],
+            'options'    => [
+                'min'  => 0,
+                'max'  => 300,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu',
+            'attribute'  => 'width',
+        ];
+
+        $this->options['st_hamburger_menu_close_icon_size'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Icon Size', 'jeg-elementor-kit' ),
+            'segment'    => 'style_hamburger_menu',
+            'units'      => ['px'],
+            'options'    => [
+                'min'  => 0,
+                'max'  => 300,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu i',
+            'attribute'  => 'font-size',
         ];
 
         $this->options['st_hamburger_menu_close_tabs_start'] = [

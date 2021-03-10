@@ -19,10 +19,12 @@ class Fun_Fact_View extends View_Abstract {
         $hover_direction      = esc_attr( $this->attribute['st_background_hover_direction'] );
         $hover_animation      = esc_attr( $this->attribute['st_background_hover_animation'] );
         $icon_hover_animation = esc_attr( $this->attribute['st_icon_hover_animation'] );
+        $icon_type            = esc_attr( $this->attribute['sg_icon_type'] );
+
+        $icon = 'none' !== $icon_type ? '<div class="icon elementor-animation-' . $icon_hover_animation . '">' . $this->render_icon() . '</div>' : '';
 
         $output =
-        '<div class=fun-fact-inner>
-            <div class="icon elementor-animation-' . $icon_hover_animation . '">' . $this->render_icon() . '</div>
+        '<div class=fun-fact-inner>' . $icon . '
             <div class="content">
                 <div class="number-wrapper">' . $this->render_number() . '</div>
                 <' . $title_tag . ' class="title">' . $title . '</' . $title_tag . '>

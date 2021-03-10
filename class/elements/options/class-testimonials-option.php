@@ -173,16 +173,22 @@ class Testimonials_Option extends Option_Abstract {
         ];
 
         $this->options['sg_setting_slide_show'] = [
-            'type'       => 'slider',
-            'title'      => esc_html__( 'Slide to Show', 'jeg-elementor-kit' ),
-            'segment'    => 'segment_setting',
-            'default'    => 3,
-            'options'    => [
+            'type'           => 'slider',
+            'title'          => esc_html__( 'Slide to Show', 'jeg-elementor-kit' ),
+            'segment'        => 'segment_setting',
+            'default'        => 3,
+            'tablet_default' => [
+                'size' => 2,
+            ],
+            'mobile_default' => [
+                'size' => 1,
+            ],
+            'options'        => [
                 'min'  => 1,
                 'max'  => 5,
                 'step' => 1,
             ],
-            'responsive' => true,
+            'responsive'     => true,
         ];
 
         $this->options['sg_setting_padding'] = [

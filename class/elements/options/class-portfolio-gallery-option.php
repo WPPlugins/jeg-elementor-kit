@@ -468,12 +468,36 @@ class Portfolio_Gallery_Option extends Option_Abstract {
             'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item:hover .row-item-info .info-title',
         ];
 
+        $this->options['st_more_alignment'] = [
+            'type'       => 'radio',
+            'title'      => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
+            'segment'    => 'style_more',
+            'options'    => [
+                'left'   => [
+                    'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-left',
+                ],
+                'center' => [
+                    'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-center',
+                ],
+                'right'  => [
+                    'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-right',
+                ],
+            ],
+            'responsive' => true,
+            'default'    => 'right',
+            'selectors'  => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more',
+            'attribute'  => 'text-align',
+        ];
+
         $this->options['st_more_margin'] = [
             'type'      => 'dimension',
             'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
             'segment'   => 'style_more',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more',
+            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a',
             'attribute' => 'margin',
         ];
 
@@ -526,7 +550,7 @@ class Portfolio_Gallery_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_more',
-            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more',
+            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a',
             'options'   => [
                 'classic',
                 'gradient',
@@ -538,7 +562,7 @@ class Portfolio_Gallery_Option extends Option_Abstract {
             'title'     => esc_html__( 'Normal Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_more',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more',
+            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a',
             'attribute' => 'padding',
         ];
 
@@ -547,22 +571,22 @@ class Portfolio_Gallery_Option extends Option_Abstract {
             'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_more',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more',
+            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a',
             'attribute' => 'border-radius',
         ];
 
         $this->options['st_more_normal_border'] = [
             'type'      => 'border',
-            'title'     => esc_html__( 'Normal mBorder', 'jeg-elementor-kit' ),
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_more',
-            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more',
+            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a',
         ];
 
         $this->options['st_more_normal_boxshadow'] = [
             'type'      => 'boxshadow',
             'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_more',
-            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more',
+            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a',
         ];
 
         $this->options['st_more_normal_textshadow'] = [
@@ -595,7 +619,7 @@ class Portfolio_Gallery_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_more',
-            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover a',
             'options'   => [
                 'classic',
                 'gradient',
@@ -607,7 +631,7 @@ class Portfolio_Gallery_Option extends Option_Abstract {
             'title'     => esc_html__( 'Hover Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_more',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover a',
             'attribute' => 'padding',
         ];
 
@@ -616,7 +640,7 @@ class Portfolio_Gallery_Option extends Option_Abstract {
             'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_more',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover a',
             'attribute' => 'border-radius',
         ];
 
@@ -624,14 +648,14 @@ class Portfolio_Gallery_Option extends Option_Abstract {
             'type'      => 'border',
             'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_more',
-            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover a',
         ];
 
         $this->options['st_more_hover_boxshadow'] = [
             'type'      => 'boxshadow',
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_more',
-            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover a',
         ];
 
         $this->options['st_more_hover_textshadow'] = [

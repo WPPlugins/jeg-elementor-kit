@@ -246,19 +246,20 @@ class Gallery_Option extends Option_Abstract {
         ];
 
         $this->options['sg_setting_image_height'] = [
-            'type'       => 'slider',
-            'title'      => esc_html__( 'Image Height', 'jeg-elementor-kit' ),
-            'segment'    => 'segment_setting',
-            'default'    => 300,
-            'options'    => [
+            'type'        => 'slider',
+            'title'       => esc_html__( 'Image Height', 'jeg-elementor-kit' ),
+            'segment'     => 'segment_setting',
+            'default'     => 300,
+            'options'     => [
                 'min'  => 0,
                 'max'  => 1000,
                 'step' => 1,
             ],
-            'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-gallery[data-layout="grid"] .gallery-items .gallery-item-wrap .grid-item .thumbnail-wrap',
-            'attribute'  => 'height',
-            'dependency' => [
+            'responsive'  => true,
+            'selectors'   => '.jeg-elementor-kit.jkit-gallery[data-grid="grid"] .gallery-items .gallery-item-wrap .grid-item .thumbnail-wrap',
+            'attribute'   => 'height',
+            'render_type' => 'template',
+            'dependency'  => [
                 [
                     'field'    => 'sg_setting_grid',
                     'operator' => '==',
