@@ -291,7 +291,11 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
                         }
 
                         if ( $repeater_options ) {
-                            $repeater->add_control( $id, $args );
+                            if ( isset( $option['responsive'] ) && $option['responsive'] ) {
+                                $repeater->add_responsive_control( $id . '_responsive', $args, ['position' => isset( $option['position'] ) ? $option['position'] : null] );
+                            } else {
+                                $repeater->add_control( $id, $args );
+                            }
                         } else {
                             if ( isset( $option['responsive'] ) && $option['responsive'] ) {
                                 $args['devices']         = ['desktop', 'tablet', 'mobile'];

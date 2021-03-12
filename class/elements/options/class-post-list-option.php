@@ -68,7 +68,7 @@ class Post_List_Option extends Option_Abstract {
      */
     public function set_options() {
         $this->set_content_filter_option( $this->number_post );
-        // $this->pagination_option( $this->number_post_ajax );
+        $this->pagination_option( $this->number_post_ajax );
         $this->set_style_option();
         $this->set_element_options();
 
@@ -86,7 +86,7 @@ class Post_List_Option extends Option_Abstract {
             'priority' => 20,
         ];
 
-        // $this->set_pagination_segment();
+        $this->set_pagination_segment();
         $this->set_style_segment();
     }
 
@@ -146,6 +146,19 @@ class Post_List_Option extends Option_Abstract {
                     'field'    => 'sg_content_meta_enable',
                     'operator' => '==',
                     'value'    => true,
+                ],
+            ],
+        ];
+
+        $this->segments['style_pagination'] = [
+            'name'       => esc_html__( 'Pagination', 'jeg-elementor-kit' ),
+            'priority'   => 16,
+            'kit_style'  => true,
+            'dependency' => [
+                [
+                    'field'    => 'pagination_mode',
+                    'operator' => 'in',
+                    'value'    => ['loadmore', 'scrollload'],
                 ],
             ],
         ];
@@ -237,6 +250,7 @@ class Post_List_Option extends Option_Abstract {
             'type'       => 'checkbox',
             'title'      => esc_html__( 'Show Icon', 'jeg-elementor-kit' ),
             'segment'    => 'segment_content',
+            'default'    => 'yes',
             'separator'  => 'before',
             'dependency' => [
                 [
@@ -256,6 +270,11 @@ class Post_List_Option extends Option_Abstract {
             ],
             'segment'    => 'segment_content',
             'dependency' => [
+                [
+                    'field'    => 'sg_content_image_enable!',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
                 [
                     'field'    => 'sg_content_icon_enable',
                     'operator' => '==',
@@ -439,15 +458,6 @@ class Post_List_Option extends Option_Abstract {
      * Add Additional Style.
      */
     public function additional_style() {
-        $this->options['st_content_padding'] = [
-            'type'      => 'dimension',
-            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
-            'segment'   => 'style_content',
-            'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-postlist article a',
-            'attribute' => 'padding',
-        ];
-
         $this->options['st_content_alignment'] = [
             'type'       => 'radio',
             'title'      => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
@@ -470,6 +480,46 @@ class Post_List_Option extends Option_Abstract {
             'default'    => 'left',
             'selectors'  => '.jeg-elementor-kit.jkit-postlist article',
             'attribute'  => 'text-align',
+        ];
+
+        $this->options['st_content_padding'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'segment'   => 'style_content',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-postlist article a',
+            'attribute' => 'padding',
+        ];
+
+        $this->options['st_content_margin'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+            'segment'   => 'style_content',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-postlist article a',
+            'attribute' => 'margin',
+        ];
+
+        $this->options['st_content_width'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Width', 'jeg-elementor-kit' ),
+            'segment'    => 'style_content',
+            'options'    => [
+                'min'  => 0,
+                'max'  => 5000,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'units'      => ['px', '%', 'em'],
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist article a',
+            'attribute'  => 'width',
+            'dependency' => [
+                [
+                    'field'    => 'sg_content_layout',
+                    'operator' => '==',
+                    'value'    => 'vertical',
+                ],
+            ],
         ];
 
         $this->options['st_content_tabs_start'] = [
@@ -572,6 +622,82 @@ class Post_List_Option extends Option_Abstract {
             'segment' => 'style_content',
         ];
 
+        $this->options['st_content_overlay'] = [
+            'type'       => 'heading',
+            'title'      => esc_html__( 'Image Overlay', 'jeg-elementor-kit' ),
+            'segment'    => 'style_content',
+            'separator'  => 'before',
+            'dependency' => [
+                [
+                    'field'    => 'sg_content_background_image_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
+        ];
+
+        $this->options['st_content_overlay_color'] = [
+            'type'       => 'background',
+            'title'      => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
+            'segment'    => 'style_content',
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist.bg-image article a:after',
+            'options'    => [
+                'classic',
+                'gradient',
+            ],
+            'dependency' => [
+                [
+                    'field'    => 'sg_content_background_image_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
+        ];
+
+        $this->options['st_content_overlay_hover_color'] = [
+            'type'       => 'background',
+            'title'      => esc_html__( 'Hover Background Color', 'jeg-elementor-kit' ),
+            'segment'    => 'style_content',
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist.bg-image article:hover a:after',
+            'options'    => [
+                'classic',
+                'gradient',
+            ],
+            'dependency' => [
+                [
+                    'field'    => 'sg_content_background_image_enable',
+                    'operator' => '==',
+                    'value'    => true,
+                ],
+            ],
+        ];
+
+        $this->options['st_title_alignment'] = [
+            'type'       => 'radio',
+            'title'      => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
+            'segment'    => 'style_title',
+            'options'    => [
+                'left'   => [
+                    'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-left',
+                ],
+                'center' => [
+                    'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-center',
+                ],
+                'right'  => [
+                    'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-right',
+                ],
+            ],
+            'responsive' => true,
+            'default'    => 'left',
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .jkit-postlist-title',
+            'attribute'  => 'text-align',
+        ];
+
         $this->options['st_title_color'] = [
             'type'       => 'color',
             'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
@@ -582,7 +708,7 @@ class Post_List_Option extends Option_Abstract {
 
         $this->options['st_title_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_title',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postlist article:hover a .jkit-postlist-title',
@@ -616,7 +742,7 @@ class Post_List_Option extends Option_Abstract {
             ],
             'units'      => ['px', '%', 'em'],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-postlist article a>img',
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist article a img',
             'attribute'  => 'width',
         ];
 
@@ -625,8 +751,32 @@ class Post_List_Option extends Option_Abstract {
             'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_image',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-postlist article a>img',
+            'selectors' => '.jeg-elementor-kit.jkit-postlist article a img',
             'attribute' => 'border-radius',
+        ];
+
+        $this->options['st_meta_alignment'] = [
+            'type'       => 'radio',
+            'title'      => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
+            'segment'    => 'style_meta',
+            'options'    => [
+                'left'   => [
+                    'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-left',
+                ],
+                'center' => [
+                    'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-center',
+                ],
+                'right'  => [
+                    'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-right',
+                ],
+            ],
+            'responsive' => true,
+            'default'    => 'left',
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .meta-lists',
+            'attribute'  => 'text-align',
         ];
 
         $this->options['st_meta_typography'] = [
@@ -805,6 +955,304 @@ class Post_List_Option extends Option_Abstract {
                 'classic',
                 'gradient',
             ],
+        ];
+
+        $this->options['st_icon_height'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Height', 'jeg-elementor-kit' ),
+            'segment'    => 'style_icon',
+            'options'    => [
+                'min'  => 0,
+                'max'  => 200,
+                'step' => 1,
+            ],
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .icon-list',
+            'attribute'  => 'height',
+            'responsive' => true,
+        ];
+
+        $this->options['st_icon_width'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Width', 'jeg-elementor-kit' ),
+            'segment'    => 'style_icon',
+            'options'    => [
+                'min'  => 0,
+                'max'  => 200,
+                'step' => 1,
+            ],
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .icon-list',
+            'attribute'  => 'width',
+            'responsive' => true,
+        ];
+
+        $this->options['st_icon_line_height'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Line Height', 'jeg-elementor-kit' ),
+            'segment'    => 'style_icon',
+            'options'    => [
+                'min'  => 0,
+                'max'  => 200,
+                'step' => 1,
+            ],
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .icon-list',
+            'attribute'  => 'line-height',
+            'responsive' => true,
+        ];
+
+        $this->options['st_icon_margin'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+            'segment'   => 'style_icon',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-postlist article a .icon-list',
+            'attribute' => 'margin',
+        ];
+
+        $this->options['st_icon_border_radius'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+            'segment'   => 'style_icon',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-postlist article a .icon-list',
+            'attribute' => 'border-radius',
+        ];
+
+        $this->options['st_icon_color'] = [
+            'type'       => 'color',
+            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'segment'    => 'style_icon',
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .icon-list i',
+        ];
+
+        $this->options['st_icon_hover_color'] = [
+            'type'       => 'color',
+            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'segment'    => 'style_icon',
+            'responsive' => true,
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist article:hover a .icon-list i',
+        ];
+
+        $this->options['st_icon_size'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Size', 'jeg-elementor-kit' ),
+            'segment'    => 'style_icon',
+            'options'    => [
+                'min'  => 0,
+                'max'  => 100,
+                'step' => 1,
+            ],
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .icon-list i',
+            'attribute'  => 'font-size',
+            'responsive' => true,
+        ];
+
+        $this->options['st_pagination_margin'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+            'segment'   => 'style_pagination',
+            'units'     => ['px', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination',
+            'attribute' => 'margin',
+        ];
+
+        $this->options['st_pagination_padding'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+            'segment'   => 'style_pagination',
+            'units'     => ['px', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+            'attribute' => 'padding',
+        ];
+
+        $this->options['st_pagination_typography'] = [
+            'type'      => 'typography',
+            'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+            'segment'   => 'style_pagination',
+            'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+        ];
+
+        $this->options['st_pagination_width'] = [
+            'type'         => 'slider',
+            'title'        => esc_html__( 'Width', 'jeg-elementor-kit' ),
+            'segment'      => 'style_pagination',
+            'default'      => 100,
+            'options'      => [
+                'min'  => 0,
+                'max'  => 100,
+                'step' => 1,
+            ],
+            'units'        => ['%'],
+            'default_unit' => '%',
+            'responsive'   => true,
+            'selectors'    => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+            'attribute'    => 'width',
+        ];
+
+        $this->options['st_pagination_icon_spacing'] = [
+            'type'       => 'slider',
+            'title'      => esc_html__( 'Icon Spacing', 'jeg-elementor-kit' ),
+            'segment'    => 'style_pagination',
+            'default'    => 5,
+            'options'    => [
+                'min'  => 0,
+                'max'  => 100,
+                'step' => 1,
+            ],
+            'responsive' => true,
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
+                ],
+            ],
+        ];
+
+        $this->options['st_pagination_alignment'] = [
+            'type'       => 'radio',
+            'title'      => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
+            'segment'    => 'style_pagination',
+            'options'    => [
+                'left'   => [
+                    'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-left',
+                ],
+                'center' => [
+                    'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-center',
+                ],
+                'right'  => [
+                    'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+                    'icon'  => 'fas fa-align-right',
+                ],
+            ],
+            'responsive' => true,
+            'default'    => 'center',
+            'selectors'  => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination',
+            'attribute'  => 'text-align',
+        ];
+
+        $this->options['st_pagination_tabs_start'] = [
+            'type'    => 'control_tabs_start',
+            'segment' => 'style_pagination',
+        ];
+
+        $this->options['st_pagination_normal_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
+            'segment' => 'style_pagination',
+        ];
+        $this->options['st_pagination_normal_color'] = [
+            'type'       => 'color',
+            'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
+            'segment'    => 'style_pagination',
+            'responsive' => true,
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore a' => 'color: {{VALUE}}',
+                ],
+            ],
+        ];
+
+        $this->options['st_pagination_normal_background'] = [
+            'type'      => 'background',
+            'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
+            'segment'   => 'style_pagination',
+            'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+            'options'   => [
+                'classic',
+                'gradient',
+            ],
+        ];
+
+        $this->options['st_pagination_normal_border_radius'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
+            'segment'   => 'style_pagination',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+            'attribute' => 'border-radius',
+        ];
+
+        $this->options['st_pagination_normal_border'] = [
+            'type'      => 'border',
+            'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
+            'segment'   => 'style_pagination',
+            'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+        ];
+
+        $this->options['st_pagination_normal_boxshadow'] = [
+            'type'      => 'boxshadow',
+            'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
+            'segment'   => 'style_pagination',
+            'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+        ];
+
+        $this->options['st_pagination_normal_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_pagination',
+        ];
+
+        $this->options['st_pagination_hover_tab_start'] = [
+            'type'    => 'control_tab_start',
+            'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+            'segment' => 'style_pagination',
+        ];
+
+        $this->options['st_pagination_hover_color'] = [
+            'type'       => 'color',
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
+            'segment'    => 'style_pagination',
+            'responsive' => true,
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover a' => 'color: {{VALUE}}',
+                ],
+            ],
+        ];
+
+        $this->options['st_pagination_hover_background'] = [
+            'type'      => 'background',
+            'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
+            'segment'   => 'style_pagination',
+            'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover',
+            'options'   => [
+                'classic',
+                'gradient',
+            ],
+        ];
+
+        $this->options['st_pagination_hover_border_radius'] = [
+            'type'      => 'dimension',
+            'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
+            'segment'   => 'style_pagination',
+            'units'     => ['px', '%', 'em'],
+            'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover',
+            'attribute' => 'border-radius',
+        ];
+
+        $this->options['st_pagination_hover_border'] = [
+            'type'      => 'border',
+            'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
+            'segment'   => 'style_pagination',
+            'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover',
+        ];
+
+        $this->options['st_pagination_hover_boxshadow'] = [
+            'type'      => 'boxshadow',
+            'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
+            'segment'   => 'style_pagination',
+            'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover',
+        ];
+
+        $this->options['st_pagination_hover_tab_end'] = [
+            'type'    => 'control_tab_end',
+            'segment' => 'style_pagination',
+        ];
+
+        $this->options['st_pagination_tabs_end'] = [
+            'type'    => 'control_tabs_end',
+            'segment' => 'style_pagination',
         ];
 
         parent::additional_style();

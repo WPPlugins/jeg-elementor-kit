@@ -1,8 +1,8 @@
-class JKitPostBlock extends elementorModules.frontend.handlers.Base {
+class JKitPostPagination extends elementorModules.frontend.handlers.Base {
   getDefaultSettings() {
     return {
       selectors: {
-        wrapper: '.jeg-elementor-kit.jkit-postblock',
+        wrapper: '.jeg-elementor-kit.post-element',
         pagination: '.jkit-block-pagination',
       },
     };
@@ -28,7 +28,7 @@ class JKitPostBlock extends elementorModules.frontend.handlers.Base {
           load_limit = options.pagination_scroll_limit,
           pagination_mode = options.pagination_mode,
           parameter = {
-            'action': jkit_element_postblock_option.element_prefix + options.class,
+            'action': jkit_element_pagination_option.element_prefix + options.class,
             'data': {
               'current_page': 1,
               'attr': options
@@ -157,10 +157,11 @@ class JKitPostBlock extends elementorModules.frontend.handlers.Base {
 
 jQuery(window).on('elementor/frontend/init', () => {
   const addHandler = ($element) => {
-    elementorFrontend.elementsHandler.addHandler(JKitPostBlock, {
+    elementorFrontend.elementsHandler.addHandler(JKitPostPagination, {
       $element,
     });
   };
 
   elementorFrontend.hooks.addAction('frontend/element_ready/jkit_post_block.default', addHandler);
+  elementorFrontend.hooks.addAction('frontend/element_ready/jkit_post_list.default', addHandler);
 });

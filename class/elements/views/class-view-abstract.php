@@ -102,7 +102,10 @@ class View_Abstract extends Elements_View_Abstract {
                 wp_enqueue_script( 'jkit-element-portfoliogallery' );
                 break;
             case $this instanceof Post_Block_View:
-                wp_enqueue_script( 'jkit-element-postblock' );
+                wp_enqueue_script( 'jkit-element-pagination' );
+                break;
+            case $this instanceof Post_List_View:
+                wp_enqueue_script( 'jkit-element-pagination' );
                 break;
             case $this instanceof Progress_Bar_View:
                 wp_enqueue_script( 'jkit-element-progressbar' );
@@ -117,10 +120,10 @@ class View_Abstract extends Elements_View_Abstract {
                 wp_enqueue_script( 'tiny-slider' );
                 wp_enqueue_script( 'jkit-element-testimonials' );
                 break;
-            case $this instanceof Video_View:
+            case $this instanceof Video_Button_View:
                 wp_enqueue_style( 'magnific-popup' );
                 wp_enqueue_script( 'magnific-popup' );
-                wp_enqueue_script( 'jkit-element-video' );
+                wp_enqueue_script( 'jkit-element-videobutton' );
         }
     }
 
@@ -319,7 +322,16 @@ class View_Abstract extends Elements_View_Abstract {
      */
     protected function render_settings() {
         if ( $this->unique_id ) {
-            $attr          = $this->attribute;
+            $keys = $this->get_ajax_param();
+            
+            $attr = array_filter(
+                $this->attribute,
+                function ( $key ) use ( $keys ) {
+                    return in_array( $key, $keys );
+                },
+                ARRAY_FILTER_USE_KEY
+            );
+
             $attr['paged'] = 1;
             $attr['class'] = $this->id;
 
@@ -432,6 +444,6 @@ class View_Abstract extends Elements_View_Abstract {
         return
         '<div class="jkit-block-container">
             ' . apply_filters( 'jkit_module_block_container_extend', $content, $this->attribute ) . '
-        </div>'. $pagination;
+        </div>' . $pagination;
     }
 }

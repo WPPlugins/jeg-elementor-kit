@@ -1,8 +1,8 @@
 <?php
 /**
- * Jeg Element Class
+ * Jeg Elementor Kit Class
  *
- * @package jeg-element
+ * @package jeg-elementor-kit
  *
  * @author JegStudio
  *
@@ -12,11 +12,13 @@
 namespace Jeg\Elementor_Kit;
 
 use Jeg\Elementor_Kit\Elements\Element;
+use Jeg\Elementor_Kit\Assets\Asset;
+use Jeg\Elementor_Kit\Ajax\Ajax;
 
 /**
  * Class Init
  *
- * @package Jeg\Element
+ * @package Jeg\Elementor_Kit
  */
 class Init {
     /**
@@ -37,6 +39,8 @@ class Init {
      */
     private function setup_init() {
         Element::instance();
+        Asset::instance();
+        Ajax::instance();
     }
 
     /**

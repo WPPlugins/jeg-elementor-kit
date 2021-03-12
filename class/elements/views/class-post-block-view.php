@@ -24,7 +24,7 @@ class Post_Block_View extends View_Abstract {
         $postblock_type = 'postblock-' . esc_attr( $this->attribute['sg_content_postblock_type'] );
         $pagination     = 'jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] );
 
-        return $this->render_wrapper( 'postblock', $content, [$postblock_type, $pagination, $breakpoint ], [
+        return $this->render_wrapper( 'postblock', $content, [$postblock_type, $pagination, $breakpoint, 'post-element' ], [
             'id'       => $this->unique_id,
             'settings' => $settings,
         ] );
@@ -163,6 +163,49 @@ class Post_Block_View extends View_Abstract {
      */
     public function excerpt_more() {
         return isset( $this->attribute['sg_content_excerpt_more'] ) ? esc_attr( $this->attribute['sg_content_excerpt_more'] ) : ' ...';
+    }
+
+    /**
+     * Filter keys to ajax post request
+     *
+     * @return string
+     */
+    public function get_ajax_param() {
+        return [
+            'sg_content_postblock_type',
+            'sg_content_image_size_imagesize_size',
+            'sg_content_title_html_tag',
+            'sg_content_category_enable',
+            'sg_content_excerpt_enable',
+            'sg_content_excerpt_length',
+            'sg_content_excerpt_more',
+            'sg_content_readmore_enable',
+            'sg_content_readmore_icon',
+            'sg_content_readmore_icon_position',
+            'sg_content_readmore_text',
+            'sg_content_comment_heading',
+            'sg_content_comment_enable',
+            'sg_content_comment_icon',
+            'sg_content_comment_icon_position',
+            'sg_content_meta_enable',
+            'sg_content_meta_author_enable',
+            'sg_content_meta_author_by_text',
+            'sg_content_meta_author_icon',
+            'sg_content_meta_author_icon_position',
+            'sg_content_meta_date_enable',
+            'sg_content_meta_date_type',
+            'sg_content_meta_date_format',
+            'sg_content_meta_date_format_custom',
+            'sg_content_meta_date_icon',
+            'sg_content_meta_date_icon_position',
+            'pagination_mode',
+            'pagination_loadmore_text',
+            'pagination_loading_text',
+            'pagination_number_post',
+            'pagination_scroll_limit',
+            'pagination_icon',
+            'pagination_icon_position'
+        ];
     }
 
     /**

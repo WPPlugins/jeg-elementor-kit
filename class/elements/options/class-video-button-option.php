@@ -3,10 +3,10 @@
 namespace Jeg\Elementor_Kit\Elements\Options;
 
 /**
- * Class Video_Option
+ * Class Video_Button_Option
  * @package Jeg\Elementor_Kit\Elements\Options
  */
-class Video_Option extends Option_Abstract {
+class Video_Button_Option extends Option_Abstract {
     /**
      * Show color scheme flag for element.
      *
@@ -37,7 +37,7 @@ class Video_Option extends Option_Abstract {
      * @return string
      */
     public function get_element_name() {
-        return esc_html__( 'JKit - Video', 'jeg-elementor-kit' );
+        return esc_html__( 'JKit - Video Button', 'jeg-elementor-kit' );
     }
 
     /**
@@ -262,9 +262,16 @@ class Video_Option extends Option_Abstract {
         ];
 
         $this->options['sg_video_mute'] = [
-            'type'    => 'checkbox',
-            'title'   => esc_html__( 'Mute', 'jeg-elementor-kit' ),
-            'segment' => 'segment_video',
+            'type'       => 'checkbox',
+            'title'      => esc_html__( 'Mute', 'jeg-elementor-kit' ),
+            'segment'    => 'segment_video',
+            'dependency' => [
+                [
+                    'field'    => 'sg_video_type',
+                    'operator' => '==',
+                    'value'    => 'vimeo',
+                ],
+            ],
         ];
 
         $this->options['sg_video_loop'] = [
@@ -342,7 +349,7 @@ class Video_Option extends Option_Abstract {
                 ],
             ],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-video',
+            'selectors'  => '.jeg-elementor-kit.jkit-video-button',
             'attribute'  => 'text-align',
             'default'    => 'center',
         ];
@@ -352,7 +359,7 @@ class Video_Option extends Option_Abstract {
             'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_button',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-video .jkit-video-popup-btn',
+            'selectors' => '.jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn',
             'attribute' => 'padding',
         ];
 
@@ -368,7 +375,7 @@ class Video_Option extends Option_Abstract {
             ],
             'units'      => ['px', '%'],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-video i',
+            'selectors'  => '.jeg-elementor-kit.jkit-video-button i',
             'attribute'  => 'font-size',
             'dependency' => [
                 [
@@ -383,7 +390,7 @@ class Video_Option extends Option_Abstract {
             'type'       => 'typography',
             'title'      => esc_html__( 'Title Typography', 'jeg-elementor-kit' ),
             'segment'    => 'style_button',
-            'selectors'  => '.jeg-elementor-kit.jkit-video span',
+            'selectors'  => '.jeg-elementor-kit.jkit-video-button span',
             'dependency' => [
                 [
                     'field'    => 'sg_video_button_style',
@@ -412,7 +419,7 @@ class Video_Option extends Option_Abstract {
             ],
             'units'      => ['px', '%'],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-video .jkit-video-popup-btn',
+            'selectors'  => '.jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn',
             'attribute'  => 'height',
             'dependency' => [
                 [
@@ -435,7 +442,7 @@ class Video_Option extends Option_Abstract {
             ],
             'units'      => ['px', '%'],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-video .jkit-video-popup-btn',
+            'selectors'  => '.jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn',
             'attribute'  => 'width',
             'dependency' => [
                 [
@@ -458,7 +465,7 @@ class Video_Option extends Option_Abstract {
             ],
             'units'      => ['px', '%'],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-video .jkit-video-popup-btn',
+            'selectors'  => '.jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn',
             'attribute'  => 'line-height',
             'dependency' => [
                 [
@@ -487,7 +494,7 @@ class Video_Option extends Option_Abstract {
             'responsive' => true,
             'selectors'  => [
                 'custom' => [
-                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn i, {{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn span' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn i, {{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn span' => 'color: {{VALUE}};',
                 ],
             ],
         ];
@@ -499,7 +506,7 @@ class Video_Option extends Option_Abstract {
             'responsive' => true,
             'selectors'  => [
                 'custom' => [
-                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn.glow-enable:after, {{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn.glow-enable:before' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn.glow-enable:after, {{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn.glow-enable:before' => 'color: {{VALUE}};',
                 ],
             ],
             'dependency' => [
@@ -515,7 +522,7 @@ class Video_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_button',
-            'selectors' => '.jeg-elementor-kit.jkit-video .jkit-video-popup-btn',
+            'selectors' => '.jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn',
             'options'   => [
                 'classic',
                 'gradient',
@@ -541,7 +548,7 @@ class Video_Option extends Option_Abstract {
             'responsive' => true,
             'selectors'  => [
                 'custom' => [
-                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn:hover i, {{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn:hover span' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn:hover i, {{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn:hover span' => 'color: {{VALUE}};',
                 ],
             ],
         ];
@@ -553,7 +560,7 @@ class Video_Option extends Option_Abstract {
             'responsive' => true,
             'selectors'  => [
                 'custom' => [
-                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn.glow-enable:hover:after, {{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn.glow-enable:hover:before' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn.glow-enable:hover:after, {{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn.glow-enable:hover:before' => 'color: {{VALUE}};',
                 ],
             ],
             'dependency' => [
@@ -569,7 +576,7 @@ class Video_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_button',
-            'selectors' => '.jeg-elementor-kit.jkit-video .jkit-video-popup-btn:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn:hover',
             'options'   => [
                 'classic',
                 'gradient',
@@ -602,7 +609,7 @@ class Video_Option extends Option_Abstract {
             'type'      => 'border',
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_border',
-            'selectors' => '.jeg-elementor-kit.jkit-video .jkit-video-popup-btn',
+            'selectors' => '.jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn',
         ];
 
         $this->options['st_border_normal_border_radius'] = [
@@ -612,7 +619,7 @@ class Video_Option extends Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => [
                 'custom' => [
-                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn, {{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn.glow-enable:after, {{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn.glow-enable:before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn, {{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn.glow-enable:after, {{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn.glow-enable:before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ],
         ];
@@ -632,7 +639,7 @@ class Video_Option extends Option_Abstract {
             'type'      => 'border',
             'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_border',
-            'selectors' => '.jeg-elementor-kit.jkit-video .jkit-video-popup-btn:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn:hover',
         ];
 
         $this->options['st_border_hover_border_radius'] = [
@@ -642,7 +649,7 @@ class Video_Option extends Option_Abstract {
             'units'     => ['px', '%', 'em'],
             'selectors' => [
                 'custom' => [
-                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn.glow-enable:hover:after, {{WRAPPER}} .jeg-elementor-kit.jkit-video .jkit-video-popup-btn.glow-enable:hover:before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn.glow-enable:hover:after, {{WRAPPER}} .jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn.glow-enable:hover:before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ],
         ];
@@ -661,7 +668,7 @@ class Video_Option extends Option_Abstract {
             'type'      => 'boxshadow',
             'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_shadow',
-            'selectors' => '.jeg-elementor-kit.jkit-video .jkit-video-popup-btn',
+            'selectors' => '.jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn',
         ];
 
         $this->options['st_shadow_textshadow'] = [
@@ -669,7 +676,7 @@ class Video_Option extends Option_Abstract {
             'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_shadow',
             'selectors' => [
-                'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-video i, {{WRAPPER}} .jeg-elementor-kit.jkit-video span',
+                'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-video-button i, {{WRAPPER}} .jeg-elementor-kit.jkit-video-button span',
             ],
         ];
 
@@ -687,8 +694,8 @@ class Video_Option extends Option_Abstract {
             'responsive' => true,
             'selectors'  => [
                 'custom' => [
-                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video i.icon-position-before' => 'margin-right: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video i.icon-position-after'  => 'margin-left: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video-button i.icon-position-before' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-video-button i.icon-position-after'  => 'margin-left: {{SIZE}}{{UNIT}};',
                 ],
             ],
             'dependency' => [

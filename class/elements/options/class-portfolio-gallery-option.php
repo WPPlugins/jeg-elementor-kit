@@ -231,6 +231,19 @@ class Portfolio_Gallery_Option extends Option_Abstract {
                     'segment'     => 'sg_gallery_list',
                     'description' => esc_html( 'Current item will be set to the last item', 'jeg-elementor-kit' ),
                 ],
+                // 'sg_gallery_border_right_width'      => [
+                //     'type'       => 'slider',
+                //     'title'      => esc_html__( 'Border Right Width', 'jeg-elementor-kit' ),
+                //     'segment'    => 'sg_gallery_list',
+                //     'options'    => [
+                //         'min'  => 0,
+                //         'max'  => 10,
+                //         'step' => 1,
+                //     ],
+                //     'responsive' => true,
+                //     'selectors'  => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item{{CURRENT_ITEM}}',
+                //     'attribute'  => 'border-right-width',
+                // ],
             ],
             'default'     => [
                 [

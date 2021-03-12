@@ -2,15 +2,15 @@
 Contributors: JegStudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 5.6
+Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.1.5
+Stable tag: 1.2.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Additional widgets for Elementor page builder. It has 15 highly customizable widgets.
+Additional widgets for Elementor page builder. It has 19 highly customizable widgets.
 
 == Essential Widgets ==
 We include widgets that you can customize to your as you want.
@@ -24,12 +24,19 @@ We include widgets that you can customize to your as you want.
 - **Form - WP Form widget**. Styling WP Form element.
 - **Client Logo Slider**. A logo image slider.
 - **Navigation Menu**. Create dropdown navigation menu. Allow your users navigate to another page.
-- **Post Block Module**. Display list of your posts on page.
+- **Post Block**. Display list of your posts on page.
 - **Team**. Show your team members with name, position, bio, picture, and social media links.
 - **Pie Chart**. Create data pie charts and show it on your page. You can change styles, content, and percentage.
 - **Portfolio Gallery**. Add portfolio gallery with hover effect.
 - **Image Box**. A box that includes image, title, and description with hover scale animation.
 - **Animated Text**. Text widget that using rotating, highlight, and gradient animation.
+
+New Widgets
+
+- **Countdown**. Countdown to show your contents of future events.
+- **Button**. Add button with customizable style.
+- **Video Button**. Add button with Youtube or Vimeo video pop up on click.
+- **Post List**. Select some posts to show it on a list.
 
 == Frequently Asked Questions ==
 
@@ -42,6 +49,11 @@ Yes. Since this plugin extend widget from Elementor. Elementor is required. Also
 Yes, you can. This plugin works with any themes as long you use Elementor and the theme compatible with Elementor.
 
 == Changelog ==
+
+= 1.2.0 - 2021-03-12 =
+* Improvement: Filter params to ajax post
+* Add new widgets: Countdown, Button, Video Button, and Post List.
+* Add glass blur effect on advanced style.
 
 = 1.1.5 - 2021-03-10 =
 * Improvement: Add no icon option fun fact widget

@@ -89,7 +89,9 @@ i[class^=jkit_pie_chart],
 i[class^=jkit_portfolio_gallery],
 i[class^=jkit_animated_text],
 i[class^=jkit_countdown],
-i[class^=jkit_button] {
+i[class^=jkit_button],
+i[class^=jkit_post_list],
+i[class^=jkit_video_button] {
     background-size: auto !important;
     width: 32px !important;
     height: 32px !important;
@@ -98,7 +100,7 @@ i[class^=jkit_button] {
     margin-right: auto;
 }
 
-i[class^=jkit-option-transform] {
+i[class^=jkit-option-additional] {
     background-size: auto !important;
     width: 12px !important;
     height: 12px !important;
@@ -173,6 +175,14 @@ i[class^=jkit_button] {
     background-image: url('../../img/admin/block-icon/button.svg');
 }
 
-i[class^=jkit-option-transform] {
+i[class^=jkit_post_list] {
+    background-image: url('../../img/admin/block-icon/post-list.svg');
+}
+
+i[class^=jkit_video_button] {
+    background-image: url('../../img/admin/block-icon/video-button.svg');
+}
+
+i[class^=jkit-option-additional] {
     background-image: url('../../img/admin/icon.svg');
 }

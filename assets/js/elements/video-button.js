@@ -81,19 +81,19 @@
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = "./jeg-elementor-kit/assets/dev/js/video.js");
+/******/ 	return __webpack_require__(__webpack_require__.s = "./jeg-elementor-kit/assets/dev/js/video-button.js");
 /******/ })
 /************************************************************************/
 /******/ ({
 
-/***/ "./jeg-elementor-kit/assets/dev/js/video.js":
-/*!**************************************************!*\
-  !*** ./jeg-elementor-kit/assets/dev/js/video.js ***!
-  \**************************************************/
+/***/ "./jeg-elementor-kit/assets/dev/js/video-button.js":
+/*!*********************************************************!*\
+  !*** ./jeg-elementor-kit/assets/dev/js/video-button.js ***!
+  \*********************************************************/
 /*! no static exports found */
 /***/ (function(module, exports) {
 
-eval("class JKitVideo extends elementorModules.frontend.handlers.Base {\n  getDefaultSettings() {\n    return {\n      selectors: {\n        link: '.jeg-elementor-kit.jkit-video .jkit-video-popup-btn'\n      }\n    };\n  }\n\n  getDefaultElements() {\n    const selectors = this.getSettings('selectors');\n    return {\n      $link: this.$element.find(selectors.link)\n    };\n  }\n\n  bindEvents() {\n    this.onClick();\n  }\n\n  onClick() {\n    this.elements.$link.magnificPopup({\n      type: 'iframe',\n      mainClass: 'mfp-fade jkit-magnific-popup',\n      removalDelay: 160,\n      preloader: !0,\n      fixedContentPos: !1,\n      showCloseBtn: true\n    });\n  }\n\n}\n\njQuery(window).on('elementor/frontend/init', () => {\n  const addHandler = $element => {\n    elementorFrontend.elementsHandler.addHandler(JKitVideo, {\n      $element\n    });\n  };\n\n  elementorFrontend.hooks.addAction('frontend/element_ready/jkit_video.default', addHandler);\n});\n\n//# sourceURL=webpack:///./jeg-elementor-kit/assets/dev/js/video.js?");
+eval("class JKitVideoButton extends elementorModules.frontend.handlers.Base {\n  getDefaultSettings() {\n    return {\n      selectors: {\n        wrapper: '.jeg-elementor-kit.jkit-video-button',\n        link: '.jeg-elementor-kit.jkit-video-button .jkit-video-popup-btn'\n      }\n    };\n  }\n\n  getDefaultElements() {\n    const selectors = this.getSettings('selectors');\n    return {\n      $wrapper: this.$element.find(selectors.wrapper),\n      $link: this.$element.find(selectors.link)\n    };\n  }\n\n  bindEvents() {\n    this.onClick();\n  }\n\n  onClick() {\n    const wrapper = this.elements.$wrapper,\n          type = wrapper.data('type'),\n          autoplay = wrapper.data('autoplay'),\n          loop = wrapper.data('loop'),\n          controls = wrapper.data('controls');\n    let src = '//www.youtube.com/embed/';\n\n    if ('youtube' == type) {\n      const start = wrapper.data('start'),\n            end = wrapper.data('end');\n      src = src + '?playlist=%id%&autoplay=' + autoplay + '&loop=' + loop + '&controls=' + controls + '&start=' + start + '&end=' + end + '&version=3';\n    } else {\n      const mute = wrapper.data('mute'),\n            title = wrapper.data('title'),\n            portrait = wrapper.data('portrait'),\n            byline = wrapper.data('byline');\n      src = '//player.vimeo.com/video/%id%?autoplay=' + autoplay + '&muted=' + mute + '&loop=' + loop + '&controls=' + controls + '&title=' + title + '&portrait=' + portrait + '&byline=' + byline;\n    }\n\n    this.elements.$link.magnificPopup({\n      type: 'iframe',\n      iframe: {\n        patterns: {\n          youtube: {\n            index: 'youtube.com/',\n            id: function (url) {\n              var m = url.match(/[\\\\?\\\\&]v=([^\\\\?\\\\&]+)/);\n              if (!m || !m[1]) return null;\n              return m[1];\n            },\n            src: src\n          },\n          vimeo: {\n            index: 'vimeo.com/',\n            id: function (url) {\n              var m = url.match(/(https?:\\/\\/)?(www.)?(player.)?vimeo.com\\/([a-z]*\\/)*([0-9]{6,11})[?]?.*/);\n              if (!m || !m[5]) return null;\n              return m[5];\n            },\n            src: src\n          }\n        }\n      },\n      mainClass: 'mfp-fade jkit-magnific-popup',\n      removalDelay: 160,\n      preloader: !0,\n      fixedContentPos: !1,\n      showCloseBtn: true\n    });\n  }\n\n}\n\njQuery(window).on('elementor/frontend/init', () => {\n  const addHandler = $element => {\n    elementorFrontend.elementsHandler.addHandler(JKitVideoButton, {\n      $element\n    });\n  };\n\n  elementorFrontend.hooks.addAction('frontend/element_ready/jkit_video_button.default', addHandler);\n});\n\n//# sourceURL=webpack:///./jeg-elementor-kit/assets/dev/js/video-button.js?");
 
 /***/ })
 

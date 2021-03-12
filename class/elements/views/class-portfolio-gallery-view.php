@@ -41,6 +41,7 @@ class Portfolio_Gallery_View extends View_Abstract {
      */
     public function render_row_item( $key, $item, $html_tag, $more_enable ) {
         $info         = $more         = $output         = null;
+        $id           = 'elementor-repeater-item-' . esc_attr( $item['_id'] );
         $title        = esc_attr( $item['sg_gallery_list_title'] );
         $subtitle     = esc_attr( $item['sg_gallery_list_subtitle'] );
         $current_item = 0 === $key || 'yes' === $item['sg_gallery_list_current'] ? 'current-item' : '';
@@ -52,8 +53,8 @@ class Portfolio_Gallery_View extends View_Abstract {
         </div>';
 
         if ( $more_enable ) {
-            $more_text              = esc_attr( $item['sg_gallery_list_more_text'] );
-            $more_icon              = esc_attr( $item['sg_gallery_list_more_icon']['value'] );
+            $more_text = esc_attr( $item['sg_gallery_list_more_text'] );
+            $more_icon = esc_attr( $item['sg_gallery_list_more_icon']['value'] );
 
             if ( 'before' === $item['sg_gallery_list_more_icon_position'] ) {
                 $more = '<div class="row-item-more position-before">' . $this->render_url_element( $item['sg_gallery_list_more_link'], null, null, '<i aria-hidden="true" class="' . $more_icon . '"></i>' . $more_text ) . '</div>';
@@ -62,7 +63,7 @@ class Portfolio_Gallery_View extends View_Abstract {
             }
         }
 
-        $output = '<div class="row-item ' . $current_item . '" data-tab="portfolio-gallery-tab-' . strval( $key ) . '">' . $info . $more . '</div>';
+        $output = '<div class="row-item ' . $id . ' ' . $current_item . '" data-tab="portfolio-gallery-tab-' . strval( $key ) . '">' . $info . $more . '</div>';
 
         return $output;
     }
