@@ -2,15 +2,15 @@
 Contributors: JegStudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 5.7
+Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Additional widgets for Elementor page builder. It has 19 highly customizable widgets.
+Additional widgets for Elementor page builder. It has 21 highly customizable widgets.
 
 == Essential Widgets ==
 We include widgets that you can customize to your as you want.
@@ -30,13 +30,15 @@ We include widgets that you can customize to your as you want.
 - **Portfolio Gallery**. Add portfolio gallery with hover effect.
 - **Image Box**. A box that includes image, title, and description with hover scale animation.
 - **Animated Text**. Text widget that using rotating, highlight, and gradient animation.
-
-New Widgets
-
 - **Countdown**. Countdown to show your contents of future events.
 - **Button**. Add button with customizable style.
 - **Video Button**. Add button with Youtube or Vimeo video pop up on click.
 - **Post List**. Select some posts to show it on a list.
+
+New Widgets
+
+- **Category List**. Select some categories to show it on a list.
+- **Mailchimp**. 
 
 == Frequently Asked Questions ==
 
@@ -48,7 +50,19 @@ Yes. Since this plugin extend widget from Elementor. Elementor is required. Also
 
 Yes, you can. This plugin works with any themes as long you use Elementor and the theme compatible with Elementor.
 
+**After the update, some styles have changed and looks weird. What can I do to fix it?**
+
+Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on admin dashboard.
+
 == Changelog ==
+
+= 1.3.0 - 2021-03-17 =
+* Add new widgets: Category List and Mailchimp
+* Improvement: Change button color to gradient background option
+* Improvement: Add gradient icon to icon box widget
+* Fix wrong add control stack st_css_custom notice
+* Fix icon box with global link style
+* Fix icon box icon margin option
 
 = 1.2.0 - 2021-03-12 =
 * Improvement: Filter params to ajax post

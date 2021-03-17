@@ -122,3 +122,57 @@ if ( ! function_exists( 'jkit_get_respond_link' ) ) {
         return esc_url( get_the_permalink( $post_id ) ) . '#respond';
     }
 }
+
+/** Start custom template directory */
+if ( ! function_exists( 'jkit_get_template_part' ) ) {
+	/**
+	 * @param $slug
+	 * @param null $name
+	 * @param bool $dir
+	 */
+	function jkit_get_template_part( $slug, $name = null, $dir = JEG_ELEMENTOR_KIT_DIR ) {
+		do_action( "jkit_get_template_part_{$slug}", $slug, $name, $dir );
+		$templates = [];
+		if ( isset( $name ) ) {
+			$templates[] = "{$slug}-{$name}.php";
+		}
+		$templates[] = "{$slug}.php";
+		if ( ! $dir ) {
+			$dir = get_template_directory();
+		}
+		jkit_get_template_path( $templates, true, false, $dir );
+	}
+}
+
+if ( ! function_exists( 'jkit_get_template_path' ) ) {
+	/**
+	 * @param $template_names
+	 * @param bool           $load
+	 * @param bool           $require_once
+	 *
+	 * @param string         $dir
+	 *
+	 * @return string
+	 */
+	function jkit_get_template_path( $template_names, $load = false, $require_once = true, $dir = JEG_ELEMENTOR_KIT_DIR ) {
+		$located = '';
+		if ( $dir ) {
+			foreach ( (array) $template_names as $template_name ) {
+				if ( ! $template_name ) {
+					continue;
+				}
+				/* search file within the $dir only */
+				if ( file_exists( $dir . $template_name ) ) {
+					$located = $dir . $template_name;
+					break;
+				}
+			}
+			if ( $load && '' !== $located ) {
+				load_template( $located, $require_once );
+			}
+		}
+
+		return $located;
+	}
+}
+/** End custom template directory */

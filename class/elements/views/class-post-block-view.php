@@ -52,6 +52,33 @@ class Post_Block_View extends View_Abstract {
     }
 
     /**
+     * Ajax request handler
+     */
+    public function ajax_request() {
+        $attr        = jeg_sanitize_input_field( $_REQUEST['data'] );
+        $query_param = $this->build_ajax_query( $attr );
+        $results     = $this->build_query( $query_param );
+
+        $this->set_attribute( $attr['attr'] );
+
+        if ( ! empty( $results['result'] ) ) {
+            if ( 1 === intval( $this->attribute['current_page'] ) ) {
+                $content = $this->render_column( $results['result'] );
+            } else {
+                $content = $this->render_column_alt( $results['result'] );
+            }
+        } else {
+            $content = $this->empty_content();
+        }
+
+        wp_send_json( [
+            'content' => $content,
+            'next'    => $results['next'],
+            'prev'    => $results['prev'],
+        ] );
+    }
+
+    /**
      * Get post excerpt
      *
      * @param  int|\WP_Post $post Post object.

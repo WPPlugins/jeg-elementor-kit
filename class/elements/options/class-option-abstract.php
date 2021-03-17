@@ -88,9 +88,9 @@ class Option_Abstract extends Elements_Option_Abstract {
      */
     public function additional_style() {
         $this->options['st_css_custom'] = [
-            'type'    => 'css_editor',
-            'title'   => esc_html__( 'Custom CSS', 'jeg-elementor-kit' ),
-            'segment' => 'style_css',
+            'type'      => 'css_editor',
+            'title'     => esc_html__( 'Custom CSS', 'jeg-elementor-kit' ),
+            'segment'   => 'style_css',
         ];
     }
 

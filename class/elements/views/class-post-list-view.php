@@ -53,6 +53,33 @@ class Post_List_View extends View_Abstract {
     }
 
     /**
+     * Ajax request handler
+     */
+    public function ajax_request() {
+        $attr        = jeg_sanitize_input_field( $_REQUEST['data'] );
+        $query_param = $this->build_ajax_query( $attr );
+        $results     = $this->build_query( $query_param );
+
+        $this->set_attribute( $attr['attr'] );
+
+        if ( ! empty( $results['result'] ) ) {
+            if ( 1 === intval( $this->attribute['current_page'] ) ) {
+                $content = $this->render_column( $results['result'] );
+            } else {
+                $content = $this->render_column_alt( $results['result'] );
+            }
+        } else {
+            $content = $this->empty_content();
+        }
+
+        wp_send_json( [
+            'content' => $content,
+            'next'    => $results['next'],
+            'prev'    => $results['prev'],
+        ] );
+    }
+
+    /**
      * Get excerpt length
      *
      * @return int
@@ -213,17 +240,4 @@ class Post_List_View extends View_Abstract {
 
         return apply_filters( 'jkit_post_list_meta', $meta, $post, $this );
     }
-
-    /**
-     * Render pagination
-     *
-     * @param  bool     $next
-     * @param  int      $total_page
-     * @return string
-     */
-
-// protected function render_pagination( $next = false, $total = 1 ) {
-
-//     return null;
-    // }
 }

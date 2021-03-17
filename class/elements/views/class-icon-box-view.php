@@ -18,19 +18,24 @@ class Icon_Box_View extends View_Abstract {
         $icon_hover_animation      = esc_attr( $this->attribute['st_icon_hover_animation'] );
         $icon_description          = esc_attr( $this->attribute['sg_icon_description'] );
         $icon_position             = esc_attr( $this->attribute['sg_setting_icon_position'] );
+        $icon_color_style          = esc_attr( $this->attribute['sg_icon_color_style'] );
 
-        $header = 'none' !== $this->attribute['sg_icon_type'] ? '<div class="icon-box icon-box-header elementor-animation-' . $icon_hover_animation . '"><div class="icon">' . $this->render_icon() . '</div></div>' : '';
+        $header      = 'none' !== $this->attribute['sg_icon_type'] ? '<div class="icon-box icon-box-header elementor-animation-' . $icon_hover_animation . '"><div class="icon style-' . $icon_color_style . '">' . $this->render_icon() . '</div></div>' : '';
+        $description = ! empty( $icon_description ) ? '<p class="icon-box-description">' . $icon_description . '</p>' : '';
 
-        $icon_box = $header .
-        '<div class="icon-box icon-box-body">
-			' . $this->render_title() . '<p class="icon-box-description">' . $icon_description . '</p>' . $this->render_button() . '
-		</div>
-        ' . $this->render_badge() . '
-        ' . $this->render_hover_watermark();
+        $icon_box = 
+        '<div class="jkit-icon-box-wrapper hover-from-' . $hover_direction . '">'
+            . $header .
+            '<div class="icon-box icon-box-body">
+                ' . $this->render_title() . $description . $this->render_button() . '
+            </div>
+            ' . $this->render_badge() . '
+            ' . $this->render_hover_watermark() . 
+        '</div>';
 
         $icon_box = $this->render_global_link( $icon_box );
 
-        return $this->render_wrapper( 'icon-box', $icon_box, ['icon-position-' . $icon_position, 'elementor-animation-' . $container_hover_animation, 'hover-from-' . $hover_direction] );
+        return $this->render_wrapper( 'icon-box', $icon_box, ['icon-position-' . $icon_position, 'elementor-animation-' . $container_hover_animation] );
     }
 
     /**
@@ -41,7 +46,8 @@ class Icon_Box_View extends View_Abstract {
      */
     private function render_title() {
         $title_tag = isset( $this->attribute['sg_setting_html_tag'] ) && ! empty( $this->attribute['sg_setting_html_tag'] ) ? esc_attr( $this->attribute['sg_setting_html_tag'] ) : 'h2';
-        $title     = '<' . $title_tag . ' class="title">' . esc_attr( $this->attribute['sg_icon_text'] ) . '</' . $title_tag . '>';
+        $title     = esc_attr( $this->attribute['sg_icon_text'] );
+        $title     = ! empty( $title ) ? '<' . $title_tag . ' class="title">' . esc_attr( $this->attribute['sg_icon_text'] ) . '</' . $title_tag . '>' : '';
 
         return $title;
     }
@@ -52,7 +58,7 @@ class Icon_Box_View extends View_Abstract {
      * @return mixed
      */
     private function render_icon() {
-        $icon = null;
+        $icon        = null;
 
         if ( 'icon' === $this->attribute['sg_icon_type'] ) {
             $icon = '<i class="' . esc_attr( $this->attribute['sg_icon_header']['value'] ) . '"></i>';

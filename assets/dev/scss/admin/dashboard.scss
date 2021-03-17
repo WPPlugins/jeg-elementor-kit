@@ -1,0 +1,291 @@
+$white			          : #fff;
+$white-light-gray     : #f9f9f9;
+$header-black         : #242a32;
+$input-border-color   : #D5D5D7;
+$button-color         : #0058E6;
+$button-hover-color   : #0048bd;
+$button-loading-color : #d1345b;
+
+@mixin user-select() {
+  user-select: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -o-user-select: none;
+}
+
+*:focus {
+  outline: none;
+}
+
+.jkit-dashboard-header-wrap {
+
+  margin-right: 20px;
+
+  a {
+    text-decoration: none;
+    color: #444;
+
+    &:hover {
+      color: #222;
+    }
+  }
+
+  .jkit-dashboard-header-tab {
+    padding: 0;
+    margin: 1em 0;
+    border-bottom: 1px solid #ddd;
+
+    a {
+      font-size: 15px;
+      margin-bottom: -2px;
+      padding: 20px;
+      display: inline-block;
+      border-bottom: 3px solid transparent;
+
+      &.tab-active {
+        border-bottom: 3px solid #0835e6;
+      }
+    }
+  }
+}
+
+.jkit-button {
+  background: #3557dc;
+  color: #fff;
+  padding: 12px 25px;
+  border: 1px solid #0835e6;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.jkit-loading {
+  text-align: center;
+  line-height: 100px;
+}
+
+#jkit-dashboard-header-container {
+  text-align: center;
+  height: calc(100vh - 200px);
+  min-height: 150px;
+  position: relative;
+  margin-right: 20px;
+
+  h1 {
+    font-size: 32px;
+    line-height: 35px;
+  }
+
+  p {
+    font-size: 15px;
+  }
+
+  .empty-content {
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
+
+    .empty-content-wrapper {
+      width: 450px;
+      margin: 0 auto;
+    }
+
+    p {
+      margin: 25px 0;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+  }
+}
+
+#wpfooter {
+  display: none;
+}
+
+.jkit-dashboard-body-wrap {
+  margin-right: 20px;
+
+  #jkit-form-content {
+    margin: 20px 0 0;
+    * {
+      box-sizing: border-box;
+    }
+  }
+
+  .jkit-form-content {
+    position: relative;
+    display: block;
+    height: 50px;
+    margin: 0;
+    padding: 0 87px 0 10px;
+    font-size: 0;
+    white-space: nowrap;
+    cursor: pointer;
+    @include user-select();
+    &:before,
+    &:after  {
+      content: '';
+      display: inline-block;
+      vertical-align: middle;
+    }
+    &:before {
+      height: 100%;
+    }
+    &:after {
+      position: absolute;
+      width: 24px;
+      height: 100%;
+      right: 30px;
+      background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij4KICAgIDxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPHBhdGggZD0iTTI0IDI0SDBWMGgyNHoiIG9wYWNpdHk9Ii44NyIvPgogICAgICAgIDxwYXRoIGZpbGw9IiNBOUFDQUYiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTE1Ljg4IDE1LjI5TDEyIDExLjQxbC0zLjg4IDMuODhhLjk5Ni45OTYgMCAxIDEtMS40MS0xLjQxbDQuNTktNC41OWEuOTk2Ljk5NiAwIDAgMSAxLjQxIDBsNC41OSA0LjU5Yy4zOS4zOS4zOSAxLjAyIDAgMS40MS0uMzkuMzgtMS4wMy4zOS0xLjQyIDB6Ii8+CiAgICA8L2c+Cjwvc3ZnPgo=');
+      background-repeat: no-repeat;
+      background-position: center;
+      transform: rotate(180deg);
+    }
+  }
+
+  .jkit-form-content > div {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  @media screen and (max-width: 800px) {
+    .jkit-form-content {
+      height: auto;
+      padding: 10px 87px 10px 30px;
+      &:before {
+        display: none;
+      }
+      &:after {
+        top: 0;
+      }
+    }
+    .jkit-form-content > div {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  .jkit-form-tab {
+    position: relative;
+    width: 100%;
+    margin: 0 auto 10px;
+    border-radius: 4px;
+    background-color: $white;
+    box-shadow: 0 0 0 1px rgba(236,236,236,1);
+    opacity: 1;
+    transition: box-shadow .2s, opacity .4s;
+    
+    &:hover {
+      box-shadow: 0 4px 10px 0 rgba(0, 0, 0, .11);
+    }
+  }
+
+  .jkit-form-content + .jkit-form-tab-content {
+    transition: max-height .3s;
+  }
+
+  .jkit-form-tab:not(.collapse) {
+    .jkit-form-content + .jkit-form-tab-content {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0;
+    }
+  }
+
+  .jkit-form-tab-content {
+    background-color: $white-light-gray;
+    text-align: justify;
+    padding: 25px;
+  }
+
+  .jkit-form-input-group {
+    >label {
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: block;
+      color: $header-black;
+      font-size: 14px;
+      line-height: 16px;
+    }
+    >input {
+      border-radius: 5px;
+      padding: 8px 30px;
+      height: 54px;
+      box-sizing: border-box;
+      font-size: 14px;
+      line-height: 28px;
+      display: inline-block;
+      color: $header-black;
+      border: 1px solid $input-border-color;
+      box-shadow: none;
+      width: 100%;
+    }
+    &:not(:last-child) {
+      margin-bottom: 15px;
+    }
+  }
+
+  .jkit-form-info {
+    width: 60%;
+    white-space: nowrap;
+    font-size: 0;
+    &:before {
+      content: '';
+      display: inline-block;
+      height: 44px;
+      vertical-align: middle;
+    }
+  }
+
+  .jkit-form-name {
+    display: inline-block;
+    width: 75%;
+    margin-left: 15px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    line-height: 22px;
+    color: $header-black;
+    white-space: normal;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .jkit-form-submit {
+    margin-top: 30px;
+    text-align: right;
+
+    >button {
+      padding: 8px 20px 8px 20px;
+      color: $white;
+      cursor: pointer;
+      @include user-select();
+      position: relative;
+      z-index: 1;
+      font-size: 16px;
+      border-style: solid;
+      border-width: 0;
+      background-color: $button-color;
+      box-shadow: none;
+      border-radius: 5px;
+      margin-top: 0;
+      margin-bottom: 0;
+      line-height: 26px;
+
+      &.saving,
+      &.saving:hover {
+        background-color: $button-loading-color;
+      }
+
+      &:hover {
+        background-color: $button-hover-color;
+      }
+    }
+  }
+}

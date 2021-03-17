@@ -253,6 +253,15 @@ html.jkit-nav-menu-loaded body {
     .thumbnail-container {
         line-height: 0;
     }
+    .style-gradient {
+        background: var(--jkit-element-darken-bg-color);
+        background: linear-gradient(180deg, var(--jkit-element-lighten-bg-color) 0%, var(--jkit-element-darken-bg-color) 100%);
+        -moz-text-fill-color: transparent;
+        -o-text-fill-color: transparent;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+    }
     &.jkit-nav-menu {
         .jkit-hamburger-menu {
             float: right;
@@ -358,16 +367,18 @@ html.jkit-nav-menu-loaded body {
         }
     }
     &.jkit-icon-box {
-        position: relative;
-        padding: 50px 40px 50px 40px;
-        text-align: center;
-        border: 1px solid var(--jkit-border-color);
-        border-radius: 5px;
-        @include transition(false, false, all .4s ease);
-        overflow: hidden;
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: center center;
+        .jkit-icon-box-wrapper {
+            position: relative;
+            padding: 50px 40px 50px 40px;
+            text-align: center;
+            border: 1px solid var(--jkit-border-color);
+            border-radius: 5px;
+            @include transition(false, false, all .4s ease);
+            overflow: hidden;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+        }
         >a {
             text-decoration: none;
         }
@@ -377,23 +388,14 @@ html.jkit-nav-menu-loaded body {
         .jkit-background-filter {
             background-color: var(--jkit-bg-color);
         }
-        &:before {
-            position: absolute;
-            content: "";
-            height: 100%;
-            width: 100%;
-            @include transition(false, false, all .6s ease);
-            background-size: 101% 101%;
-            z-index: 1;
-        }
-        &.icon-position-left {
+        &.icon-position-left .jkit-icon-box-wrapper {
             @include displayflex();
             @include alignitemsstart();
             .icon-box.icon-box-header {
                 margin-right: 15px;
             }
         }
-        &.icon-position-right {
+        &.icon-position-right .jkit-icon-box-wrapper {
             @include displayflex();
             -webkit-box-orient: horizontal;
             -webkit-box-direction: reverse;
@@ -407,6 +409,7 @@ html.jkit-nav-menu-loaded body {
             &.icon-box-header {
                 position: relative;
                 z-index: 2;
+                line-height: 0;
                 .icon {
                     display: inline-block;
                     margin-bottom: 13px;
@@ -3454,6 +3457,147 @@ html.jkit-nav-menu-loaded body {
         i,
         span {
             color: var(--jkit-txt-alt-color);
+        }
+    }
+    &.jkit-categorylist {
+        .category-list-item a {
+            display: inline-flex;
+            @include alignitemscenter();
+            @include transition(false, false, all .4s ease);
+            position: relative;
+            color: var(--jkit-txt-h-color);
+            &:hover {
+                color: var(--jkit-txt-h-color);
+            }
+            .jkit-categorylist-content {
+                z-index: 2;
+                display: block;
+                margin-bottom: 0;
+            }
+            .icon-list {
+                text-align: center;
+            }
+        }
+        &.layout-horizontal {
+            @include displayflex();
+            @include alignitemsstart();
+            @include flexwrap();
+        }
+    }
+    &.jkit-mailchimp {
+        &.style-inline {
+            .jkit-form-wrapper {
+                @include displayflex();
+                @include flexwrap();
+            }
+            .jkit-input-wrapper:not(.jkit-submit-input-holder) {
+                -webkit-box-flex: 1;
+                -ms-flex: 1;
+                flex: 1;
+                margin-right: 30px;
+            }
+            .jkit-submit-input-holder {
+                -ms-flex-item-align: end;
+                align-self: flex-end;
+            }
+        }
+        &.style-full {
+            .jkit-input-wrapper:not(:last-child) {
+                margin-bottom: 20px;
+            }
+        }
+        .jkit-form-group {
+            margin: 0;
+        }
+        .jkit-input-group {
+            position: relative;
+            @include displayflex();
+            @include flexwrap();
+            @include alignitemsstretch();
+            width: 100%;
+        }
+        .jkit-input-group-text {
+            @include displayflex();
+            @include alignitemscenter();
+            color: var(--jkit-txt-color);
+            text-align: center;
+            white-space: nowrap;
+            background-color: var(--jkit-border-color);
+            height: 100%;
+            padding: 15px;
+            font-size: 10px;
+            border: 1px solid var(--jkit-form-border-color);
+            border-radius: 5px 0 0 5px;
+        }
+        .jkit-input-group-icon.position-before {
+            margin-right: -1px;
+        }
+        .jkit-input-group-icon.position-after {
+            margin-left: -1px;
+        }
+        .jkit-form-control {
+            position: relative;
+            -webkit-box-flex: 1;
+            -ms-flex: 1 1 auto;
+            flex: 1 1 auto;
+            width: 1%;
+            display: block;
+            height: auto;
+            min-height: 42px;
+            padding: .375rem .75rem;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.5;
+            color: #495057;
+            background-color: #fff;
+            background-clip: padding-box;
+            border: 1px solid var(--jkit-form-border-color);
+            border-radius: 0 5px 5px 0;
+            -webkit-transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+            transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+        }
+        .jkit-mailchimp-submit {
+            padding: 8px 20px 8px 20px;
+            color: var(--jkit-txt-alt-color);
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            font-size: 16px;
+            border-style: solid;
+            border-width: 0;
+            background-color: var(--jkit-btn-bg-color);
+            box-shadow: none;
+            border-radius: 5px;
+            margin-top: 0;
+            margin-bottom: 0;
+            line-height: 26px;
+            >i {
+                margin-right: 10px;
+            }
+            &:hover {
+                background-color: var(--jkit-btn-bg-hover-color);
+            }
+        }
+        .jkit-input-label {
+            font-weight: 600;
+        }
+        .jkit-mailchimp-message {
+            display: none;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            &.error {
+                display: block;
+                color: var(--jkit-error-border-color);
+                background-color: var(--jkit-error-bg-color);
+                border: 1px solid var(--jkit-error-border-color);
+            }
+            &.success {
+                display: block;
+                color: var(--jkit-success-border-color);
+                background-color: var(--jkit-success-bg-color);
+                border: var(--jkit-success-border-color);
+            }
         }
     }
 }

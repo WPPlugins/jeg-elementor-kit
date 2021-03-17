@@ -204,7 +204,7 @@ class Icon_Box_Option extends Option_Abstract {
                 ],
             ],
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-icon-box',
+            'selectors'  => '.jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper',
             'attribute'  => 'text-align',
             'default'    => 'center',
         ];
@@ -481,7 +481,7 @@ class Icon_Box_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper',
             'options'   => [
                 'classic',
                 'gradient',
@@ -494,7 +494,7 @@ class Icon_Box_Option extends Option_Abstract {
             'title'     => esc_html__( 'Normal Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper',
             'attribute' => 'padding',
         ];
 
@@ -502,14 +502,14 @@ class Icon_Box_Option extends Option_Abstract {
             'type'      => 'boxshadow',
             'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper',
         ];
 
         $this->options['st_container_border'] = [
             'type'      => 'border',
             'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper',
         ];
 
         $this->options['st_container_border_radius'] = [
@@ -517,7 +517,7 @@ class Icon_Box_Option extends Option_Abstract {
             'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper',
             'attribute' => 'border-radius',
         ];
 
@@ -536,7 +536,7 @@ class Icon_Box_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover .jkit-icon-box-wrapper',
             'options'   => [
                 'classic',
                 'gradient',
@@ -549,7 +549,7 @@ class Icon_Box_Option extends Option_Abstract {
             'title'     => esc_html__( 'Hover Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover .jkit-icon-box-wrapper',
             'attribute' => 'padding',
         ];
 
@@ -557,14 +557,14 @@ class Icon_Box_Option extends Option_Abstract {
             'type'      => 'boxshadow',
             'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover .jkit-icon-box-wrapper',
         ];
 
         $this->options['st_container_hover_border'] = [
             'type'      => 'border',
             'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover .jkit-icon-box-wrapper',
         ];
 
         $this->options['st_container_hover_border_radius'] = [
@@ -572,7 +572,7 @@ class Icon_Box_Option extends Option_Abstract {
             'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
             'segment'   => 'style_container',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover .jkit-icon-box-wrapper',
             'attribute' => 'border-radius',
         ];
 
@@ -708,6 +708,17 @@ class Icon_Box_Option extends Option_Abstract {
             'responsive' => true,
         ];
 
+        $this->options['sg_icon_color_style'] = [
+            'type'    => 'select',
+            'title'   => esc_html__( 'Color Style', 'jeg-elementor-kit' ),
+            'default' => 'color',
+            'segment' => 'style_icon',
+            'options' => [
+                'color'    => 'Color',
+                'gradient' => 'Gradient',
+            ],
+        ];
+
         $this->options['st_icon_tabs_start'] = [
             'type'    => 'control_tabs_start',
             'segment' => 'style_icon',
@@ -725,6 +736,30 @@ class Icon_Box_Option extends Option_Abstract {
             'segment'    => 'style_icon',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-icon-box .icon',
+            'dependency' => [
+                [
+                    'field'    => 'sg_icon_color_style',
+                    'operator' => '==',
+                    'value'    => 'color',
+                ],
+            ],
+        ];
+
+        $this->options['st_icon_gradient'] = [
+            'type'       => 'background',
+            'title'      => esc_html__( 'Gradient Color', 'jeg-elementor-kit' ),
+            'segment'    => 'style_icon',
+            'selectors'  => '.jeg-elementor-kit.jkit-icon-box .icon.style-gradient',
+            'options'    => [
+                'gradient',
+            ],
+            'dependency' => [
+                [
+                    'field'    => 'sg_icon_color_style',
+                    'operator' => '==',
+                    'value'    => 'gradient',
+                ],
+            ],
         ];
 
         $this->options['st_icon_bg_color'] = [
@@ -734,6 +769,13 @@ class Icon_Box_Option extends Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-icon-box .icon',
             'attribute'  => 'background-color',
+            'dependency' => [
+                [
+                    'field'    => 'sg_icon_color_style',
+                    'operator' => '==',
+                    'value'    => 'color',
+                ],
+            ],
         ];
 
         $this->options['st_icon_border'] = [
@@ -776,6 +818,30 @@ class Icon_Box_Option extends Option_Abstract {
             'segment'    => 'style_icon',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-icon-box:hover .icon',
+            'dependency' => [
+                [
+                    'field'    => 'sg_icon_color_style',
+                    'operator' => '==',
+                    'value'    => 'color',
+                ],
+            ],
+        ];
+
+        $this->options['st_icon_hover_gradient'] = [
+            'type'       => 'background',
+            'title'      => esc_html__( 'Hover Gradient Color', 'jeg-elementor-kit' ),
+            'segment'    => 'style_icon',
+            'selectors'  => '.jeg-elementor-kit.jkit-icon-box:hover .icon.style-gradient',
+            'options'    => [
+                'gradient',
+            ],
+            'dependency' => [
+                [
+                    'field'    => 'sg_icon_color_style',
+                    'operator' => '==',
+                    'value'    => 'gradient',
+                ],
+            ],
         ];
 
         $this->options['st_icon_hover_bg_color'] = [
@@ -785,6 +851,13 @@ class Icon_Box_Option extends Option_Abstract {
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-icon-box:hover .icon',
             'attribute'  => 'background-color',
+            'dependency' => [
+                [
+                    'field'    => 'sg_icon_color_style',
+                    'operator' => '==',
+                    'value'    => 'color',
+                ],
+            ],
         ];
 
         $this->options['st_icon_hover_border'] = [
@@ -847,7 +920,7 @@ class Icon_Box_Option extends Option_Abstract {
             'title'     => esc_html__( 'Icon Margin', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box .icon i',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box .icon',
             'attribute' => 'margin',
         ];
 
@@ -856,7 +929,7 @@ class Icon_Box_Option extends Option_Abstract {
             'title'     => esc_html__( 'Icon Padding', 'jeg-elementor-kit' ),
             'segment'   => 'style_icon',
             'units'     => ['px', '%', 'em'],
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box .icon i',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box .icon',
             'attribute' => 'padding',
         ];
 
@@ -997,7 +1070,11 @@ class Icon_Box_Option extends Option_Abstract {
             'title'      => esc_html__( 'Normal Text Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_button',
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link',
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link i' => 'color: {{VALUE}};',
+                ],
+            ],
         ];
 
         $this->options['st_button_normal_background'] = [
@@ -1050,7 +1127,11 @@ class Icon_Box_Option extends Option_Abstract {
             'title'      => esc_html__( 'Hover Text Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_button',
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link:hover',
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link:hover i' => 'color: {{VALUE}};',
+                ],
+            ],
         ];
 
         $this->options['st_button_hover_background'] = [
@@ -1112,7 +1193,7 @@ class Icon_Box_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_background',
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box:before',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper:before',
             'options'   => [
                 'classic',
                 'gradient',
@@ -1134,7 +1215,7 @@ class Icon_Box_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_background',
-            'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover:before',
+            'selectors' => '.jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper:hover:before',
             'options'   => [
                 'classic',
                 'gradient',

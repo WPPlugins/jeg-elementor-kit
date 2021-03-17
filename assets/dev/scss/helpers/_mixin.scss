@@ -89,6 +89,12 @@
     align-items: flex-start;
 }
 
+@mixin alignitemsstretch {
+    -webkit-box-align: stretch;
+    -ms-flex-align: stretch;
+    align-items: stretch;
+}
+
 @mixin userselect($value) {
     -webkit-user-select: $value;
     -moz-user-select: $value;

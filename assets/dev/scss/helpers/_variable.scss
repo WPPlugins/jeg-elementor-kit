@@ -17,6 +17,7 @@ $color-blue:      #0058E6;
 $color-yellow:    #FFC402;
 $color-green:     #00A878;
 $color-orange:    #FC4E19;
+$color-red:       #FF0000;
 
 $border-color: lighten($color-grey-200, 8);
 $form-border-color: $color-grey-200;
@@ -26,6 +27,10 @@ $selection-bg-color: darken($color-yellow, 8%);
 $element-bg-color: lighten($color-blue, 30);
 $element-darken-bg-color: $color-blue;
 $element-lighten-bg-color: lighten($color-blue, 50);
+$success-border-color: darken($color-green, 8%);
+$success-bg-color: lighten($color-green, 40%);
+$error-border-color: darken($color-red, 8%);
+$error-bg-color: lighten($color-red, 40%);
 
 // Typography 
 $font-size-base: 15px !default;
@@ -92,4 +97,8 @@ $border-radius-default: 10px;
     --jkit-element-bg-color:            #{$element-bg-color};
     --jkit-element-darken-bg-color:     #{$element-darken-bg-color};
     --jkit-element-lighten-bg-color:    #{$element-lighten-bg-color};
+    --jkit-success-bg-color:            #{$success-bg-color};
+    --jkit-success-border-color:        #{$success-border-color};
+    --jkit-error-bg-color:              #{$error-bg-color};
+    --jkit-error-border-color:          #{$error-border-color};
 }

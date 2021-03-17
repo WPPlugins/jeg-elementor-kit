@@ -6,7 +6,7 @@
  *
  * @author JegStudio
  *
- * @since 1.0.0
+ * @since 1.2.0
  */
 
 namespace Jeg\Elementor_Kit\Assets;
@@ -139,6 +139,7 @@ class Asset {
         wp_register_script( 'jkit-element-animatedtext', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/animated-text.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
         wp_register_script( 'jkit-element-countdown', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/countdown.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
         wp_register_script( 'jkit-element-videobutton', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/video-button.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
+        wp_register_script( 'jkit-element-mailchimp', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/mailchimp.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
 
         wp_register_script( 'jkit-element-pagination', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/post-pagination.js', ['elementor-frontend'], JEG_ELEMENTOR_KIT_VERSION, true );
         wp_localize_script( 'jkit-element-pagination', 'jkit_element_pagination_option', $this->localize_script() );
@@ -241,7 +242,7 @@ class Asset {
             'enqueue'       => [],
             'prefix'        => 'jki-',
             'displayPrefix' => '',
-            'labelIcon'     => 'jki jki-icons-solid',
+            'labelIcon'     => 'jki jki-jeg-kit-logo-solid',
             'ver'           => JEG_ELEMENTOR_KIT_VERSION,
             'fetchJson'     => JEG_ELEMENTOR_KIT_URL . '/assets/fonts/jkiticon/jkiticon.js',
             'native'        => true,

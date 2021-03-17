@@ -767,6 +767,8 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
                             $this->add_control( $id, $args );
                         }
 
+                        break;
+
                     default:
                         $args = [
                             'label'       => $option['title'],

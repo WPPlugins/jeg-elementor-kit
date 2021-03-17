@@ -260,12 +260,14 @@ class Button_Option extends Option_Abstract {
         ];
 
         $this->options['st_button_normal_background'] = [
-            'type'       => 'color',
-            'title'      => esc_html__( 'Normal Background Color', 'jeg-elementor-kit' ),
-            'segment'    => 'style_button',
-            'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper',
-            'attribute'  => 'background-color',
+            'type'      => 'background',
+            'title'     => esc_html__( 'Normal Background Color', 'jeg-elementor-kit' ),
+            'segment'   => 'style_button',
+            'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper',
+            'options'   => [
+                'classic',
+                'gradient',
+            ],
         ];
 
         $this->options['st_button_normal_tab_end'] = [
@@ -288,12 +290,14 @@ class Button_Option extends Option_Abstract {
         ];
 
         $this->options['st_button_hover_background'] = [
-            'type'       => 'color',
-            'title'      => esc_html__( 'Hover Background Color', 'jeg-elementor-kit' ),
-            'segment'    => 'style_button',
-            'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover',
-            'attribute'  => 'background-color',
+            'type'      => 'background',
+            'title'     => esc_html__( 'Hover Background Color', 'jeg-elementor-kit' ),
+            'segment'   => 'style_button',
+            'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover',
+            'options'   => [
+                'classic',
+                'gradient',
+            ],
         ];
 
         $this->options['st_button_hover_tab_end'] = [

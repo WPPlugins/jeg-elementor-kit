@@ -54,7 +54,7 @@ class Element {
         add_filter( 'jeg_register_elements', [$this, 'register_element'] );
         add_action( 'elementor/element/common/_section_style/after_section_end', [$this, 'add_widget_options'], 10 );
         add_action( 'elementor/element/column/section_advanced/after_section_end', [$this, 'add_column_options'], 10, 2 );
-        add_action( 'elementor/element/section/section_advanced/after_section_end', [ $this, 'add_section_options' ], 10, 2 );
+        add_action( 'elementor/element/section/section_advanced/after_section_end', [$this, 'add_section_options'], 10, 2 );
     }
 
     /**
@@ -103,7 +103,6 @@ class Element {
             'Testimonials',
             'Accordion',
             'Gallery',
-            'Contact_Form_7',
             'Team',
             'Pie_Chart',
             'Portfolio_Gallery',
@@ -113,6 +112,9 @@ class Element {
             'Video_Button',
             'Post_Block',
             'Post_List',
+            'Category_List',
+            'Contact_Form_7',
+            'Mailchimp',
         ];
     }
 
@@ -197,7 +199,7 @@ class Element {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} > .elementor-column-wrap' => '-webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
+                    '{{WRAPPER}} > .elementor-element-populated' => '-webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
                 ],
             ]
         );

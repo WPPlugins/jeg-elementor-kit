@@ -1198,4 +1198,29 @@
             }
         }
     }
+    &.jkit-mailchimp {
+        &.style-inline {
+            @media screen and (max-width: $break-mobile - 1px) {
+                .jkit-input-wrapper:not(.jkit-submit-input-holder) {
+                    -webkit-box-flex: 0 !important;
+                    -ms-flex: 0 0 100% !important;
+                    flex: 0 0 100% !important;
+                    max-width: 100% !important;
+                }
+            }
+            @media screen and (max-width: $break-tablet) {
+                .jkit-input-wrapper:not(.jkit-submit-input-holder) {
+                    margin-bottom: 20px;
+                }
+                .jkit-input-wrapper:not(.jkit-submit-input-holder):nth-last-child(2) {
+                    margin-right: 0 !important;
+                }
+                .jkit-submit-input-holder {
+                    -webkit-box-flex: 0;
+                    -ms-flex: 0 0 100%;
+                    flex: 0 0 100%;
+                }
+            }
+        }
+    }
 }

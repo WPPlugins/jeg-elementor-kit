@@ -941,7 +941,7 @@ class Post_List_Option extends Option_Abstract {
                 ],
             ],
             'responsive' => true,
-            'default'    => 'left',
+            'default'    => 'center',
             'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .icon-list',
             'attribute'  => 'align-self',
         ];
@@ -1027,7 +1027,7 @@ class Post_List_Option extends Option_Abstract {
 
         $this->options['st_icon_hover_color'] = [
             'type'       => 'color',
-            'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+            'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
             'segment'    => 'style_icon',
             'responsive' => true,
             'selectors'  => '.jeg-elementor-kit.jkit-postlist article:hover a .icon-list i',

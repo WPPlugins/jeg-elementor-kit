@@ -73,25 +73,7 @@
     }
 }
 
-i[class^=jkit_nav_menu],
-i[class^=jkit_icon_box],
-i[class^=jkit_image_box],
-i[class^=jkit_fun_fact],
-i[class^=jkit_progress_bar],
-i[class^=jkit_client_logo],
-i[class^=jkit_testimonials],
-i[class^=jkit_accordion],
-i[class^=jkit_gallery],
-i[class^=jkit_contact_form_7],
-i[class^=jkit_post_block],
-i[class^=jkit_team],
-i[class^=jkit_pie_chart],
-i[class^=jkit_portfolio_gallery],
-i[class^=jkit_animated_text],
-i[class^=jkit_countdown],
-i[class^=jkit_button],
-i[class^=jkit_post_list],
-i[class^=jkit_video_button] {
+i[class*=jkit_] {
     background-size: auto !important;
     width: 32px !important;
     height: 32px !important;
@@ -147,6 +129,10 @@ i[class^=jkit_contact_form_7] {
     background-image: url('../../img/admin/block-icon/form-cf7.svg');
 }
 
+i[class^=jkit_mailchimp] {
+    background-image: url('../../img/admin/block-icon/mailchimp.svg');
+}
+
 i[class^=jkit_post_block] {
     background-image: url('../../img/admin/block-icon/post-block.svg');
 }
@@ -177,6 +163,10 @@ i[class^=jkit_button] {
 
 i[class^=jkit_post_list] {
     background-image: url('../../img/admin/block-icon/post-list.svg');
+}
+
+i[class^=jkit_category_list] {
+    background-image: url('../../img/admin/block-icon/category-list.svg');
 }
 
 i[class^=jkit_video_button] {

@@ -6,7 +6,7 @@
  *
  * @author JegStudio
  *
- * @since 1.0.0
+ * @since 1.2.0
  */
 
 namespace Jeg\Elementor_Kit\Ajax;
@@ -97,6 +97,13 @@ class Ajax {
                 $this->element_ajax( $element_name );
             }
 
+            if ( 'save_user_data' === $action && isset( $_POST['form_data'] ) ) {
+                $this->save_user_data( $_POST['form_data'] );
+                wp_send_json( [
+                    'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
+                ], 200 );
+            }
+
             do_action( 'jkit_elements_ajax_' . $action );
             exit;
         }
@@ -158,5 +165,20 @@ class Ajax {
      */
     public function is_doing_ajax() {
         return true;
+    }
+
+    /**
+     * Save User Data
+     *
+     * @return bool
+     */
+    public function save_user_data( $data ) {
+        $save = [
+            'mailchimp' => [
+                'api_key' => isset( $data['mailchimp_api'] ) ? $data['mailchimp_api'] : '',
+            ],
+        ];
+
+        update_option( 'jkit_user_data', $save );
     }
 }
