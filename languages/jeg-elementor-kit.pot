@@ -2943,7 +2943,7 @@ msgstr ""
 msgid "Something went wrong: "
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/views/class-post-block-view.php:320, jeg-elementor-kit/class/elements/views/class-post-list-view.php:119
+#: jeg-elementor-kit/class/elements/views/class-post-block-view.php:332, jeg-elementor-kit/class/elements/views/class-post-list-view.php:119
 msgid " - Updated on "
 msgstr ""
 

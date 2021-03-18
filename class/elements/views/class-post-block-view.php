@@ -199,6 +199,18 @@ class Post_Block_View extends View_Abstract {
      */
     public function get_ajax_param() {
         return [
+            'post_type',
+            'number_post',
+            'post_offset',
+            'unique_content',
+            'include_post',
+            'exclude_post',
+            'include_category',
+            'exclude_category',
+            'include_author',
+            'include_tag',
+            'exclude_tag',
+            'sort_by',
             'sg_content_postblock_type',
             'sg_content_image_size_imagesize_size',
             'sg_content_title_html_tag',

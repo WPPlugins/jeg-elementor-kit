@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -38,7 +38,7 @@ We include widgets that you can customize to your as you want.
 New Widgets
 
 - **Category List**. Select some categories to show it on a list.
-- **Mailchimp**. 
+- **Mailchimp**. Provide sign up form to your users. You can manage mailing list, automated mailing, newsletter, and many other options with mailchimp.
 
 == Frequently Asked Questions ==
 
@@ -55,6 +55,9 @@ Yes, you can. This plugin works with any themes as long you use Elementor and th
 Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on admin dashboard.
 
 == Changelog ==
+
+= 1.3.1 - 2021-03-18 =
+* Fix post block and list pagination
 
 = 1.3.0 - 2021-03-17 =
 * Add new widgets: Category List and Mailchimp
