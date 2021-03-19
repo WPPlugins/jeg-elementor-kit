@@ -1,0 +1,18 @@
+<?php
+
+namespace Jeg\Elementor_Kit\Elements\Elementor;
+
+/**
+ * Class Heading_Elementor
+ * @package Jeg\Elementor_Kit\Elements\Elementor
+ */
+class Heading_Elementor extends Elementor_Kit_Abstract {
+	/**
+	 * Element ID
+	 *
+	 * @return string
+	 */
+	public function get_elementor_id() {
+		return 'jkit_heading';
+	}
+}

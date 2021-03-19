@@ -2,15 +2,15 @@
 Contributors: JegStudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 5.6
+Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Additional widgets for Elementor page builder. It has 21 highly customizable widgets.
+Additional widgets for Elementor page builder. It has 22 highly customizable widgets.
 
 == Essential Widgets ==
 We include widgets that you can customize to your as you want.
@@ -34,11 +34,12 @@ We include widgets that you can customize to your as you want.
 - **Button**. Add button with customizable style.
 - **Video Button**. Add button with Youtube or Vimeo video pop up on click.
 - **Post List**. Select some posts to show it on a list.
+- **Category List**. Select some categories to show it on a list.
+- **Mailchimp**. Provide sign up form to your users. You can manage mailing list, automated mailing, newsletter, and many other options with mailchimp.
 
 New Widgets
 
-- **Category List**. Select some categories to show it on a list.
-- **Mailchimp**. Provide sign up form to your users. You can manage mailing list, automated mailing, newsletter, and many other options with mailchimp.
+- **Heading**. Highlight your headlines with custom styles.
 
 == Frequently Asked Questions ==
 
@@ -56,6 +57,11 @@ Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on ad
 
 == Changelog ==
 
+= 1.4.0 - 2021-03-19 =
+* Add new widget: Heading
+* Improvement: Add related post option to Post Block and Post List widgets
+* Improvement: Add no content style setting to Post Block and Post List widgets
+
 = 1.3.1 - 2021-03-18 =
 * Fix post block and list pagination
 
@@ -69,8 +75,8 @@ Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on ad
 
 = 1.2.0 - 2021-03-12 =
 * Improvement: Filter params to ajax post
-* Add new widgets: Countdown, Button, Video Button, and Post List.
-* Add glass blur effect on advanced style.
+* Add new widgets: Countdown, Button, Video Button, and Post List
+* Add glass blur effect on advanced style
 
 = 1.1.5 - 2021-03-10 =
 * Improvement: Add no icon option fun fact widget

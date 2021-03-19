@@ -197,7 +197,7 @@ class Post_Block_Option extends Option_Abstract {
 
         $this->segments['style_pagination'] = [
             'name'       => esc_html__( 'Pagination', 'jeg-elementor-kit' ),
-            'priority'   => 21,
+            'priority'   => 22,
             'kit_style'  => true,
             'dependency' => [
                 [
@@ -210,7 +210,7 @@ class Post_Block_Option extends Option_Abstract {
 
         $this->segments['style_meta_bottom'] = [
             'name'       => esc_html__( 'Meta Bottom', 'jeg-elementor-kit' ),
-            'priority'   => 22,
+            'priority'   => 23,
             'kit_style'  => true,
             'dependency' => [
                 [
@@ -226,6 +226,7 @@ class Post_Block_Option extends Option_Abstract {
             ],
         ];
 
+        $this->set_nocontent_style_segment();
         parent::set_style_segment();
     }
 
@@ -1848,6 +1849,7 @@ class Post_Block_Option extends Option_Abstract {
             'attribute'  => 'justify-content',
         ];
 
+        $this->nocontent_style();
         parent::additional_style();
     }
 }

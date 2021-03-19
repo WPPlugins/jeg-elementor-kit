@@ -107,6 +107,7 @@ class Element {
             'Pie_Chart',
             'Portfolio_Gallery',
             'Animated_Text',
+            'Heading',
             'Countdown',
             'Button',
             'Video_Button',

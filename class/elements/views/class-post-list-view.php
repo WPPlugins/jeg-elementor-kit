@@ -15,15 +15,17 @@ class Post_List_View extends View_Abstract {
      * @return string
      */
     public function render_element( $attr, $column_class ) {
+        $attr = $this->filter_post_attribute( $attr );
+
         $this->enqueue_scripts();
         $this->set_attribute( $attr );
 
-        $class      = 'yes' === $this->attribute['sg_content_background_image_enable'] ? ['bg-image'] : [];
-        $class[]    = 'layout-' . esc_attr( $this->attribute['sg_content_layout'] );
-        $class[]    = 'post-element';
-        $class[]    = 'jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] );
-        $content    = $this->render_block_element();
-        $settings   = $this->render_settings();
+        $class    = 'yes' === $this->attribute['sg_content_background_image_enable'] ? ['bg-image'] : [];
+        $class[]  = 'layout-' . esc_attr( $this->attribute['sg_content_layout'] );
+        $class[]  = 'post-element';
+        $class[]  = 'jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] );
+        $content  = $this->render_block_element();
+        $settings = $this->render_settings();
 
         return $this->render_wrapper( 'postlist', $content, $class, [
             'id'       => $this->unique_id,
@@ -37,19 +39,21 @@ class Post_List_View extends View_Abstract {
      * @return mixed
      */
     public function render_result_element( $results, $attr ) {
+        $attr = $this->filter_post_attribute( $attr );
         $this->set_attribute( $attr );
 
         $content  = $this->render_result_block_element( $results );
         $settings = $this->render_settings();
 
-        $output =
-        '<div class="jeg-elementor-kit jkit-postlist layout-' . esc_attr( $this->attribute['sg_content_layout'] ) . ' jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] ) . ' ' . $this->unique_id . '"
-            data-id="' . $this->unique_id . '"
-            data-settings="' . $settings . '">
-            ' . $content . '
-        </div>';
+        $class   = 'yes' === $this->attribute['sg_content_background_image_enable'] ? ['bg-image'] : [];
+        $class[] = 'layout-' . esc_attr( $this->attribute['sg_content_layout'] );
+        $class[] = 'post-element';
+        $class[] = 'jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] );
 
-        return $output;
+        return $this->render_wrapper( 'postlist', $content, $class, [
+            'id'       => $this->unique_id,
+            'settings' => $settings,
+        ] );
     }
 
     /**
@@ -63,7 +67,7 @@ class Post_List_View extends View_Abstract {
         $this->set_attribute( $attr['attr'] );
 
         if ( ! empty( $results['result'] ) ) {
-            if ( 1 === intval( $this->attribute['current_page'] ) ) {
+            if ( 1 === intval( $attr['current_page'] ) ) {
                 $content = $this->render_column( $results['result'] );
             } else {
                 $content = $this->render_column_alt( $results['result'] );

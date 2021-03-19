@@ -163,6 +163,7 @@ class Post_List_Option extends Option_Abstract {
             ],
         ];
 
+        $this->set_nocontent_style_segment();
         parent::set_style_segment();
     }
 
@@ -1255,6 +1256,7 @@ class Post_List_Option extends Option_Abstract {
             'segment' => 'style_pagination',
         ];
 
+        $this->nocontent_style();
         parent::additional_style();
     }
 }

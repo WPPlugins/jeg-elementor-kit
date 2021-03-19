@@ -243,7 +243,7 @@ class View_Abstract extends Elements_View_Abstract {
      * @return mixed
      */
     public function empty_content() {
-        $no_content = '<div class="jeg_empty_module">' . esc_html__( 'No Content Available', 'jeg-elementor-kit' ) . '</div>';
+        $no_content = '<div class="jeg_empty_module">' . esc_attr( $this->attribute['st_nocontent_text'] ) . '</div>';
 
         return apply_filters( 'jeg_module_no_content', $no_content );
     }
@@ -327,7 +327,7 @@ class View_Abstract extends Elements_View_Abstract {
     protected function render_settings() {
         if ( $this->unique_id ) {
             $keys = $this->get_ajax_param();
-            
+
             $attr = array_filter(
                 $this->attribute,
                 function ( $key ) use ( $keys ) {
@@ -422,5 +422,73 @@ class View_Abstract extends Elements_View_Abstract {
         '<div class="jkit-block-container">
             ' . apply_filters( 'jkit_module_block_container_extend', $content, $this->attribute ) . '
         </div>' . $pagination;
+    }
+
+    /**
+     * Filter attribute for post query
+     *
+     * @return array
+     */
+    public function filter_post_attribute( $attr ) {
+        if ( isset( $attr['content_selection'] ) && 'related' === $attr['content_selection'] ) {
+            $post_id   = get_the_ID();
+            $post_type = get_post_type( $post_id );
+            $category  = $post_tag  = [];
+
+            if ( in_array( $attr['related_filter'], ['category', 'both'] ) ) {
+                $cats = get_the_category( $post_id );
+
+                if ( $cats ) {
+                    foreach ( $cats as $cat ) {
+                        $category[] = $cat->term_id;
+                    }
+                }
+            }
+
+            if ( in_array( $attr['related_filter'], ['tag', 'both'] ) ) {
+                $tags = get_the_tags( $post_id );
+
+                if ( $tags ) {
+                    foreach ( $tags as $tag ) {
+                        $post_tag[] = $tag->term_id;
+                    }
+                }
+            }
+
+            if ( ! empty( $attr['exclude_post'] ) ) {
+                $attr['exclude_post'] .= ',' . $post_id;
+            } else {
+                $attr['exclude_post'] = $post_id;
+            }
+
+            if ( ! empty( $post_type ) ) {
+                $attr['post_type'] = $post_type;
+            } else {
+                $attr['post_type'] = [];
+            }
+
+            $attr['include_tag']      = implode( ',', $post_tag );
+            $attr['include_category'] = implode( ',', $category );
+
+            add_filter( 'jeg_default_query_args', function ( $args, $filtered_attr ) use ( $attr ) {
+                if ( isset( $attr['content_selection'] ) && 'related' === $attr['content_selection'] ) {
+                    if ( in_array( $attr['related_filter'], ['tag', 'both'] ) ) {
+                        if ( empty( $attr['include_tag'] ) ) {
+                            $args['tag__in'] = [0];
+                        }
+                    }
+
+                    if ( in_array( $attr['related_filter'], ['category', 'both'] ) ) {
+                        if ( empty( $attr['include_category'] ) ) {
+                            $args['category__in'] = [0];
+                        }
+                    }
+                }
+
+                return $args;
+            }, 10, 2 );
+        }
+
+        return $attr;
     }
 }

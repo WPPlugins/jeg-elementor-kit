@@ -29,7 +29,7 @@ class Asset {
      *
      * @var string
      */
-    private $endpoint = 'ajax-request';
+    private $endpoint = 'jkit-ajax-request';
 
     /**
      * Block ajax prefix
