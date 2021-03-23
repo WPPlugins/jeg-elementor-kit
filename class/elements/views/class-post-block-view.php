@@ -240,6 +240,7 @@ class Post_Block_View extends View_Abstract {
             'sg_content_meta_date_format_custom',
             'sg_content_meta_date_icon',
             'sg_content_meta_date_icon_position',
+            'st_category_position',
             'pagination_mode',
             'pagination_loadmore_text',
             'pagination_loading_text',

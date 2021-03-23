@@ -410,7 +410,7 @@ html.jkit-nav-menu-loaded body {
                 position: relative;
                 z-index: 2;
                 line-height: 0;
-                .icon {
+                > .icon {
                     display: inline-block;
                     margin-bottom: 13px;
                     color: var(--jkit-txt-color);
