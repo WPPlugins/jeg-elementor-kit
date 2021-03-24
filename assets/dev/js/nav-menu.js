@@ -47,7 +47,9 @@ class JKitNavMenu extends elementorModules.frontend.handlers.Base {
           selectors = this.getSettings('selectors')
     
     dropdown.each(function(){
-      jQuery(this).append('<i class="' + indicator + '"></i>')
+      if (jQuery(this).find('i').length == 0) {
+        jQuery(this).append('<i class="' + indicator + '"></i>')
+      }
     })
 
     $this.elements.$dropdown_toggle = this.$element.find(selectors.dropdown_toggle)

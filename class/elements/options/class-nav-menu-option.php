@@ -423,7 +423,11 @@ class Nav_Menu_Option extends Option_Abstract {
             'type'       => 'color',
             'title'      => esc_html__( 'Item Text Active Color', 'jeg-elementor-kit' ),
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-item > a',
+            'selectors'  => [
+                'custom' => [
+                    '{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-item > a, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-ancestor > a' => 'color: {{VALUE}};'
+                ]
+            ],
             'segment'    => 'style_menu_item',
         ];
 
@@ -431,7 +435,9 @@ class Nav_Menu_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Item Text Active Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_menu_item',
-            'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-item > a',
+            'selectors' => [
+                'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-item > a, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-ancestor > a',
+            ],
             'options'   => [
                 'classic',
                 'gradient',
@@ -527,7 +533,7 @@ class Nav_Menu_Option extends Option_Abstract {
             'type'       => 'color',
             'title'      => esc_html__( 'Item Text Normal Color', 'jeg-elementor-kit' ),
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li a',
+            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li > a',
             'segment'    => 'style_submenu_item',
         ];
 
@@ -535,7 +541,7 @@ class Nav_Menu_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Item Text Normal Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_submenu_item',
-            'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li',
+            'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li > a',
             'options'   => [
                 'classic',
                 'gradient',
@@ -557,7 +563,7 @@ class Nav_Menu_Option extends Option_Abstract {
             'type'       => 'color',
             'title'      => esc_html__( 'Item Text Hover Color', 'jeg-elementor-kit' ),
             'responsive' => true,
-            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:hover a',
+            'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:hover > a',
             'segment'    => 'style_submenu_item',
         ];
 
@@ -565,7 +571,7 @@ class Nav_Menu_Option extends Option_Abstract {
             'type'      => 'background',
             'title'     => esc_html__( 'Item Text Hover Background', 'jeg-elementor-kit' ),
             'segment'   => 'style_submenu_item',
-            'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:hover',
+            'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:hover > a',
             'options'   => [
                 'classic',
                 'gradient',
