@@ -1,0 +1,306 @@
+@import '../helpers/mixin';
+@import '../helpers/variable';
+
+.jeg-elementor-kit.jkit-postblock {
+    .jkit-edit-post {
+        position: absolute;
+        top: 0;
+        z-index: 5;
+        color: var(--jkit-txt-alt-color, #ffffff);
+        padding: 4px 10px;
+        font-size: 12px;
+        line-height: 1.5em;
+        background-color: rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        visibility: hidden;
+        @include transform(false, translate3d(0, -15px, 0));
+        @include transition(false, false, .25s ease);
+        i {
+            margin-right: 2px;
+            opacity: 0.6;
+        }
+    }
+    .jkit-post-category {
+        font-size: 0.75rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+        display: inline-block;
+        a {
+            color: var(--jkit-txt-a-color);
+        }
+    }
+    .jkit-post-title {
+        font-size: 1rem;
+        line-height: 1.3;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+        a {
+            color: var(--jkit-txt-h-color, #181D23);
+        }
+    }
+    .jkit-post-excerpt {
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+        p:last-child {
+            margin-bottom: 0px;
+        }
+    }
+    .jkit-post-meta {
+        display: -webkit-inline-box;
+        display: -ms-inline-flexbox;
+        display: inline-flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--jkit-txt-m-color, #96989B);
+        font-size: 0.75rem;
+        a {
+            color: var(--jkit-txt-h-color, #181D23);
+            text-transform: uppercase;
+        }
+        >div:not(:only-child):not(:last-child):after {
+            content: '\2022';
+            margin: 0 0.5rem;
+        }
+    }
+    .jkit-post-meta-bottom {
+        @include displayflex();
+        @include alignitemscenter();
+        font-size: .75rem;
+        -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+        margin-top: 1.5rem;
+    }
+    .jkit-readmore {
+        display: inline-block;
+        color: var(--jkit-btn-txt-color, #ffffff);
+        text-align: center;
+        vertical-align: middle;
+        background-color: var(--jkit-btn-bg-color, #0058E6);
+        border: 1px solid transparent;
+        padding: .5rem .875rem;
+        line-height: 1.5;
+        border-radius: 3px;
+        @include userselect('none');
+        @include transition(false, false, .2s ease);
+    }
+    .jkit-meta-comment a {
+        color: var(--jkit-txt-h-color, #181D23);
+    }
+    .jkit-posts {
+        display: grid;
+    }
+    .jkit-post {
+        margin-bottom: 2rem;
+        &:hover .jkit-edit-post {
+            @include transform(false, translate3d(0, 0, 0));
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+    .jkit-thumb {
+        position: relative;
+        overflow: hidden;
+        .thumbnail-container {
+            display: block;
+            position: relative;
+            overflow: hidden;
+            z-index: 0;
+            background: var(--jkit-border-color, #eaeaeb);
+            background-position: 50%;
+            background-size: cover;
+            img {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                min-width: 100%;
+                min-height: 100%;
+                @include transform(false, translate(-50%, -50%));
+                object-fit: cover;
+                color: var(--jkit-txt-alt-color, #FAFCFF);
+                z-index: -1;
+            }
+        }
+    }
+    &.postblock-type-1 {
+        .jkit-post {
+            @include displayflex();
+            @include alignitemscenter();
+        }
+        .jkit-thumb {
+            -webkit-box-flex: 1;
+            -ms-flex: 1 0 50%;
+            flex: 1 0 50%;
+        }
+        .jkit-postblock-content {
+            -webkit-box-flex: 1;
+            -ms-flex: 1 1 auto;
+            flex: 1 1 auto;
+            padding-left: 2rem;
+        }
+        &.break-point-tablet {
+            @media screen and (max-width: $break-tablet) {
+                .jkit-post {
+                    display: block;
+                    -webkit-box-align: stretch;
+                    -ms-flex-align: stretch;
+                    align-items: stretch;
+                }
+                .jkit-thumb {
+                    -webkit-box-flex: 1;
+                    -ms-flex: 1 0 auto;
+                    flex: 1 0 auto;
+                    max-width: 100%;
+                }
+            }
+        }
+        &.break-point-mobile {
+            @media screen and (max-width: $break-mobile - 1px) {
+                .jkit-post {
+                    display: block;
+                    -webkit-box-align: stretch;
+                    -ms-flex-align: stretch;
+                    align-items: stretch;
+                }
+                .jkit-thumb {
+                    -webkit-box-flex: 1;
+                    -ms-flex: 1 0 auto;
+                    flex: 1 0 auto;
+                    max-width: 100%;
+                }
+            }
+        }
+    }
+    &.postblock-type-2 {
+        .jkit-post-category {
+            a {
+                color: var(--jkit-txt-a-color);
+            }
+        }
+        .jkit-postblock-content {
+            position: relative;
+        }
+    }
+    &.postblock-type-3 {
+        .jkit-thumb {
+            margin-bottom: 1.5rem;
+        }
+        .jkit-post-category {
+            position: absolute;
+            bottom: 0;
+            line-height: 1;
+            background: var(--jkit-bg-color, #fff);
+            padding: 1rem 1.5rem 0;
+            margin-bottom: 0;
+            max-width: 50%;
+            &.position-left {
+                left: 0;
+                text-align: left;
+            }
+            &.position-center {
+                left: 50%;
+                @include transform(false, translateX(-50%));
+                text-align: center;
+            }
+            &.position-right {
+                right: 0;
+                text-align: right;
+            }
+        }
+    }
+    &.postblock-type-4 {
+        .jkit-post {
+            @include displayflex();
+        }
+        .jkit-thumb {
+            -webkit-box-flex: 1;
+            -ms-flex: 1 0 64%;
+            flex: 1 0 64%;
+            -webkit-box-ordinal-group: 2;
+            -ms-flex-order: 1;
+            order: 1;
+        }
+        .jkit-postblock-content {
+            -webkit-box-flex: 1;
+            -ms-flex: 1 1 auto;
+            flex: 1 1 auto;
+            -webkit-box-ordinal-group: 1;
+            -ms-flex-order: 0;
+            order: 0;
+        }
+        .jkit-post-title {
+            margin-right: -120px;
+            position: relative;
+            z-index: 1;
+            a {
+                line-height: inherit;
+                display: inline;
+                padding: 2px 2px 2px 0;
+                background: var(--jeg-bg-color, #fff);
+                white-space: pre-wrap;
+                -webkit-box-decoration-break: clone;
+                box-decoration-break: clone;
+            }
+        }
+        &.break-point-tablet {
+            @media screen and (max-width: $break-tablet) {
+                .jkit-post {
+                    display: block;
+                }
+                .jkit-thumb {
+                    -webkit-box-ordinal-group: 1;
+                    -ms-flex-order: 0;
+                    order: 0;
+                    -webkit-box-flex: 1;
+                    -ms-flex: 1 0 auto;
+                    flex: 1 0 auto;
+                    max-width: 100%;
+                }
+            }
+        }
+        &.break-point-mobile {
+            @media screen and (max-width: $break-mobile - 1px) {
+                .jkit-post {
+                    display: block;
+                }
+                .jkit-thumb {
+                    -webkit-box-ordinal-group: 1;
+                    -ms-flex-order: 0;
+                    order: 0;
+                    -webkit-box-flex: 1;
+                    -ms-flex: 1 0 auto;
+                    flex: 1 0 auto;
+                    max-width: 100%;
+                }
+            }
+        }
+    }
+    &.postblock-type-5 {
+        .jkit-post-category {
+            a {
+                color: var(--jkit-txt-a-color);
+            }
+        }
+        .jkit-post {
+            position: relative;
+            overflow: hidden;
+        }
+        .jkit-post-category {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+        .jkit-postblock-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            padding: 30px;
+        }
+    }
+}

@@ -4,256 +4,267 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 
 /**
  * Class Post_List_View
+ *
  * @package Jeg\Elementor_Kit\Elements\Views
  */
 class Post_List_View extends View_Abstract {
-    /**
-     * Render Module
-     *
-     * @param  array    $attr         Array of attribute.
-     * @param  string   $column_class Class string.
-     * @return string
-     */
-    public function render_element( $attr, $column_class ) {
-        $attr = $this->filter_post_attribute( $attr );
+	/**
+	 * Render Module
+	 *
+	 * @param  array  $attr         Array of attribute.
+	 * @param  string $column_class Class string.
+	 * @return string
+	 */
+	public function render_element( $attr, $column_class ) {
+		$attr = $this->filter_post_attribute( $attr );
+		$this->set_attribute( $attr );
 
-        $this->enqueue_scripts();
-        $this->set_attribute( $attr );
+		$class    = 'yes' === $this->attribute['sg_content_background_image_enable'] ? array( 'bg-image' ) : array();
+		$class[]  = 'layout-' . esc_attr( $this->attribute['sg_content_layout'] );
+		$class[]  = 'post-element';
+		$class[]  = 'jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] );
+		$content  = $this->render_block_element();
+		$settings = $this->render_settings();
 
-        $class    = 'yes' === $this->attribute['sg_content_background_image_enable'] ? ['bg-image'] : [];
-        $class[]  = 'layout-' . esc_attr( $this->attribute['sg_content_layout'] );
-        $class[]  = 'post-element';
-        $class[]  = 'jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] );
-        $content  = $this->render_block_element();
-        $settings = $this->render_settings();
+		return $this->render_wrapper(
+			'postlist',
+			$content,
+			$class,
+			array(
+				'id'       => $this->unique_id,
+				'settings' => $settings,
+			)
+		);
+	}
 
-        return $this->render_wrapper( 'postlist', $content, $class, [
-            'id'       => $this->unique_id,
-            'settings' => $settings,
-        ] );
-    }
+	/**
+	 * @param  $results
+	 * @param  $attr
+	 * @return mixed
+	 */
+	public function render_result_element( $results, $attr ) {
+		$attr = $this->filter_post_attribute( $attr );
+		$this->set_attribute( $attr );
 
-    /**
-     * @param  $results
-     * @param  $attr
-     * @return mixed
-     */
-    public function render_result_element( $results, $attr ) {
-        $attr = $this->filter_post_attribute( $attr );
-        $this->set_attribute( $attr );
+		$content  = $this->render_result_block_element( $results );
+		$settings = $this->render_settings();
 
-        $content  = $this->render_result_block_element( $results );
-        $settings = $this->render_settings();
+		$class   = 'yes' === $this->attribute['sg_content_background_image_enable'] ? array( 'bg-image' ) : array();
+		$class[] = 'layout-' . esc_attr( $this->attribute['sg_content_layout'] );
+		$class[] = 'post-element';
+		$class[] = 'jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] );
 
-        $class   = 'yes' === $this->attribute['sg_content_background_image_enable'] ? ['bg-image'] : [];
-        $class[] = 'layout-' . esc_attr( $this->attribute['sg_content_layout'] );
-        $class[] = 'post-element';
-        $class[] = 'jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] );
+		return $this->render_wrapper(
+			'postlist',
+			$content,
+			$class,
+			array(
+				'id'       => $this->unique_id,
+				'settings' => $settings,
+			)
+		);
+	}
 
-        return $this->render_wrapper( 'postlist', $content, $class, [
-            'id'       => $this->unique_id,
-            'settings' => $settings,
-        ] );
-    }
+	/**
+	 * Ajax request handler
+	 */
+	public function ajax_request() {
+		$attr        = jeg_sanitize_input_field( $_REQUEST['data'] );
+		$query_param = $this->build_ajax_query( $attr );
+		$results     = $this->build_query( $query_param );
 
-    /**
-     * Ajax request handler
-     */
-    public function ajax_request() {
-        $attr        = jeg_sanitize_input_field( $_REQUEST['data'] );
-        $query_param = $this->build_ajax_query( $attr );
-        $results     = $this->build_query( $query_param );
+		$this->set_attribute( $attr['attr'] );
 
-        $this->set_attribute( $attr['attr'] );
+		if ( ! empty( $results['result'] ) ) {
+			if ( 1 === intval( $attr['current_page'] ) ) {
+				$content = $this->render_column( $results['result'] );
+			} else {
+				$content = $this->render_column_alt( $results['result'] );
+			}
+		} else {
+			$content = $this->empty_content();
+		}
 
-        if ( ! empty( $results['result'] ) ) {
-            if ( 1 === intval( $attr['current_page'] ) ) {
-                $content = $this->render_column( $results['result'] );
-            } else {
-                $content = $this->render_column_alt( $results['result'] );
-            }
-        } else {
-            $content = $this->empty_content();
-        }
+		wp_send_json(
+			array(
+				'content' => $content,
+				'next'    => $results['next'],
+				'prev'    => $results['prev'],
+			)
+		);
+	}
 
-        wp_send_json( [
-            'content' => $content,
-            'next'    => $results['next'],
-            'prev'    => $results['prev'],
-        ] );
-    }
+	/**
+	 * Get excerpt length
+	 *
+	 * @return int
+	 */
+	public function excerpt_length() {
+		if ( isset( $this->attribute['sg_content_excerpt_length'] ) ) {
+			if ( isset( $this->attribute['sg_content_excerpt_length']['size'] ) ) {
+				return intval( $this->attribute['sg_content_excerpt_length']['size'] );
+			}
 
-    /**
-     * Get excerpt length
-     *
-     * @return int
-     */
-    public function excerpt_length() {
-        if ( isset( $this->attribute['sg_content_excerpt_length'] ) ) {
-            if ( isset( $this->attribute['sg_content_excerpt_length']['size'] ) ) {
-                return intval( $this->attribute['sg_content_excerpt_length']['size'] );
-            }
+			return intval( $this->attribute['sg_content_excerpt_length'] );
+		} else {
+			return 20;
+		}
+	}
 
-            return intval( $this->attribute['sg_content_excerpt_length'] );
-        } else {
-            return 20;
-        }
-    }
+	/**
+	 * Get excerpt more
+	 *
+	 * @return string
+	 */
+	public function excerpt_more() {
+		return isset( $this->attribute['sg_content_excerpt_more'] ) ? esc_attr( $this->attribute['sg_content_excerpt_more'] ) : ' ...';
+	}
 
-    /**
-     * Get excerpt more
-     *
-     * @return string
-     */
-    public function excerpt_more() {
-        return isset( $this->attribute['sg_content_excerpt_more'] ) ? esc_attr( $this->attribute['sg_content_excerpt_more'] ) : ' ...';
-    }
+	/**
+	 * Format Date for frontend view.
+	 *
+	 * @param  int|\WP_Post $post Post object.
+	 * @return mixed
+	 */
+	public function format_date( $post ) {
+		$date_type = isset( $this->attribute['sg_content_meta_date_type'] ) ? $this->attribute['sg_content_meta_date_type'] : 'published';
 
-    /**
-     * Format Date for frontend view.
-     *
-     * @param  int|\WP_Post $post Post object.
-     * @return mixed
-     */
-    public function format_date( $post ) {
-        $date_type = isset( $this->attribute['sg_content_meta_date_type'] ) ? $this->attribute['sg_content_meta_date_type'] : 'published';
+		if ( 'both' === $date_type ) {
+			$output = $this->get_post_date( $post, $this->attribute['sg_content_meta_date_format'], 'published', $this->attribute['sg_content_meta_date_format_custom'] );
+			$output = $output . esc_html__( ' - Updated on ', 'jeg-elementor-kit' );
+			$output = $output . $this->get_post_date( $post, $this->attribute['sg_content_meta_date_format'], 'modified', $this->attribute['sg_content_meta_date_format_custom'] );
+		} else {
+			$output = $this->get_post_date( $post, $this->attribute['sg_content_meta_date_format'], $date_type, $this->attribute['sg_content_meta_date_format_custom'] );
+		}
 
-        if ( 'both' === $date_type ) {
-            $output = $this->get_post_date( $post, $this->attribute['sg_content_meta_date_format'], 'published', $this->attribute['sg_content_meta_date_format_custom'] );
-            $output = $output . esc_html__( ' - Updated on ', 'jeg-elementor-kit' );
-            $output = $output . $this->get_post_date( $post, $this->attribute['sg_content_meta_date_format'], 'modified', $this->attribute['sg_content_meta_date_format_custom'] );
-        } else {
-            $output = $this->get_post_date( $post, $this->attribute['sg_content_meta_date_format'], $date_type, $this->attribute['sg_content_meta_date_format_custom'] );
-        }
+		return $output;
+	}
 
-        return $output;
-    }
+	/**
+	 * Filter keys to ajax post request
+	 *
+	 * @return string
+	 */
+	public function get_ajax_param() {
+		return array(
+			'post_type',
+			'number_post',
+			'post_offset',
+			'unique_content',
+			'include_post',
+			'exclude_post',
+			'include_category',
+			'exclude_category',
+			'include_author',
+			'include_tag',
+			'exclude_tag',
+			'sort_by',
+			'sg_content_layout',
+			'sg_content_image_enable',
+			'sg_content_background_image_enable',
+			'sg_content_icon_enable',
+			'sg_content_icon',
+			'sg_content_image_size_imagesize_size',
+			'sg_content_meta_enable',
+			'sg_content_meta_date_enable',
+			'sg_content_meta_date_type',
+			'sg_content_meta_date_format',
+			'sg_content_meta_date_format_custom',
+			'sg_content_meta_date_icon',
+			'sg_content_meta_date_icon_position',
+			'sg_content_meta_category_enable',
+			'sg_content_meta_category_icon',
+			'sg_content_meta_position',
+			'pagination_mode',
+			'pagination_loadmore_text',
+			'pagination_loading_text',
+			'pagination_number_post',
+			'pagination_scroll_limit',
+			'pagination_icon',
+			'pagination_icon_position',
+		);
+	}
 
-    /**
-     * Filter keys to ajax post request
-     *
-     * @return string
-     */
-    public function get_ajax_param() {
-        return [
-            'post_type',
-            'number_post',
-            'post_offset',
-            'unique_content',
-            'include_post',
-            'exclude_post',
-            'include_category',
-            'exclude_category',
-            'include_author',
-            'include_tag',
-            'exclude_tag',
-            'sort_by',
-            'sg_content_layout',
-            'sg_content_image_enable',
-            'sg_content_background_image_enable',
-            'sg_content_icon_enable',
-            'sg_content_icon',
-            'sg_content_image_size_imagesize_size',
-            'sg_content_meta_enable',
-            'sg_content_meta_date_enable',
-            'sg_content_meta_date_type',
-            'sg_content_meta_date_format',
-            'sg_content_meta_date_format_custom',
-            'sg_content_meta_date_icon',
-            'sg_content_meta_date_icon_position',
-            'sg_content_meta_category_enable',
-            'sg_content_meta_category_icon',
-            'sg_content_meta_position',
-            'pagination_mode',
-            'pagination_loadmore_text',
-            'pagination_loading_text',
-            'pagination_number_post',
-            'pagination_scroll_limit',
-            'pagination_icon',
-            'pagination_icon_position',
-        ];
-    }
+	/**
+	 * Build column type 1 method
+	 *
+	 * @param  $results
+	 * @return string
+	 */
+	public function build_column( $results ) {
+		$block      = '';
+		$image_size = $this->attribute['sg_content_image_size_imagesize_size'];
 
-    /**
-     * Build column type 1 method
-     *
-     * @param  $results
-     * @return string
-     */
-    public function build_column( $results ) {
-        $block      = '';
-        $image_size = $this->attribute['sg_content_image_size_imagesize_size'];
+		foreach ( $results as $post ) {
+			$content = $thumbnail = $bg = null;
 
-        foreach ( $results as $post ) {
-            $content = $thumbnail = $bg = null;
+			if ( 'top' === $this->attribute['sg_content_meta_position'] ) {
+				$content = $this->post_meta( $post ) . '<span class="jkit-postlist-title">' . esc_attr( get_the_title( $post ) ) . '</span>';
+			} else {
+				$content = '<span class="jkit-postlist-title">' . esc_attr( get_the_title( $post ) ) . '</span>' . $this->post_meta( $post );
+			}
 
-            if ( 'top' === $this->attribute['sg_content_meta_position'] ) {
-                $content = $this->post_meta( $post ) . '<span class="jkit-postlist-title">' . esc_attr( get_the_title( $post ) ) . '</span>';
-            } else {
-                $content = '<span class="jkit-postlist-title">' . esc_attr( get_the_title( $post ) ) . '</span>' . $this->post_meta( $post );
-            }
+			if ( 'yes' === $this->attribute['sg_content_image_enable'] ) {
+				$thumbnail = get_the_post_thumbnail( $post->ID, $image_size );
+			} else {
+				if ( 'yes' === $this->attribute['sg_content_icon_enable'] ) {
+					$icon = esc_attr( $this->attribute['sg_content_icon']['value'] );
 
-            if ( 'yes' === $this->attribute['sg_content_image_enable'] ) {
-                $thumbnail = get_the_post_thumbnail( $post->ID, $image_size );
-            } else {
-                if ( 'yes' === $this->attribute['sg_content_icon_enable'] ) {
-                    $icon = esc_attr( $this->attribute['sg_content_icon']['value'] );
+					if ( $icon ) {
+						$thumbnail = '<span class="icon-list"><i aria-hidden="true" class="' . $icon . '"></i></span>';
+					}
+				}
+			}
 
-                    if ( $icon ) {
-                        $thumbnail = '<span class="icon-list"><i aria-hidden="true" class="' . $icon . '"></i></span>';
-                    }
-                }
-            }
+			if ( 'yes' === $this->attribute['sg_content_background_image_enable'] ) {
+				$bg = 'style="background-image: url(' . get_the_post_thumbnail_url( $post->ID, $image_size ) . ')"';
+			}
 
-            if ( 'yes' === $this->attribute['sg_content_background_image_enable'] ) {
-                $bg = 'style="background-image: url(' . get_the_post_thumbnail_url( $post->ID, $image_size ) . ')"';
-            }
-
-            $block .=
-            '<article class="jkit-post post-list-item">
+			$block .=
+			'<article class="jkit-post post-list-item">
                 <a href="' . esc_url( get_the_permalink( $post ) ) . '" ' . $bg . '>
                     ' . $thumbnail . '
                     <div class="jkit-postlist-content">' . $content . '</div>
                 </a>
             </article>';
-        }
+		}
 
-        return $block;
-    }
+		return $block;
+	}
 
-    /**
-     * @param  $post
-     * @return mixed
-     */
-    public function post_meta( $post ) {
-        $meta = $date = $category = null;
+	/**
+	 * @param  $post
+	 * @return mixed
+	 */
+	public function post_meta( $post ) {
+		$meta = $date = $category = null;
 
-        if ( 'yes' === $this->attribute['sg_content_meta_enable'] ) {
-            if ( 'yes' === $this->attribute['sg_content_meta_date_enable'] ) {
-                $date_icon = esc_attr( $this->attribute['sg_content_meta_date_icon']['value'] );
-                $date      = esc_attr( $this->format_date( $post ) );
+		if ( 'yes' === $this->attribute['sg_content_meta_enable'] ) {
+			if ( 'yes' === $this->attribute['sg_content_meta_date_enable'] ) {
+				$date_icon = esc_attr( $this->attribute['sg_content_meta_date_icon']['value'] );
+				$date      = esc_attr( $this->format_date( $post ) );
 
-                if ( $date_icon ) {
-                    $date = '<i aria-hidden="true" class="' . $date_icon . '"></i> ' . $date;
-                }
+				if ( $date_icon ) {
+					$date = '<i aria-hidden="true" class="' . $date_icon . '"></i> ' . $date;
+				}
 
-                $date = '<span class="meta-date">' . $date . '</span>';
-            }
+				$date = '<span class="meta-date">' . $date . '</span>';
+			}
 
-            if ( 'yes' === $this->attribute['sg_content_meta_category_enable'] ) {
-                $category_icon = esc_attr( $this->attribute['sg_content_meta_category_icon']['value'] );
-                $category      = get_category( jeg_get_primary_category( $post->ID ) );
+			if ( 'yes' === $this->attribute['sg_content_meta_category_enable'] ) {
+				$category_icon = esc_attr( $this->attribute['sg_content_meta_category_icon']['value'] );
+				$category      = get_category( jeg_get_primary_category( $post->ID ) );
 
-                if ( $category_icon ) {
-                    $category = ' <i aria-hidden="true" class="' . $category_icon . '"></i> ' . $category->name;
-                }
+				if ( $category_icon ) {
+					$category = ' <i aria-hidden="true" class="' . $category_icon . '"></i> ' . $category->name;
+				}
 
-                $category = '<span class="meta-category">' . $category . '</span>';
-            }
+				$category = '<span class="meta-category">' . $category . '</span>';
+			}
 
-            $meta = '<div class="meta-lists">' . $date . ' ' . $category . '</div>';
-        }
+			$meta = '<div class="meta-lists">' . $date . ' ' . $category . '</div>';
+		}
 
-        return apply_filters( 'jkit_post_list_meta', $meta, $post, $this );
-    }
+		return apply_filters( 'jkit_post_list_meta', $meta, $post, $this );
+	}
 }

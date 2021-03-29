@@ -1,0 +1,27 @@
+@import '../helpers/mixin';
+
+.jeg-elementor-kit.jkit-categorylist {
+    .category-list-item a {
+        display: inline-flex;
+        @include alignitemscenter();
+        @include transition(false, false, all .4s ease);
+        position: relative;
+        color: var(--jkit-txt-h-color);
+        &:hover {
+            color: var(--jkit-txt-h-color);
+        }
+        .jkit-categorylist-content {
+            z-index: 2;
+            display: block;
+            margin-bottom: 0;
+        }
+        .icon-list {
+            text-align: center;
+        }
+    }
+    &.layout-horizontal {
+        @include displayflex();
+        @include alignitemsstart();
+        @include flexwrap();
+    }
+}

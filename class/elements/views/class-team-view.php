@@ -4,67 +4,68 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 
 /**
  * Class Team_View
+ *
  * @package Jeg\Elementor_Kit\Elements\Views
  */
 class Team_View extends View_Abstract {
-    /**
-     * Build team element
-     *
-     * @param  $attr
-     * @return string
-     */
-    public function build_content() {
-        $output                = null;
-        $style                 = esc_attr( $this->attribute['sg_member_style'] );
-        $overlay_style         = 'overlay' === $style ? 'overlay-' . esc_attr( $this->attribute['sg_member_overlay_style'] ) : '';
-        $border_bottom         = $this->render_border_bottom();
-        $image_size            = $this->attribute['sg_member_image_size_imagesize_size'];
-        $image                 = $this->render_image_element( $this->attribute['sg_member_image'], $image_size, null, null, esc_attr( $this->attribute['sg_member_name'] ) );
-        $image                 = 'yes' === $this->attribute['st_image_overlay_enable'] && ( 'default' === $style || 'hover-social' === $style ) ? $image . '<div class="image-hover-bg"></div>' : $image;
-        $hover_animation       = ! empty( $this->attribute['st_content_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_content_hover_animation'] ) : '';
-        $image_hover_animation = ! empty( $this->attribute['st_image_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_image_hover_animation'] ) : '';
+	/**
+	 * Build team element
+	 *
+	 * @param  $attr
+	 * @return string
+	 */
+	public function build_content() {
+		$output                = null;
+		$style                 = esc_attr( $this->attribute['sg_member_style'] );
+		$overlay_style         = 'overlay' === $style ? 'overlay-' . esc_attr( $this->attribute['sg_member_overlay_style'] ) : '';
+		$border_bottom         = $this->render_border_bottom();
+		$image_size            = $this->attribute['sg_member_image_size_imagesize_size'];
+		$image                 = $this->render_image_element( $this->attribute['sg_member_image'], $image_size, null, null, esc_attr( $this->attribute['sg_member_name'] ) );
+		$image                 = 'yes' === $this->attribute['st_image_overlay_enable'] && ( 'default' === $style || 'hover-social' === $style ) ? $image . '<div class="image-hover-bg"></div>' : $image;
+		$hover_animation       = ! empty( $this->attribute['st_content_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_content_hover_animation'] ) : '';
+		$image_hover_animation = ! empty( $this->attribute['st_image_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_image_hover_animation'] ) : '';
 
-        if ( 'overlay' === $style ) {
-            $overlay_alignment = esc_attr( $this->attribute['sg_member_overlay_content_alignment'] );
+		if ( 'overlay' === $style ) {
+			$overlay_alignment = esc_attr( $this->attribute['sg_member_overlay_content_alignment'] );
 
-            $output =
-            '<div class="profile-card ' . $hover_animation . '">' . $image . '
+			$output =
+			'<div class="profile-card ' . $hover_animation . '">' . $image . '
                 <div class="hover-area alignment-' . $overlay_alignment . '">' . $this->render_team() . '</div>
             </div>';
-        } else {
-            $image       = 'yes' === $this->attribute['sg_popup_show'] ? '<a href="#jkit-team-modal-' . $this->unique_id . '" class="jkit-team-modal" data-effect="mfp-move-horizontal">' . $image . '</a>' : $image;
-            $image_class = 'yes' === $this->attribute['sg_popup_show'] ? 'data-toggle="modal" data-target="jkit-team-modal-' . $this->unique_id . '"' : '';
+		} else {
+			$image       = 'yes' === $this->attribute['sg_popup_show'] ? '<a href="#jkit-team-modal-' . $this->unique_id . '" class="jkit-team-modal" data-effect="mfp-move-horizontal">' . $image . '</a>' : $image;
+			$image_class = 'yes' === $this->attribute['sg_popup_show'] ? 'data-toggle="modal" data-target="jkit-team-modal-' . $this->unique_id . '"' : '';
 
-            $output =
-            '<div class="profile-box">
+			$output =
+			'<div class="profile-box">
                 <div class="profile-card ' . $hover_animation . '">
                     <div class="profile-header jkit-team-img ' . $image_hover_animation . '"' . $image_class . '>' . $image . '</div>
                     ' . $this->render_team() . '
                     ' . $border_bottom . '
                 </div>
             </div>';
-        }
+		}
 
-        return $this->render_wrapper( 'team', $output . $this->render_popup(), ['style-' . $style, $overlay_style] );
-    }
+		return $this->render_wrapper( 'team', $output . $this->render_popup(), array( 'style-' . $style, $overlay_style ) );
+	}
 
-    /**
-     * Render content
-     *
-     * @return string
-     */
-    private function render_team() {
-        $name        = 'yes' === $this->attribute['sg_popup_show'] ? '<a href="#jkit-team-modal-' . $this->unique_id . '" class="jkit-team-modal" data-effect="mfp-move-horizontal">' . esc_attr( $this->attribute['sg_member_name'] ) . '</a>' : esc_attr( $this->attribute['sg_member_name'] );
-        $description = 'yes' === $this->attribute['sg_member_show_description'] ? '<p class="profile-content">' . esc_attr( $this->attribute['sg_member_description'] ) . '</p>' : '';
-        $position    = esc_attr( $this->attribute['sg_member_position'] );
-        $html_tag    = esc_attr( $this->attribute['sg_member_html_tag'] );
-        $style       = esc_attr( $this->attribute['sg_member_style'] );
-        $html_tag    = isset( $html_tag ) ? $html_tag : 'h2';
-        $social_list = $this->render_social();
+	/**
+	 * Render content
+	 *
+	 * @return string
+	 */
+	private function render_team() {
+		$name        = 'yes' === $this->attribute['sg_popup_show'] ? '<a href="#jkit-team-modal-' . $this->unique_id . '" class="jkit-team-modal" data-effect="mfp-move-horizontal">' . esc_attr( $this->attribute['sg_member_name'] ) . '</a>' : esc_attr( $this->attribute['sg_member_name'] );
+		$description = 'yes' === $this->attribute['sg_member_show_description'] ? '<p class="profile-content">' . esc_attr( $this->attribute['sg_member_description'] ) . '</p>' : '';
+		$position    = esc_attr( $this->attribute['sg_member_position'] );
+		$html_tag    = esc_attr( $this->attribute['sg_member_html_tag'] );
+		$style       = esc_attr( $this->attribute['sg_member_style'] );
+		$html_tag    = isset( $html_tag ) ? $html_tag : 'h2';
+		$social_list = $this->render_social();
 
-        if ( 'default' === $style ) {
-            $content =
-            '<div class="profile-body">
+		if ( 'default' === $style ) {
+			$content =
+			'<div class="profile-body">
                 <' . $html_tag . ' class="profile-title">' . $name . '</' . $html_tag . '>
                 <p class="profile-designation">' . $position . '</p>
                 ' . $description . '
@@ -72,43 +73,43 @@ class Team_View extends View_Abstract {
             <div class="profile-footer">
                 <ul class="social-list">' . $social_list . '</ul>
             </div>';
-        } else {
-            $content =
-            '<div class="profile-body">
+		} else {
+			$content =
+			'<div class="profile-body">
                 <' . $html_tag . ' class="profile-title">' . $name . '</' . $html_tag . '>
                 <p class="profile-designation">' . $position . '</p>
                 ' . $description . '
                 <ul class="social-list">' . $social_list . '</ul>
             </div>';
-        }
+		}
 
-        return $content;
-    }
+		return $content;
+	}
 
-    /**
-     * Render pop up
-     *
-     * @param  $attr
-     * @return string
-     */
-    private function render_popup() {
-        $popup = null;
+	/**
+	 * Render pop up
+	 *
+	 * @param  $attr
+	 * @return string
+	 */
+	private function render_popup() {
+		$popup = null;
 
-        if ( 'yes' === $this->attribute['sg_popup_show'] ) {
-            $image_size  = $this->attribute['sg_member_image_size_imagesize_size'];
-            $image       = $this->render_image_element( $this->attribute['sg_member_image'], $image_size, null, null, esc_attr( $this->attribute['sg_member_name'] ) );
-            $has_img     = ! empty( $image ) ? 'has-img' : '';
-            $phone       = ! empty( $this->attribute['sg_popup_phone'] ) ? '<li><strong>' . esc_html__( 'Phone', 'jeg-elementor-kit' ) . ':</strong><a href="tel:' . preg_replace( '/[^0-9\-\_\+]*/', '', $this->attribute['sg_popup_phone'] ) . '"> ' . esc_attr( $this->attribute['sg_popup_phone'] ) . '</a></li>' : '';
-            $email       = ! empty( $this->attribute['sg_popup_email'] ) ? '<li><strong>' . esc_html__( 'Email', 'jeg-elementor-kit' ) . ':</strong><a href="mailto:' . esc_attr( $this->attribute['sg_popup_email'] ) . '"> ' . esc_attr( $this->attribute['sg_popup_email'] ) . '</a></li>' : '';
-            $description = 'yes' === $this->attribute['sg_member_show_description'] ? '<div class="team-modal-description">' . esc_attr( $this->attribute['sg_member_description'] ) . '</div>' : '';
-            $name        = esc_attr( $this->attribute['sg_member_name'] );
-            $position    = esc_attr( $this->attribute['sg_member_position'] );
-            $html_tag    = esc_attr( $this->attribute['sg_member_html_tag'] );
-            $close_icon  = esc_attr( $this->attribute['sg_popup_close_icon']['value'] );
-            $social_list = $this->render_social();
+		if ( 'yes' === $this->attribute['sg_popup_show'] ) {
+			$image_size  = $this->attribute['sg_member_image_size_imagesize_size'];
+			$image       = $this->render_image_element( $this->attribute['sg_member_image'], $image_size, null, null, esc_attr( $this->attribute['sg_member_name'] ) );
+			$has_img     = ! empty( $image ) ? 'has-img' : '';
+			$phone       = ! empty( $this->attribute['sg_popup_phone'] ) ? '<li><strong>' . esc_html__( 'Phone', 'jeg-elementor-kit' ) . ':</strong><a href="tel:' . preg_replace( '/[^0-9\-\_\+]*/', '', $this->attribute['sg_popup_phone'] ) . '"> ' . esc_attr( $this->attribute['sg_popup_phone'] ) . '</a></li>' : '';
+			$email       = ! empty( $this->attribute['sg_popup_email'] ) ? '<li><strong>' . esc_html__( 'Email', 'jeg-elementor-kit' ) . ':</strong><a href="mailto:' . esc_attr( $this->attribute['sg_popup_email'] ) . '"> ' . esc_attr( $this->attribute['sg_popup_email'] ) . '</a></li>' : '';
+			$description = 'yes' === $this->attribute['sg_member_show_description'] ? '<div class="team-modal-description">' . esc_attr( $this->attribute['sg_member_description'] ) . '</div>' : '';
+			$name        = esc_attr( $this->attribute['sg_member_name'] );
+			$position    = esc_attr( $this->attribute['sg_member_position'] );
+			$html_tag    = esc_attr( $this->attribute['sg_member_html_tag'] );
+			$close_icon  = esc_attr( $this->attribute['sg_popup_close_icon']['value'] );
+			$social_list = $this->render_social();
 
-            $popup =
-            '<div class="jkit-modal-popup mfp-hide" id="jkit-team-modal-' . $this->unique_id . '" tabindex="-1" role="dialog" aria-hidden="true">
+			$popup =
+			'<div class="jkit-modal-popup mfp-hide" id="jkit-team-modal-' . $this->unique_id . '" tabindex="-1" role="dialog" aria-hidden="true">
                 <div class="jkit-modal-dialog">
                     <div class="team-modal-content">
                         <button type="button" class="team-modal-close"><i aria-hidden="true" class="' . $close_icon . '"></i></button>
@@ -128,45 +129,45 @@ class Team_View extends View_Abstract {
                     </div>
                 </div>
             </div>';
-        }
+		}
 
-        return $popup;
-    }
+		return $popup;
+	}
 
-    /**
-     * Render social icon profiles
-     *
-     * @param  $attr
-     * @return string
-     */
-    private function render_social() {
-        $social_list = '';
+	/**
+	 * Render social icon profiles
+	 *
+	 * @param  $attr
+	 * @return string
+	 */
+	private function render_social() {
+		$social_list = '';
 
-        if ( 'yes' === $this->attribute['sg_social_show'] ) {
-            foreach ( $this->attribute['sg_social_icon'] as $social ) {
-                $id          = 'elementor-repeater-item-' . esc_attr( $social['_id'] );
-                $social_icon = esc_attr( $social['sg_social_icon']['value'] );
-                $social_url  = $this->render_url_element( $social['sg_social_link'], null, null, '<i aria-hidden="true" class="' . $social_icon . '"></i>' );
-                $social_list = $social_list . '<li class="social-icon ' . $id . '">' . $social_url . '</li>';
-            }
-        }
+		if ( 'yes' === $this->attribute['sg_social_show'] ) {
+			foreach ( $this->attribute['sg_social_icon'] as $social ) {
+				$id          = 'elementor-repeater-item-' . esc_attr( $social['_id'] );
+				$social_icon = esc_attr( $social['sg_social_icon']['value'] );
+				$social_url  = $this->render_url_element( $social['sg_social_link'], null, null, '<i aria-hidden="true" class="' . $social_icon . '"></i>' );
+				$social_list = $social_list . '<li class="social-icon ' . $id . '">' . $social_url . '</li>';
+			}
+		}
 
-        return $social_list;
-    }
+		return $social_list;
+	}
 
-    /**
-     * Render Border Bottom
-     *
-     * @return mixed
-     */
-    private function render_border_bottom() {
-        $border_bottom = null;
+	/**
+	 * Render Border Bottom
+	 *
+	 * @return mixed
+	 */
+	private function render_border_bottom() {
+		$border_bottom = null;
 
-        if ( 'yes' === $this->attribute['sg_member_enable_hover_border_bottom'] ) {
-            $border_bottom = '<div class="border-bottom ' . esc_attr( $this->attribute['sg_member_hover_direction'] ) . '"></div>';
-        }
+		if ( 'yes' === $this->attribute['sg_member_enable_hover_border_bottom'] ) {
+			$border_bottom = '<div class="border-bottom ' . esc_attr( $this->attribute['sg_member_hover_direction'] ) . '"></div>';
+		}
 
-        return $border_bottom;
-    }
+		return $border_bottom;
+	}
 
 }

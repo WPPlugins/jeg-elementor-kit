@@ -700,7 +700,7 @@ class Pie_Chart_Option extends Option_Abstract {
 
 		$this->options['st_chart_bar_color_type'] = array(
 			'type'    => 'select',
-			'title'   => esc_html__( 'Chart Content', 'jeg-elementor-kit' ),
+			'title'   => esc_html__( 'Chart Color', 'jeg-elementor-kit' ),
 			'default' => 'normal',
 			'segment' => 'style_chart',
 			'options' => array(

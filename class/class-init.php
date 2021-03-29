@@ -22,60 +22,52 @@ use Jeg\Elementor_Kit\Elements\Element;
  * @package Jeg\Elementor_Kit
  */
 class Init {
-    /**
-     * @var Init
-     */
-    private static $instance;
+	/**
+	 * @var Init
+	 */
+	private static $instance;
 
-    /**
-     * Init constructor.
-     */
-    private function __construct() {
-        $this->setup_init();
-        $this->setup_hook();
-    }
+	/**
+	 * Init constructor.
+	 */
+	private function __construct() {
+		$this->setup_init();
+		$this->setup_hook();
+	}
 
-    /**
-     * Setup Classes
-     */
-    private function setup_init() {
-        Element::instance();
-        Asset::instance();
-        Ajax::instance();
-        Dashboard::instance();
-    }
+	/**
+	 * Setup Classes
+	 */
+	private function setup_init() {
+		Element::instance();
+		Asset::instance();
+		Ajax::instance();
+		Dashboard::instance();
+	}
 
-    /**
-     * Setup Hooks
-     */
-    private function setup_hook() {
-        add_action( 'wp_enqueue_scripts', [$this, 'load_frontend_assets'] );
-        add_filter( 'body_class', [$this, 'load_body_class'] );
-    }
+	/**
+	 * Setup Hooks
+	 */
+	private function setup_hook() {
+		add_filter( 'body_class', array( $this, 'load_body_class' ) );
+	}
 
-    /**
-     * @return Init
-     */
-    public static function instance() {
-        if ( null === static::$instance ) {
-            static::$instance = new static();
-        }
+	/**
+	 * @return Init
+	 */
+	public static function instance() {
+		if ( null === static::$instance ) {
+			static::$instance = new static();
+		}
 
-        return static::$instance;
-    }
+		return static::$instance;
+	}
 
-    /**
-     * Load frontend assets
-     */
-    public function load_frontend_assets() {
-        wp_enqueue_style( 'jkit-element-main', JEG_ELEMENTOR_KIT_URL . '/assets/css/main.css', [], JEG_ELEMENTOR_KIT_VERSION );
-    }
-
-    /**
-     * Add body class
-     */
-    public function load_body_class( $classes ) {
-        $classes[] = 'jkit-color-scheme';
-        return $classes;
-    }
+	/**
+	 * Add body class
+	 */
+	public function load_body_class( $classes ) {
+		$classes[] = 'jkit-color-scheme';
+		return $classes;
+	}
 }

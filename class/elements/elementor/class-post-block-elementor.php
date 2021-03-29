@@ -4,6 +4,7 @@ namespace Jeg\Elementor_Kit\Elements\Elementor;
 
 /**
  * Class Post_BLock_Elementor
+ *
  * @package Jeg\Elementor_Kit\Elements\Elementor
  */
 class Post_Block_Elementor extends Elementor_Kit_Abstract {
@@ -14,5 +15,14 @@ class Post_Block_Elementor extends Elementor_Kit_Abstract {
 	 */
 	public function get_elementor_id() {
 		return 'jkit_post_block';
+	}
+
+	/**
+	 * Enqueue custom styles.
+	 *
+	 * @return array
+	 */
+	public function get_script_depends() {
+		return array( 'jkit-element-pagination' );
 	}
 }

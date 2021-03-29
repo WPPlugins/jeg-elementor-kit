@@ -40,6 +40,7 @@ class JKitPieChart extends elementorModules.frontend.handlers.Base {
             ctx_main = canvas_main.get(0).getContext('2d'),
             ctx_bg = canvas_bg.get(0).getContext('2d'),
             percent = wrapper.data('percent'),
+            size = wrapper.data('size'),
             cutout = wrapper.data('cutout'),
             color_type = wrapper.data('color-type'),
             color = wrapper.data('color'),
@@ -125,7 +126,12 @@ class JKitPieChart extends elementorModules.frontend.handlers.Base {
 
       canvas_main.addClass('loaded')
       canvas_main.removeAttr('style')
+      canvas_main.css('width', size)
+      canvas_main.css('height', size)
+
       canvas_bg.removeAttr('style')
+      canvas_bg.css('height', size)
+      canvas_bg.css('width', size)
     }
   }
 

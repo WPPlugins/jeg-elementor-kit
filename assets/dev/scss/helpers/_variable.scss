@@ -77,28 +77,3 @@ $blockpopular-shadow-color2: rgba(0,0,0,0.12);
 
 // Border
 $border-radius-default: 10px;
-
-// Theme Colors CSS Variables
-.jkit-color-scheme { 
-    --jkit-bg-color:                    #{$color-white};
-    --jkit-border-color:                #{$border-color};
-    --jkit-txt-color:                   #{$color-grey-700};    // Default text color
-    --jkit-txt-h-color:                 #{$color-black};       // Heading text color
-    --jkit-txt-a-color:                 #{$color-blue};        // Link text color
-    --jkit-txt-m-color:                 #{$color-grey-400};    // Post meta text color 
-    --jkit-txt-alt-color:               #{$color-white};
-    --jkit-form-border-color:           #{$form-border-color};
-    --jkit-form-bg-color:               #{$form-bg-color};
-    --jkit-form-txt-color:              #{$form-bg-txt-color};
-    --jkit-btn-txt-color:               #{$btn-txt-color};
-    --jkit-btn-bg-color:                #{$btn-bg-color};
-    --jkit-btn-bg-hover-color:          #{$btn-bg-hover-color};
-    --jkit-selection-bg-color:          #{$selection-bg-color};
-    --jkit-element-bg-color:            #{$element-bg-color};
-    --jkit-element-darken-bg-color:     #{$element-darken-bg-color};
-    --jkit-element-lighten-bg-color:    #{$element-lighten-bg-color};
-    --jkit-success-bg-color:            #{$success-bg-color};
-    --jkit-success-border-color:        #{$success-border-color};
-    --jkit-error-bg-color:              #{$error-bg-color};
-    --jkit-error-border-color:          #{$error-border-color};
-}

@@ -4,61 +4,62 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 
 /**
  * Class Accordion_View
+ *
  * @package Jeg\Elementor_Kit\Elements\Views
  */
 class Accordion_View extends View_Abstract {
-    /**
-     * Build block content
-     *
-     * @param  $attr
-     * @return bool
-     */
-    public function build_content() {
-        return $this->render_wrapper( 'accordion', $this->render_accordion(), ['style-' . $this->attribute['sg_accordion_style']] );
-    }
+	/**
+	 * Build block content
+	 *
+	 * @param  $attr
+	 * @return bool
+	 */
+	public function build_content() {
+		return $this->render_wrapper( 'accordion', $this->render_accordion(), array( 'style-' . $this->attribute['sg_accordion_style'] ) );
+	}
 
-    /**
-     * @param  $attr
-     * @return mixed
-     */
-    private function render_accordion() {
-        $accordions = $left_icon = $right_icon = '';
+	/**
+	 * @param  $attr
+	 * @return mixed
+	 */
+	private function render_accordion() {
+		$accordions = $left_icon = $right_icon = '';
 
-        $left_icon_normal  = esc_attr( $this->attribute['sg_icon_left']['value'] );
-        $left_icon_active  = esc_attr( $this->attribute['sg_icon_left_active']['value'] );
-        $right_icon_normal = esc_attr( $this->attribute['sg_icon_right']['value'] );
-        $right_icon_active = esc_attr( $this->attribute['sg_icon_right_active']['value'] );
-        $icon_position     = esc_attr( $this->attribute['sg_icon_position'] );
-        $number            = 'yes' === $this->attribute['sg_icon_number'] && 'right' === $this->attribute['sg_icon_position'] ? '<span class="number"></span>' : '';
-        $first_expand      = 'yes' === $this->attribute['sg_accordion_open'] ? 'expand' : '';
-        $list              = $this->attribute['sg_accordion_list'];
+		$left_icon_normal  = esc_attr( $this->attribute['sg_icon_left']['value'] );
+		$left_icon_active  = esc_attr( $this->attribute['sg_icon_left_active']['value'] );
+		$right_icon_normal = esc_attr( $this->attribute['sg_icon_right']['value'] );
+		$right_icon_active = esc_attr( $this->attribute['sg_icon_right_active']['value'] );
+		$icon_position     = esc_attr( $this->attribute['sg_icon_position'] );
+		$number            = 'yes' === $this->attribute['sg_icon_number'] && 'right' === $this->attribute['sg_icon_position'] ? '<span class="number"></span>' : '';
+		$first_expand      = 'yes' === $this->attribute['sg_accordion_open'] ? 'expand' : '';
+		$list              = $this->attribute['sg_accordion_list'];
 
-        if ( 'left' === $icon_position || 'both' === $icon_position ) {
-            $left_icon =
-            '<div class="left-icon-group">
+		if ( 'left' === $icon_position || 'both' === $icon_position ) {
+			$left_icon =
+			'<div class="left-icon-group">
                 <div class="normal-icon"><i aria-hidden="true" class="' . $left_icon_normal . '"></i></div>
                 <div class="active-icon"><i aria-hidden="true" class="' . $left_icon_active . '"></i></div>
             </div>';
-        }
+		}
 
-        if ( 'right' === $icon_position || 'both' === $icon_position ) {
-            $right_icon =
-            '<div class="right-icon-group">
+		if ( 'right' === $icon_position || 'both' === $icon_position ) {
+			$right_icon =
+			'<div class="right-icon-group">
                 <div class="normal-icon"><i aria-hidden="true" class="' . $right_icon_normal . '"></i></div>
                 <div class="active-icon"><i aria-hidden="true" class="' . $right_icon_active . '"></i></div>
             </div>';
-        }
+		}
 
-        foreach ( $list as $key => $accordion ) {
-            $expand_id    = 'expand-' . esc_attr( $accordion['_id'] );
-            $title        = esc_attr( $accordion['sg_accordion_list_title'] );
-            $content      = wp_kses_post( $accordion['sg_accordion_list_content'] );
-            $expand       = 'yes' === $accordion['sg_accordion_list_open'] ? 'expand' : '';
-            $expand       = 0 === $key && 'expand' !== $expand ? $first_expand : $expand;
-            $style_expand = 'expand' === $expand ? 'block' : 'none';
+		foreach ( $list as $key => $accordion ) {
+			$expand_id    = 'expand-' . esc_attr( $accordion['_id'] );
+			$title        = esc_attr( $accordion['sg_accordion_list_title'] );
+			$content      = wp_kses_post( $accordion['sg_accordion_list_content'] );
+			$expand       = 'yes' === $accordion['sg_accordion_list_open'] ? 'expand' : '';
+			$expand       = 0 === $key && 'expand' !== $expand ? $first_expand : $expand;
+			$style_expand = 'expand' === $expand ? 'block' : 'none';
 
-            $accordions = $accordions .
-            '<div class="card-wrapper ' . $expand . '">
+			$accordions = $accordions .
+			'<div class="card-wrapper ' . $expand . '">
                 <div class="card-header">
                     <a href="#' . $expand_id . '" class="card-header-button" aria-expanded="false" data-target="#' . $expand_id . '" aria-controls="' . $expand_id . '">
                         ' . $number . $left_icon . '<span class="title">' . $title . '</span>' . $right_icon . '
@@ -66,8 +67,8 @@ class Accordion_View extends View_Abstract {
                 </div>
                 <div class="card-expand" id="' . $expand_id . '" style="display:' . $style_expand . '"><div class="card-body">' . $content . '</div></div>
             </div>';
-        }
+		}
 
-        return $accordions;
-    }
+		return $accordions;
+	}
 }

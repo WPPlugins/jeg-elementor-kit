@@ -4,6 +4,7 @@ namespace Jeg\Elementor_Kit\Elements\Elementor;
 
 /**
  * Class Category_List_Elementor
+ *
  * @package Jeg\Elementor_Kit\Elements\Elementor
  */
 class Category_List_Elementor extends Elementor_Kit_Abstract {

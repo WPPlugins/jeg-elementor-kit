@@ -3,7 +3,7 @@
  * Plugin Name: Jeg Elementor Kit
  * Plugin URI: http://jegtheme.com/
  * Description: JegStudio Elements for Elementor
- * Version: 1.4.3
+ * Version: 1.4.4
  * Author: JegStudio
  * Author URI: http://jegtheme.com
  * License: GPLv3
@@ -12,7 +12,7 @@
 
 defined( 'JEG_ELEMENTOR_KIT' ) || define( 'JEG_ELEMENTOR_KIT', 'jeg-elementor-kit' );
 defined( 'JEG_ELEMENTOR_KIT_NAME' ) || define( 'JEG_ELEMENTOR_KIT_NAME', 'Jeg Elementor Kit' );
-defined( 'JEG_ELEMENTOR_KIT_VERSION' ) || define( 'JEG_ELEMENTOR_KIT_VERSION', '1.4.3' );
+defined( 'JEG_ELEMENTOR_KIT_VERSION' ) || define( 'JEG_ELEMENTOR_KIT_VERSION', '1.4.4' );
 defined( 'JEG_ELEMENTOR_KIT_URL' ) || define( 'JEG_ELEMENTOR_KIT_URL', plugins_url( JEG_ELEMENTOR_KIT ) );
 defined( 'JEG_ELEMENTOR_KIT_FILE' ) || define( 'JEG_ELEMENTOR_KIT_FILE', __FILE__ );
 defined( 'JEG_ELEMENTOR_KIT_DIR' ) || define( 'JEG_ELEMENTOR_KIT_DIR', plugin_dir_path( __FILE__ ) );
@@ -29,11 +29,11 @@ defined( 'JEG_ELEMENTOR_KIT_CHARTJS_VERSION' ) || define( 'JEG_ELEMENTOR_KIT_CHA
 defined( 'JEG_ELEMENTOR_KIT_NOTIFLIX_VERSION' ) || define( 'JEG_ELEMENTOR_KIT_NOTIFLIX_VERSION', '2.7.0' );
 
 if ( ! defined( 'JEG_VERSION' ) ) {
-    require_once JEG_ELEMENTOR_KIT_DIR . 'lib/jeg-framework/bootstrap.php';
+	require_once JEG_ELEMENTOR_KIT_DIR . 'lib/jeg-framework/bootstrap.php';
 }
 
 if ( ! defined( 'JEG_ELEMENT_VERSION' ) ) {
-    require_once JEG_ELEMENTOR_KIT_DIR . 'lib/jeg-element/bootstrap.php';
+	require_once JEG_ELEMENTOR_KIT_DIR . 'lib/jeg-element/bootstrap.php';
 }
 
 require_once JEG_ELEMENTOR_KIT_DIR . 'autoload.php';

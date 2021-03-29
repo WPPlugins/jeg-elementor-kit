@@ -4,6 +4,7 @@ namespace Jeg\Elementor_Kit\Elements\Elementor;
 
 /**
  * Class Icon_Box_Elementor
+ *
  * @package Jeg\Elementor_Kit\Elements\Elementor
  */
 class Icon_Box_Elementor extends Elementor_Kit_Abstract {

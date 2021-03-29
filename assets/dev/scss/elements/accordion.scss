@@ -1,0 +1,142 @@
+@import '../helpers/mixin';
+
+.jeg-elementor-kit.jkit-accordion {
+    counter-reset: jkitNumber;
+    .card-wrapper {
+        background-color: transparent;
+        border: 0;
+        border-radius: 0;
+        &:not(:last-child) {
+            margin-bottom: 10px;
+        }
+        &.expand {
+            .card-header {
+                .card-header-button {
+                    .left-icon-group,
+                    .right-icon-group {
+                        .normal-icon {
+                            display: none;
+                        }
+                        .active-icon {
+                            display: block;
+                        }
+                    }
+                }
+            }
+        }
+        .card-header {
+            cursor: pointer;
+            .card-header-button {
+                @include displayflex();
+                color: var(--jkit-txt-color);
+                background-color: var(--jkit-element-lighten-bg-color);
+                font-weight: 700;
+                padding: 14px 30px;
+                border: 1px solid transparent;
+                @include alignitemscenter();
+                position: relative;
+                .number:before {
+                    counter-increment: jkitNumber;
+                    content: counter(jkitNumber) ". ";
+                }
+                .title {
+                    padding-right: 10px;
+                    display: inline-block;
+                }
+                .left-icon-group {
+                    padding-right: 26px;
+                    float: left;
+                }
+                .right-icon-group {
+                    position: absolute;
+                    right: 0;
+                    margin-right: 30px;
+                }
+                .left-icon-group,
+                .right-icon-group {
+                    .normal-icon {
+                        display: block;
+                    }
+                    .active-icon {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+    .card-expand {
+        .card-body {
+            padding: 30px 85px 30px 65px;
+        }
+    }
+    &.style-curve {
+        .card-wrapper .card-header .card-header-button {
+            position: relative;
+            border: 0;
+            padding-left: 70px;
+            background-color: var(--jkit-element-bg-color);
+            &:before {
+                position: absolute;
+                content: "";
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 35px;
+                background-color: rgba(255, 255, 255, 0.2);
+                text-align: right;
+                line-height: 55px;
+            }
+            &:after {
+                position: absolute;
+                content: "";
+                left: 35px;
+                top: 0;
+                border-top: 26.5px solid transparent;
+                border-right: 26.5px solid transparent;
+                border-left: 26.5px solid rgba(255, 255, 255, 0.2);
+                border-bottom: 26.5px solid transparent;
+            }
+            .left-icon-group {
+                position: absolute;
+                left: 20px;
+                top: 50%;
+                @include transform(false, translateY(-50%));
+                z-index: 2;
+            }
+        }
+    }
+    &.style-box {
+        .card-wrapper .card-header .card-header-button {
+            border: 1px solid var(--jkit-border-color);
+            border-bottom: 1px solid var(--jkit-element-bg-color);
+            background-color: var(--jkit-bg-color);
+            position: relative;
+            padding-left: 85px;
+            &:before {
+                position: absolute;
+                top: -1px;
+                left: -1px;
+                content: "";
+                height: calc(100% + 2px);
+                width: 55px;
+                text-align: center;
+                line-height: 55px;
+                color: var(--jkit-bg-color);
+                background-color: var(--jkit-element-bg-color);
+            }
+            .left-icon-group {
+                position: absolute;
+                left: 20px;
+                top: 50%;
+                @include transform(false, translateY(-50%));
+            }
+        }
+    }
+    &.style-shadow {
+        .card-wrapper .card-header .card-header-button {
+            @include boxshadow(-1.216px 6.894px 15px 0 rgba(37, 117, 252, 0.2));
+            border-radius: 0 0 5px 5px;
+            background-color: var(--jkit-bg-color);
+        }
+    }
+}

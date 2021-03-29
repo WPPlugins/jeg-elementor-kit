@@ -1,0 +1,320 @@
+@import '../helpers/animation';
+@import '../helpers/mixin';
+@import '../helpers/variable';
+
+// Theme Colors CSS Variables
+.jkit-color-scheme { 
+    --jkit-bg-color:                    #{$color-white};
+    --jkit-border-color:                #{$border-color};
+    --jkit-txt-color:                   #{$color-grey-700};    // Default text color
+    --jkit-txt-h-color:                 #{$color-black};       // Heading text color
+    --jkit-txt-a-color:                 #{$color-blue};        // Link text color
+    --jkit-txt-m-color:                 #{$color-grey-400};    // Post meta text color 
+    --jkit-txt-alt-color:               #{$color-white};
+    --jkit-form-border-color:           #{$form-border-color};
+    --jkit-form-bg-color:               #{$form-bg-color};
+    --jkit-form-txt-color:              #{$form-bg-txt-color};
+    --jkit-btn-txt-color:               #{$btn-txt-color};
+    --jkit-btn-bg-color:                #{$btn-bg-color};
+    --jkit-btn-bg-hover-color:          #{$btn-bg-hover-color};
+    --jkit-selection-bg-color:          #{$selection-bg-color};
+    --jkit-element-bg-color:            #{$element-bg-color};
+    --jkit-element-darken-bg-color:     #{$element-darken-bg-color};
+    --jkit-element-lighten-bg-color:    #{$element-lighten-bg-color};
+    --jkit-success-bg-color:            #{$success-bg-color};
+    --jkit-success-border-color:        #{$success-border-color};
+    --jkit-error-bg-color:              #{$error-bg-color};
+    --jkit-error-border-color:          #{$error-border-color};
+}
+
+html.jkit-nav-menu-loaded,
+html.jkit-nav-menu-loaded body {
+    overflow-x: hidden;
+    overflow-y: visible;
+}
+
+.jkit-magnific-popup {
+    .mfp-iframe-holder .mfp-close {
+        background: none;
+    }
+    button:focus {
+        outline: none;
+    }
+}
+
+.jkit-equal-height-enable {
+    .jeg-elementor-kit {
+        &.jkit-image-box {
+            display: flex;
+            flex-direction: column;
+            .image-box-body {
+                flex: 1;
+            }
+        }
+    }
+}
+
+.jeg-elementor-kit {
+    .hover-from-left,
+    .hover-from-right,
+    .hover-from-top,
+    .hover-from-bottom,
+    .hover-from-arise {
+        &:before {
+            position: absolute;
+            content: "";
+            height: 100%;
+            width: 100%;
+            background-size: 101% 101%;
+            @include transition(false, false, all .6s ease);
+        }
+    }
+    .hover-from-left,
+    &.hover-from-left {
+        &:before {
+            top: 0;
+            left: -101%;
+        }
+        &:hover:before {
+            left: 0;
+        }
+    }
+    .hover-from-right,
+    &.hover-from-right {
+        &:before {
+            top: 0;
+            right: -101%;
+        }
+        &:hover:before {
+            right: 0;
+        }
+    }
+    .hover-from-top,
+    &.hover-from-top {
+        &:before {
+            top: -101%;
+            left: 0;
+        }
+        &:hover:before {
+            top: 0;
+        }
+    }
+    .hover-from-bottom,
+    &.hover-from-bottom {
+        &:before {
+            bottom: -101%;
+            left: 0;
+        }
+        &:hover:before {
+            bottom: 0;
+        }
+    }
+    .hover-from-arise,
+    &.hover-from-arise {
+        &:before {
+            top: 0;
+            left: 0;
+            opacity: 0%;
+        }
+        &:hover:before {
+            opacity: 100%;
+        }
+    }
+    &.jkit-pagination-loadmore.loaded,
+    &.jkit-pagination-scrollload.loaded {
+        .jkit-ajax-loaded {
+            -webkit-animation-duration: .4s;
+            animation-duration: .4s;
+            -webkit-animation-fill-mode: both;
+            animation-fill-mode: both;
+            -webkit-animation-name: jkit-fadeinup;
+            animation-name: jkit-fadeinup;
+        }
+        .anim-1 {
+            -webkit-animation-delay: .05s;
+            animation-delay: .05s;
+        }
+        .anim-2 {
+            -webkit-animation-delay: .15s;
+            animation-delay: .15s;
+        }
+        .anim-3 {
+            -webkit-animation-delay: .25s;
+            animation-delay: .25s;
+        }
+        .anim-4 {
+            -webkit-animation-delay: .35s;
+            animation-delay: .35s;
+        }
+        .anim-5 {
+            -webkit-animation-delay: .45s;
+            animation-delay: .45s;
+        }
+        .anim-6 {
+            -webkit-animation-delay: .55s;
+            animation-delay: .55s;
+        }
+        .anim-7 {
+            -webkit-animation-delay: .65s;
+            animation-delay: .65s;
+        }
+        .anim-8 {
+            -webkit-animation-delay: .75s;
+            animation-delay: .75s;
+        }
+        .anim-9 {
+            -webkit-animation-delay: .85s;
+            animation-delay: .85s;
+        }
+        .anim-10 {
+            -webkit-animation-delay: .95s;
+            animation-delay: .95s;
+        }
+        .anim-11 {
+            -webkit-animation-delay: 1.05s;
+            animation-delay: 1.05s;
+        }
+        .anim-12 {
+            -webkit-animation-delay: 1.15s;
+            animation-delay: 1.15s;
+        }
+        .anim-13 {
+            -webkit-animation-delay: 1.25s;
+            animation-delay: 1.25s;
+        }
+        .anim-14 {
+            -webkit-animation-delay: 1.35s;
+            animation-delay: 1.35s;
+        }
+        .anim-15 {
+            -webkit-animation-delay: 1.45s;
+            animation-delay: 1.45s;
+        }
+        .anim-16 {
+            -webkit-animation-delay: 1.55s;
+            animation-delay: 1.55s;
+        }
+        .anim-17 {
+            -webkit-animation-delay: 1.65s;
+            animation-delay: 1.65s;
+        }
+        .anim-18 {
+            -webkit-animation-delay: 1.75s;
+            animation-delay: 1.75s;
+        }
+        .anim-19 {
+            -webkit-animation-delay: 1.85s;
+            animation-delay: 1.85s;
+        }
+        .anim-20 {
+            -webkit-animation-delay: 1.95s;
+            animation-delay: 1.95s;
+        }
+        .anim-21 {
+            -webkit-animation-delay: 2.05s;
+            animation-delay: 2.05s;
+        }
+        .anim-22 {
+            -webkit-animation-delay: 2.15s;
+            animation-delay: 2.15s;
+        }
+        .anim-23 {
+            -webkit-animation-delay: 2.25s;
+            animation-delay: 2.25s;
+        }
+        .anim-24 {
+            -webkit-animation-delay: 2.35s;
+            animation-delay: 2.35s;
+        }
+        .anim-25 {
+            -webkit-animation-delay: 2.45s;
+            animation-delay: 2.45s;
+        }
+        .anim-26 {
+            -webkit-animation-delay: 2.55s;
+            animation-delay: 2.55s;
+        }
+        .anim-27 {
+            -webkit-animation-delay: 2.65s;
+            animation-delay: 2.65s;
+        }
+        .anim-28 {
+            -webkit-animation-delay: 2.75s;
+            animation-delay: 2.75s;
+        }
+        .anim-29 {
+            -webkit-animation-delay: 2.85s;
+            animation-delay: 2.85s;
+        }
+        .anim-30 {
+            -webkit-animation-delay: 2.95s;
+            animation-delay: 2.95s;
+        }
+    }
+    .jkit-block-pagination {
+        margin: 0 0 30px 0;
+        text-align: center;
+        .jkit-block-loadmore {
+            display: inline-block;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid var(--jkit-border-color, #eaeaeb);
+            @include boxshadow(0 2px 4px rgba(0, 0, 0, 0.08));
+            padding: 0.625rem 0.875rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            border-radius: 3px;
+            @include transition(false, false, .25s ease);
+            color: var(--jkit-txt-color);
+            a {
+                display: inline-block;
+                color: var(--jkit-txt-color);
+            }
+        }
+    }
+    .border-bottom {
+        position: absolute;
+        z-index: 3;
+        left: -101%;
+        bottom: 0;
+        height: 5px;
+        width: 100%;
+        background-color: var(--jkit-selection-bg-color);
+        &.left {
+            @include animation(false, slide-from-left-reverse 0.5s forwards);
+        }
+        &.right {
+            @include animation(false, slide-from-right-reverse 0.5s forwards);
+        }
+    }
+    &:hover {
+        .border-bottom.left {
+            @include animation(false, slide-from-left 0.5s forwards);
+        }
+        .border-bottom.right {
+            @include animation(false, slide-from-right 0.5s forwards);
+        }
+    }
+    button {
+        &:active,
+        &:hover {
+            background: none;
+            border: none;
+        }
+        &:focus {
+            outline: none;
+        }
+    }
+    .thumbnail-container {
+        line-height: 0;
+    }
+    .style-gradient {
+        background: var(--jkit-element-darken-bg-color);
+        background: linear-gradient(180deg, var(--jkit-element-lighten-bg-color) 0%, var(--jkit-element-darken-bg-color) 100%);
+        -moz-text-fill-color: transparent;
+        -o-text-fill-color: transparent;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+    }
+}

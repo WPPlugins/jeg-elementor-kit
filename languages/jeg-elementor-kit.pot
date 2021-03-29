@@ -14,20 +14,20 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: jeg-elementor-kit/helper.php:40
+#: jeg-elementor-kit/helper.php:44
 msgid "edit post"
 msgstr ""
 
 #. translators: 1: Time from now.
-#: jeg-elementor-kit/helper.php:93
+#: jeg-elementor-kit/helper.php:100
 msgid "%s ago"
 msgstr ""
 
-#: jeg-elementor-kit/class/ajax/class-ajax.php:103
+#: jeg-elementor-kit/class/ajax/class-ajax.php:104
 msgid "Success Save Data"
 msgstr ""
 
-#: jeg-elementor-kit/class/assets/class-asset.php:240
+#: jeg-elementor-kit/class/assets/class-asset.php:225
 msgid "JKit - Icons"
 msgstr ""
 
@@ -47,23 +47,23 @@ msgstr ""
 msgid "Save Failed"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/class-element.php:128
+#: jeg-elementor-kit/class/elements/class-element.php:129
 msgid "Transform"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/class-element.php:135
+#: jeg-elementor-kit/class/elements/class-element.php:137
 msgid "Rotate"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/class-element.php:154, jeg-elementor-kit/class/elements/class-element.php:186, jeg-elementor-kit/class/elements/class-element.php:217
+#: jeg-elementor-kit/class/elements/class-element.php:157, jeg-elementor-kit/class/elements/class-element.php:191, jeg-elementor-kit/class/elements/class-element.php:224
 msgid "Glass Blur Effect"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/class-element.php:161, jeg-elementor-kit/class/elements/class-element.php:193, jeg-elementor-kit/class/elements/class-element.php:224
+#: jeg-elementor-kit/class/elements/class-element.php:165, jeg-elementor-kit/class/elements/class-element.php:199, jeg-elementor-kit/class/elements/class-element.php:232
 msgid "Blur"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/class-element.php:170
+#: jeg-elementor-kit/class/elements/class-element.php:174
 msgid "The blur effect will be set on the widget container. Make sure to set background to transparent to see the blur effect."
 msgstr ""
 
@@ -1959,11 +1959,11 @@ msgstr ""
 msgid "Show Phone"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-mailchimp-option.php:387, jeg-elementor-kit/class/elements/options/class-team-option.php:513, jeg-elementor-kit/class/elements/views/class-team-view.php:101
+#: jeg-elementor-kit/class/elements/options/class-mailchimp-option.php:387, jeg-elementor-kit/class/elements/options/class-team-option.php:513, jeg-elementor-kit/class/elements/views/class-team-view.php:102
 msgid "Phone"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-mailchimp-option.php:487, jeg-elementor-kit/class/elements/options/class-team-option.php:527, jeg-elementor-kit/class/elements/views/class-team-view.php:102
+#: jeg-elementor-kit/class/elements/options/class-mailchimp-option.php:487, jeg-elementor-kit/class/elements/options/class-team-option.php:527, jeg-elementor-kit/class/elements/views/class-team-view.php:103
 msgid "Email"
 msgstr ""
 
@@ -2399,7 +2399,7 @@ msgstr ""
 msgid "Chart"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:118, jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:703
+#: jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:118
 msgid "Chart Content"
 msgstr ""
 
@@ -2457,6 +2457,10 @@ msgstr ""
 
 #: jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:691
 msgid "Cutout Percentage"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:703
+msgid "Chart Color"
 msgstr ""
 
 #: jeg-elementor-kit/class/elements/options/class-pie-chart-option.php:708
@@ -3167,7 +3171,7 @@ msgstr ""
 msgid "Glow Color"
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/views/class-countdown-view.php:113
+#: jeg-elementor-kit/class/elements/views/class-countdown-view.php:114
 msgid "Your page will be redirected on frontend"
 msgstr ""
 
@@ -3183,6 +3187,6 @@ msgstr ""
 msgid "Something went wrong: "
 msgstr ""
 
-#: jeg-elementor-kit/class/elements/views/class-post-block-view.php:336, jeg-elementor-kit/class/elements/views/class-post-list-view.php:123
+#: jeg-elementor-kit/class/elements/views/class-post-block-view.php:347, jeg-elementor-kit/class/elements/views/class-post-list-view.php:134
 msgid " - Updated on "
 msgstr ""

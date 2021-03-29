@@ -4,6 +4,7 @@ namespace Jeg\Elementor_Kit\Elements\Elementor;
 
 /**
  * Class Video_Button_Elementor
+ *
  * @package Jeg\Elementor_Kit\Elements\Elementor
  */
 class Video_Button_Elementor extends Elementor_Kit_Abstract {
@@ -14,5 +15,23 @@ class Video_Button_Elementor extends Elementor_Kit_Abstract {
 	 */
 	public function get_elementor_id() {
 		return 'jkit_video_button';
+	}
+
+	/**
+	 * Enqueue custom scripts.
+	 *
+	 * @return array
+	 */
+	public function get_script_depends() {
+		return array( 'jkit-element-videobutton', 'magnific-popup' );
+	}
+
+	/**
+	 * Enqueue custom styles.
+	 *
+	 * @return array
+	 */
+	public function get_style_depends() {
+		return array( 'magnific-popup' );
 	}
 }

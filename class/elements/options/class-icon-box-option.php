@@ -1130,7 +1130,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link:hover i' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link i' => 'color: {{VALUE}};',
 				),
 			),
 		);
@@ -1139,7 +1139,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'type'      => 'background',
 			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
 			'segment'   => 'style_button',
-			'selectors' => '.jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link',
 			'options'   => array(
 				'classic',
 				'gradient',
@@ -1150,7 +1150,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'type'      => 'border',
 			'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_button',
-			'selectors' => '.jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link',
 		);
 
 		$this->options['st_button_hover_border_radius'] = array(
@@ -1158,7 +1158,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_button',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link',
 			'attribute' => 'border-radius',
 		);
 
@@ -1166,7 +1166,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'type'      => 'boxshadow',
 			'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_button',
-			'selectors' => '.jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link',
 		);
 
 		$this->options['st_button_hover_tab_end'] = array(

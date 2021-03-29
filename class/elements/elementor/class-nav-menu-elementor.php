@@ -4,6 +4,7 @@ namespace Jeg\Elementor_Kit\Elements\Elementor;
 
 /**
  * Class Nav_Menu_Elementor
+ *
  * @package Jeg\Elementor_Kit\Elements\Elementor
  */
 class Nav_Menu_Elementor extends Elementor_Kit_Abstract {
@@ -14,5 +15,14 @@ class Nav_Menu_Elementor extends Elementor_Kit_Abstract {
 	 */
 	public function get_elementor_id() {
 		return 'jkit_nav_menu';
+	}
+
+	/**
+	 * Enqueue custom styles.
+	 *
+	 * @return array
+	 */
+	public function get_script_depends() {
+		return array( 'jkit-element-navmenu' );
 	}
 }

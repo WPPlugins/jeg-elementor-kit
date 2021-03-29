@@ -1,0 +1,157 @@
+@import '../helpers/mixin';
+
+.jeg-elementor-kit.jkit-heading {
+    position: relative;
+    &.title-float-left {
+        @include displayflex();
+        @include alignitemscenter();
+    }
+    .heading-section-title {
+        margin: 0;
+        margin-bottom: 20px;
+        font-size: 28px;
+        font-weight: 500;
+        position: relative;
+        >span {
+            display: inline-block;
+            font-weight: 700;
+        }
+        &.border-enable {
+            position: relative;
+            &.start,
+            &.start~* {
+                &:before {
+                    left: 0;
+                }
+            }
+            &.end,
+            &.end~* {
+                &:before {
+                    right: 0;
+                }
+            }
+            &:before {
+                content: "";
+                display: block;
+                position: absolute;
+                background: var(--jkit-element-darken-bg-color);
+                background: linear-gradient(180deg, var(--jkit-element-lighten-bg-color) 0%, var(--jkit-element-darken-bg-color) 100%);
+                ;
+            }
+        }
+    }
+    .heading-section-subtitle {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--jkit-txt-m-color);
+        &.border-enable {
+            display: inline-block;
+            position: relative;
+            vertical-align: middle;
+            &:before,
+            &:after {
+                content: "";
+                background-color: var(--jkit-txt-m-color);
+                display: inline-block;
+                vertical-align: middle;
+            }
+            &:before {
+                margin-right: 15px;
+            }
+            &:after {
+                margin-left: 15px;
+            }
+        }
+        &.outline-enable {
+            display: inline-block;
+            position: relative;
+            vertical-align: middle;
+            margin-left: 30px;
+            padding: 8px 32px 8px 32px;
+            border-radius: 2em 2em 2em 2em;
+        }
+    }
+    .heading-section-description {
+        display: inline-block;
+        width: 100%;
+    }
+    .shadow-text {
+        z-index: 0;
+        font-size: 90px;
+        position: absolute;
+        font-weight: 700;
+        line-height: 120px;
+        white-space: nowrap;
+        letter-spacing: -6px;
+        font-family: Archivo, sans-serif;
+        color: transparent;
+        -webkit-text-fill-color: #fff;
+        -webkit-text-stroke-width: 1px;
+        -webkit-text-stroke-color: rgba(16, 16, 16, .1);
+        ~* {
+            z-index: 1;
+            position: relative;
+        }
+    }
+    .separator-wrapper {
+        display: inline-block;
+        &:not(.style-custom) {
+            height: 4px;
+            position: relative;
+        }
+        &.style-dotted {
+            width: 30px;
+            background: var(--jkit-element-darken-bg-color);
+            border-radius: 2px;
+            margin-left: 27px;
+            &:after {
+                content: "";
+                position: absolute;
+                left: -27px;
+                top: 0;
+                display: inline-block;
+                height: 4px;
+                width: 4px;
+                border-radius: 50%;
+                background-color: var(--jkit-element-darken-bg-color);
+                box-shadow: 9px 0 0 0 var(--jkit-element-darken-bg-color), 18px 0 0 0 var(--jkit-element-darken-bg-color);
+            }
+        }
+        &.style-solid {
+            width: 150px;
+            border-radius: 0;
+            background: var(--jkit-element-darken-bg-color);
+            margin-left: 0;
+        }
+        &.style-solid-star,
+        &.style-solid-bullet {
+            width: 135px;
+            background: var(--jkit-element-darken-bg-color);
+            background: linear-gradient( 90deg, var(--jkit-element-darken-bg-color) 0, var(--jkit-element-darken-bg-color) 38%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 62%, var(--jkit-element-darken-bg-color) 62%, var(--jkit-element-darken-bg-color) 100%);
+            &:after {
+                position: absolute;
+                content: "";
+                top: 0;
+                left: 50%;
+                width: 14.3px;
+                height: 14.3px;
+                -webkit-transform: translateX(-50%) rotate( 45deg);
+                transform: translateX(-50%) rotate( 45deg);
+                background-color: var(--jkit-element-darken-bg-color);
+                top: -7.15px;
+            }
+        }
+        &.style-solid-bullet {
+            &:after {
+                border-radius: 50%;
+                -webkit-transform: translateX(-50%);
+                transform: translateX(-50%);
+            }
+        }
+        &.style-custom {
+            img {
+                display: inline-block;
+            }
+        }
+    }
+}
