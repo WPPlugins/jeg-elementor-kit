@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -53,6 +53,9 @@ Yes, you can. This plugin works with any themes as long you use Elementor and th
 Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on admin dashboard.
 
 == Changelog ==
+
+= 1.4.5 - 2021-03-31 =
+* Improvement: Add responsive style pie chart size
 
 = 1.4.4 - 2021-03-29 =
 * Improvement: Icon box button hover style

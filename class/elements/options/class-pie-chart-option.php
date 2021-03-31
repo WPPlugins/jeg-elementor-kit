@@ -119,6 +119,7 @@ class Pie_Chart_Option extends Option_Abstract {
 			'default' => 'percentage',
 			'segment' => 'segment_content',
 			'options' => array(
+				'none'       => esc_html__( 'None', 'jeg-elementor-kit' ),
 				'percentage' => esc_html__( 'Percentage', 'jeg-elementor-kit' ),
 				'icon'       => esc_html__( 'Icon', 'jeg-elementor-kit' ),
 			),
@@ -674,15 +675,54 @@ class Pie_Chart_Option extends Option_Abstract {
 			'selectors' => '.jeg-elementor-kit.jkit-pie-chart .content-back',
 		);
 
-		$this->options['st_chart_size'] = array(
-			'type'    => 'slider',
-			'title'   => esc_html__( 'Pie Chart Size', 'jeg-elementor-kit' ),
+		$this->options['st_chart_size_responsive_enable'] = array(
+			'type'    => 'checkbox',
+			'title'   => esc_html__( 'Enable Responsive Size', 'jeg-elementor-kit' ),
 			'segment' => 'style_chart',
-			'default' => 150,
-			'options' => array(
+		);
+
+		$this->options['st_chart_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Pie Chart Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_chart',
+			'default'    => 150,
+			'options'    => array(
 				'min'  => 100,
 				'max'  => 250,
 				'step' => 1,
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'st_chart_size_responsive_enable!',
+					'operator' => '==',
+					'value'    => true,
+				),
+			),
+		);
+
+		$this->options['st_chart_size_enable'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Pie Chart Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_chart',
+			'default'    => 150,
+			'options'    => array(
+				'min'  => 100,
+				'max'  => 250,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'units'      => array( 'px', 'em' ),
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-pie-chart .pie-chart-wrapper' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'st_chart_size_responsive_enable',
+					'operator' => '==',
+					'value'    => true,
+				),
 			),
 		);
 

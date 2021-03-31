@@ -19,7 +19,6 @@ class Pie_Chart_View extends View_Abstract {
 		$enable_content       = 'yes' === $this->attribute['sg_content_enable'];
 		$style                = $this->attribute['sg_content_pie_chart_type'];
 		$hover_animation      = ! empty( $this->attribute['st_content_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_content_hover_animation'] ) : '';
-		$size                 = esc_attr( $this->attribute['st_chart_size']['size'] );
 		$cutout               = esc_attr( $this->attribute['st_chart_cutout']['size'] );
 		$percent              = esc_attr( $this->attribute['sg_content_percentage']['size'] );
 		$color_type           = esc_attr( $this->attribute['st_chart_bar_color_type'] );
@@ -62,7 +61,6 @@ class Pie_Chart_View extends View_Abstract {
 			$output,
 			array( 'style-' . $style, $hover_animation ),
 			array(
-				'size'               => $size,
 				'cutout'             => $cutout,
 				'percent'            => $percent,
 				'color-type'         => $color_type,
@@ -86,6 +84,10 @@ class Pie_Chart_View extends View_Abstract {
 		$content      = null;
 		$size         = esc_attr( $this->attribute['st_chart_size']['size'] );
 		$content_type = esc_attr( $this->attribute['sg_content_chart'] );
+
+		if ( 'yes' === $this->attribute['st_chart_size_responsive_enable'] ) {
+			$size = esc_attr( $this->attribute['st_chart_size_enable_responsive']['size'] );
+		}
 
 		if ( 'percentage' === $content_type ) {
 			$content = '0%';

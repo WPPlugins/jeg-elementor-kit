@@ -40,7 +40,6 @@ class JKitPieChart extends elementorModules.frontend.handlers.Base {
             ctx_main = canvas_main.get(0).getContext('2d'),
             ctx_bg = canvas_bg.get(0).getContext('2d'),
             percent = wrapper.data('percent'),
-            size = wrapper.data('size'),
             cutout = wrapper.data('cutout'),
             color_type = wrapper.data('color-type'),
             color = wrapper.data('color'),
@@ -52,6 +51,7 @@ class JKitPieChart extends elementorModules.frontend.handlers.Base {
               datasets: [{
                 data: [percent, 100 - percent],
                 backgroundColor: ["#80b1ff", 'transparent'],
+                hoverBackgroundColor: ["#80b1ff", 'transparent'],
                 borderWidth: 0,
               }]
             },
@@ -59,6 +59,7 @@ class JKitPieChart extends elementorModules.frontend.handlers.Base {
               datasets: [{
                 data: [100],
                 backgroundColor: ["#d1d1d1"],
+                hoverBackgroundColor: ["#d1d1d1"],
                 borderWidth: 0,
               }]
             },
@@ -66,7 +67,7 @@ class JKitPieChart extends elementorModules.frontend.handlers.Base {
               animation: {
                 duration: animation_duration,
               },
-              responsive: false,
+              responsive: true,
               cutoutPercentage: cutout,
               title: {
                 display: false,
@@ -80,7 +81,7 @@ class JKitPieChart extends elementorModules.frontend.handlers.Base {
             },
             options_bg = {
               animation: false,
-              responsive: false,
+              responsive: true,
               cutoutPercentage: cutout,
               title: {
                 display: false,
@@ -96,6 +97,7 @@ class JKitPieChart extends elementorModules.frontend.handlers.Base {
       if (color_type == 'normal') {
         if (color !== '') {
           data_main.datasets[0].backgroundColor[0] = color
+          data_main.datasets[0].hoverBackgroundColor[0] = color
         }
       } else if (color_type == 'gradient' && (gradient1 !== '' || gradient2 !== '')) {
         const gradientFill = ctx_main.createLinearGradient(0, 0, 0, 170)
@@ -106,10 +108,12 @@ class JKitPieChart extends elementorModules.frontend.handlers.Base {
           gradientFill.addColorStop(1, gradient2)
         }
         data_main.datasets[0].backgroundColor[0] = gradientFill
+        data_main.datasets[0].hoverBackgroundColor[0] = gradientFill
       }
 
       if (bg_color !== '') {
         data_bg.datasets[0].backgroundColor[0] = bg_color
+        data_bg.datasets[0].hoverBackgroundColor[0] = bg_color
       }
 
       new Chart(ctx_main, {
@@ -125,13 +129,8 @@ class JKitPieChart extends elementorModules.frontend.handlers.Base {
       })
 
       canvas_main.addClass('loaded')
-      canvas_main.removeAttr('style')
-      canvas_main.css('width', size)
-      canvas_main.css('height', size)
-
-      canvas_bg.removeAttr('style')
-      canvas_bg.css('height', size)
-      canvas_bg.css('width', size)
+      canvas_main.css('display', '')
+      canvas_bg.css('display', '')
     }
   }
 
