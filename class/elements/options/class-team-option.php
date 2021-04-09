@@ -174,9 +174,10 @@ class Team_Option extends Option_Abstract {
 			'segment' => 'segment_member',
 			'default' => 'default',
 			'options' => array(
-				'default'      => esc_html__( 'Default', 'jeg-elementor-kit' ),
-				'overlay'      => esc_html__( 'Overlay', 'jeg-elementor-kit' ),
-				'hover-social' => esc_html__( 'Hover on Social', 'jeg-elementor-kit' ),
+				'default'          => esc_html__( 'Default', 'jeg-elementor-kit' ),
+				'overlay'          => esc_html__( 'Overlay', 'jeg-elementor-kit' ),
+				'hover-social'     => esc_html__( 'Hover on Social', 'jeg-elementor-kit' ),
+				'title-horizontal' => esc_html__( 'Title & Social Horizontal', 'jeg-elementor-kit' ),
 			),
 		);
 
@@ -271,7 +272,7 @@ class Team_Option extends Option_Abstract {
 			'type'       => 'textarea',
 			'title'      => esc_html__( 'Description', 'jeg-elementor-kit' ),
 			'segment'    => 'segment_member',
-			'default'    => esc_html( 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'jeg-elementor-kit' ),
+			'default'    => esc_html__( 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'jeg-elementor-kit' ),
 			'dependency' => array(
 				array(
 					'field'    => 'sg_member_show_description',
@@ -608,8 +609,11 @@ class Team_Option extends Option_Abstract {
 			),
 			'responsive' => true,
 			'default'    => 'center',
-			'selectors'  => '.jeg-elementor-kit.jkit-team',
-			'attribute'  => 'text-align',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team,{{WRAPPER}} .jeg-elementor-kit.jkit-team.style-title-horizontal .profile-body .title-wrapper' => 'text-align: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_content_padding'] = array(
@@ -640,7 +644,6 @@ class Team_Option extends Option_Abstract {
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .profile-card, {{WRAPPER}} .jeg-elementor-kit.jkit-team.overlay-scale .profile-card:before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			),
-			'attribute' => 'border-radius',
 		);
 
 		$this->options['st_content_border'] = array(
@@ -694,14 +697,28 @@ class Team_Option extends Option_Abstract {
 		);
 
 		$this->options['st_content_tabs_start'] = array(
-			'type'    => 'control_tabs_start',
-			'segment' => 'style_content',
+			'type'       => 'control_tabs_start',
+			'segment'    => 'style_content',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style!',
+					'operator' => '==',
+					'value'    => 'title-horizontal',
+				),
+			),
 		);
 
 		$this->options['st_content_normal_tab_start'] = array(
-			'type'    => 'control_tab_start',
-			'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
-			'segment' => 'style_content',
+			'type'       => 'control_tab_start',
+			'title'      => esc_html__( 'Normal', 'jeg-elementor-kit' ),
+			'segment'    => 'style_content',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style!',
+					'operator' => '==',
+					'value'    => 'title-horizontal',
+				),
+			),
 		);
 
 		$this->options['st_content_normal_background'] = array(
@@ -730,9 +747,16 @@ class Team_Option extends Option_Abstract {
 		);
 
 		$this->options['st_content_hover_tab_start'] = array(
-			'type'    => 'control_tab_start',
-			'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
-			'segment' => 'style_content',
+			'type'       => 'control_tab_start',
+			'title'      => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+			'segment'    => 'style_content',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style!',
+					'operator' => '==',
+					'value'    => 'title-horizontal',
+				),
+			),
 		);
 
 		$this->options['st_content_hover_background'] = array(
@@ -802,6 +826,7 @@ class Team_Option extends Option_Abstract {
 		$this->options['st_content_tabs_end'] = array(
 			'type'    => 'control_tabs_end',
 			'segment' => 'style_content',
+
 		);
 
 		$this->options['st_image_width'] = array(
@@ -817,7 +842,7 @@ class Team_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .profile-box .profile-card .profile-header img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-overlay .profile-card > img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-hover-social .profile-card > img' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .profile-box .profile-card .profile-header img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-overlay .profile-card > img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-hover-social .profile-card > img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-title-horizontal .profile-card img' => 'width: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -835,7 +860,7 @@ class Team_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .profile-box .profile-card .profile-header img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-overlay .profile-card > img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-hover-social .profile-card > img' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .profile-box .profile-card .profile-header img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-overlay .profile-card > img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-hover-social .profile-card > img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-title-horizontal .profile-card img' => 'height: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -852,7 +877,7 @@ class Team_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .profile-box .profile-card .profile-header img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-overlay .profile-card > img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-hover-social .profile-card > img' => '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .profile-box .profile-card .profile-header img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-overlay .profile-card > img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-hover-social .profile-card > img, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-title-horizontal .profile-card img' => '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);',
 				),
 			),
 		);
@@ -971,7 +996,7 @@ class Team_Option extends Option_Abstract {
 				array(
 					'field'    => 'sg_member_style',
 					'operator' => 'in',
-					'value'    => array( 'default', 'hover-social' ),
+					'value'    => array( 'default', 'hover-social', 'title-horizontal' ),
 				),
 			),
 		);
@@ -980,7 +1005,9 @@ class Team_Option extends Option_Abstract {
 			'type'       => 'background',
 			'title'      => esc_html__( 'Background', 'jeg-elementor-kit' ),
 			'segment'    => 'style_image',
-			'selectors'  => '.jeg-elementor-kit.jkit-team .profile-box .profile-card .profile-header .image-hover-bg',
+			'selectors'  => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-team .profile-box .profile-card .profile-header .image-hover-bg, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-title-horizontal .profile-card .image-hover-bg',
+			),
 			'options'    => array(
 				'classic',
 				'gradient',
@@ -989,7 +1016,7 @@ class Team_Option extends Option_Abstract {
 				array(
 					'field'    => 'sg_member_style',
 					'operator' => 'in',
-					'value'    => array( 'default', 'hover-social' ),
+					'value'    => array( 'default', 'hover-social', 'title-horizontal' ),
 				),
 				array(
 					'field'    => 'st_image_overlay_enable',
@@ -1069,7 +1096,7 @@ class Team_Option extends Option_Abstract {
 
 		$this->options['st_position_normal_color'] = array(
 			'type'       => 'color',
-			'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
+			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_position',
 			'responsive' => true,
 			'selectors'  => '.jeg-elementor-kit.jkit-team .profile-body .profile-designation',
@@ -1081,6 +1108,13 @@ class Team_Option extends Option_Abstract {
 			'segment'    => 'style_position',
 			'responsive' => true,
 			'selectors'  => '.jeg-elementor-kit.jkit-team:hover .profile-body .profile-designation',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style!',
+					'operator' => '==',
+					'value'    => 'title-horizontal',
+				),
+			),
 		);
 
 		$this->options['st_position_hover_textshadow'] = array(
@@ -1103,6 +1137,57 @@ class Team_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => '.jeg-elementor-kit.jkit-team .profile-body .profile-designation',
 			'attribute'  => 'margin-bottom',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style!',
+					'operator' => '==',
+					'value'    => 'title-horizontal',
+				),
+			),
+		);
+
+		$this->options['st_position_text_direction'] = array(
+			'type'       => 'select',
+			'title'      => esc_html__( 'Text Direction', 'jeg-elementor-kit' ),
+			'default'    => '0',
+			'segment'    => 'style_position',
+			'options'    => array(
+				'180' => esc_html__( 'Up', 'jeg-elementor-kit' ),
+				'0'   => esc_html__( 'Down', 'jeg-elementor-kit' ),
+			),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team.style-title-horizontal .profile-body .profile-designation'       => 'transform: translateX(20px) rotate({{VALUE}}deg);',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team.style-title-horizontal:hover .profile-body .profile-designation' => 'transform: translateX(0px) rotate({{VALUE}}deg);',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style',
+					'operator' => '==',
+					'value'    => 'title-horizontal',
+				),
+			),
+		);
+
+		$this->options['st_position_text_break'] = array(
+			'type'       => 'checkbox',
+			'title'      => esc_html__( 'Break Each Word', 'jeg-elementor-kit' ),
+			'segment'    => 'style_position',
+			'default'    => 'yes',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style',
+					'operator' => '==',
+					'value'    => 'title-horizontal',
+				),
+			),
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team.style-title-horizontal .profile-body .profile-designation' => 'white-space: break-spaces; height: min-content;',
+				),
+			),
 		);
 
 		$this->options['st_description_typography'] = array(
@@ -1141,6 +1226,36 @@ class Team_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => '.jeg-elementor-kit.jkit-team .profile-body .profile-content',
 			'attribute'  => 'margin-bottom',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style!',
+					'operator' => '==',
+					'value'    => 'title-horizontal',
+				),
+			),
+		);
+
+		$this->options['st_description_margin_right'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Margin Right', 'jeg-elementor-kit' ),
+			'segment'    => 'style_description',
+			'default'    => 15,
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 300,
+				'step' => 1,
+			),
+			'units'      => array( 'px', '%', 'em' ),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-team.style-title-horizontal .profile-body .profile-content',
+			'attribute'  => 'margin-right',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style',
+					'operator' => '==',
+					'value'    => 'title-horizontal',
+				),
+			),
 		);
 
 		$this->options['st_social_alignment'] = array(
@@ -1165,6 +1280,13 @@ class Team_Option extends Option_Abstract {
 			'default'    => 'center',
 			'selectors'  => '.jeg-elementor-kit.jkit-team .social-list',
 			'attribute'  => 'text-align',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style!',
+					'operator' => '==',
+					'value'    => 'title-horizontal',
+				),
+			),
 		);
 
 		$this->options['st_social_display'] = array(
@@ -1179,6 +1301,13 @@ class Team_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => '.jeg-elementor-kit.jkit-team .social-list .social-icon',
 			'attribute'  => 'display',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style!',
+					'operator' => '==',
+					'value'    => 'title-horizontal',
+				),
+			),
 		);
 
 		$this->options['st_social_margin'] = array(

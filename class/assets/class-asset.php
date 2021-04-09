@@ -127,7 +127,7 @@ class Asset {
 		wp_register_script( 'jkit-element-pagination', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/post-pagination.js', array( 'elementor-frontend' ), JEG_ELEMENTOR_KIT_VERSION, true );
 		wp_localize_script( 'jkit-element-pagination', 'jkit_element_pagination_option', $this->localize_script() );
 
-		wp_add_inline_script( 'jkit-element-pagination', $this->ajax_url() );
+		wp_add_inline_script( 'elementor-frontend', $this->ajax_url() );
 	}
 
 	/**

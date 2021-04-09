@@ -77,19 +77,41 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 			if ( $option['segment'] === $segment ) {
 				switch ( $option['type'] ) {
 					case 'control_tabs_start':
+						$args = array();
+
+						if ( isset( $option['dependency'] ) ) {
+							if ( isset( $option['dependency']['custom'] ) ) {
+								$args['conditions'] = $option['dependency']['custom'];
+							} else {
+								$args['condition'] = $this->parse_dependency_option( $option['dependency'] );
+							}
+						}
+
 						if ( $repeater_options ) {
-							$repeater->start_controls_tabs( $id );
+							$repeater->start_controls_tabs( $id, $args );
 						} else {
-							$this->start_controls_tabs( $id );
+							$this->start_controls_tabs( $id, $args );
 						}
 
 						break;
 
 					case 'control_tab_start':
+						$args = array(
+							'label' => $option['title'],
+						);
+
+						if ( isset( $option['dependency'] ) ) {
+							if ( isset( $option['dependency']['custom'] ) ) {
+								$args['conditions'] = $option['dependency']['custom'];
+							} else {
+								$args['condition'] = $this->parse_dependency_option( $option['dependency'] );
+							}
+						}
+
 						if ( $repeater_options ) {
-							$repeater->start_controls_tab( $id, array( 'label' => $option['title'] ) );
+							$repeater->start_controls_tab( $id, $args );
 						} else {
-							$this->start_controls_tab( $id, array( 'label' => $option['title'] ) );
+							$this->start_controls_tab( $id, $args );
 						}
 
 						break;
@@ -267,6 +289,10 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							} else {
 								$args['condition'] = $this->parse_dependency_option( $option['dependency'] );
 							}
+						}
+
+						if ( isset( $option['render_type'] ) ) {
+							$args['render_type'] = $option['render_type'];
 						}
 
 						if ( $repeater_options ) {
@@ -562,6 +588,10 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							} else {
 								$args['condition'] = $this->parse_dependency_option( $option['dependency'] );
 							}
+						}
+
+						if ( isset( $option['render_type'] ) ) {
+							$args['render_type'] = $option['render_type'];
 						}
 
 						if ( $repeater_options ) {
@@ -949,6 +979,30 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
 							'language'    => 'css',
 							'render_type' => 'ui',
+						);
+
+						if ( isset( $option['dependency'] ) ) {
+							if ( isset( $option['dependency']['custom'] ) ) {
+								$args['conditions'] = $option['dependency']['custom'];
+							} else {
+								$args['condition'] = $this->parse_dependency_option( $option['dependency'] );
+							}
+						}
+
+						if ( $repeater_options ) {
+							$repeater->add_control( $id, $args );
+						} else {
+							$this->add_control( $id, $args );
+						}
+
+						break;
+
+					case 'raw':
+						$args = array(
+							'label'           => $option['title'],
+							'type'            => Controls_Manager::RAW_HTML,
+							'raw'             => isset( $option['raw'] ) ? $option['raw'] : '',
+							'content_classes' => isset( $option['classes'] ) ? $option['classes'] : '',
 						);
 
 						if ( isset( $option['dependency'] ) ) {

@@ -21,7 +21,7 @@ class Team_View extends View_Abstract {
 		$border_bottom         = $this->render_border_bottom();
 		$image_size            = $this->attribute['sg_member_image_size_imagesize_size'];
 		$image                 = $this->render_image_element( $this->attribute['sg_member_image'], $image_size, null, null, esc_attr( $this->attribute['sg_member_name'] ) );
-		$image                 = 'yes' === $this->attribute['st_image_overlay_enable'] && ( 'default' === $style || 'hover-social' === $style ) ? $image . '<div class="image-hover-bg"></div>' : $image;
+		$image                 = 'yes' === $this->attribute['st_image_overlay_enable'] && ( 'default' === $style || 'hover-social' === $style || 'title-horizontal' === $style ) ? $image . '<div class="image-hover-bg"></div>' : $image;
 		$hover_animation       = ! empty( $this->attribute['st_content_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_content_hover_animation'] ) : '';
 		$image_hover_animation = ! empty( $this->attribute['st_image_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_image_hover_animation'] ) : '';
 
@@ -32,6 +32,8 @@ class Team_View extends View_Abstract {
 			'<div class="profile-card ' . $hover_animation . '">' . $image . '
                 <div class="hover-area alignment-' . $overlay_alignment . '">' . $this->render_team() . '</div>
             </div>';
+		} elseif ( 'title-horizontal' === $style ) {
+			$output = '<div class="profile-card">' . $image . $this->render_team() . '</div>';
 		} else {
 			$image       = 'yes' === $this->attribute['sg_popup_show'] ? '<a href="#jkit-team-modal-' . $this->unique_id . '" class="jkit-team-modal" data-effect="mfp-move-horizontal">' . $image . '</a>' : $image;
 			$image_class = 'yes' === $this->attribute['sg_popup_show'] ? 'data-toggle="modal" data-target="jkit-team-modal-' . $this->unique_id . '"' : '';
@@ -72,6 +74,19 @@ class Team_View extends View_Abstract {
             </div>
             <div class="profile-footer">
                 <ul class="social-list">' . $social_list . '</ul>
+            </div>';
+		} elseif ( 'title-horizontal' === $style ) {
+			$break   = 'yes' === $this->attribute['st_position_text_break'] && '180' === $this->attribute['st_position_text_direction'] ? 'break-up' : '';
+			$content =
+			'<div class="profile-body">
+                <div class="title-wrapper">
+					<p class="profile-designation ' . $break . '">' . $position . '</p>
+					' . $description . '
+				</div>
+				<div class="name-wrapper">
+					<' . $html_tag . ' class="profile-title">' . $name . '</' . $html_tag . '>
+					<ul class="social-list">' . $social_list . '</ul>
+				</div>
             </div>';
 		} else {
 			$content =

@@ -1,5 +1,4 @@
 @import '../helpers/mixin';
-
 .jeg-elementor-kit.jkit-team {
     text-align: center;
     &.style-default,
@@ -157,6 +156,156 @@
                 a {
                     color: var(--jkit-bg-color);
                 }
+            }
+        }
+    }
+    &.style-title-horizontal {
+        .profile-card {
+            line-height: 0;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .image-hover-bg {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, .5);
+                @include transition(false, false, all .4s ease);
+                opacity: 0;
+                visibility: hidden;
+                z-index: 0;
+            }
+            &:hover .image-hover-bg {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+        .profile-body {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 30px 15px;
+            -js-display: flex;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: -moz-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-orient: vertical;
+            -webkit-box-direction: normal;
+            -webkit-flex-direction: column;
+            -moz-box-orient: vertical;
+            -moz-box-direction: normal;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            -webkit-box-pack: justify;
+            -webkit-justify-content: space-between;
+            -moz-box-pack: justify;
+            -ms-flex-pack: justify;
+            justify-content: space-between;
+            .title-wrapper {
+                position: relative;
+                -js-display: flex;
+                display: -webkit-box;
+                display: -webkit-flex;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: flex;
+                -webkit-box-orient: horizontal;
+                -webkit-box-direction: reverse;
+                -webkit-flex-direction: row-reverse;
+                -moz-box-orient: horizontal;
+                -moz-box-direction: reverse;
+                -ms-flex-direction: row-reverse;
+                flex-direction: row-reverse;
+                -webkit-box-pack: justify;
+                -webkit-justify-content: space-between;
+                -moz-box-pack: justify;
+                -ms-flex-pack: justify;
+                justify-content: space-between;
+                -webkit-box-align: start;
+                -webkit-align-items: flex-start;
+                -moz-box-align: start;
+                -ms-flex-align: start;
+                align-items: flex-start;
+            }
+            .profile-designation {
+                writing-mode: vertical-rl;
+                font-size: 1.5rem;
+                line-height: 1;
+                margin: 0;
+                opacity: 0;
+            }
+            .profile-content {
+                line-height: 1.5;
+            }
+            .profile-title {
+                font-size: 2rem;
+                font-weight: 700;
+                line-height: 1;
+            }
+            .name-wrapper {
+                -js-display: flex;
+                display: -webkit-box;
+                display: -webkit-flex;
+                display: -moz-box;
+                display: -ms-flexbox;
+                display: flex;
+                -webkit-box-pack: justify;
+                -webkit-justify-content: space-between;
+                -moz-box-pack: justify;
+                -ms-flex-pack: justify;
+                justify-content: space-between;
+                -webkit-box-align: end;
+                -webkit-align-items: flex-end;
+                -moz-box-align: end;
+                -ms-flex-align: end;
+                align-items: flex-end;
+                .social-list {
+                    -js-display: flex;
+                    display: -webkit-box;
+                    display: -webkit-flex;
+                    display: -moz-box;
+                    display: -ms-flexbox;
+                    display: flex;
+                    -webkit-box-orient: vertical;
+                    -webkit-box-direction: normal;
+                    -webkit-flex-direction: column;
+                    -moz-box-orient: vertical;
+                    -moz-box-direction: normal;
+                    -ms-flex-direction: column;
+                    flex-direction: column;
+                    -webkit-transform: translateY(20px);
+                    -ms-transform: translateY(20px);
+                    transform: translateY(20px);
+                    -webkit-transition: all .3s ease;
+                    transition: all .3s ease;
+                    opacity: 0;
+                    .social-icon:not(:last-child) {
+                        margin-right: 0;
+                        margin-bottom: 10px;
+                    }
+                }
+            }
+        }
+        &:hover {
+            .profile-body .profile-designation {
+                opacity: 1;
+            }
+            .name-wrapper .social-list {
+                opacity: 1;
+                -webkit-transform: translateY(0);
+                -ms-transform: translateY(0);
+                transform: translateY(0);
             }
         }
     }

@@ -4,13 +4,13 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.4.5
+Stable tag: 1.5.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Additional widgets for Elementor page builder. It has 22 highly customizable widgets.
+Additional widgets for Elementor page builder. It has 29 highly customizable widgets.
 
 == Essential Widgets ==
 We include widgets that you can customize to your as you want.
@@ -38,6 +38,16 @@ We include widgets that you can customize to your as you want.
 - **Mailchimp**. Provide sign up form to your users. You can manage mailing list, automated mailing, newsletter, and many other options with mailchimp.
 - **Heading**. Highlight your headlines with custom styles.
 
+New Widgets
+
+- **Post Title**. Show the title of the post.
+- **Post Featured Image**. Post featured image with style and hover animation.
+- **Post Comment**. Include comment to the post using default theme style.
+- **Post Terms**. A list that show the taxonomies assigned to the post. You can choose one of the following options: category, post tag, or post format
+- **Post Excerpt**. Show the excerpt of the post.
+- **Post Date**. Post publish or modified date with default, relative, or custom format.
+- **Post Author**. Show post author information.
+
 == Frequently Asked Questions ==
 
 **Is this plugin require any plugin to be installed?**
@@ -53,6 +63,12 @@ Yes, you can. This plugin works with any themes as long you use Elementor and th
 Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on admin dashboard.
 
 == Changelog ==
+
+= 1.5.0 - 2021-04-09 =
+* Add single post widget: Post Title, Post Feature Image, Post Comment, Post Terms, Post Excerpt, Post Date, and Post Author
+* Improvement: Add new style to team widget
+* Fix mailchimp form submit error
+* Fix deprecation warning php 8
 
 = 1.4.5 - 2021-03-31 =
 * Improvement: Add responsive style pie chart size

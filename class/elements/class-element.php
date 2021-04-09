@@ -116,6 +116,13 @@ class Element {
 			'Category_List',
 			'Contact_Form_7',
 			'Mailchimp',
+			'Post_Title',
+			'Post_Featured_Image',
+			'Post_Comment',
+			'Post_Terms',
+			'Post_Excerpt',
+			'Post_Date',
+			'Post_Author',
 		);
 	}
 

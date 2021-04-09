@@ -428,7 +428,7 @@ class Query {
 	 *
 	 * @return bool
 	 */
-	private static function has_next_page( $total, $curpage = 1, $offset = 0, $perpage, $perpage_ajax ) {
+	private static function has_next_page( $total, $curpage = 1, $offset = 0, $perpage = 0, $perpage_ajax = 0 ) {
 		$curpage = (int) $curpage;
 
 		if ( 1 === $curpage ) {
@@ -468,7 +468,7 @@ class Query {
 	 *
 	 * @return int
 	 */
-	private static function count_total_page( $total, $curpage = 1, $offset = 0, $perpage, $perpage_ajax ) {
+	private static function count_total_page( $total, $curpage = 1, $offset = 0, $perpage = 0, $perpage_ajax = 0 ) {
 		$remain = (int) $total - ( (int) $offset + (int) $perpage );
 
 		if ( $remain > 0 ) {

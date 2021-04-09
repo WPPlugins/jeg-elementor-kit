@@ -174,10 +174,10 @@ abstract class Elements_View_Abstract {
 	 *
 	 * @param array $result
 	 */
-	public function build_result_element( $result, $attr ) {
-		$this->set_attribute( $attr );
+	public function build_result_element($result, $attr) {
+		$this->set_attribute($attr);
 		$this->generate_unique_id();
-		return $this->render_result_element( $result, $this->attribute );
+		return $this->render_result_element($result, $this->attribute);
 	}
 
 	/**
