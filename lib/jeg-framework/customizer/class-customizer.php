@@ -763,7 +763,9 @@ class Customizer {
 				'title'           => $section['title'],
 				'panel'           => isset( $section['panel'] ) ? $section['panel'] : '',
 				'priority'        => $section['priority'],
-				'dependency'      => isset( $section['dependency'] ) ? $section['dependency'] : array(),
+				'dependency'      => isset( $section['dependency'] ) ? $section['dependency'] : [],
+				'url'             => isset( $section['url'] ) ? $section['url'] : '',
+				'label'           => isset( $section['label'] ) ? $section['label'] : '',
 				'active_callback' => isset( $section['active_callback'] ) ? function () use ( $section, $active_callback_class ) {
 					return $active_callback_class->evaluate( $section['active_callback'] );
 				} : '__return_true',
@@ -1275,6 +1277,18 @@ class Customizer {
 		$handle    = 'jeg-extend-widget';
 		$src       = JEG_URL . '/assets/js/customizer/widget-extend.js';
 		$deps      = array( 'jquery', 'customize-widgets' );
+		$in_footer = 1;
+		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
+
+		$handle    = 'microplugin';
+		$src       = JEG_URL . '/assets/js/vendor/microplugin.js';
+		$deps      = array( 'jquery' );
+		$in_footer = 1;
+		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
+
+		$handle    = 'sifter';
+		$src       = JEG_URL . '/assets/js/vendor/sifter.min.js';
+		$deps      = array( 'jquery' );
 		$in_footer = 1;
 		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
 

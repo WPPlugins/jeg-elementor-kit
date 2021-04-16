@@ -3,9 +3,7 @@
  * Jeg Elementor Kit Class
  *
  * @package jeg-elementor-kit
- *
  * @author JegStudio
- *
  * @since 1.0.0
  */
 
@@ -28,6 +26,8 @@ class Element {
 	public $manager;
 
 	/**
+	 * Class instance
+	 *
 	 * @var Element
 	 */
 	private static $instance;
@@ -58,7 +58,9 @@ class Element {
 	}
 
 	/**
-	 * @return Elements
+	 * Get class instance
+	 *
+	 * @return Element
 	 */
 	public static function instance() {
 		if ( null === static::$instance ) {
@@ -111,6 +113,7 @@ class Element {
 			'Countdown',
 			'Button',
 			'Video_Button',
+			'Social_Share',
 			'Post_Block',
 			'Post_List',
 			'Category_List',

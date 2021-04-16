@@ -85,6 +85,7 @@ class Style_Generator {
 	 */
 	private function __construct() {
 		add_action( 'wp_head', array( $this, 'inline_dynamic_css' ), 99 );
+		add_filter( 'wp_resource_hints', array( $this, 'resource_hints' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'load_google_font' ) );
 		add_action( 'customize_save_after', array( $this, 'remove_css_option' ) );
 	}
@@ -550,6 +551,22 @@ class Style_Generator {
 				wp_enqueue_style( 'jeg_customizer_font', $font_url, null, JEG_VERSION );
 			}
 		}
+	}
+
+	/**
+	 * Add fonts.gstatic.com
+	 */
+	public function resource_hints( $urls, $relation_type ) {
+		if ( wp_style_is( 'jeg_customizer_font', 'queue' ) && 'dns-prefetch' === $relation_type ) {
+			$urls[] = [
+				'href' => 'https://fonts.googleapis.com/',
+			];
+			$urls[] = [
+				'href' => 'https://fonts.gstatic.com/',
+			];
+		}
+
+		return $urls;
 	}
 
 	/**

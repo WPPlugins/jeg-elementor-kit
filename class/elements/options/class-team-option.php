@@ -348,10 +348,11 @@ class Team_Option extends Option_Abstract {
 		);
 
 		$this->options['sg_social_icon'] = array(
-			'type'       => 'repeater',
-			'title'      => esc_html__( 'Social Icon', 'jeg-elementor-kit' ),
-			'segment'    => 'segment_social',
-			'fields'     => array(
+			'type'        => 'repeater',
+			'title'       => esc_html__( 'Social Icon', 'jeg-elementor-kit' ),
+			'segment'     => 'segment_social',
+			'title_field' => '{{ sg_social_label }}',
+			'fields'      => array(
 				'sg_social_icon'              => array(
 					'type'    => 'iconpicker',
 					'title'   => esc_html__( 'Icon', 'jeg-elementor-kit' ),
@@ -462,13 +463,13 @@ class Team_Option extends Option_Abstract {
 					'segment' => 'sg_social_icon',
 				),
 			),
-			'default'    => array(
+			'default'     => array(
 				array(
 					'sg_social_icon'  => array(
 						'value'   => 'fab fa-facebook-f',
 						'library' => 'fa-brands',
 					),
-					'sg_social_label' => esc_html( 'Facebook', 'jeg-elementor-kit' ),
+					'sg_social_label' => esc_html__( 'Facebook', 'jeg-elementor-kit' ),
 					'sg_social_link'  => array(
 						'url' => 'https://facebook.com',
 					),
@@ -478,7 +479,7 @@ class Team_Option extends Option_Abstract {
 						'value'   => 'fab fa-twitter',
 						'library' => 'fa-brands',
 					),
-					'sg_social_label' => esc_html( 'Twitter', 'jeg-elementor-kit' ),
+					'sg_social_label' => esc_html__( 'Twitter', 'jeg-elementor-kit' ),
 					'sg_social_link'  => array(
 						'url' => 'https://twitter.com',
 					),
@@ -488,13 +489,13 @@ class Team_Option extends Option_Abstract {
 						'value'   => 'fab fa-pinterest-p',
 						'library' => 'fa-brands',
 					),
-					'sg_social_label' => esc_html( 'Pinterest', 'jeg-elementor-kit' ),
+					'sg_social_label' => esc_html__( 'Pinterest', 'jeg-elementor-kit' ),
 					'sg_social_link'  => array(
 						'url' => 'https://pinterest.com',
 					),
 				),
 			),
-			'dependency' => array(
+			'dependency'  => array(
 				array(
 					'field'    => 'sg_social_show',
 					'operator' => '==',

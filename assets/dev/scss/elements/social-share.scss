@@ -1,0 +1,18 @@
+.jeg-elementor-kit.jkit-social-share {
+    width: 100%;
+    .social-share-list {
+        margin-left: 0;
+        padding-left: 0;
+        list-style: none;
+        > li {
+            a {
+                display: block;
+                cursor: pointer;
+            }
+            i {
+                vertical-align: middle;
+                display: inline-block;
+            }
+        }
+    }
+}

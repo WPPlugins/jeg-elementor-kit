@@ -16,9 +16,9 @@ class Testimonials_View extends View_Abstract {
 	 */
 	public function build_content() {
 		$quote_position = 'yes' === $this->attribute['st_quote_override_position'] ? 'quote-override' : '';
-		$grid_desktop   = ! empty( $this->attribute['sg_setting_slide_show_responsive']['size'] ) ? 'grid-desktop-' . esc_html( $this->attribute['sg_setting_slide_show_responsive']['size'] ) : '';
-		$grid_tablet    = ! empty( $this->attribute['sg_setting_slide_show_responsive_tablet']['size'] ) ? 'grid-tablet-' . esc_html( $this->attribute['sg_setting_slide_show_responsive_tablet']['size'] ) : '';
-		$grid_mobile    = ! empty( $this->attribute['sg_setting_slide_show_responsive_mobile']['size'] ) ? 'grid-mobile-' . esc_html( $this->attribute['sg_setting_slide_show_responsive_mobile']['size'] ) : '';
+		$grid_desktop   = ! empty( $this->attribute['sg_setting_slide_show_responsive']['size'] ) ? 'grid-desktop-' . esc_attr( $this->attribute['sg_setting_slide_show_responsive']['size'] ) : '';
+		$grid_tablet    = ! empty( $this->attribute['sg_setting_slide_show_responsive_tablet']['size'] ) ? 'grid-tablet-' . esc_attr( $this->attribute['sg_setting_slide_show_responsive_tablet']['size'] ) : '';
+		$grid_mobile    = ! empty( $this->attribute['sg_setting_slide_show_responsive_mobile']['size'] ) ? 'grid-mobile-' . esc_attr( $this->attribute['sg_setting_slide_show_responsive_mobile']['size'] ) : '';
 		$arrow_position = 'arrow-' . esc_attr( $this->attribute['sg_setting_arrow_position'] );
 		$layout         = esc_attr( $this->attribute['sg_layout_testimonial_choose'] );
 

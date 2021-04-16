@@ -124,6 +124,8 @@ class Form_Builder {
 		wp_enqueue_style( 'jeg-form-builder', JEG_URL . '/assets/css/form-builder.css', array( 'wp-color-picker' ), jeg_get_version() );
 
 		// Script.
+		wp_enqueue_script( 'microplugin', JEG_URL . '/assets/js/vendor/microplugin.js', null, jeg_get_version(), true );
+		wp_enqueue_script( 'sifter', JEG_URL . '/assets/js/vendor/sifter.min.js', null, jeg_get_version(), true );
 		wp_enqueue_script( 'selectize', JEG_URL . '/assets/js/vendor/selectize.min.js', null, jeg_get_version(), true );
 		wp_enqueue_script( 'bootstrap', JEG_URL . '/assets/js/vendor/bootstrap.min.js', null, jeg_get_version(), true );
 		wp_enqueue_script( 'bootstrap-iconpicker-iconset', JEG_URL . '/assets/js/vendor/bootstrap-iconpicker-iconset-all.min.js', null, jeg_get_version(), true );

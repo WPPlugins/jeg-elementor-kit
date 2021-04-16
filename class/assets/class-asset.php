@@ -62,10 +62,14 @@ class Asset {
 		add_action( 'elementor/frontend/after_register_scripts', array( $this, 'load_frontend_scripts' ), 98 );
 		add_action( 'elementor/frontend/after_register_styles', array( $this, 'load_frontend_assets' ), 98 );
 		add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'load_editor_assets' ) );
+		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'load_editor_scripts' ) );
 		add_action( 'elementor/element/parse_css', array( $this, 'add_post_css' ), 10, 2 );
 
-		/** Add portfolio gallery custom css handler */
+		/** Add portfolio gallery css custom handler */
 		add_action( 'elementor/element/parse_css', array( $this, 'add_portfolio_gallery_css' ), 10, 2 );
+
+		/** Add social share css custom handler */
+		add_action( 'elementor/element/parse_css', array( $this, 'add_social_share_css' ), 10, 2 );
 
 		/** Register Additional Icons */
 		add_filter( 'elementor/icons_manager/additional_tabs', array( $this, 'register_icons' ) );
@@ -92,6 +96,13 @@ class Asset {
 	}
 
 	/**
+	 * Load editor scripts
+	 */
+	public function load_editor_scripts() {
+		wp_enqueue_script( 'jkit-elements-editor', JEG_ELEMENTOR_KIT_URL . '/assets/js/elementor/editor-support.js', array( 'jquery' ), JEG_ELEMENTOR_KIT_VERSION, true );
+	}
+
+	/**
 	 * Load frontend assets
 	 */
 	public function load_frontend_assets() {
@@ -104,10 +115,11 @@ class Asset {
 	 * Load Scripts
 	 */
 	public function load_frontend_scripts() {
-		wp_register_script( 'tiny-slider', JEG_ELEMENTOR_KIT_URL . '/assets/js/tiny-slider/tiny-slider.js', null, JEG_ELEMENTOR_KIT_TNS_VERSION, true );
-		wp_register_script( 'isotope', JEG_ELEMENTOR_KIT_URL . '/assets/js/isotope/isotope.min.js', null, JEG_ELEMENTOR_KIT_ISOTOPE_VERSION, true );
-		wp_register_script( 'magnific-popup', JEG_ELEMENTOR_KIT_URL . '/assets/js/magnific-popup/jquery.magnific-popup.min.js', null, JEG_ELEMENTOR_KIT_MAGNIFIC_POPUP_VERSION, true );
-		wp_register_script( 'chartjs', JEG_ELEMENTOR_KIT_URL . '/assets/js/chartjs/chart.min.js', null, JEG_ELEMENTOR_KIT_CHARTJS_VERSION, true );
+		wp_register_script( 'tiny-slider', JEG_ELEMENTOR_KIT_URL . '/assets/js/tiny-slider/tiny-slider.js', null, '2.9.3', true );
+		wp_register_script( 'isotope', JEG_ELEMENTOR_KIT_URL . '/assets/js/isotope/isotope.min.js', null, '3.0.6', true );
+		wp_register_script( 'magnific-popup', JEG_ELEMENTOR_KIT_URL . '/assets/js/magnific-popup/jquery.magnific-popup.min.js', null, '1.1.0', true );
+		wp_register_script( 'chartjs', JEG_ELEMENTOR_KIT_URL . '/assets/js/chartjs/chart.min.js', null, '2.9.4', true );
+		wp_register_script( 'goodshare', JEG_ELEMENTOR_KIT_URL . '/assets/js/goodshare/goodshare.min.js', null, '6.1.5', true );
 
 		wp_register_script( 'jkit-element-navmenu', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/nav-menu.js', array( 'elementor-frontend' ), JEG_ELEMENTOR_KIT_VERSION, true );
 		wp_register_script( 'jkit-element-funfact', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/fun-fact.js', array( 'elementor-frontend' ), JEG_ELEMENTOR_KIT_VERSION, true );
@@ -210,6 +222,60 @@ class Asset {
 		$css .= $selector . ':nth-child(' . strval( $column_desktop['size'] ) . 'n) { border-right-width:0; }';
 		$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ':nth-child(' . strval( $column_tablet['size'] ) . 'n) { border-right-width:0; } }';
 		$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ':nth-child(' . strval( $column_mobile['size'] ) . 'n) { border-right-width:0; } }';
+
+		$post_css->get_stylesheet()->add_raw_css( $css );
+	}
+
+	/**
+	 * Add Social Share Custom CSS Handler
+	 *
+	 * @param object $post_css \Elementor\Core\DynamicTags\Dynamic_CSS.
+	 * @param object $element  Element_Base.
+	 */
+	public function add_social_share_css( $post_css, $element ) {
+		if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+			return;
+		}
+
+		if ( 'jkit_social_share' !== $element->get_unique_name() ) {
+			return;
+		}
+
+		$css         = '';
+		$settings    = $element->get_settings();
+		$breakpoints = Responsive::get_editable_breakpoints();
+		$selector    = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-social-share .social-share-list > li a';
+
+		$align_desktop = $settings['sg_social_alignment_responsive'];
+		$align_tablet  = $settings['sg_social_alignment_responsive_tablet'];
+		$align_mobile  = $settings['sg_social_alignment_responsive_mobile'];
+
+		$tablet_breakpoint = isset( $breakpoints['lg'] ) ? strval( $breakpoints['lg'] - 1 ) : 1024;
+		$mobile_breakpoint = isset( $breakpoints['md'] ) ? strval( $breakpoints['md'] - 1 ) : 767;
+
+		if ( 'left' === $align_desktop ) {
+			$css .= $selector . ' { margin-right: auto; }';
+		} elseif ( 'center' === $align_desktop ) {
+			$css .= $selector . ' { margin-left:auto; margin-right: auto; }';
+		} else {
+			$css .= $selector . ' { margin-left: auto; }';
+		}
+
+		if ( 'left' === $align_tablet ) {
+			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { margin-left: unset; margin-right: auto; } }';
+		} elseif ( 'center' === $align_tablet ) {
+			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { margin-left:auto; margin-right: auto; } }';
+		} else {
+			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { margin-left: auto; margin-right: unset; } }';
+		}
+
+		if ( 'left' === $align_mobile ) {
+			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { margin-left: unset; margin-right: auto; } }';
+		} elseif ( 'center' === $align_mobile ) {
+			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { margin-left:auto; margin-right: auto; } }';
+		} else {
+			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { margin-left: auto; margin-right: unset; } }';
+		}
 
 		$post_css->get_stylesheet()->add_raw_css( $css );
 	}

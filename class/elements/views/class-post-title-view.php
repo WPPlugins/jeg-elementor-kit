@@ -11,8 +11,7 @@ class Post_Title_View extends View_Abstract {
 	/**
 	 * Build block content
 	 *
-	 * @param  $attr
-	 * @return bool
+	 * @return mixed
 	 */
 	public function build_content() {
 		$content = '';

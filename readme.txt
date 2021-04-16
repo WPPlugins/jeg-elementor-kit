@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -37,9 +37,6 @@ We include widgets that you can customize to your as you want.
 - **Category List**. Select some categories to show it on a list.
 - **Mailchimp**. Provide sign up form to your users. You can manage mailing list, automated mailing, newsletter, and many other options with mailchimp.
 - **Heading**. Highlight your headlines with custom styles.
-
-New Widgets
-
 - **Post Title**. Show the title of the post.
 - **Post Featured Image**. Post featured image with style and hover animation.
 - **Post Comment**. Include comment to the post using default theme style.
@@ -47,6 +44,10 @@ New Widgets
 - **Post Excerpt**. Show the excerpt of the post.
 - **Post Date**. Post publish or modified date with default, relative, or custom format.
 - **Post Author**. Show post author information.
+
+New Widgets
+
+- **Social Share**. Add social button and share your post to social media when the button is clicked.
 
 == Frequently Asked Questions ==
 
@@ -63,6 +64,11 @@ Yes, you can. This plugin works with any themes as long you use Elementor and th
 Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on admin dashboard.
 
 == Changelog ==
+
+= 1.6.0 - 2021-04-16 =
+* Add new widget: Social Share
+* Fix custom css on Elementor editor
+* Fix dashboard javascript error
 
 = 1.5.0 - 2021-04-09 =
 * Add single post widget: Post Title, Post Feature Image, Post Comment, Post Terms, Post Excerpt, Post Date, and Post Author
