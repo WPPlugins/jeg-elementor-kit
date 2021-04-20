@@ -182,6 +182,10 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							}
 						}
 
+						if ( isset( $option['render_type'] ) ) {
+							$args['render_type'] = $option['render_type'];
+						}
+
 						if ( $repeater_options ) {
 							$repeater->add_control( $id, $args );
 						} else {

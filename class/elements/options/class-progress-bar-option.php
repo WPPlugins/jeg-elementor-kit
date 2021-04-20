@@ -100,6 +100,19 @@ class Progress_Bar_Option extends Option_Abstract {
 			'kit_style' => true,
 		);
 
+		$this->segments['style_icon'] = array(
+			'name'       => esc_html__( 'Icon', 'jeg-elementor-kit' ),
+			'priority'   => 15,
+			'kit_style'  => true,
+			'dependency' => array(
+				array(
+					'field'    => 'sg_progress_style',
+					'operator' => '==',
+					'value'    => 'inner-content',
+				),
+			),
+		);
+
 		parent::set_style_segment();
 	}
 
@@ -252,13 +265,88 @@ class Progress_Bar_Option extends Option_Abstract {
 		);
 
 		$this->options['st_track_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_track',
-			'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar .skill-track',
-			'options'   => array(
+			'type'       => 'background',
+			'title'      => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'    => 'style_track',
+			'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar .skill-track',
+			'options'    => array(
 				'classic',
 				'gradient',
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_progress_style!',
+					'operator' => '==',
+					'value'    => 'stripe',
+				),
+			),
+		);
+
+		$this->options['st_track_switch_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Switch Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_track',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.switch .progress-skill-bar .content-group .skill-bar .skill-track:before' => 'border: 1px solid {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.switch .progress-skill-bar .content-group .skill-bar .skill-track:after'  => 'background-color: {{VALUE}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_progress_style',
+					'operator' => '==',
+					'value'    => 'switch',
+				),
+			),
+		);
+
+		$this->options['st_track_switch_background'] = array(
+			'type'       => 'background',
+			'title'      => esc_html__( 'Switch Background', 'jeg-elementor-kit' ),
+			'segment'    => 'style_track',
+			'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group.switch .progress-skill-bar .content-group .skill-bar .skill-track:before',
+			'options'    => array(
+				'classic',
+				'gradient',
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_progress_style',
+					'operator' => '==',
+					'value'    => 'switch',
+				),
+			),
+		);
+
+		$this->options['st_track_stripe_color'] = array(
+			'type'        => 'color',
+			'title'       => esc_html__( 'Stripe Color', 'jeg-elementor-kit' ),
+			'segment'     => 'style_track',
+			'responsive'  => true,
+			'render_type' => 'ui',
+			'dependency'  => array(
+				array(
+					'field'    => 'sg_progress_style',
+					'operator' => '==',
+					'value'    => 'stripe',
+				),
+			),
+		);
+
+		$this->options['st_track_stripe_background_color'] = array(
+			'type'        => 'color',
+			'title'       => esc_html__( 'Stripe Background Color', 'jeg-elementor-kit' ),
+			'segment'     => 'style_track',
+			'responsive'  => true,
+			'render_type' => 'ui',
+			'dependency'  => array(
+				array(
+					'field'    => 'sg_progress_style',
+					'operator' => '==',
+					'value'    => 'stripe',
+				),
 			),
 		);
 
@@ -308,6 +396,26 @@ class Progress_Bar_Option extends Option_Abstract {
 			'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .number-percentage',
 		);
 
+		$this->options['st_percent_background'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'    => 'style_percent',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar .skill-track .number-percentage-wrapper:before' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar .skill-track .number-percentage-wrapper' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.stripe .progress-skill-bar .skill-bar .skill-track .number-percentage-wrapper:before, {{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.tooltip-box .progress-skill-bar .skill-bar .skill-track .number-percentage-wrapper:before, {{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.tooltip-rounded .progress-skill-bar .skill-bar .skill-track .number-percentage-wrapper:before, {{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.tooltip-circle .progress-skill-bar .skill-bar .skill-track .number-percentage-wrapper:before' => 'background-color: {{VALUE}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_progress_style',
+					'operator' => 'in',
+					'value'    => array( 'tooltip-style', 'tooltip-box', 'tooltip-circle', 'tooltip-rounded', 'ribbon', 'stripe' ),
+				),
+			),
+		);
+
 		$this->options['st_percent_typography'] = array(
 			'type'      => 'typography',
 			'title'     => esc_html__( 'Percentage Typography', 'jeg-elementor-kit' ),
@@ -320,6 +428,28 @@ class Progress_Bar_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Percentage Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_percent',
 			'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .number-percentage',
+		);
+
+		$this->options['st_icon_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group.inner-content .progress-skill-bar .skill-bar .skill-track .skill-track-icon i',
+		);
+
+		$this->options['st_icon_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Icon Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'options'    => array(
+				'min'  => 1,
+				'max'  => 200,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group.inner-content .progress-skill-bar .skill-bar .skill-track .skill-track-icon i',
+			'attribute'  => 'font-size',
 		);
 
 		parent::additional_style();

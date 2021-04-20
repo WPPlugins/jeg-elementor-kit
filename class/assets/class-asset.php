@@ -3,9 +3,7 @@
  * Jeg Elementor Kit Class
  *
  * @package jeg-elementor-kit
- *
  * @author JegStudio
- *
  * @since 1.2.0
  */
 
@@ -70,6 +68,9 @@ class Asset {
 
 		/** Add social share css custom handler */
 		add_action( 'elementor/element/parse_css', array( $this, 'add_social_share_css' ), 10, 2 );
+
+		/** Add progress bar css custom handler */
+		add_action( 'elementor/element/parse_css', array( $this, 'add_progress_bar_css' ), 10, 2 );
 
 		/** Register Additional Icons */
 		add_filter( 'elementor/icons_manager/additional_tabs', array( $this, 'register_icons' ) );
@@ -275,6 +276,67 @@ class Asset {
 			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { margin-left:auto; margin-right: auto; } }';
 		} else {
 			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { margin-left: auto; margin-right: unset; } }';
+		}
+
+		$post_css->get_stylesheet()->add_raw_css( $css );
+	}
+
+	/**
+	 * Add Progress Bar Custom CSS Handler
+	 *
+	 * @param object $post_css \Elementor\Core\DynamicTags\Dynamic_CSS.
+	 * @param object $element  Element_Base.
+	 */
+	public function add_progress_bar_css( $post_css, $element ) {
+		if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+			return;
+		}
+
+		if ( 'jkit_progress_bar' !== $element->get_unique_name() ) {
+			return;
+		}
+
+		$settings = $element->get_settings();
+
+		if ( 'stripe' !== $settings['sg_progress_style'] ) {
+			return;
+		}
+
+		$css         = '';
+		$breakpoints = Responsive::get_editable_breakpoints();
+		$selector    = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-progress-bar .progress-group.stripe .progress-skill-bar .skill-bar .skill-track';
+
+		$color_desktop = $settings['st_track_stripe_color_responsive'];
+		$color_tablet  = $settings['st_track_stripe_color_responsive_tablet'];
+		$color_mobile  = $settings['st_track_stripe_color_responsive_mobile'];
+		$bg_desktop    = $settings['st_track_stripe_background_color_responsive'];
+		$bg_tablet     = $settings['st_track_stripe_background_color_responsive_tablet'];
+		$bg_mobile     = $settings['st_track_stripe_background_color_responsive_mobile'];
+
+		$tablet_breakpoint = isset( $breakpoints['lg'] ) ? strval( $breakpoints['lg'] - 1 ) : 1024;
+		$mobile_breakpoint = isset( $breakpoints['md'] ) ? strval( $breakpoints['md'] - 1 ) : 767;
+
+		$color_default    = 'var(--jkit-txt-color)';
+		$bg_color_default = 'var(--jkit-bg-color)';
+		$color            = 'var(--jkit-txt-color)';
+		$bg_color         = 'var(--jkit-bg-color)';
+
+		if ( $color_desktop || $bg_desktop ) {
+			$color    = $color_desktop ? $color_desktop : $color_default;
+			$bg_color = $bg_desktop ? $bg_desktop : $bg_color_default;
+			$css     .= $selector . ' { background: -o-repeating-linear-gradient(left, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); background: repeating-linear-gradient(to right, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); }';
+		}
+
+		if ( $color_tablet || $bg_tablet ) {
+			$color    = $color_tablet ? $color_tablet : $color_default;
+			$bg_color = $bg_tablet ? $bg_tablet : $bg_color_default;
+			$css     .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { background: -o-repeating-linear-gradient(left, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); background: repeating-linear-gradient(to right, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); } }';
+		}
+
+		if ( $color_mobile || $bg_mobile ) {
+			$color    = $color_mobile ? $color_mobile : $color_default;
+			$bg_color = $bg_mobile ? $bg_mobile : $bg_color_default;
+			$css     .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { background: -o-repeating-linear-gradient(left, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); background: repeating-linear-gradient(to right, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); } }';
 		}
 
 		$post_css->get_stylesheet()->add_raw_css( $css );

@@ -1,5 +1,5 @@
-(function ($) {
-	"use strict";
+(function($) {
+  "use strict";
 
   elementor.hooks.addFilter('editor/style/styleText', function(css, view) {
     if (view != undefined || view != null) {
@@ -30,29 +30,66 @@
           align_mobile = model.get('settings').get('sg_social_alignment_responsive_mobile'),
           selector = '.elementor-element.elementor-element-' + model.get('id') + ' .jeg-elementor-kit.jkit-social-share .social-share-list > li a';
 
-          if (align_desktop == 'left') {
-            css += selector + ' { margin-right: auto; }';
-          } else if (align_desktop == 'center') {
-            css += selector + ' { margin-left: auto; margin-right: auto; }';
-          } else {
-            css += selector + ' { margin-left: auto; }';
+        if (align_desktop == 'left') {
+          css += selector + ' { margin-right: auto; }';
+        } else if (align_desktop == 'center') {
+          css += selector + ' { margin-left: auto; margin-right: auto; }';
+        } else {
+          css += selector + ' { margin-left: auto; }';
+        }
+
+        if (align_tablet == 'left') {
+          css += '@media (max-width: ' + tablet_breakpoint + 'px) {' + selector + ' { margin-left: unset; margin-right: auto; } }';
+        } else if (align_tablet == 'center') {
+          css += '@media (max-width: ' + tablet_breakpoint + 'px) {' + selector + ' { margin-left: auto; margin-right: auto; } }';
+        } else {
+          css += '@media (max-width: ' + tablet_breakpoint + 'px) {' + selector + ' { margin-left: auto; margin-right: unset; } }';
+        }
+
+        if (align_mobile == 'left') {
+          css += '@media (max-width: ' + mobile_breakpoint + 'px) {' + selector + ' { margin-left: unset; margin-right: auto; } }';
+        } else if (align_mobile == 'center') {
+          css += '@media (max-width: ' + mobile_breakpoint + 'px) {' + selector + ' { margin-left: auto; margin-right: auto; } }';
+        } else {
+          css += '@media (max-width: ' + mobile_breakpoint + 'px) {' + selector + ' { margin-left: auto; margin-right: unset; } }';
+        }
+      }
+
+      if ('jkit_progress_bar' == widgetType) {
+        const style = model.get('settings').get('sg_progress_style');
+
+        if ('stripe' == style) {
+          const color_desktop = model.get('settings').get('st_track_stripe_color_responsive'),
+            color_tablet = model.get('settings').get('st_track_stripe_color_responsive_tablet'),
+            color_mobile = model.get('settings').get('st_track_stripe_color_responsive_mobile'),
+            bg_desktop = model.get('settings').get('st_track_stripe_background_color_responsive'),
+            bg_tablet = model.get('settings').get('st_track_stripe_background_color_responsive_tablet'),
+            bg_mobile = model.get('settings').get('st_track_stripe_background_color_responsive_mobile'),
+            selector = '.elementor-element.elementor-element-' + model.get('id') + ' .jeg-elementor-kit.jkit-progress-bar .progress-group.stripe .progress-skill-bar .skill-bar .skill-track';
+          
+          let color_default = 'var(--jkit-txt-color)',
+            bg_color_default = 'var(--jkit-bg-color)',
+            color = 'var(--jkit-txt-color)',
+            bg_color = 'var(--jkit-bg-color)';
+
+          if (color_desktop || bg_desktop) {
+            color = color_desktop ? color_desktop : color_default;
+            bg_color = bg_desktop ? bg_desktop : bg_color_default;
+            css += selector + ' { background: -o-repeating-linear-gradient(left, ' + color + ', ' + color + ' 4px, ' + bg_color + ' 4px, ' + bg_color + ' 8px); background: repeating-linear-gradient(to right, ' + color + ', ' + color + ' 4px, ' + bg_color + ' 4px, ' + bg_color + ' 8px); }';
           }
 
-          if (align_tablet == 'left') {
-            css += '@media (max-width: ' + tablet_breakpoint + 'px) {' + selector + ' { margin-left: unset; margin-right: auto; } }';
-          } else if (align_tablet == 'center') {
-            css +=  '@media (max-width: ' + tablet_breakpoint + 'px) {' + selector + ' { margin-left: auto; margin-right: auto; } }';
-          } else {
-            css +=  '@media (max-width: ' + tablet_breakpoint + 'px) {' + selector + ' { margin-left: auto; margin-right: unset; } }';
+          if (color_tablet || bg_tablet) {
+            color = color_tablet ? color_tablet : color_default;
+            bg_color = bg_tablet ? bg_tablet : bg_color_default;
+            css += '@media (max-width: ' + tablet_breakpoint + 'px) {' + selector + ' { background: -o-repeating-linear-gradient(left, ' + color + ', ' + color + ' 4px, ' + bg_color + ' 4px, ' + bg_color + ' 8px); background: repeating-linear-gradient(to right, ' + color + ', ' + color + ' 4px, ' + bg_color + ' 4px, ' + bg_color + ' 8px); } }';
           }
 
-          if (align_mobile == 'left') {
-            css += '@media (max-width: ' + mobile_breakpoint + 'px) {' + selector + ' { margin-left: unset; margin-right: auto; } }';
-          } else if (align_mobile == 'center') {
-            css +=  '@media (max-width: ' + mobile_breakpoint + 'px) {' + selector + ' { margin-left: auto; margin-right: auto; } }';
-          } else {
-            css +=  '@media (max-width: ' + mobile_breakpoint + 'px) {' + selector + ' { margin-left: auto; margin-right: unset; } }';
+          if (color_mobile || bg_mobile) {
+            color = color_mobile ? color_mobile : color_default;
+            bg_color = bg_mobile ? bg_mobile : bg_color_default;
+            css += '@media (max-width: ' + mobile_breakpoint + 'px) {' + selector + ' { background: -o-repeating-linear-gradient(left, ' + color + ', ' + color + ' 4px, ' + bg_color + ' 4px, ' + bg_color + ' 8px); background: repeating-linear-gradient(to right, ' + color + ', ' + color + ' 4px, ' + bg_color + ' 4px, ' + bg_color + ' 8px); } }';
           }
+        }
       }
     }
 

@@ -249,8 +249,8 @@
                         color: #1a1a1a;
                         border-top: solid #00000000;
                         border-left: solid #00000000;
-                        border-right: solid var(--jkit-txt-color);
-                        border-bottom: solid var(--jkit-txt-color);
+                        border-right: solid currentColor;
+                        border-bottom: solid currentColor;
                         border-width: 5px;
                     }
                 }

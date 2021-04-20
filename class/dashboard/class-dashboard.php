@@ -81,14 +81,23 @@ class Dashboard {
 	 * Initialize Dashboard
 	 */
 	public function init_dashboard() {
+		if ( is_admin() ) {
+			add_action( 'admin_enqueue_scripts', array( $this, 'load_style' ) );
+		}
+
 		if ( isset( $_REQUEST['page'] ) && in_array( $_REQUEST['page'], array( self::$slug, 'jkit-user-data' ), true ) ) {
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_asset' ) );
 		}
 	}
 
-	public function load_asset() {
+	/**
+	 * Load Asset
+	 */
+	public function load_style() {
 		wp_enqueue_style( 'jkit-dashboard', JEG_ELEMENTOR_KIT_URL . '/assets/css/admin/dashboard.css', null, JEG_ELEMENTOR_KIT_VERSION );
+	}
 
+	public function load_asset() {
 		wp_register_script( 'jkit-dashboard', JEG_ELEMENTOR_KIT_URL . '/assets/js/dashboard/dashboard.js', array( 'underscore', 'jquery', 'jquery-ui-draggable', 'jquery-ui-sortable' ), JEG_ELEMENTOR_KIT_VERSION, true );
 		wp_add_inline_script( 'jkit-dashboard', $this->ajax_url() );
 		wp_localize_script( 'jkit-dashboard', 'jkit_dashboard_localize', $this->localize_array() );

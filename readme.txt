@@ -4,13 +4,13 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Additional widgets for Elementor page builder. It has 29 highly customizable widgets.
+Additional widgets for Elementor page builder. It has 30 highly customizable widgets.
 
 == Essential Widgets ==
 We include widgets that you can customize to your as you want.
@@ -64,6 +64,12 @@ Yes, you can. This plugin works with any themes as long you use Elementor and th
 Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on admin dashboard.
 
 == Changelog ==
+
+= 1.6.1 - 2021-04-19 =
+* Improvement: Add tooltip background color option to the progress bar
+* Improvement: Add switch color and background color option to the progress bar with switch style
+* Improvement: Add stripe color option to the progress bar with stripe style
+* Improvement: Add icon style option to the progress bar with inner content style
 
 = 1.6.0 - 2021-04-16 =
 * Add new widget: Social Share

@@ -3,9 +3,7 @@
  * Jeg Elementor Kit Helper
  *
  * @package jeg-elementor-kit
- *
  * @author JegStudio
- *
  * @since 1.0.0
  */
 

@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Jeg Element Autoload
  *
