@@ -1,4 +1,11 @@
 <?php
+/**
+ * Category List View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.3.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,9 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Category_List_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		$results = $this->build_module();
@@ -22,9 +26,6 @@ class Category_List_View extends View_Abstract {
 
 	/**
 	 * Build Module
-	 *
-	 * @param  $attr
-	 * @return string
 	 */
 	protected function build_module() {
 		$number  = $this->attribute['number_category'];
@@ -75,11 +76,11 @@ class Category_List_View extends View_Abstract {
 	/**
 	 * Build Column
 	 *
-	 * @param  $attr
-	 * @return string
+	 * @param array $results Results.
 	 */
 	protected function build_column( $results ) {
-		$block = $iconlist = '';
+		$block    = '';
+		$iconlist = '';
 
 		foreach ( $results as $category ) {
 			$icon        = esc_attr( $this->attribute['sg_content_icon']['value'] );

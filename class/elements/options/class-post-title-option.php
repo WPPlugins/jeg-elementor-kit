@@ -1,4 +1,11 @@
 <?php
+/**
+ * Post Title Option Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.5.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 

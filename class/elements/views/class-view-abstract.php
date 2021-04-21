@@ -1,4 +1,11 @@
 <?php
+/**
+ * Elements View Abstract Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.1.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -13,8 +20,9 @@ class View_Abstract extends Elements_View_Abstract {
 	/**
 	 * Render element for frontend site
 	 *
-	 * @param  $attr
-	 * @param  $column_class
+	 * @param array  $attr Options.
+	 * @param string $column_class Column class.
+	 *
 	 * @return mixed
 	 */
 	public function render_frontend( $attr, $column_class ) {
@@ -25,8 +33,9 @@ class View_Abstract extends Elements_View_Abstract {
 	/**
 	 * Render element for backend editor
 	 *
-	 * @param  $attr
-	 * @param  $column_class
+	 * @param array  $attr Options.
+	 * @param string $column_class Column class.
+	 *
 	 * @return mixed
 	 */
 	public function render_backend( $attr, $column_class ) {
@@ -37,17 +46,16 @@ class View_Abstract extends Elements_View_Abstract {
 	/**
 	 * Build block content
 	 * Extended by each element
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		return null;
 	}
 
 	/**
-	 * @param $attr
-	 * @param $column_class
+	 * Render element
+	 *
+	 * @param array  $attr Options.
+	 * @param string $column_class Column class.
 	 */
 	public function render_element( $attr, $column_class ) {
 		$this->set_attribute( $attr );
@@ -55,8 +63,10 @@ class View_Abstract extends Elements_View_Abstract {
 	}
 
 	/**
-	 * @param $result
-	 * @param $attr
+	 * Render result element
+	 *
+	 * @param array $result Result element.
+	 * @param array $attr Options.
 	 */
 	public function render_result_element( $result, $attr ) {
 		$this->set_attribute( $attr );
@@ -66,10 +76,12 @@ class View_Abstract extends Elements_View_Abstract {
 	/**
 	 * Build URL element from given setting
 	 *
-	 * @param  $attr
-	 * @param  $additional_class
-	 * @param  $additional_id
-	 * @param  $child_element
+	 * @param array  $attr URL options.
+	 * @param string $additional_id ID.
+	 * @param string $additional_class Class.
+	 * @param string $child_element Element wrapped by URL.
+	 * @param string $data_attribute Data attribute.
+	 *
 	 * @return string
 	 */
 	protected function render_url_element( $attr, $additional_id = null, $additional_class = null, $child_element = null, $data_attribute = null ) {
@@ -92,10 +104,12 @@ class View_Abstract extends Elements_View_Abstract {
 	/**
 	 * Build image element from given setting
 	 *
-	 * @param  $attr
-	 * @param  $additional_class
-	 * @param  $additional_id
-	 * @param  $additional_alt
+	 * @param array  $attr Image options.
+	 * @param string $image_size Image size.
+	 * @param string $additional_id ID.
+	 * @param string $additional_class Class.
+	 * @param string $additional_alt Alt.
+	 *
 	 * @return string
 	 */
 	protected function render_image_element( $attr, $image_size = 'thumbnail', $additional_id = null, $additional_class = null, $additional_alt = null ) {
@@ -112,10 +126,12 @@ class View_Abstract extends Elements_View_Abstract {
 	/**
 	 * Build element with wrapper
 	 *
-	 * @param  $element_name
-	 * @param  $inner
-	 * @param  $array_classes
-	 * @param  $array_data
+	 * @param string $element_name Element name.
+	 * @param string $inner Inner element.
+	 * @param array  $array_classes Classes.
+	 * @param array  $array_data Data attribute.
+	 * @param array  $id Element ID.
+	 *
 	 * @return string
 	 */
 	protected function render_wrapper( $element_name, $inner, $array_classes = array(), $array_data = array(), $id = null ) {
@@ -142,10 +158,11 @@ class View_Abstract extends Elements_View_Abstract {
 	/**
 	 * Get post date
 	 *
-	 * @param  $post
-	 * @param  $format
-	 * @param  $type
-	 * @param  $custom
+	 * @param int|\WP_Post $post Post.
+	 * @param string       $format Format.
+	 * @param string       $type Type.
+	 * @param string       $custom Custom format.
+	 *
 	 * @return false|string
 	 */
 	public function get_post_date( $post, $format, $type, $custom ) {
@@ -203,7 +220,9 @@ class View_Abstract extends Elements_View_Abstract {
 	}
 
 	/**
-	 * @param $results
+	 * Render result block element
+	 *
+	 * @param array $results Results.
 	 */
 	public function render_result_block_element( $results ) {
 		$pagination       = $this->render_pagination( true, intval( $this->attribute['max_num_pages'] ) );
@@ -222,8 +241,8 @@ class View_Abstract extends Elements_View_Abstract {
 	/**
 	 * Render pagination
 	 *
-	 * @param  bool $next
-	 * @param  int  $total_page
+	 * @param  bool $next Next.
+	 * @param  int  $total Total page.
 	 * @return string
 	 */
 	protected function render_pagination( $next = false, $total = 1 ) {
@@ -232,7 +251,7 @@ class View_Abstract extends Elements_View_Abstract {
 		$icon_position    = esc_attr( $this->attribute['pagination_icon_position'] );
 		$pagination_align = isset( $this->attribute['pagination_align'] ) ? esc_attr( $this->attribute['pagination_align'] ) : '';
 
-		if ( in_array( $this->attribute['pagination_mode'], array( 'loadmore', 'scrollload' ) ) && $next ) {
+		if ( in_array( $this->attribute['pagination_mode'], array( 'loadmore', 'scrollload' ), true ) && $next ) {
 			$output = '<a href="#" data-load="' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '" data-loading="' . esc_attr( $this->attribute['pagination_loading_text'] ) . '"> ' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '</a>';
 
 			if ( ! empty( $icon ) ) {
@@ -295,9 +314,15 @@ class View_Abstract extends Elements_View_Abstract {
 	}
 
 	/**
+	 * Ajax request handler. Override in element view class.
+	 */
+	public function ajax_request() {
+	}
+
+	/**
 	 * Render column method
 	 *
-	 * @param  array $result
+	 * @param  array $result Result.
 	 * @return mixed|string
 	 */
 	public function render_column( $result ) {
@@ -309,7 +334,7 @@ class View_Abstract extends Elements_View_Abstract {
 	/**
 	 * Render alt column method (ajax request)
 	 *
-	 * @param  array $result
+	 * @param  array $result Result.
 	 * @return mixed|string
 	 */
 	public function render_column_alt( $result ) {
@@ -356,6 +381,8 @@ class View_Abstract extends Elements_View_Abstract {
 	/**
 	 * Filter attribute for post query
 	 *
+	 * @param array $attr Attributes.
+	 *
 	 * @return array
 	 */
 	public function filter_post_attribute( $attr ) {
@@ -364,7 +391,7 @@ class View_Abstract extends Elements_View_Abstract {
 			$post_type = get_post_type( $post_id );
 			$category  = $post_tag  = array();
 
-			if ( in_array( $attr['related_filter'], array( 'category', 'both' ) ) ) {
+			if ( in_array( $attr['related_filter'], array( 'category', 'both' ), true ) ) {
 				$cats = get_the_category( $post_id );
 
 				if ( $cats ) {
@@ -374,7 +401,7 @@ class View_Abstract extends Elements_View_Abstract {
 				}
 			}
 
-			if ( in_array( $attr['related_filter'], array( 'tag', 'both' ) ) ) {
+			if ( in_array( $attr['related_filter'], array( 'tag', 'both' ), true ) ) {
 				$tags = get_the_tags( $post_id );
 
 				if ( $tags ) {
@@ -403,13 +430,13 @@ class View_Abstract extends Elements_View_Abstract {
 				'jeg_default_query_args',
 				function ( $args, $filtered_attr ) use ( $attr ) {
 					if ( isset( $attr['content_selection'] ) && 'related' === $attr['content_selection'] ) {
-						if ( in_array( $attr['related_filter'], array( 'tag', 'both' ) ) ) {
+						if ( in_array( $attr['related_filter'], array( 'tag', 'both' ), true ) ) {
 							if ( empty( $attr['include_tag'] ) ) {
 								$args['tag__in'] = array( 0 );
 							}
 						}
 
-						if ( in_array( $attr['related_filter'], array( 'category', 'both' ) ) ) {
+						if ( in_array( $attr['related_filter'], array( 'category', 'both' ), true ) ) {
 							if ( empty( $attr['include_category'] ) ) {
 								$args['category__in'] = array( 0 );
 							}

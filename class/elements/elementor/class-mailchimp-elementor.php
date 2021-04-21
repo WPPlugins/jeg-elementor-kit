@@ -1,4 +1,11 @@
 <?php
+/**
+ * Mailchimp Elementor Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.3.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Elementor;
 

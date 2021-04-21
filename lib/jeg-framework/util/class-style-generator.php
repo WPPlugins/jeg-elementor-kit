@@ -558,12 +558,8 @@ class Style_Generator {
 	 */
 	public function resource_hints( $urls, $relation_type ) {
 		if ( wp_style_is( 'jeg_customizer_font', 'queue' ) && 'dns-prefetch' === $relation_type ) {
-			$urls[] = [
-				'href' => 'https://fonts.googleapis.com/',
-			];
-			$urls[] = [
-				'href' => 'https://fonts.gstatic.com/',
-			];
+			$urls[] = 'https://fonts.googleapis.com/';
+			$urls[] = 'https://fonts.gstatic.com/';
 		}
 
 		return $urls;

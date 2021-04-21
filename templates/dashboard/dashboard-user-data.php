@@ -1,6 +1,14 @@
 <?php
-	$user_data     = get_option( 'jkit_user_data' );
-	$mailchimp_api = is_array( $user_data ) && isset( $user_data['mailchimp']['api_key'] ) ? $user_data['mailchimp']['api_key'] : '';
+/**
+ * Dashboard User Data Template
+ *
+ * @author JegStudio
+ * @since 1.3.0
+ * @package jeg-element
+ */
+
+$user_data     = get_option( 'jkit_user_data' );
+$mailchimp_api = is_array( $user_data ) && isset( $user_data['mailchimp']['api_key'] ) ? $user_data['mailchimp']['api_key'] : '';
 ?>
 
 <div class="jkit-dashboard-body-wrap">
@@ -15,7 +23,7 @@
 				<div class="jkit-form-tab-content">
 					<div class="jkit-form-input-group mailchimp-api-key">
 						<label for="data[mailchimp][api_key]">API Key</label>
-						<input type="text" id="data[mailchimp][api_key]" name="data[mailchimp][api_key]" value="<?php echo $mailchimp_api; ?>">
+						<input type="text" id="data[mailchimp][api_key]" name="data[mailchimp][api_key]" value="<?php echo esc_html( $mailchimp_api ); ?>">
 					</div>
 				</div>
 			</div>

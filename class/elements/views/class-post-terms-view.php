@@ -1,4 +1,11 @@
 <?php
+/**
+ * Post Terms View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.5.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,9 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Post_Terms_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		$content   = '';

@@ -1,4 +1,11 @@
 <?php
+/**
+ * Countdown Option Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.2.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
@@ -51,6 +58,8 @@ class Countdown_Option extends Option_Abstract {
 	}
 
 	/**
+	 * Get template list option
+	 *
 	 * @return mixed
 	 */
 	private function template_list() {

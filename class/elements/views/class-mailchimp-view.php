@@ -1,4 +1,11 @@
 <?php
+/**
+ * Mailchimp View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.3.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,9 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Mailchimp_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		$name    = $this->render_name_form();
@@ -42,11 +46,11 @@ class Mailchimp_View extends View_Abstract {
 
 	/**
 	 * Build Email Form
-	 *
-	 * @return mixed
 	 */
 	protected function render_email_form() {
-		$icon_label  = $label  = null;
+		$icon_label = null;
+		$label      = null;
+
 		$icon_enable = 'yes' === $this->attribute['sg_form_email_icon_enable'];
 		$label_text  = esc_attr( $this->attribute['sg_form_email_label'] );
 		$placeholder = esc_attr( $this->attribute['sg_form_email_placeholder'] );
@@ -89,15 +93,15 @@ class Mailchimp_View extends View_Abstract {
 
 	/**
 	 * Build Phone Form
-	 *
-	 * @return mixed
 	 */
 	protected function render_phone_form() {
 		$form   = null;
 		$enable = 'yes' === $this->attribute['sg_form_phone_enable'];
 
 		if ( $enable ) {
-			$icon_label  = $label  = null;
+			$icon_label = null;
+			$label      = null;
+
 			$icon_enable = 'yes' === $this->attribute['sg_form_phone_icon_enable'];
 			$label_text  = esc_attr( $this->attribute['sg_form_phone_label'] );
 			$placeholder = esc_attr( $this->attribute['sg_form_phone_placeholder'] );
@@ -141,8 +145,6 @@ class Mailchimp_View extends View_Abstract {
 
 	/**
 	 * Build Name Form
-	 *
-	 * @return mixed
 	 */
 	protected function render_name_form() {
 		$form   = '';
@@ -152,7 +154,9 @@ class Mailchimp_View extends View_Abstract {
 			/**
 			 * First Name Form
 			 */
-			$icon_label  = $label  = null;
+			$icon_label = null;
+			$label      = null;
+
 			$icon_enable = 'yes' === $this->attribute['sg_form_name_first_icon_enable'];
 			$label_text  = esc_attr( $this->attribute['sg_form_name_first_label'] );
 			$placeholder = esc_attr( $this->attribute['sg_form_name_first_placeholder'] );
@@ -193,7 +197,9 @@ class Mailchimp_View extends View_Abstract {
 			/**
 			 * Last Name Form
 			 */
-			$icon_label  = $label  = null;
+			$icon_label = null;
+			$label      = null;
+
 			$icon_enable = 'yes' === $this->attribute['sg_form_name_last_icon_enable'];
 			$label_text  = esc_attr( $this->attribute['sg_form_name_last_label'] );
 			$placeholder = esc_attr( $this->attribute['sg_form_name_last_placeholder'] );
@@ -265,10 +271,12 @@ class Mailchimp_View extends View_Abstract {
 	 * Ajax request handler
 	 */
 	public function ajax_request() {
-		$api_key     = '';
-		$data        = $_REQUEST['data'];
+		$api_key = '';
+		// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
+		$data        = jeg_sanitize_input_field( $_REQUEST['data'] );
+		// @codingStandardsIgnoreEnd
 		$user_data   = get_option( 'jkit_user_data' );
-		$check_admin = in_array( 'administrator', wp_get_current_user()->roles );
+		$check_admin = in_array( 'administrator', wp_get_current_user()->roles, true );
 
 		if ( is_array( $user_data ) && isset( $user_data['mailchimp']['api_key'] ) && ! empty( $user_data['mailchimp']['api_key'] ) ) {
 			$api_key = $user_data['mailchimp']['api_key'];
@@ -330,7 +338,7 @@ class Mailchimp_View extends View_Abstract {
 					'Authorization' => 'apikey ' . $api_key,
 					'Content-Type'  => 'application/json; charset=utf-8',
 				),
-				'body'        => json_encode( $payload ),
+				'body'        => wp_json_encode( $payload ),
 			)
 		);
 
@@ -364,6 +372,5 @@ class Mailchimp_View extends View_Abstract {
 				'status_code' => 200,
 			)
 		);
-		return;
 	}
 }

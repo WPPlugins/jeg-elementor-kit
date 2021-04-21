@@ -21,6 +21,8 @@ use Jeg\Elementor_Kit\Elements\Element;
  */
 class Init {
 	/**
+	 * Class Instance
+	 *
 	 * @var Init
 	 */
 	private static $instance;
@@ -51,6 +53,8 @@ class Init {
 	}
 
 	/**
+	 * Get class instance
+	 *
 	 * @return Init
 	 */
 	public static function instance() {
@@ -63,6 +67,8 @@ class Init {
 
 	/**
 	 * Add body class
+	 *
+	 * @param array $classes Body classes.
 	 */
 	public function load_body_class( $classes ) {
 		$classes[] = 'jkit-color-scheme';

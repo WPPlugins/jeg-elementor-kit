@@ -1,4 +1,11 @@
 <?php
+/**
+ * Animated Text View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.1.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,9 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Animated_Text_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		$tag    = esc_attr( $this->attribute['sg_text_html_tag'] );
@@ -26,8 +30,6 @@ class Animated_Text_View extends View_Abstract {
 
 	/**
 	 * Render Text
-	 *
-	 * @return mixed
 	 */
 	private function render_text() {
 		$normal_color_style  = esc_attr( $this->attribute['sg_text_normal_color_style'] );
@@ -49,7 +51,7 @@ class Animated_Text_View extends View_Abstract {
 	}
 
 	/**
-	 * @return mixed
+	 * Render option
 	 */
 	private function render_option() {
 		$option = array();
@@ -73,7 +75,7 @@ class Animated_Text_View extends View_Abstract {
 				'delay'  => esc_attr( $delay ),
 			);
 
-			if ( in_array( $rotate, array( 'typing', 'swirl', 'blinds', 'wave' ) ) ) {
+			if ( in_array( $rotate, array( 'typing', 'swirl', 'blinds', 'wave' ), true ) ) {
 				$option['letter-speed'] = esc_attr( $this->attribute['sg_text_letter_speed'] );
 			}
 
@@ -98,14 +100,14 @@ class Animated_Text_View extends View_Abstract {
 	}
 
 	/**
-	 * @return mixed
+	 * Render Rotating List
 	 */
 	private function render_rotating_list() {
 		$text_list    = '';
 		$lists        = $this->attribute['sg_text_rotating_list'];
 		$rotate_style = $this->attribute['sg_text_rotating'];
 
-		if ( in_array( $rotate_style, array( 'typing', 'swirl', 'blinds', 'wave' ) ) ) {
+		if ( in_array( $rotate_style, array( 'typing', 'swirl', 'blinds', 'wave' ), true ) ) {
 			foreach ( $lists as $list ) {
 				$text_list = $text_list . '<span class="dynamic-text">';
 
@@ -125,11 +127,15 @@ class Animated_Text_View extends View_Abstract {
 	}
 
 	/**
-	 * @param $stroke
+	 * Get stroke SVG
+	 *
+	 * @param string $stroke Stroke option.
 	 */
 	private function get_stroke( $stroke ) {
-		$gradient_svg = $gradient_stroke = '';
-		$color_style  = esc_attr( $this->attribute['st_highlight_color_style'] );
+		$gradient_svg    = '';
+		$gradient_stroke = '';
+
+		$color_style = esc_attr( $this->attribute['st_highlight_color_style'] );
 
 		if ( 'gradient' === $color_style ) {
 			$gradient_svg    = '<linearGradient x1="0" y1="0" x2="100%" y2="100%" id="jkit-highlight-gradient"><stop offset="0"/><stop offset="100%"/></linearGradient>';

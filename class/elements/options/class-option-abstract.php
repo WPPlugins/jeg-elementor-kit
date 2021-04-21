@@ -1,4 +1,11 @@
 <?php
+/**
+ * Elements Option Abstract Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.1.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
@@ -97,6 +104,9 @@ class Option_Abstract extends Elements_Option_Abstract {
 		);
 	}
 
+	/**
+	 * Set No Content Style Option
+	 */
 	public function set_nocontent_style_segment() {
 		$this->segments['style_nocontent'] = array(
 			'name'      => esc_html__( 'No Content', 'jeg-elementor-kit' ),
@@ -105,6 +115,9 @@ class Option_Abstract extends Elements_Option_Abstract {
 		);
 	}
 
+	/**
+	 * Set Pagination Option
+	 */
 	public function set_pagination_segment() {
 		$this->segments['segment_pagination'] = array(
 			'name'     => esc_html__( 'Pagination', 'jeg-elementor-kit' ),
@@ -126,7 +139,7 @@ class Option_Abstract extends Elements_Option_Abstract {
 	/**
 	 * Pagination option
 	 *
-	 * @param $number
+	 * @param int $number Number post.
 	 */
 	public function pagination_option( $number ) {
 		$this->options['pagination_alert'] = array(
@@ -270,6 +283,9 @@ class Option_Abstract extends Elements_Option_Abstract {
 		);
 	}
 
+	/**
+	 * No Content Style Options
+	 */
 	public function nocontent_style() {
 		$this->options['st_nocontent_text'] = array(
 			'type'        => 'text',
@@ -657,6 +673,7 @@ class Option_Abstract extends Elements_Option_Abstract {
 				'type'        => 'select',
 				'multiple'    => PHP_INT_MAX,
 				'title'       => $value['name'],
+				/* translators: %s: taxonomy name */
 				'description' => sprintf( esc_html__( 'Write to search the %s that you want to include as filter.', 'jeg-elementor-kit' ), strtolower( $value['name'] ) ),
 				'ajax'        => 'jeg_find_custom_term',
 				'nonce'       => wp_create_nonce( 'jeg_find_custom_term' ),

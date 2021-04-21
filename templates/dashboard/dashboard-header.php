@@ -1,4 +1,11 @@
 <?php
+/**
+ * Dashboard User Data Header
+ *
+ * @author JegStudio
+ * @since 1.3.0
+ * @package jeg-element
+ */
 
 use Jeg\Elementor_Kit\Dashboard\Dashboard;
 

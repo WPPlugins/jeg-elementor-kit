@@ -3,16 +3,14 @@
  * Jeg Elementor Kit Class
  *
  * @package jeg-elementor-kit
- *
  * @author JegStudio
- *
  * @since 1.2.0
  */
 
 namespace Jeg\Elementor_Kit\Ajax;
 
 use Jeg\Element\Element as Jeg_Element;
-use Jeg\Element\Elements\Elements_View_Abstract;
+use Jeg\Elementor_Kit\Elements\Views\View_Abstract;
 
 /**
  * Class Ajax
@@ -42,6 +40,8 @@ class Ajax {
 	public $manager;
 
 	/**
+	 * Class instance
+	 *
 	 * @var Element
 	 */
 	private static $instance;
@@ -70,7 +70,9 @@ class Ajax {
 	}
 
 	/**
-	 * @return Elements
+	 * Get class instance
+	 *
+	 * @return Ajax
 	 */
 	public static function instance() {
 		if ( null === static::$instance ) {
@@ -83,7 +85,7 @@ class Ajax {
 	/**
 	 * Parse ajax request handler
 	 *
-	 * @param $wp
+	 * @param WP $wp Current WordPress environment instance (passed by reference).
 	 */
 	public function ajax_parse_request( $wp ) {
 		if ( array_key_exists( $this->endpoint, $wp->query_vars ) ) {
@@ -97,8 +99,10 @@ class Ajax {
 				$this->element_ajax( $element_name );
 			}
 
-			if ( 'save_user_data' === $action && isset( $_POST['form_data'] ) ) {
-				$this->save_user_data( $_POST['form_data'] );
+			if ( 'save_user_data' === $action && isset( $_POST['form_data'], $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['nonce'] ), jkit_get_nonce_identifier() ) ) {
+				// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
+				$this->save_user_data( jeg_sanitize_input_field( wp_unslash( $_POST['form_data'] ) ) );
+				// @codingStandardsIgnoreEnd
 				wp_send_json(
 					array(
 						'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
@@ -115,15 +119,15 @@ class Ajax {
 	/**
 	 * Handle block ajax request
 	 *
-	 * @param  $block_ajax
-	 * @return null
+	 * @param string $element_ajax Element ajax.
+	 * @return mixed
 	 */
 	public function element_ajax( $element_ajax ) {
 		$this->element_name_ajax = $element_ajax;
 		add_filter( 'jeg_register_elements', array( $this, 'register_ajax_element' ) );
 		$instance = $this->manager->get_element_view( $element_ajax );
 
-		if ( $instance instanceof Elements_View_Abstract ) {
+		if ( $instance instanceof View_Abstract ) {
 			$instance->ajax_request();
 		} else {
 			return null;
@@ -133,8 +137,8 @@ class Ajax {
 	/**
 	 * Register module element for ajax
 	 *
-	 * @param  $elements
-	 * @return mixed
+	 * @param  array $elements Elements.
+	 * @return array
 	 */
 	public function register_ajax_element( $elements ) {
 		$name      = str_replace( 'jkit_', '', $this->element_name_ajax );
@@ -151,7 +155,7 @@ class Ajax {
 	/**
 	 * Register ajax query vars
 	 *
-	 * @param  $vars
+	 * @param  string[] $vars The array of allowed query variable names.
 	 * @return array
 	 */
 	public function ajax_query_vars( $vars ) {
@@ -173,7 +177,7 @@ class Ajax {
 	/**
 	 * Save User Data
 	 *
-	 * @return bool
+	 * @param array $data User data.
 	 */
 	public function save_user_data( $data ) {
 		$save = array(

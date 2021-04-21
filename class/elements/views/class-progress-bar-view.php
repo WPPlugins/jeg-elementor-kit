@@ -1,4 +1,11 @@
 <?php
+/**
+ * Progress Bar View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.0.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,9 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Progress_Bar_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		$output             = null;
@@ -53,9 +57,6 @@ class Progress_Bar_View extends View_Abstract {
 
 	/**
 	 * Render Icon
-	 *
-	 * @param  $attr
-	 * @return mixed
 	 */
 	private function render_icon() {
 		$icon = null;

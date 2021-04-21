@@ -1,4 +1,11 @@
 <?php
+/**
+ * Category List Option Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.3.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
@@ -68,7 +75,6 @@ class Category_List_Option extends Option_Abstract {
 	 * Element options
 	 */
 	public function set_options() {
-		// $this->set_content_filter_option( $this->number_post );
 		$this->set_style_option();
 		$this->set_element_options();
 

@@ -14,7 +14,9 @@ if ( ! function_exists( 'jkit_get_menu_option' ) ) {
 	 * @return array
 	 */
 	function jkit_get_menu_option() {
-		if ( ! $menus = wp_cache_get( 'menu', 'jeg-elementor-kit' ) ) {
+		$menus = wp_cache_get( 'menu', 'jeg-elementor-kit' );
+
+		if ( ! $menus ) {
 			$menus = wp_get_nav_menus();
 			wp_cache_set( 'menu', $menus, 'jeg-elementor-kit' );
 		}
@@ -75,9 +77,9 @@ if ( ! function_exists( 'jkit_get_post_ago_time' ) ) {
 	 */
 	function jkit_get_post_ago_time( $type, $post ) {
 		if ( 'published' === $type ) {
-			$output = jkit_ago_time( human_time_diff( get_the_time( 'U', $post ), current_time( 'timestamp' ) ) );
+			$output = jkit_ago_time( human_time_diff( get_the_time( 'U', $post ), time() ) );
 		} else {
-			$output = jkit_ago_time( human_time_diff( get_the_modified_time( 'U', $post ), current_time( 'timestamp' ) ) );
+			$output = jkit_ago_time( human_time_diff( get_the_modified_time( 'U', $post ), time() ) );
 		}
 
 		return $output;
@@ -133,9 +135,9 @@ if ( ! function_exists( 'jkit_get_template_part' ) ) {
 	/**
 	 * Get custom tempate directory
 	 *
-	 * @param $slug
-	 * @param null $name
-	 * @param bool $dir
+	 * @param string      $slug Template slug.
+	 * @param string|null $name Template name.
+	 * @param bool        $dir Template directory.
 	 */
 	function jkit_get_template_part( $slug, $name = null, $dir = JEG_ELEMENTOR_KIT_DIR ) {
 		do_action( "jkit_get_template_part_{$slug}", $slug, $name, $dir );
@@ -155,13 +157,13 @@ if ( ! function_exists( 'jkit_get_template_path' ) ) {
 	/**
 	 * Get custom template path
 	 *
-	 * @param $template_names
-	 * @param bool           $load
-	 * @param bool           $require_once
+	 * @param array  $template_names Templates.
+	 * @param bool   $load Load template.
+	 * @param bool   $require_once Require once.
 	 *
-	 * @param string         $dir
+	 * @param string $dir Template directory.
 	 *
-	 * @return string
+	 * @return mixed
 	 */
 	function jkit_get_template_path( $template_names, $load = false, $require_once = true, $dir = JEG_ELEMENTOR_KIT_DIR ) {
 		$located = '';
@@ -185,3 +187,25 @@ if ( ! function_exists( 'jkit_get_template_path' ) ) {
 	}
 }
 /** End custom template directory */
+
+if ( ! function_exists( 'jkit_get_nonce_identifier' ) ) {
+	/**
+	 * Get nonce identifier
+	 *
+	 * @return string
+	 */
+	function jkit_get_nonce_identifier() {
+		return 'jkit-nonce';
+	}
+}
+
+if ( ! function_exists( 'jkit_create_global_nonce' ) ) {
+	/**
+	 * Get nonce identifier
+	 *
+	 * @return string
+	 */
+	function jkit_create_global_nonce() {
+		return wp_create_nonce( jkit_get_nonce_identifier() );
+	}
+}

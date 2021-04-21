@@ -1,4 +1,11 @@
 <?php
+/**
+ * Animated Text Elementor Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.1.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Elementor;
 

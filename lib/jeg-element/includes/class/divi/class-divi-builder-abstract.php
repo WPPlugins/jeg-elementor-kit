@@ -24,7 +24,7 @@ abstract class Divi_Builder_Abstract extends \ET_Builder_Module {
 	 *
 	 * @var string
 	 */
-	public $vb_support = 'off';
+	public $vb_support = 'partial';
 
 	/**
 	 * Module Credits

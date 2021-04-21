@@ -33,11 +33,15 @@ class Dashboard {
 
 
 	/**
+	 * Template slug
 	 *
+	 * @var string
 	 */
 	private $template_slug = 'templates/dashboard/dashboard';
 
 	/**
+	 * Class instance
+	 *
 	 * @var Element
 	 */
 	private static $instance;
@@ -67,7 +71,9 @@ class Dashboard {
 	}
 
 	/**
-	 * @return Elements
+	 * Get class instance
+	 *
+	 * @return Dashboard
 	 */
 	public static function instance() {
 		if ( null === static::$instance ) {
@@ -91,12 +97,15 @@ class Dashboard {
 	}
 
 	/**
-	 * Load Asset
+	 * Load style
 	 */
 	public function load_style() {
 		wp_enqueue_style( 'jkit-dashboard', JEG_ELEMENTOR_KIT_URL . '/assets/css/admin/dashboard.css', null, JEG_ELEMENTOR_KIT_VERSION );
 	}
 
+	/**
+	 * Load scripts
+	 */
 	public function load_asset() {
 		wp_register_script( 'jkit-dashboard', JEG_ELEMENTOR_KIT_URL . '/assets/js/dashboard/dashboard.js', array( 'underscore', 'jquery', 'jquery-ui-draggable', 'jquery-ui-sortable' ), JEG_ELEMENTOR_KIT_VERSION, true );
 		wp_add_inline_script( 'jkit-dashboard', $this->ajax_url() );
@@ -113,15 +122,6 @@ class Dashboard {
 	 * @return array
 	 */
 	public function get_admin_menu() {
-		// $menu[] = [
-		// 'title'        => esc_html__( 'Dashboard', 'jeg-elementor-kit' ),
-		// 'menu'         => esc_html__( 'Dashboard', 'jeg-elementor-kit' ),
-		// 'slug'         => self::$slug,
-		// 'action'       => [ &$this, 'dashboard_content' ],
-		// 'priority'     => 51,
-		// 'show_on_menu' => true,
-		// ];
-
 		$menu[] = array(
 			'title'        => esc_html__( 'User Data', 'jeg-elementor-kit' ),
 			'menu'         => esc_html__( 'User Data', 'jeg-elementor-kit' ),
@@ -135,7 +135,7 @@ class Dashboard {
 	}
 
 	/**
-	 * parent_menu
+	 * Parent Menu
 	 *
 	 * @return void
 	 */
@@ -217,7 +217,7 @@ class Dashboard {
 		if ( is_admin() ) {
 			$ajax_url = add_query_arg( array( $this->endpoint => 'jkit_user_data' ), esc_url( home_url( '/' ) ) );
 
-			return 'var jkit_ajax_url = "' . esc_url( $ajax_url ) . '";';
+			return 'var jkit_ajax_url = "' . esc_url( $ajax_url ) . '", jkit_nonce = "' . jkit_create_global_nonce() . '";';
 		}
 
 		return null;

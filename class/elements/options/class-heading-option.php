@@ -1,4 +1,11 @@
 <?php
+/**
+ * Heading Option Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.4.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 

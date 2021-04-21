@@ -1,4 +1,11 @@
 <?php
+/**
+ * Video Button View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.2.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,9 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Video_Button_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		$url   = esc_url( $this->attribute['sg_video_url'] );
@@ -43,7 +47,9 @@ class Video_Button_View extends View_Abstract {
 	 * @return mixed
 	 */
 	private function render_content() {
-		$icon = $text = $content = null;
+		$icon    = null;
+		$text    = null;
+		$content = null;
 
 		$button_type = $this->attribute['sg_video_button_style'];
 		$icon_enable = $this->attribute['sg_video_button_icon_enable'];

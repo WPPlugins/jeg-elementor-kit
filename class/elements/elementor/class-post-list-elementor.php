@@ -1,4 +1,11 @@
 <?php
+/**
+ * Post List Elementor Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.2.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Elementor;
 

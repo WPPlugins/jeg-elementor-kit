@@ -44,6 +44,7 @@
             data: {
               form_data: formData,
               action: 'save_user_data',
+              nonce: jkit_nonce
             },
             dataType: 'json',
             encode: true

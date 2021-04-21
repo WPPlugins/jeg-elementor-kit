@@ -1,4 +1,11 @@
 <?php
+/**
+ * Post Block View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.0.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -37,9 +44,10 @@ class Post_Block_View extends View_Abstract {
 	}
 
 	/**
-	 * @param  $results
-	 * @param  $attr
-	 * @return mixed
+	 * Render result element
+	 *
+	 * @param array $results Result element.
+	 * @param array $attr Options.
 	 */
 	public function render_result_element( $results, $attr ) {
 		$attr = $this->filter_post_attribute( $attr );
@@ -67,7 +75,9 @@ class Post_Block_View extends View_Abstract {
 	 * Ajax request handler
 	 */
 	public function ajax_request() {
+		// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
 		$attr        = jeg_sanitize_input_field( $_REQUEST['data'] );
+		// @codingStandardsIgnoreEnd
 		$query_param = $this->build_ajax_query( $attr );
 		$results     = $this->build_query( $query_param );
 
@@ -356,7 +366,7 @@ class Post_Block_View extends View_Abstract {
 	/**
 	 * Build column type 1 method
 	 *
-	 * @param  $results
+	 * @param array $results Result element.
 	 * @return string
 	 */
 	public function build_column( $results ) {

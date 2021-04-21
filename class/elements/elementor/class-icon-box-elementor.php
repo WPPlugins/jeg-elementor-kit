@@ -1,4 +1,11 @@
 <?php
+/**
+ * Icon Box Elementor Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.0.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Elementor;
 

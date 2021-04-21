@@ -1,4 +1,11 @@
 <?php
+/**
+ * Gallery View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.0.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,8 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Gallery_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @return mixed
 	 */
 	public function build_content() {
 		$grid_desktop       = ! empty( $this->attribute['sg_setting_column_responsive']['size'] ) ? 'grid-desktop-' . esc_attr( $this->attribute['sg_setting_column_responsive']['size'] ) : '';
@@ -100,8 +105,6 @@ class Gallery_View extends View_Abstract {
 
 	/**
 	 * Get Item List
-	 *
-	 * @return mixed
 	 */
 	private function get_item_list() {
 		$items          = array();
@@ -139,7 +142,7 @@ class Gallery_View extends View_Abstract {
 						$video_icon = '<div class="video-icon-bg"><i class="' . $list['sg_gallery_list_video_icon']['value'] . '"></i></div>';
 
 						if ( 'lightbox' === $list['sg_gallery_list_video_to'] ) {
-							$video_link = $this->render_url_element( $media_url_attribute, null, 'gallery-link', $video_icon, 'data-elementor-open-lightbox="yes" data-elementor-lightbox-video="' . $video_url . '" data-elementor-lightbox-slideshow="' . 'jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
+							$video_link = $this->render_url_element( $media_url_attribute, null, 'gallery-link', $video_icon, 'data-elementor-open-lightbox="yes" data-elementor-lightbox-video="' . $video_url . '" data-elementor-lightbox-slideshow="jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
 						} else {
 							$video_link = $this->render_url_element( $list['sg_gallery_list_video_link'], null, 'gallery-link', $video_icon );
 						}
@@ -182,9 +185,9 @@ class Gallery_View extends View_Abstract {
 						break;
 					case 'lightbox':
 						if ( 'overlay' === $layout_type ) {
-							$caption = $this->render_url_element( $media_url_attribute, null, 'gallery-link', $caption, 'data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="' . 'jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
+							$caption = $this->render_url_element( $media_url_attribute, null, 'gallery-link', $caption, 'data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
 						} else {
-							$thumbnail = $this->render_url_element( $media_url_attribute, null, 'gallery-link', $thumbnail, 'data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="' . 'jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
+							$thumbnail = $this->render_url_element( $media_url_attribute, null, 'gallery-link', $thumbnail, 'data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
 						}
 
 						break;
@@ -208,7 +211,8 @@ class Gallery_View extends View_Abstract {
 	/**
 	 * Render Items
 	 *
-	 * @return mixed
+	 * @param array $list Item.
+	 * @param int   $count Count Item.
 	 */
 	private function render_items( $list, $count ) {
 		$items = '';
@@ -225,16 +229,18 @@ class Gallery_View extends View_Abstract {
 	}
 
 	/**
-	 * @param $list
+	 * Convert List
+	 *
+	 * @param array $list Item.
 	 */
 	private function convert_list( $list ) {
-		return htmlspecialchars( json_encode( $list ), ENT_QUOTES, 'UTF-8' );
+		return htmlspecialchars( wp_json_encode( $list ), ENT_QUOTES, 'UTF-8' );
 	}
 
 	/**
 	 * Render Button
 	 *
-	 * @param $param
+	 * @param array $list Item.
 	 */
 	private function render_button( $list ) {
 		$buttons          = null;
@@ -261,7 +267,7 @@ class Gallery_View extends View_Abstract {
 			$buttons = '<div class="item-buttons">';
 
 			if ( $enable_lightbox && ! $enable_video ) {
-				$buttons = $buttons . $this->render_url_element( $media_url_attribute, null, 'gallery-link', '<span class="item-icon-inner"><i class="' . $lightbox_icon . '" aria-hidden="true"></i></span>', 'data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="' . 'jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
+				$buttons = $buttons . $this->render_url_element( $media_url_attribute, null, 'gallery-link', '<span class="item-icon-inner"><i class="' . $lightbox_icon . '" aria-hidden="true"></i></span>', 'data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
 			}
 
 			if ( $enable_link && ! $enable_video ) {
@@ -277,10 +283,7 @@ class Gallery_View extends View_Abstract {
 	/**
 	 * Render Caption
 	 *
-	 * @param  $type
-	 * @param  $title
-	 * @param  $content
-	 * @return mixed
+	 * @param array $list Gallery Item.
 	 */
 	private function render_caption( $list ) {
 		$caption          = null;
@@ -312,7 +315,7 @@ class Gallery_View extends View_Abstract {
 					$link_icon = '<div class="video-icon-bg"><i class="' . $list['sg_gallery_list_video_icon']['value'] . '"></i></div>';
 
 					if ( 'lightbox' === $list['sg_gallery_list_video_to'] ) {
-						$link = $this->render_url_element( $media_url_attribute, null, 'gallery-link', $link_icon, 'data-elementor-open-lightbox="yes" data-elementor-lightbox-video="' . $url . '" data-elementor-lightbox-slideshow="' . 'jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
+						$link = $this->render_url_element( $media_url_attribute, null, 'gallery-link', $link_icon, 'data-elementor-open-lightbox="yes" data-elementor-lightbox-video="' . $url . '" data-elementor-lightbox-slideshow="jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
 					} else {
 						$link = $this->render_url_element( $list['sg_gallery_list_video_link'], null, 'gallery-link', $link_icon );
 					}
@@ -328,7 +331,7 @@ class Gallery_View extends View_Abstract {
 					$animation = ! empty( $this->attribute['sg_setting_hover'] ) ? 'overlay-' . esc_attr( $this->attribute['sg_setting_hover'] ) : '';
 					$buttons   = $this->render_button( $list );
 					$caption   =
-					'<div class="caption-wrap style-overlay' . ' ' . $animation . '">
+					'<div class="caption-wrap style-overlay ' . $animation . '">
                         <div class="item-hover-bg"></div>
                         <div class="item-caption-over">
                             <' . $html_tag . ' class="item-title">' . $title . '</' . $html_tag . '>
@@ -358,8 +361,7 @@ class Gallery_View extends View_Abstract {
 	/**
 	 * Render Price Rating
 	 *
-	 * @param  $list
-	 * @return mixed
+	 * @param array $list Gallery Item.
 	 */
 	private function render_price_rating( $list ) {
 		$output         = '';
@@ -395,11 +397,10 @@ class Gallery_View extends View_Abstract {
 
 	/**
 	 * Render Load More
-	 *
-	 * @return mixed
 	 */
 	private function render_load_more() {
-		$load_more = $label = null;
+		$load_more = null;
+		$label     = null;
 
 		$loadmore_enable        = esc_attr( $this->attribute['sg_loadmore_enable'] );
 		$loadmore_icon          = esc_attr( $this->attribute['sg_loadmore_button_icon']['value'] );
@@ -429,11 +430,12 @@ class Gallery_View extends View_Abstract {
 	}
 
 	/**
-	 * @param  $text
-	 * @return mixed
+	 * Get filter ID
+	 *
+	 * @param string $text Filter text.
 	 */
 	private function get_filter_id( $text ) {
-		$filter_id = strip_tags( $text );
+		$filter_id = wp_strip_all_tags( $text );
 		$filter_id = preg_replace( '/\p{P}/', '', $filter_id );
 		$filter_id = str_replace( array( ' ', '$', '.', '#', '"', '\'' ), '-', $filter_id );
 

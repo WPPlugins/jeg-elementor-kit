@@ -1,4 +1,11 @@
 <?php
+/**
+ * Button View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.2.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,9 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Button_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		$label         = esc_attr( $this->attribute['sg_content_label'] );

@@ -1,4 +1,11 @@
 <?php
+/**
+ * Post List View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.2.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -38,9 +45,10 @@ class Post_List_View extends View_Abstract {
 	}
 
 	/**
-	 * @param  $results
-	 * @param  $attr
-	 * @return mixed
+	 * Render result element
+	 *
+	 * @param array $results Result element.
+	 * @param array $attr Options.
 	 */
 	public function render_result_element( $results, $attr ) {
 		$attr = $this->filter_post_attribute( $attr );
@@ -69,7 +77,9 @@ class Post_List_View extends View_Abstract {
 	 * Ajax request handler
 	 */
 	public function ajax_request() {
+		// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
 		$attr        = jeg_sanitize_input_field( $_REQUEST['data'] );
+		// @codingStandardsIgnoreEnd
 		$query_param = $this->build_ajax_query( $attr );
 		$results     = $this->build_query( $query_param );
 
@@ -188,7 +198,7 @@ class Post_List_View extends View_Abstract {
 	/**
 	 * Build column type 1 method
 	 *
-	 * @param  $results
+	 * @param array $results Result element.
 	 * @return string
 	 */
 	public function build_column( $results ) {
@@ -196,7 +206,9 @@ class Post_List_View extends View_Abstract {
 		$image_size = $this->attribute['sg_content_image_size_imagesize_size'];
 
 		foreach ( $results as $post ) {
-			$content = $thumbnail = $bg = null;
+			$content   = null;
+			$thumbnail = null;
+			$bg        = null;
 
 			if ( 'top' === $this->attribute['sg_content_meta_position'] ) {
 				$content = $this->post_meta( $post ) . '<span class="jkit-postlist-title">' . esc_attr( get_the_title( $post ) ) . '</span>';
@@ -233,11 +245,15 @@ class Post_List_View extends View_Abstract {
 	}
 
 	/**
-	 * @param  $post
+	 * Get post meta
+	 *
+	 * @param WP_Post $post Post.
 	 * @return mixed
 	 */
 	public function post_meta( $post ) {
-		$meta = $date = $category = null;
+		$meta     = null;
+		$date     = null;
+		$category = null;
 
 		if ( 'yes' === $this->attribute['sg_content_meta_enable'] ) {
 			if ( 'yes' === $this->attribute['sg_content_meta_date_enable'] ) {

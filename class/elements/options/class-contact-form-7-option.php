@@ -1,4 +1,11 @@
 <?php
+/**
+ * Contact Form 7 Option Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.0.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
@@ -51,6 +58,8 @@ class Contact_Form_7_Option extends Option_Abstract {
 	}
 
 	/**
+	 * Get contact form list option
+	 *
 	 * @return array
 	 */
 	private function contact_form_list() {

@@ -1,4 +1,11 @@
 <?php
+/**
+ * Accordion View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.0.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,20 +17,18 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Accordion_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		return $this->render_wrapper( 'accordion', $this->render_accordion(), array( 'style-' . $this->attribute['sg_accordion_style'] ) );
 	}
 
 	/**
-	 * @param  $attr
-	 * @return mixed
+	 * Render Accordion
 	 */
 	private function render_accordion() {
-		$accordions = $left_icon = $right_icon = '';
+		$accordions = '';
+		$left_icon  = '';
+		$right_icon = '';
 
 		$left_icon_normal  = esc_attr( $this->attribute['sg_icon_left']['value'] );
 		$left_icon_active  = esc_attr( $this->attribute['sg_icon_left_active']['value'] );

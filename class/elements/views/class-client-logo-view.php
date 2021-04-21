@@ -1,4 +1,11 @@
 <?php
+/**
+ * Client Logo View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.0.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,9 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Client_Logo_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		$grid_desktop   = ! empty( $this->attribute['sg_setting_slide_show_responsive']['size'] ) ? 'grid-desktop-' . esc_attr( $this->attribute['sg_setting_slide_show_responsive']['size'] ) : '';
@@ -35,9 +39,6 @@ class Client_Logo_View extends View_Abstract {
 
 	/**
 	 * Render Logo
-	 *
-	 * @param  $attr
-	 * @return mixed
 	 */
 	private function render_logo() {
 		$list_logo  = '';
@@ -63,9 +64,6 @@ class Client_Logo_View extends View_Abstract {
 
 	/**
 	 * Render Option
-	 *
-	 * @param  $attr
-	 * @return mixed
 	 */
 	private function render_option() {
 		$options = array(
@@ -85,6 +83,6 @@ class Client_Logo_View extends View_Abstract {
 			'arrow_position'       => 'top-left' === $this->attribute['sg_setting_arrow_position'] || 'top-right' === $this->attribute['sg_setting_arrow_position'] ? 'top' : 'bottom',
 		);
 
-		return htmlspecialchars( json_encode( $options ), ENT_QUOTES, 'UTF-8' );
+		return htmlspecialchars( wp_json_encode( $options ), ENT_QUOTES, 'UTF-8' );
 	}
 }

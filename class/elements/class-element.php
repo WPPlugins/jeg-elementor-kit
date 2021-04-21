@@ -73,6 +73,8 @@ class Element {
 	/**
 	 * Register all elements
 	 *
+	 * @param array $elements Elements.
+	 *
 	 * @return array
 	 */
 	public function register_element( $elements ) {
@@ -131,6 +133,8 @@ class Element {
 
 	/**
 	 * Add custom option to elementor widgets
+	 *
+	 * @param \Elementor\Element_Base $element The edited element.
 	 */
 	public function add_widget_options( $element ) {
 		$element->start_controls_section(
@@ -154,7 +158,7 @@ class Element {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}}' => '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);',
+					'{{WRAPPER}} .elementor-widget-container' => '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);',
 				),
 			)
 		);
@@ -183,7 +187,7 @@ class Element {
 				),
 				'description' => esc_html__( 'The blur effect will be set on the widget container. Make sure to set background to transparent to see the blur effect.', 'jeg-elementor-kit' ),
 				'selectors'   => array(
-					'{{WRAPPER}} > .elementor-widget-container' => '-webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
+					'{{WRAPPER}} .elementor-widget-container' => '-webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
 				),
 			)
 		);
@@ -193,6 +197,9 @@ class Element {
 
 	/**
 	 * Add custom option to elementor columns
+	 *
+	 * @param \Elementor\Element_Base $column The edited element.
+	 * @param array @args The         $args that sent to $element->start_controls_section.
 	 */
 	public function add_column_options( $column, $args ) {
 		$column->start_controls_section(
@@ -226,6 +233,9 @@ class Element {
 
 	/**
 	 * Add custom option to elementor sections
+	 *
+	 * @param \Elementor\Element_Base $section The edited element.
+	 * @param array                   $args The args that sent to $element->start_controls_section.
 	 */
 	public function add_section_options( $section, $args ) {
 		$section->start_controls_section(

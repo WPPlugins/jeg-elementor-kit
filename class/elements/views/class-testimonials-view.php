@@ -1,4 +1,11 @@
 <?php
+/**
+ * Testimonials View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.0.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,9 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Testimonials_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		$quote_position = 'yes' === $this->attribute['st_quote_override_position'] ? 'quote-override' : '';
@@ -40,9 +44,6 @@ class Testimonials_View extends View_Abstract {
 
 	/**
 	 * Render Testimonials
-	 *
-	 * @param  $attr
-	 * @return mixed
 	 */
 	private function render_testimonials() {
 		$testimonials = null;
@@ -68,9 +69,6 @@ class Testimonials_View extends View_Abstract {
 
 	/**
 	 * Render Testimonials Style 1
-	 *
-	 * @param  $attr
-	 * @return mixed
 	 */
 	private function render_testimonials_1() {
 		$testimonials            = '';
@@ -121,9 +119,6 @@ class Testimonials_View extends View_Abstract {
 
 	/**
 	 * Render Testimonials Style 2
-	 *
-	 * @param  $attr
-	 * @return mixed
 	 */
 	private function render_testimonials_2() {
 		$testimonials            = '';
@@ -186,9 +181,6 @@ class Testimonials_View extends View_Abstract {
 
 	/**
 	 * Render Testimonials Style 3
-	 *
-	 * @param  $attr
-	 * @return mixed
 	 */
 	private function render_testimonials_3() {
 		$testimonials    = '';
@@ -237,9 +229,6 @@ class Testimonials_View extends View_Abstract {
 
 	/**
 	 * Render Testimonials Style 4
-	 *
-	 * @param  $attr
-	 * @return mixed
 	 */
 	private function render_testimonials_4() {
 		$testimonials    = '';
@@ -291,7 +280,7 @@ class Testimonials_View extends View_Abstract {
 	/**
 	 * Render stars rating
 	 *
-	 * @param $rating
+	 * @param int $value Rating value.
 	 */
 	private function render_rating( $value ) {
 		$rating       = '';
@@ -312,9 +301,6 @@ class Testimonials_View extends View_Abstract {
 
 	/**
 	 * Render Option
-	 *
-	 * @param  $attr
-	 * @return mixed
 	 */
 	private function render_option() {
 		$options = array(
@@ -334,6 +320,6 @@ class Testimonials_View extends View_Abstract {
 			'arrow_position'       => 'top-left' === $this->attribute['sg_setting_arrow_position'] || 'top-right' === $this->attribute['sg_setting_arrow_position'] ? 'top' : 'bottom',
 		);
 
-		return htmlspecialchars( json_encode( $options ), ENT_QUOTES, 'UTF-8' );
+		return htmlspecialchars( wp_json_encode( $options ), ENT_QUOTES, 'UTF-8' );
 	}
 }

@@ -1,4 +1,11 @@
 <?php
+/**
+ * Icon Box View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.0.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,8 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Icon_Box_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @return bool
 	 */
 	public function build_content() {
 		$hover_direction           = esc_attr( $this->attribute['st_background_hover_direction'] );
@@ -41,9 +46,6 @@ class Icon_Box_View extends View_Abstract {
 
 	/**
 	 * Render Title
-	 *
-	 * @param  $attr
-	 * @return mixed
 	 */
 	private function render_title() {
 		$title_tag = isset( $this->attribute['sg_setting_html_tag'] ) && ! empty( $this->attribute['sg_setting_html_tag'] ) ? esc_attr( $this->attribute['sg_setting_html_tag'] ) : 'h2';
@@ -55,8 +57,6 @@ class Icon_Box_View extends View_Abstract {
 
 	/**
 	 * Render Icon
-	 *
-	 * @return mixed
 	 */
 	private function render_icon() {
 		$icon = null;
@@ -92,8 +92,7 @@ class Icon_Box_View extends View_Abstract {
 	/**
 	 * Render Global Link
 	 *
-	 * @param  $icon_box
-	 * @return mixed
+	 * @param string $icon_box Icon Box.
 	 */
 	private function render_global_link( $icon_box ) {
 		if ( 'yes' === $this->attribute['sg_readmore_enable_globallink'] && ( 'no' === $this->attribute['sg_readmore_enable_button'] || ! $this->attribute['sg_readmore_enable_button'] ) ) {

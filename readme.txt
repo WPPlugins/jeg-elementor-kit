@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -65,7 +65,10 @@ Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on ad
 
 == Changelog ==
 
-= 1.6.1 - 2021-04-19 =
+= 1.6.2 - 2021-04-21 =
+* Improvement: Change rotate transform CSS to avoid conflict with entrance animation
+
+= 1.6.1 - 2021-04-20 =
 * Improvement: Add tooltip background color option to the progress bar
 * Improvement: Add switch color and background color option to the progress bar with switch style
 * Improvement: Add stripe color option to the progress bar with stripe style

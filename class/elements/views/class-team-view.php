@@ -1,4 +1,11 @@
 <?php
+/**
+ * Team View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.1.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,9 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Team_View extends View_Abstract {
 	/**
 	 * Build team element
-	 *
-	 * @param  $attr
-	 * @return string
 	 */
 	public function build_content() {
 		$output                = null;
@@ -103,9 +107,6 @@ class Team_View extends View_Abstract {
 
 	/**
 	 * Render pop up
-	 *
-	 * @param  $attr
-	 * @return string
 	 */
 	private function render_popup() {
 		$popup = null;
@@ -151,9 +152,6 @@ class Team_View extends View_Abstract {
 
 	/**
 	 * Render social icon profiles
-	 *
-	 * @param  $attr
-	 * @return string
 	 */
 	private function render_social() {
 		$social_list = '';

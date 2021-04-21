@@ -1,4 +1,11 @@
 <?php
+/**
+ * Heading View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.4.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,12 +17,11 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Heading_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
-		$content            = $class = '';
+		$content = '';
+		$class   = '';
+
 		$title              = $this->render_title();
 		$subtitle           = $this->render_subtitle();
 		$separator          = $this->render_separator();
@@ -78,7 +84,9 @@ class Heading_View extends View_Abstract {
 	 * @return mixed
 	 */
 	private function render_title() {
-		$title         = $class = '';
+		$title = '';
+		$class = '';
+
 		$html_tag      = esc_attr( $this->attribute['sg_title_html_tag'] );
 		$before        = esc_attr( $this->attribute['sg_title_before'] );
 		$focused       = esc_attr( $this->attribute['sg_title_focused'] );
@@ -106,8 +114,10 @@ class Heading_View extends View_Abstract {
 	 * @return mixed
 	 */
 	private function render_subtitle() {
-		$content = $class = '';
-		$enable  = 'yes' === $this->attribute['sg_subtitle_enable'];
+		$content = '';
+		$class   = '';
+
+		$enable = 'yes' === $this->attribute['sg_subtitle_enable'];
 
 		if ( $enable ) {
 			$html_tag       = esc_attr( $this->attribute['sg_subtitle_html_tag'] );

@@ -1,4 +1,11 @@
 <?php
+/**
+ * Portfolio Gallery View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.1.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,12 +17,12 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Portfolio_Gallery_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
-		$output      = $row      = $gallery      = '';
+		$output  = '';
+		$row     = '';
+		$gallery = '';
+
 		$html_tag    = esc_attr( $this->attribute['sg_setting_title_tag'] );
 		$behavior    = esc_attr( $this->attribute['sg_setting_behavior'] );
 		$image_size  = esc_attr( $this->attribute['sg_gallery_image_size_imagesize_size'] );
@@ -36,12 +43,20 @@ class Portfolio_Gallery_View extends View_Abstract {
 	}
 
 	/**
-	 * @param  $key
-	 * @param  $item
+	 * Render row item
+	 *
+	 * @param string $key Key.
+	 * @param array  $item Image option.
+	 * @param string $html_tag HTML Tag option.
+	 * @param bool   $more_enable More option enable.
+	 *
 	 * @return mixed
 	 */
 	public function render_row_item( $key, $item, $html_tag, $more_enable ) {
-		$info         = $more         = $output         = null;
+		$info   = null;
+		$more   = null;
+		$output = null;
+
 		$id           = 'elementor-repeater-item-' . esc_attr( $item['_id'] );
 		$title        = esc_attr( $item['sg_gallery_list_title'] );
 		$subtitle     = esc_attr( $item['sg_gallery_list_subtitle'] );
@@ -70,8 +85,12 @@ class Portfolio_Gallery_View extends View_Abstract {
 	}
 
 	/**
-	 * @param  $key
-	 * @param  $item
+	 * Render gallery item.
+	 *
+	 * @param string $key Key.
+	 * @param array  $item Image option.
+	 * @param string $image_size Image size option.
+	 *
 	 * @return mixed
 	 */
 	public function render_gallery_item( $key, $item, $image_size ) {

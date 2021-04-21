@@ -1,4 +1,11 @@
 <?php
+/**
+ * Post List Option Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.2.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
@@ -358,14 +365,8 @@ class Post_List_Option extends Option_Abstract {
 		$this->options['sg_content_meta_date_format_custom'] = array(
 			'type'        => 'text',
 			'title'       => esc_html__( 'Post Date Custom Format', 'jeg-elementor-kit' ),
-			'description' =>
-			wp_kses(
-				sprintf(
-					__( 'Insert custom date format for single post meta. For more detail about this format, please refer to <a href="%s" target="_blank">Developer Codex</a>.', 'jeg-elementor-kit' ),
-					'https://wordpress.org/support/article/formatting-date-and-time/'
-				),
-				wp_kses_allowed_html()
-			),
+			/* translators: %s: https://wordpress.org/support/article/formatting-date-and-time/ */
+			'description' => wp_kses( sprintf( __( 'Insert custom date format for single post meta. For more detail about this format, please refer to <a href="%s" target="_blank">Developer Codex</a>.', 'jeg-elementor-kit' ), 'https://wordpress.org/support/article/formatting-date-and-time/' ), wp_kses_allowed_html() ),
 			'default'     => get_option( 'date_format' ),
 			'segment'     => 'segment_content',
 			'dependency'  => array(

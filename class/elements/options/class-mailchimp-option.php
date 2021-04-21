@@ -1,4 +1,11 @@
 <?php
+/**
+ * Mailchimp Option Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.3.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Options;
 
@@ -53,7 +60,7 @@ class Mailchimp_Option extends Option_Abstract {
 	/**
 	 * Mailchimp Lists
 	 *
-	 * @return string
+	 * @param string $api_key Mailchimp API Key.
 	 */
 	public function mailchimp_list( $api_key ) {
 		$options = array( '' => esc_html__( 'Select List', 'jeg-elementor-kit' ) );
@@ -71,7 +78,7 @@ class Mailchimp_Option extends Option_Abstract {
 			$body   = (array) json_decode( $response['body'] );
 			$listed = isset( $body['lists'] ) ? $body['lists'] : array();
 
-			if ( is_array( $listed ) && sizeof( $listed ) > 0 ) {
+			if ( is_array( $listed ) && count( $listed ) > 0 ) {
 				foreach ( $listed as $v ) {
 					$options[ $v->id ] = $v->name;
 				}

@@ -1,4 +1,11 @@
 <?php
+/**
+ * Pie Chart View Class
+ *
+ * @package jeg-elementor-kit
+ * @author JegStudio
+ * @since 1.1.0
+ */
 
 namespace Jeg\Elementor_Kit\Elements\Views;
 
@@ -10,9 +17,6 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Pie_Chart_View extends View_Abstract {
 	/**
 	 * Build block content
-	 *
-	 * @param  $attr
-	 * @return bool
 	 */
 	public function build_content() {
 		$output               = null;
@@ -76,9 +80,6 @@ class Pie_Chart_View extends View_Abstract {
 
 	/**
 	 * Render chart
-	 *
-	 * @param  $attr
-	 * @return string
 	 */
 	private function render_chart() {
 		$content      = null;
@@ -114,9 +115,6 @@ class Pie_Chart_View extends View_Abstract {
 
 	/**
 	 * Render content
-	 *
-	 * @param  $attr
-	 * @return string
 	 */
 	private function render_content() {
 		$title       = esc_attr( $this->attribute['sg_content_title'] );
