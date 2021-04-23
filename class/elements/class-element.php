@@ -99,6 +99,7 @@ class Element {
 	public function list_elements() {
 		return array(
 			'Nav_Menu',
+			'Off_Canvas',
 			'Icon_Box',
 			'Image_Box',
 			'Fun_Fact',

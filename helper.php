@@ -188,6 +188,32 @@ if ( ! function_exists( 'jkit_get_template_path' ) ) {
 }
 /** End custom template directory */
 
+if ( ! function_exists( 'jkit_get_elementor_saved_template_option' ) ) {
+	/**
+	 * Get elementor saved template option
+	 *
+	 * @return array
+	 */
+	function jkit_get_elementor_saved_template_option() {
+		$options = array();
+
+		$args = array(
+			'post_type'      => 'elementor_library',
+			'posts_per_page' => -1,
+		);
+
+		$page_templates = get_posts( $args );
+
+		if ( ! empty( $page_templates ) && ! is_wp_error( $page_templates ) ) {
+			foreach ( $page_templates as $post ) {
+				$options[ $post->ID ] = $post->post_title;
+			}
+		}
+
+		return $options;
+	}
+}
+
 if ( ! function_exists( 'jkit_get_nonce_identifier' ) ) {
 	/**
 	 * Get nonce identifier

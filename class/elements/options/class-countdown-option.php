@@ -374,7 +374,7 @@ class Countdown_Option extends Option_Abstract {
 			'type'       => 'select',
 			'title'      => esc_html__( 'Select Template', 'jeg-elementor-kit' ),
 			'segment'    => 'segment_expire',
-			'options'    => $this->template_list(),
+			'options'    => jkit_get_elementor_saved_template_option(),
 			'dependency' => array(
 				array(
 					'field'    => 'sg_expire_type',

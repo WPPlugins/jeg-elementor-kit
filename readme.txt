@@ -4,13 +4,13 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.6.2
+Stable tag: 1.7.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Additional widgets for Elementor page builder. It has 30 highly customizable widgets.
+Additional widgets for Elementor page builder. It has 31 highly customizable widgets.
 
 == Essential Widgets ==
 We include widgets that you can customize to your as you want.
@@ -44,10 +44,11 @@ We include widgets that you can customize to your as you want.
 - **Post Excerpt**. Show the excerpt of the post.
 - **Post Date**. Post publish or modified date with default, relative, or custom format.
 - **Post Author**. Show post author information.
+- **Social Share**. Add social button and share your post to social media when the button is clicked.
 
 New Widgets
 
-- **Social Share**. Add social button and share your post to social media when the button is clicked.
+- **Off Canvas**. Add off canvas content to the page. Choose the content from saved templates. You can choose to slide off canvas from left, right, top, or bottom.
 
 == Frequently Asked Questions ==
 
@@ -64,6 +65,10 @@ Yes, you can. This plugin works with any themes as long you use Elementor and th
 Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on admin dashboard.
 
 == Changelog ==
+
+= 1.7.0 - 2021-04-23 =
+* Add new widget: Off Canvas
+* Improvement: Elementor tested up to: 3.2.1
 
 = 1.6.2 - 2021-04-21 =
 * Improvement: Change rotate transform CSS to avoid conflict with entrance animation
