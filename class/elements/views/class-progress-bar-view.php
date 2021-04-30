@@ -59,10 +59,11 @@ class Progress_Bar_View extends View_Abstract {
 	 * Render Icon
 	 */
 	private function render_icon() {
-		$icon = null;
+		$icon      = null;
+		$icon_html = $this->render_icon_element( $this->attribute['sg_progress_icon'] );
 
-		if ( 'inner-content' === $this->attribute['sg_progress_style'] && ! empty( $this->attribute['sg_progress_icon']['value'] ) ) {
-			$icon = '<span class="skill-track-icon"><i aria-hidden="true" class="' . esc_attr( $this->attribute['sg_progress_icon']['value'] ) . '"></i></span>';
+		if ( 'inner-content' === $this->attribute['sg_progress_style'] && ! empty( $icon_html ) ) {
+			$icon = '<span class="skill-track-icon">' . $icon_html . '</span>';
 		}
 
 		return $icon;

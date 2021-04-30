@@ -800,8 +800,12 @@ class Post_List_Option extends Option_Abstract {
 			),
 			'units'      => array( 'px', '%' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .meta-lists span i',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article a .meta-lists span i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article a .meta-lists span svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_meta_icon_spacing'] = array(
@@ -815,8 +819,11 @@ class Post_List_Option extends Option_Abstract {
 			),
 			'units'      => array( 'px', '%' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .meta-lists span i',
-			'attribute'  => 'margin-right',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article a .meta-lists span i, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist article a .meta-lists span svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_meta_padding'] = array(
@@ -853,7 +860,12 @@ class Post_List_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_meta',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .meta-lists span',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article a .meta-lists span'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article a .meta-lists span svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_meta_normal_background'] = array(
@@ -892,7 +904,12 @@ class Post_List_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_meta',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-postlist article:hover a .meta-lists span',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article:hover a .meta-lists span'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article:hover a .meta-lists span svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_meta_hover_background'] = array(
@@ -1025,7 +1042,12 @@ class Post_List_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_icon',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .icon-list i',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article a .icon-list i'   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article a .icon-list svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_icon_hover_color'] = array(
@@ -1033,7 +1055,12 @@ class Post_List_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_icon',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-postlist article:hover a .icon-list i',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article:hover a .icon-list i'   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article:hover a .icon-list svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_icon_size'] = array(
@@ -1045,9 +1072,13 @@ class Post_List_Option extends Option_Abstract {
 				'max'  => 100,
 				'step' => 1,
 			),
-			'selectors'  => '.jeg-elementor-kit.jkit-postlist article a .icon-list i',
-			'attribute'  => 'font-size',
 			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article a .icon-list i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist article a .icon-list svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_pagination_margin'] = array(
@@ -1105,8 +1136,27 @@ class Post_List_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+				),
+			),
+		);
+
+		$this->options['st_pagination_icon_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Icon Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_pagination',
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 100,
+				'step' => 1,
+			),
+			'units'      => array( 'px', 'em' ),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore svg' => 'width: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1153,6 +1203,7 @@ class Post_List_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore svg'                                                                                         => 'fill: {{VALUE}}',
 				),
 			),
 		);
@@ -1210,6 +1261,7 @@ class Post_List_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover svg'                                                                                               => 'fill: {{VALUE}}',
 				),
 			),
 		);

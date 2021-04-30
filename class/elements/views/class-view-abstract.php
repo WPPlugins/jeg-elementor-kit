@@ -10,6 +10,7 @@
 namespace Jeg\Elementor_Kit\Elements\Views;
 
 use Jeg\Element\Elements\Elements_View_Abstract;
+use Elementor\Icons_Manager;
 
 /**
  * Class View_Abstract
@@ -121,6 +122,25 @@ class View_Abstract extends Elements_View_Abstract {
 		$image      = ! empty( $attr['url'] ) && empty( $image ) ? '<img src="' . esc_url( $attr['url'] ) . '" ' . $id . $class . $alt . '>' : $image;
 
 		return $image;
+	}
+
+	/**
+	 * Build icon element from given setting. Use Elementor Icon Manager. Render as string
+	 *
+	 * @param array $icon Icon options from the setting.
+	 * @param array $attr Additonal attribute. Default: aria-hidden true.
+	 *
+	 * @return string
+	 */
+	protected function render_icon_element( $icon, $attr = array() ) {
+		$attr = array_merge( $attr, array( 'aria-hidden' => 'true' ) );
+
+		ob_start();
+		Icons_Manager::render_icon( $icon, $attr );
+		$output = ob_get_contents();
+		ob_end_clean();
+
+		return $output;
 	}
 
 	/**
@@ -247,7 +267,7 @@ class View_Abstract extends Elements_View_Abstract {
 	 */
 	protected function render_pagination( $next = false, $total = 1 ) {
 		$output           = '';
-		$icon             = esc_attr( $this->attribute['pagination_icon']['value'] );
+		$icon             = $this->render_icon_element( $this->attribute['pagination_icon'] );
 		$icon_position    = esc_attr( $this->attribute['pagination_icon_position'] );
 		$pagination_align = isset( $this->attribute['pagination_align'] ) ? esc_attr( $this->attribute['pagination_align'] ) : '';
 
@@ -256,9 +276,9 @@ class View_Abstract extends Elements_View_Abstract {
 
 			if ( ! empty( $icon ) ) {
 				if ( 'before' === $icon_position ) {
-					$output = '<i aria-hidden="true" class="' . $icon . '"></i>' . $output;
+					$output = $icon . $output;
 				} else {
-					$output = $output . '<i aria-hidden="true" class="' . $icon . '"></i>';
+					$output = $output . $icon;
 				}
 			}
 
@@ -281,7 +301,7 @@ class View_Abstract extends Elements_View_Abstract {
 			$attr = array_filter(
 				$this->attribute,
 				function ( $key ) use ( $keys ) {
-					return in_array( $key, $keys );
+					return in_array( $key, $keys, true );
 				},
 				ARRAY_FILTER_USE_KEY
 			);
@@ -289,7 +309,7 @@ class View_Abstract extends Elements_View_Abstract {
 			$attr['paged'] = 1;
 			$attr['class'] = $this->id;
 
-			return htmlspecialchars( json_encode( $attr ), ENT_QUOTES, 'UTF-8' );
+			return htmlspecialchars( wp_json_encode( $attr ), ENT_QUOTES, 'UTF-8' );
 		}
 	}
 

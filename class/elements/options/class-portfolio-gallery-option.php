@@ -529,8 +529,27 @@ class Portfolio_Gallery_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more.position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more.position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more.position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more.position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more.position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more.position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+				),
+			),
+		);
+
+		$this->options['st_more_icon_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Icon Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_more',
+			'options'    => array(
+				'min'  => 1,
+				'max'  => 200,
+				'step' => 1,
+			),
+			'units'      => array( 'px', 'em' ),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more svg' => 'width: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -549,9 +568,14 @@ class Portfolio_Gallery_Option extends Option_Abstract {
 		$this->options['st_more_normal_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
-			'selectors'  => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a',
 			'responsive' => true,
 			'segment'    => 'style_more',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_more_normal_background'] = array(
@@ -618,9 +642,14 @@ class Portfolio_Gallery_Option extends Option_Abstract {
 		$this->options['st_more_hover_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
-			'selectors'  => '.jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover a',
 			'responsive' => true,
 			'segment'    => 'style_more',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover a'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover a svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_more_hover_background'] = array(

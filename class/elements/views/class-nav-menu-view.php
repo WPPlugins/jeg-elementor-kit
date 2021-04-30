@@ -20,12 +20,13 @@ class Nav_Menu_View extends View_Abstract {
 	 */
 	public function build_content() {
 		$menu_breakpoint        = esc_attr( $this->attribute['sg_menu_breakpoint'] );
-		$item_indicator         = esc_attr( $this->attribute['st_submenu_item_indicator']['value'] );
-		$mobile_menu_icon       = esc_attr( $this->attribute['sg_mobile_menu_icon']['value'] );
-		$mobile_close_icon      = esc_attr( $this->attribute['sg_mobile_close_icon']['value'] );
 		$mobile_logo_size       = esc_attr( $this->attribute['sg_mobile_menu_logo_size_imagesize_size'] );
 		$mobile_logo_image      = $this->render_image_element( $this->attribute['sg_mobile_menu_logo'], $mobile_logo_size );
 		$submenu_click_on_title = 'yes' === $this->attribute['sg_mobile_menu_submenu_click'] ? 'submenu-click-title' : 'submenu-click-icon';
+		$mobile_menu_icon       = $this->render_icon_element( $this->attribute['sg_mobile_menu_icon'] );
+		$mobile_close_icon      = $this->render_icon_element( $this->attribute['sg_mobile_close_icon'] );
+		$item_indicator         = $this->render_icon_element( $this->attribute['st_submenu_item_indicator'] );
+		$item_indicator         = esc_attr( preg_replace( '~[\r\n\s]+~', ' ', $item_indicator ) );
 
 		$menu = wp_nav_menu(
 			array(
@@ -43,11 +44,11 @@ class Nav_Menu_View extends View_Abstract {
 		}
 
 		$output =
-		'<button class="jkit-hamburger-menu"><i aria-hidden="true" class="' . $mobile_menu_icon . '"></i></button>
+		'<button class="jkit-hamburger-menu">' . $mobile_menu_icon . '</button>
         <div class="jkit-menu-wrapper">' . $menu . '
             <div class="jkit-nav-identity-panel">
                 <div class="jkit-nav-site-title">' . $mobile_logo_image . '</div>
-                <button class="jkit-close-menu"><i aria-hidden="true" class="' . $mobile_close_icon . '"></i></button>
+                <button class="jkit-close-menu">' . $mobile_close_icon . '</button>
             </div>
         </div>
         <div class="jkit-overlay"></div>';

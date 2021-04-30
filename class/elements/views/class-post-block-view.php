@@ -139,14 +139,14 @@ class Post_Block_View extends View_Abstract {
 		$readmore_enable = 'yes' === $this->attribute['sg_content_readmore_enable'];
 
 		if ( $readmore_enable ) {
-			$icon          = esc_attr( $this->attribute['sg_content_readmore_icon']['value'] );
+			$icon          = $this->render_icon_element( $this->attribute['sg_content_readmore_icon'] );
 			$icon_position = esc_attr( $this->attribute['sg_content_readmore_icon_position'] );
 			$text          = esc_attr( $this->attribute['sg_content_readmore_text'] );
 
 			if ( 'before' === $icon_position ) {
-				$readmore = '<i aria-hidden="true" class="' . $icon . '"></i>' . $text;
+				$readmore = $icon . $text;
 			} else {
-				$readmore = $text . '<i aria-hidden="true" class="' . $icon . '"></i>';
+				$readmore = $text . $icon;
 			}
 
 			$readmore =
@@ -170,13 +170,13 @@ class Post_Block_View extends View_Abstract {
 
 		if ( $comment_enable ) {
 			$number        = jkit_get_comments_number( $post->ID );
-			$icon          = esc_attr( $this->attribute['sg_content_comment_icon']['value'] );
+			$icon          = $this->render_icon_element($this->attribute['sg_content_comment_icon'] );
 			$icon_position = esc_attr( $this->attribute['sg_content_comment_icon_position'] );
 
 			if ( 'before' === $icon_position ) {
-				$comment = '<i aria-hidden="true" class="' . $icon . '"></i><span>' . $number . '</span>';
+				$comment = $icon . '<span>' . $number . '</span>';
 			} else {
-				$comment = '<span>' . $number . '</span><i aria-hidden="true" class="' . $icon . '"></i>';
+				$comment = '<span>' . $number . '</span>' . $icon;
 			}
 
 			$comment =
@@ -316,24 +316,24 @@ class Post_Block_View extends View_Abstract {
 				$author_name = esc_attr( get_the_author_meta( 'display_name', $author ) );
 				$author_by   = esc_attr( $this->attribute['sg_content_meta_author_by_text'] );
 
-				$icon          = esc_attr( $this->attribute['sg_content_meta_author_icon']['value'] );
+				$icon          = $this->render_icon_element( $this->attribute['sg_content_meta_author_icon'] );
 				$icon_position = esc_attr( $this->attribute['sg_content_meta_author_icon_position'] );
 
 				if ( 'before' === $icon_position ) {
-					$author_output = '<div class="jkit-meta-author icon-position-' . $icon_position . '"><i aria-hidden="true" class="' . $icon . '"></i><span class="by">' . $author_by . '</span><a href="' . $author_url . '">' . $author_name . '</a></div>';
+					$author_output = '<div class="jkit-meta-author icon-position-' . $icon_position . '">' . $icon . '<span class="by">' . $author_by . '</span><a href="' . $author_url . '">' . $author_name . '</a></div>';
 				} else {
-					$author_output = '<div class="jkit-meta-author icon-position-' . $icon_position . '"><span class="by">' . $author_by . '</span><a href="' . $author_url . '">' . $author_name . '</a><i aria-hidden="true" class="' . $icon . '"></i></div>';
+					$author_output = '<div class="jkit-meta-author icon-position-' . $icon_position . '"><span class="by">' . $author_by . '</span><a href="' . $author_url . '">' . $author_name . '</a>' . $icon . '</div>';
 				}
 			}
 
 			if ( $date_enable ) {
-				$icon          = esc_attr( $this->attribute['sg_content_meta_date_icon']['value'] );
+				$icon          = $this->render_icon_element( $this->attribute['sg_content_meta_date_icon'] );
 				$icon_position = esc_attr( $this->attribute['sg_content_meta_date_icon_position'] );
 
 				if ( 'before' === $icon_position ) {
-					$date_output = '<div class="jkit-meta-date icon-position-' . $icon_position . '"><i aria-hidden="true" class="' . $icon . '"></i>' . $this->format_date( $post ) . '</div>';
+					$date_output = '<div class="jkit-meta-date icon-position-' . $icon_position . '">' . $icon . $this->format_date( $post ) . '</div>';
 				} else {
-					$date_output = '<div class="jkit-meta-date icon-position-' . $icon_position . '">' . $this->format_date( $post ) . '<i aria-hidden="true" class="' . $icon . '"></i></div>';
+					$date_output = '<div class="jkit-meta-date icon-position-' . $icon_position . '">' . $this->format_date( $post ) . $icon . '</div>';
 				}
 			}
 

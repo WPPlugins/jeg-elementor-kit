@@ -33,8 +33,12 @@
         color: var(--jkit-txt-color);
         border: 0px;
         background: none;
-        i {
+        i,
+        svg {
             @include transition(false, false, all .25s ease);
+        }
+        svg {
+            fill: var(--jkit-txt-color);
         }
     }
     &.arrow-bottom-middle {
@@ -159,6 +163,9 @@
                             font-size: 40px;
                             color: var(--jkit-txt-m-color);
                             display: inline-flex;
+                            svg {
+                                fill: var(--jkit-txt-m-color);
+                            }
                         }
                         p {
                             color: var(--jkit-txt-m-color);
@@ -200,6 +207,9 @@
                             li {
                                 display: inline-block;
                                 color: $color-yellow;
+                                svg {
+                                    fill: $color-yellow;
+                                }
                             }
                             li:not(:last-child) {
                                 margin-right: 5px;
@@ -236,6 +246,9 @@
                         li {
                             display: inline-block;
                             color: $color-yellow;
+                            svg {
+                                fill: $color-yellow;
+                            }
                         }
                         li:not(:last-child) {
                             margin-right: 5px;
@@ -283,6 +296,9 @@
                         color: $color-grey-200;
                         line-height: 1;
                         display: inline-flex;
+                        svg {
+                            fill: $color-grey-200;
+                        }
                     }
                 }
                 .comment-content {
@@ -319,6 +335,9 @@
                     line-height: 1;
                     z-index: 1;
                     display: inline-flex;
+                    svg {
+                        fill: var(--jkit-txt-m-color);
+                    }
                 }
                 .comment-bio {
                     text-align: center;
@@ -359,6 +378,9 @@
                     li {
                         display: inline-block;
                         color: $color-yellow;
+                        svg {
+                            fill: $color-yellow;
+                        }
                     }
                     li:not(:last-child) {
                         margin-right: 5px;
@@ -389,6 +411,9 @@
                     line-height: 1;
                     z-index: 1;
                     display: inline-flex;
+                    svg {
+                        fill: var(--jkit-txt-m-color);
+                    }
                 }
                 .comment-bio {
                     text-align: center;
@@ -421,6 +446,9 @@
                         li {
                             display: inline-block;
                             color: $color-yellow;
+                            svg {
+                                fill: $color-yellow;
+                            }
                         }
                         li:not(:last-child) {
                             margin-right: 5px;

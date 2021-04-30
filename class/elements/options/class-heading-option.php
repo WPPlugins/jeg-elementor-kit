@@ -546,19 +546,42 @@ class Heading_Option extends Option_Abstract {
 			'attribute'  => 'text-align',
 		);
 
+		$this->options['st_title_inline_background'] = array(
+			'type'      => 'checkbox',
+			'title'     => esc_html__( 'Inline Background', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'default'   => '',
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-heading .heading-title' => '-webkit-box-decoration-break: clone; box-decoration-break: clone; display: inline;',
+				),
+			),
+		);
+
+		$this->options['st_title_typography'] = array(
+			'type'      => 'typography',
+			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-title',
+		);
+
 		$this->options['st_title_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_title',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-section-title',
+			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-title',
 		);
 
-		$this->options['st_title_textshadow'] = array(
-			'type'      => 'textshadow',
-			'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
+		$this->options['st_title_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
 			'segment'   => 'style_title',
-			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-section-title',
+			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-section-title .heading-title',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
 		);
 
 		$this->options['st_title_margin'] = array(
@@ -570,11 +593,43 @@ class Heading_Option extends Option_Abstract {
 			'attribute' => 'margin',
 		);
 
-		$this->options['st_title_typography'] = array(
-			'type'      => 'typography',
-			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+		$this->options['st_title_padding'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
 			'segment'   => 'style_title',
-			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-section-title',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-section-title .heading-title',
+			'attribute' => 'padding',
+		);
+
+		$this->options['st_title_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-section-title .heading-title',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_title_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-section-title .heading-title',
+		);
+
+		$this->options['st_title_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-section-title .heading-title',
+		);
+
+		$this->options['st_title_textshadow'] = array(
+			'type'      => 'textshadow',
+			'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-title',
 		);
 
 		$this->options['st_title_border_heading'] = array(
@@ -592,12 +647,19 @@ class Heading_Option extends Option_Abstract {
 		);
 
 		$this->options['st_title_border_color'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Color', 'jeg-elementor-kit' ),
-			'segment'   => 'style_title',
-			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-section-title.border-enable:before',
-			'options'   => array(
+			'type'       => 'background',
+			'title'      => esc_html__( 'Border Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_title',
+			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-section-title.border-enable:before',
+			'options'    => array(
 				'gradient',
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_title_border_enable',
+					'operator' => '==',
+					'value'    => true,
+				),
 			),
 		);
 
@@ -683,12 +745,8 @@ class Heading_Option extends Option_Abstract {
 			),
 			'responsive' => true,
 			'units'      => array( 'px', '%', 'em' ),
-			'selectors'  => array(
-				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-heading .heading-section-title.border-enable.end'   => 'padding-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-heading .heading-section-title.border-enable.end~*' => 'padding-right: {{SIZE}}{{UNIT}};',
-				),
-			),
+			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-section-title.border-enable.end .heading-title',
+			'attribute'  => 'margin-right',
 			'dependency' => array(
 				array(
 					'field'    => 'sg_title_border_enable',
@@ -715,12 +773,8 @@ class Heading_Option extends Option_Abstract {
 			),
 			'responsive' => true,
 			'units'      => array( 'px', '%', 'em' ),
-			'selectors'  => array(
-				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-heading .heading-section-title.border-enable.start'   => 'padding-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-heading .heading-section-title.border-enable.start~*' => 'padding-left: {{SIZE}}{{UNIT}};',
-				),
-			),
+			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-section-title.border-enable.start .heading-title',
+			'attribute'  => 'margin-left',
 			'dependency' => array(
 				array(
 					'field'    => 'sg_title_border_enable',
@@ -751,7 +805,7 @@ class Heading_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_focused',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-section-title > span',
+			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-title > span',
 			'dependency' => array(
 				array(
 					'field'    => 'st_focused_color_style',
@@ -765,7 +819,7 @@ class Heading_Option extends Option_Abstract {
 			'type'       => 'background',
 			'title'      => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_focused',
-			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-section-title > span',
+			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-title > span',
 			'options'    => array(
 				'classic',
 				'gradient',
@@ -783,7 +837,7 @@ class Heading_Option extends Option_Abstract {
 			'type'       => 'background',
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_focused',
-			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-section-title > span.style-gradient',
+			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-title > span.style-gradient',
 			'options'    => array(
 				'gradient',
 			),
@@ -800,7 +854,7 @@ class Heading_Option extends Option_Abstract {
 			'type'      => 'typography',
 			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_focused',
-			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-section-title > span',
+			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-title > span',
 		);
 
 		$this->options['st_focused_text_decoration_color'] = array(
@@ -808,7 +862,7 @@ class Heading_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Text Decoration Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_focused',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-section-title > span',
+			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-title > span',
 			'attribute'  => 'text-decoration-color',
 		);
 
@@ -816,7 +870,7 @@ class Heading_Option extends Option_Abstract {
 			'type'      => 'textshadow',
 			'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_focused',
-			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-section-title > span',
+			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-title > span',
 		);
 
 		$this->options['st_focused_padding'] = array(
@@ -824,7 +878,7 @@ class Heading_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
 			'segment'   => 'style_focused',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-section-title > span',
+			'selectors' => '.jeg-elementor-kit.jkit-heading .heading-title > span',
 			'attribute' => 'padding',
 		);
 

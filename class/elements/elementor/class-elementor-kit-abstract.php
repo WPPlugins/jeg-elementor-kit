@@ -658,7 +658,11 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							}
 						}
 
-						$this->add_group_control( Group_Control_Image_Size::get_type(), $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
+						if ( $repeater_options ) {
+							$repeater->add_group_control( Group_Control_Image_Size::get_type(), $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
+						} else {
+							$this->add_group_control( Group_Control_Image_Size::get_type(), $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
+						}
 						break;
 
 					case 'dimension':
@@ -899,10 +903,14 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							}
 						}
 
-						if ( isset( $option['responsive'] ) && $option['responsive'] ) {
-							$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
+						if ( $repeater_options ) {
+							$repeater->add_control( $id, $args );
 						} else {
-							$this->add_control( $id, $args );
+							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
+								$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
+							} else {
+								$this->add_control( $id, $args );
+							}
 						}
 
 						break;

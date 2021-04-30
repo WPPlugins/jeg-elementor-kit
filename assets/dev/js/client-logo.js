@@ -37,7 +37,7 @@ class JKitClientLogo extends elementorModules.frontend.handlers.Base {
             autoplayHoverPause: options.autoplay_hover_pause,
             navPosition: 'bottom',
             controlsPosition: options.arrow_position,
-            controlsText: ['<i class="' + options.navigation_left + '" aria-hidden="true"></i>', '<i class="' + options.navigation_right + '" aria-hidden="true"></i>'],
+            controlsText: [options.navigation_left, options.navigation_right],
             responsiveClass: true,
             responsive: {
               0: {
@@ -54,7 +54,7 @@ class JKitClientLogo extends elementorModules.frontend.handlers.Base {
               }
             }
           }
-    
+
     tns(attr)  
     this.elements.$wrapper.find('button[data-action="stop"]').remove()
 

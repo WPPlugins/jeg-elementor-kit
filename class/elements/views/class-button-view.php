@@ -24,7 +24,7 @@ class Button_View extends View_Abstract {
 		$class         = esc_attr( $this->attribute['sg_content_class'] );
 		$link          = $this->attribute['sg_content_link'];
 		$icon_position = $this->attribute['sg_content_icon_position'];
-		$icon          = 'yes' === $this->attribute['sg_content_icon_enable'] ? '<i class="' . esc_attr( $this->attribute['sg_content_icon']['value'] ) . '"></i>' : '';
+		$icon          = 'yes' === $this->attribute['sg_content_icon_enable'] ? $this->render_icon_element( $this->attribute['sg_content_icon'] ) : '';
 
 		if ( 'before' === $icon_position ) {
 			$label = $icon . $label;

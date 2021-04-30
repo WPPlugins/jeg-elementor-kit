@@ -332,7 +332,12 @@ class Category_List_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_icon',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-categorylist .category-list-item .icon-list i',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-categorylist .category-list-item .icon-list i'   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-categorylist .category-list-item .icon-list svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_icon_hover_color'] = array(
@@ -340,7 +345,12 @@ class Category_List_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_icon',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-categorylist .category-list-item:hover .icon-list i',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-categorylist .category-list-item:hover .icon-list i'   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-categorylist .category-list-item:hover .icon-list svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_icon_size'] = array(
@@ -352,9 +362,13 @@ class Category_List_Option extends Option_Abstract {
 				'max'  => 100,
 				'step' => 1,
 			),
-			'selectors'  => '.jeg-elementor-kit.jkit-categorylist .category-list-item .icon-list i',
-			'attribute'  => 'font-size',
 			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-categorylist .category-list-item .icon-list i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-categorylist .category-list-item .icon-list svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_icon_line_height'] = array(
@@ -366,9 +380,9 @@ class Category_List_Option extends Option_Abstract {
 				'max'  => 100,
 				'step' => 1,
 			),
-			'selectors'  => '.jeg-elementor-kit.jkit-categorylist .category-list-item .icon-list i',
-			'attribute'  => 'line-height',
 			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-categorylist .category-list-item .icon-list',
+			'attribute'  => 'line-height',
 		);
 
 		$this->options['st_icon_spacing'] = array(
@@ -381,9 +395,12 @@ class Category_List_Option extends Option_Abstract {
 				'max'  => 100,
 				'step' => 1,
 			),
-			'selectors'  => '.jeg-elementor-kit.jkit-categorylist .category-list-item .icon-list i',
-			'attribute'  => 'margin-right',
 			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-categorylist .category-list-item .icon-list i, {{WRAPPER}} .jeg-elementor-kit.jkit-categorylist .category-list-item .icon-list svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		parent::additional_style();

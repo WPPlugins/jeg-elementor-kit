@@ -348,6 +348,25 @@ class Nav_Menu_Option extends Option_Abstract {
 			'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a',
 		);
 
+		$this->options['st_menu_item_icon_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Menu Item Icon Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_menu_item',
+			'options'    => array(
+				'min'  => 1,
+				'max'  => 200,
+				'step' => 1,
+			),
+			'units'      => array( 'px', 'em' ),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
+		);
+
 		$this->options['st_menu_item_spacing'] = array(
 			'type'      => 'dimension',
 			'title'     => esc_html__( 'Item Spacing', 'jeg-elementor-kit' ),
@@ -370,9 +389,14 @@ class Nav_Menu_Option extends Option_Abstract {
 		$this->options['st_menu_item_text_normal_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Item Text Normal Color', 'jeg-elementor-kit' ),
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a',
 			'responsive' => true,
 			'segment'    => 'style_menu_item',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_menu_item_text_normal_bg'] = array(
@@ -401,8 +425,13 @@ class Nav_Menu_Option extends Option_Abstract {
 			'type'       => 'color',
 			'title'      => esc_html__( 'Item Text Hover Color', 'jeg-elementor-kit' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li:hover > a',
 			'segment'    => 'style_menu_item',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li:hover > a'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li:hover > a svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_menu_item_text_hover_bg'] = array(
@@ -431,12 +460,13 @@ class Nav_Menu_Option extends Option_Abstract {
 			'type'       => 'color',
 			'title'      => esc_html__( 'Item Text Active Color', 'jeg-elementor-kit' ),
 			'responsive' => true,
+			'segment'    => 'style_menu_item',
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-item > a, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-ancestor > a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-item > a, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-ancestor > a'         => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-item > a svg, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-ancestor > a svg' => 'fill: {{VALUE}};',
 				),
 			),
-			'segment'    => 'style_menu_item',
 		);
 
 		$this->options['st_menu_item_text_active_bg'] = array(
@@ -475,40 +505,56 @@ class Nav_Menu_Option extends Option_Abstract {
 		$this->options['st_submenu_item_indicator_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Indicator Color', 'jeg-elementor-kit' ),
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i',
 			'segment'    => 'style_submenu_item',
 			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i'   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_submenu_item_indicator_margin'] = array(
 			'type'      => 'dimension',
 			'title'     => esc_html__( 'Indicator Margin', 'jeg-elementor-kit' ),
 			'segment'   => 'style_submenu_item',
-			'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i',
-			'attribute' => 'margin',
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a svg' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_submenu_item_indicator_padding'] = array(
 			'type'      => 'dimension',
 			'title'     => esc_html__( 'Indicator Padding', 'jeg-elementor-kit' ),
 			'segment'   => 'style_submenu_item',
-			'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i',
-			'attribute' => 'padding',
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a svg' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_submenu_item_indicator_border_radius'] = array(
 			'type'      => 'dimension',
 			'title'     => esc_html__( 'Indicator Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_submenu_item',
-			'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i',
-			'attribute' => 'border-radius',
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a svg' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_submenu_item_indicator_border'] = array(
 			'type'      => 'border',
 			'title'     => esc_html__( 'Indicator Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_submenu_item',
-			'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i',
+			'selectors' => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a svg',
+			),
 		);
 
 		$this->options['st_submenu_item_typography'] = array(
@@ -516,6 +562,25 @@ class Nav_Menu_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Sub Menu Item Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_submenu_item',
 			'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li a',
+		);
+
+		$this->options['st_submenu_item_icon_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Sub Menu Item Icon Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_submenu_item',
+			'options'    => array(
+				'min'  => 1,
+				'max'  => 200,
+				'step' => 1,
+			),
+			'units'      => array( 'px', 'em' ),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li a i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li a svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_submenu_item_spacing'] = array(
@@ -541,8 +606,13 @@ class Nav_Menu_Option extends Option_Abstract {
 			'type'       => 'color',
 			'title'      => esc_html__( 'Item Text Normal Color', 'jeg-elementor-kit' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li > a',
 			'segment'    => 'style_submenu_item',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li > a'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li > a svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_submenu_item_text_normal_bg'] = array(
@@ -571,8 +641,13 @@ class Nav_Menu_Option extends Option_Abstract {
 			'type'       => 'color',
 			'title'      => esc_html__( 'Item Text Hover Color', 'jeg-elementor-kit' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:hover > a',
 			'segment'    => 'style_submenu_item',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:hover > a'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:hover > a svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_submenu_item_text_hover_bg'] = array(
@@ -601,8 +676,13 @@ class Nav_Menu_Option extends Option_Abstract {
 			'type'       => 'color',
 			'title'      => esc_html__( 'Item Text Active Color', 'jeg-elementor-kit' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu > li.current-menu-item > a',
 			'segment'    => 'style_submenu_item',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li.current-menu-item > a'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li.current-menu-item > a svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_submenu_item_text_active_bg'] = array(
@@ -757,8 +837,12 @@ class Nav_Menu_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu i',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_hamburger_menu_icon_tabs_start'] = array(
@@ -803,8 +887,13 @@ class Nav_Menu_Option extends Option_Abstract {
 			'type'       => 'color',
 			'title'      => esc_html__( 'Icon Color', 'jeg-elementor-kit' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu',
 			'segment'    => 'style_hamburger_menu',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_hamburger_menu_icon_normal_tab_end'] = array(
@@ -849,8 +938,13 @@ class Nav_Menu_Option extends Option_Abstract {
 			'type'       => 'color',
 			'title'      => esc_html__( 'Icon Hover Color', 'jeg-elementor-kit' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu:hover',
 			'segment'    => 'style_hamburger_menu',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu:hover'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu:hover svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_hamburger_menu_icon_hover_tab_end'] = array(
@@ -912,8 +1006,12 @@ class Nav_Menu_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu i',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu i'  => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_hamburger_menu_close_tabs_start'] = array(
@@ -958,8 +1056,13 @@ class Nav_Menu_Option extends Option_Abstract {
 			'type'       => 'color',
 			'title'      => esc_html__( 'Close Color', 'jeg-elementor-kit' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu',
 			'segment'    => 'style_hamburger_menu',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_hamburger_menu_close_normal_tab_end'] = array(
@@ -1004,8 +1107,13 @@ class Nav_Menu_Option extends Option_Abstract {
 			'type'       => 'color',
 			'title'      => esc_html__( 'Close Hover Color', 'jeg-elementor-kit' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu:hover',
 			'segment'    => 'style_hamburger_menu',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu:hover'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu:hover svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_hamburger_menu_close_hover_tab_end'] = array(

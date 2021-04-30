@@ -9,10 +9,12 @@
         tablet_breakpoint = elementorFrontend.config.breakpoints.lg - 1,
         mobile_breakpoint = elementorFrontend.config.breakpoints.md - 1;
 
+      // Custom CSS Box
       if (customCSS && widgetType.substring(0, 5) == 'jkit_') {
         css += customCSS;
       }
 
+      // Portfolio Gallery remove right border
       if ('jkit_portfolio_gallery' == widgetType) {
         const column_desktop = model.get('settings').get('sg_setting_column_responsive'),
           column_tablet = model.get('settings').get('sg_setting_column_responsive_tablet'),
@@ -24,6 +26,7 @@
         css += '@media (max-width: ' + mobile_breakpoint + 'px) {' + selector + ':nth-child(' + column_mobile.size + 'n) { border-right-width:0; } }';
       }
 
+      // Social share alignment
       if ('jkit_social_share' == widgetType) {
         const align_desktop = model.get('settings').get('sg_social_alignment_responsive'),
           align_tablet = model.get('settings').get('sg_social_alignment_responsive_tablet'),
@@ -55,6 +58,7 @@
         }
       }
 
+      // Progress bar stripe color
       if ('jkit_progress_bar' == widgetType) {
         const style = model.get('settings').get('sg_progress_style');
 

@@ -52,6 +52,11 @@
                 i {
                     font-size: 40px;
                 }
+                svg {
+                    @include transition(false, false, all .4s ease);
+                    fill: var(--jkit-txt-color);
+                    width: 40px;
+                }
             }
         }
         &.icon-box-body {
@@ -86,6 +91,11 @@
                         &:hover {
                             background-color: var(--jkit-btn-bg-hover-color);
                         }
+                        svg {
+                            @include transition(false, false, all .4s ease);
+                            width: 15px;
+                            fill: var(--jkit-bg-color);
+                        }
                     }
                 }
                 &.hover .btn-wrapper .icon-box-link {
@@ -115,6 +125,10 @@
         z-index: 1;
         i {
             font-size: 100px;
+        }
+        svg {
+            @include transition(false, false, all .4s ease);
+            width: 100px;
         }
     }
     .icon-box-badge {

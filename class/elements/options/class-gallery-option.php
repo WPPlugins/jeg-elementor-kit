@@ -1304,8 +1304,12 @@ class Gallery_Option extends Option_Abstract {
 			),
 			'units'      => array( 'px', 'em' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .video-wrap a',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .video-wrap a'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .video-wrap a svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_video_play_icon_size_hover'] = array(
@@ -1319,8 +1323,12 @@ class Gallery_Option extends Option_Abstract {
 			),
 			'units'      => array( 'px', 'em' ),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap:hover .grid-item .video-wrap a',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap:hover .grid-item .video-wrap a'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap:hover .grid-item .video-wrap a svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_video_play_icon_transition'] = array(
@@ -1335,7 +1343,7 @@ class Gallery_Option extends Option_Abstract {
 			),
 			'selectors' => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap:hover .grid-item .video-wrap a' => 'transition: {{SIZE}}ms',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap:hover .grid-item .video-wrap a' => 'transition: {{SIZE}}ms;',
 				),
 			),
 		);
@@ -1345,7 +1353,12 @@ class Gallery_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_video_play',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .video-wrap a',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .video-wrap a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .video-wrap svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_icon_tabs_start'] = array(
@@ -1379,8 +1392,10 @@ class Gallery_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-caption-over .item-buttons a span' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span'                  => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-caption-over .item-buttons a span'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span'                      => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-caption-over .item-buttons a span svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span svg'                  => 'fill: {{VALUE}};',
 				),
 			),
 		);
@@ -1444,8 +1459,12 @@ class Gallery_Option extends Option_Abstract {
 			),
 			'responsive' => true,
 			'units'      => array( 'px', 'em' ),
-			'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .item-buttons a span',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .item-buttons a span'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .item-buttons a span svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_icon_normal_tab_end'] = array(
@@ -1479,8 +1498,10 @@ class Gallery_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-caption-over .item-buttons a span:hover' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span:hover'                  => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-caption-over .item-buttons a span:hover'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span:hover'                      => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .item-caption-over .item-buttons a span:hover svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-button .item-buttons a span:hover svg'                  => 'fill: {{VALUE}};',
 				),
 			),
 		);
@@ -1559,7 +1580,12 @@ class Gallery_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Normal Text Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_loadmore',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_loadmore_normal_border_radius'] = array(
@@ -1595,8 +1621,12 @@ class Gallery_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more .load-more-icon',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more .load-more-icon'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more .load-more-icon svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_loadmore_normal_icon_spacing'] = array(
@@ -1612,8 +1642,8 @@ class Gallery_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more .load-more-icon.icon-position-before' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more .load-more-icon.icon-position-after'  => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more .load-more-icon.icon-position-before, {{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more .load-more-icon.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more .load-more-icon.icon-position-after, {{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more .load-more-icon.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1661,7 +1691,12 @@ class Gallery_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Hover Text Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_loadmore',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more:hover',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more:hover'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .load-more-items .jkit-gallery-load-more:hover svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_loadmore_hover_border_radius'] = array(
@@ -1882,7 +1917,12 @@ class Gallery_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Star Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_price_rating',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head .item-rating li',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head .item-rating li'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head .item-rating li svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_price_rating_rating_typography'] = array(
@@ -1890,6 +1930,25 @@ class Gallery_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_price_rating',
 			'selectors' => '.jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head .item-rating',
+		);
+
+		$this->options['st_price_rating_rating_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Start Icon Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_price_rating',
+			'units'      => array( 'px', 'em' ),
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 200,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head .item-rating i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .gallery-items .gallery-item-wrap .grid-item .caption-wrap .caption-head .item-rating svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_category_color'] = array(
@@ -1993,8 +2052,8 @@ class Gallery_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger.icon-position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger.icon-position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger.icon-position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger.icon-position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -2010,8 +2069,12 @@ class Gallery_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger i',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_search_control_width'] = array(
@@ -2034,7 +2097,12 @@ class Gallery_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_search',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-gallery .search-filters-wrap .filter-wrap button.search-filter-trigger svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_search_control_border_radius'] = array(

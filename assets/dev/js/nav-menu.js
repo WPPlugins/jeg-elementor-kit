@@ -48,7 +48,7 @@ class JKitNavMenu extends elementorModules.frontend.handlers.Base {
     
     dropdown.each(function(){
       if (jQuery(this).find('i').length == 0) {
-        jQuery(this).append('<i class="' + indicator + '"></i>')
+        jQuery(this).append(indicator)
       }
     })
 

@@ -76,13 +76,12 @@ class Gallery_View extends View_Abstract {
 			}
 
 			if ( 'search' === $filter_type ) {
-				$icon          = esc_attr( $this->attribute['st_search_control_icon']['value'] );
 				$icon_position = esc_attr( $this->attribute['st_search_control_icon_position'] );
 
 				if ( 'before' === $icon_position ) {
-					$icon = '<i aria-hidden="true" class="fas fa-angle-down"></i><span>' . $all_label . '</span>';
+					$icon = $this->render_icon_element( $this->attribute['st_search_control_icon'] ) . '<span>' . $all_label . '</span>';
 				} else {
-					$icon = '<span>' . $all_label . '</span><i aria-hidden="true" class="fas fa-angle-down"></i>';
+					$icon = '<span>' . $all_label . '</span>' . $this->render_icon_element( $this->attribute['st_search_control_icon'] );
 				}
 
 				$filter =
@@ -139,7 +138,7 @@ class Gallery_View extends View_Abstract {
 					if ( $enable_video ) {
 						$video_link = null;
 						$video_url  = esc_url( $list['sg_gallery_list_video_link']['url'] );
-						$video_icon = '<div class="video-icon-bg"><i class="' . $list['sg_gallery_list_video_icon']['value'] . '"></i></div>';
+						$video_icon = '<div class="video-icon-bg">' . $this->render_icon_element( $list['sg_gallery_list_video_icon'] ) . '</div>';
 
 						if ( 'lightbox' === $list['sg_gallery_list_video_to'] ) {
 							$video_link = $this->render_url_element( $media_url_attribute, null, 'gallery-link', $video_icon, 'data-elementor-open-lightbox="yes" data-elementor-lightbox-video="' . $video_url . '" data-elementor-lightbox-slideshow="jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
@@ -253,8 +252,8 @@ class Gallery_View extends View_Abstract {
 		$image_attachment = ! empty( $list['sg_gallery_list_image']['id'] ) ? wp_get_attachment_image_src( $list['sg_gallery_list_image']['id'], $image_size ) : '';
 		$media_url        = ! empty( $image_attachment[0] ) ? $image_attachment[0] : $list['sg_gallery_list_image']['url'];
 		$list_link        = $list['sg_gallery_list_link'];
-		$lightbox_icon    = esc_attr( $this->attribute['sg_setting_icon_lightbox']['value'] );
-		$link_icon        = esc_attr( $this->attribute['sg_setting_icon_link']['value'] );
+		$lightbox_icon    = $this->render_icon_element( $this->attribute['sg_setting_icon_lightbox'] );
+		$link_icon        = $this->render_icon_element( $this->attribute['sg_setting_icon_link'] );
 
 		$media_url_attribute = array(
 			'url'               => $media_url,
@@ -267,11 +266,11 @@ class Gallery_View extends View_Abstract {
 			$buttons = '<div class="item-buttons">';
 
 			if ( $enable_lightbox && ! $enable_video ) {
-				$buttons = $buttons . $this->render_url_element( $media_url_attribute, null, 'gallery-link', '<span class="item-icon-inner"><i class="' . $lightbox_icon . '" aria-hidden="true"></i></span>', 'data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
+				$buttons = $buttons . $this->render_url_element( $media_url_attribute, null, 'gallery-link', '<span class="item-icon-inner">' . $lightbox_icon . '</span>', 'data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
 			}
 
 			if ( $enable_link && ! $enable_video ) {
-				$buttons = $buttons . $this->render_url_element( $list_link, null, 'gallery-link', '<span class="item-icon-inner"><i class="' . $link_icon . '" aria-hidden="true"></i></span>', 'data-elementor-open-lightbox="no"' );
+				$buttons = $buttons . $this->render_url_element( $list_link, null, 'gallery-link', '<span class="item-icon-inner">' . $link_icon . '</span>', 'data-elementor-open-lightbox="no"' );
 			}
 
 			$buttons = $buttons . '</div>';
@@ -312,7 +311,7 @@ class Gallery_View extends View_Abstract {
 					$link      = null;
 					$url       = esc_url( $list['sg_gallery_list_video_link']['url'] );
 					$animation = ! empty( $this->attribute['sg_setting_hover'] ) ? 'overlay-' . esc_attr( $this->attribute['sg_setting_hover'] ) : '';
-					$link_icon = '<div class="video-icon-bg"><i class="' . $list['sg_gallery_list_video_icon']['value'] . '"></i></div>';
+					$link_icon = '<div class="video-icon-bg">' . $this->render_icon_element( $list['sg_gallery_list_video_icon'] ) . '</div>';
 
 					if ( 'lightbox' === $list['sg_gallery_list_video_to'] ) {
 						$link = $this->render_url_element( $media_url_attribute, null, 'gallery-link', $link_icon, 'data-elementor-open-lightbox="yes" data-elementor-lightbox-video="' . $url . '" data-elementor-lightbox-slideshow="jkit_gallery_lightbox_' . $this->unique_id . '" ' . $lightbox_caption );
@@ -369,8 +368,8 @@ class Gallery_View extends View_Abstract {
 		$enable_rating  = esc_attr( $list['sg_gallery_list_enable_rating'] );
 		$list_price     = esc_attr( $list['sg_gallery_list_price'] );
 		$list_rating    = esc_attr( $list['sg_gallery_list_rating']['size'] );
-		$list_star_full = esc_attr( $list['sg_gallery_list_rating_icon_full']['value'] );
-		$list_star_half = esc_attr( $list['sg_gallery_list_rating_icon_half']['value'] );
+		$list_star_full = $this->render_icon_element( $list['sg_gallery_list_rating_icon_full'] );
+		$list_star_half = $this->render_icon_element( $list['sg_gallery_list_rating_icon_half'] );
 
 		if ( 'yes' === $enable_price ) {
 			$output = $output . '<div class="item-price">' . $list_price . '</div>';
@@ -382,11 +381,11 @@ class Gallery_View extends View_Abstract {
 			$rating_round  = floor( $rating_number );
 
 			for ( $i = 0; $i < $rating_round; $i++ ) {
-				$rating = $rating . '<li><i class="' . $list_star_full . '"></i></li>';
+				$rating = $rating . '<li>' . $list_star_full . '</li>';
 			}
 
 			if ( ( $rating_number - $rating_round ) > 0 ) {
-				$rating = $rating . '<li><i class="' . $list_star_half . '"></i></li>';
+				$rating = $rating . '<li>' . $list_star_half . '</li>';
 			}
 
 			$output = $output . '<div class="item-rating">' . $rating . ' ' . $rating_number . '</div>';
@@ -403,23 +402,23 @@ class Gallery_View extends View_Abstract {
 		$label     = null;
 
 		$loadmore_enable        = esc_attr( $this->attribute['sg_loadmore_enable'] );
-		$loadmore_icon          = esc_attr( $this->attribute['sg_loadmore_button_icon']['value'] );
 		$loadmore_icon_position = esc_attr( $this->attribute['sg_loadmore_icon_position'] );
 		$loadmore_text          = esc_attr( $this->attribute['sg_loadmore_button_text'] );
+		$loadmore_icon          = $this->render_icon_element( $this->attribute['sg_loadmore_button_icon'] );
 
 		if ( 'yes' === $loadmore_enable ) {
 			if ( 'before' === $loadmore_icon_position ) {
 				$label =
-					'<span class="load-more-icon icon-position-before" aria-hidden="true"><i class="' . $loadmore_icon . '"></i></span>
+				'<span class="load-more-icon icon-position-before" aria-hidden="true">' . $loadmore_icon . '</span>
                 <span class="load-more-text">' . $loadmore_text . '</span>';
 			} else {
 				$label =
-					'<span class="load-more-text">' . $loadmore_text . '</span>
-                <span class="load-more-icon icon-position-after" aria-hidden="true"><i class="' . $loadmore_icon . '"></i></span>';
+				'<span class="load-more-text">' . $loadmore_text . '</span>
+                <span class="load-more-icon icon-position-after" aria-hidden="true">' . $loadmore_icon . '</span>';
 			}
 
 			$load_more =
-				'<div class="jkit-gallery-loadmore">
+			'<div class="jkit-gallery-loadmore">
                 <a href="#" class="jkit-gallery-load-more">
                     <span class="btn-loader"></span>' . $label . '
                 </a>

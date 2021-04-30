@@ -375,6 +375,10 @@
                 color: var(--jkit-btn-txt-color);
                 background-color: var(--jkit-element-bg-color);
                 border-radius: 50%;
+                svg {
+                    fill: var(--jkit-btn-txt-color);
+                    width: 12px;
+                }
             }
             i:before {
                 display: inline-block;
@@ -413,6 +417,10 @@
             line-height: 1;
             outline: 0;
             z-index: 1200;
+            svg {
+                fill: var(--jkit-txt-color);
+                width: 18px;
+            }
         }
         .team-modal-body {
             padding: 60px 40px;

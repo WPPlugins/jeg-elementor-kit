@@ -30,17 +30,16 @@ class Social_Share_View extends View_Abstract {
 			$id         = 'elementor-repeater-item-' . esc_attr( $social['_id'] );
 			$brand      = esc_attr( $social['sg_social_brand'] );
 			$label      = esc_attr( $social['sg_social_label'] );
-			$icon       = esc_attr( $social['sg_social_icon']['value'] );
 
 			if ( 'icon' === $style ) {
-				$label_icon = '<i aria-hidden="true" class="' . $icon . '"></i>';
+				$label_icon = $this->render_icon_element( $social['sg_social_icon'] );
 			} elseif ( 'text' === $style ) {
 				$label_icon = $label;
 			} else {
 				if ( 'before' === $icon_position ) {
-					$label_icon = '<i aria-hidden="true" class="' . $icon . ' icon-position-' . $icon_position . '"></i>' . $label;
+					$label_icon = '<span class="icon-position-' . $icon_position . '">' . $this->render_icon_element( $social['sg_social_icon'] ) . $label . '</span>';
 				} else {
-					$label_icon = $label . '<i aria-hidden="true" class="' . $icon . ' icon-position-' . $icon_position . '"></i>';
+					$label_icon = '<span class="icon-position-' . $icon_position . '">' . $label . $this->render_icon_element( $social['sg_social_icon'] ) . '</span>';
 				}
 			}
 

@@ -56,7 +56,7 @@ class Video_Button_View extends View_Abstract {
 		$position    = $this->attribute['sg_video_button_icon_position'];
 
 		if ( ( 'icon' === $button_type || 'both' === $button_type ) && 'yes' === $icon_enable ) {
-			$icon = '<i class="' . esc_attr( $this->attribute['sg_video_button_icon']['value'] ) . ' icon-position-' . $position . '"></i>';
+			$icon = $this->render_icon_element( $this->attribute['sg_video_button_icon'] );
 		}
 
 		if ( ( 'text' === $button_type || 'both' === $button_type ) ) {
@@ -68,6 +68,8 @@ class Video_Button_View extends View_Abstract {
 		} else {
 			$content = $text . $icon;
 		}
+
+		$content = '<span class="icon-position-' . $position . '">' . $content . '</span>';
 
 		return $content;
 	}

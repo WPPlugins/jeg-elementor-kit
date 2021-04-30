@@ -270,6 +270,9 @@ html.jkit-nav-menu-loaded body {
                 display: inline-block;
                 color: var(--jkit-txt-color);
             }
+            svg {
+                fill: var(--jkit-txt-color);
+            }
         }
     }
     .border-bottom {
@@ -316,5 +319,9 @@ html.jkit-nav-menu-loaded body {
         -webkit-text-fill-color: transparent;
         background-clip: text;
         -webkit-background-clip: text;
+    }
+    svg {
+        width: 16px;
+        height: auto;
     }
 }

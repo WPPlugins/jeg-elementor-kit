@@ -111,6 +111,7 @@ class Element {
 			'Team',
 			'Pie_Chart',
 			'Portfolio_Gallery',
+			'Tabs',
 			'Animated_Text',
 			'Heading',
 			'Countdown',

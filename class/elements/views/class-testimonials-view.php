@@ -73,7 +73,7 @@ class Testimonials_View extends View_Abstract {
 	private function render_testimonials_1() {
 		$testimonials            = '';
 		$height                  = 'yes' === $this->attribute['st_wrapper_fix_height'] ? 'fix-height' : '';
-		$icon                    = 'yes' === $this->attribute['sg_setting_quote'] ? '<i aria-hidden="true" class="' . esc_attr( $this->attribute['sg_setting_quote_icon']['value'] ) . '"></i>' : '';
+		$icon                    = 'yes' === $this->attribute['sg_setting_quote'] ? $this->render_icon_element( $this->attribute['sg_setting_quote_icon'] ) : '';
 		$hover_direction         = esc_attr( $this->attribute['st_layout_hover_direction'] );
 		$image_size              = esc_attr( $this->attribute['sg_testimonials_image_size_imagesize_size'] );
 		$override_quote_position = esc_attr( $this->attribute['st_quote_override_position'] );
@@ -123,7 +123,7 @@ class Testimonials_View extends View_Abstract {
 	private function render_testimonials_2() {
 		$testimonials            = '';
 		$height                  = 'yes' === $this->attribute['st_wrapper_fix_height'] ? 'fix-height' : '';
-		$icon                    = 'yes' === $this->attribute['sg_setting_quote'] ? '<i aria-hidden="true" class="' . esc_attr( $this->attribute['sg_setting_quote_icon']['value'] ) . '"></i>' : '';
+		$icon                    = 'yes' === $this->attribute['sg_setting_quote'] ? $this->render_icon_element( $this->attribute['sg_setting_quote_icon'] ) : '';
 		$image_position          = esc_attr( $this->attribute['sg_layout_image_position'] );
 		$hover_direction         = esc_attr( $this->attribute['st_layout_hover_direction'] );
 		$image_size              = esc_attr( $this->attribute['sg_testimonials_image_size_imagesize_size'] );
@@ -185,7 +185,7 @@ class Testimonials_View extends View_Abstract {
 	private function render_testimonials_3() {
 		$testimonials    = '';
 		$height          = 'yes' === $this->attribute['st_wrapper_fix_height'] ? 'fix-height' : '';
-		$icon            = 'yes' === $this->attribute['sg_setting_quote'] ? '<i aria-hidden="true" class="' . esc_attr( $this->attribute['sg_setting_quote_icon']['value'] ) . '"></i>' : '';
+		$icon            = 'yes' === $this->attribute['sg_setting_quote'] ? $this->render_icon_element( $this->attribute['sg_setting_quote_icon'] ) : '';
 		$image_position  = esc_attr( $this->attribute['sg_layout_image_position'] );
 		$hover_direction = esc_attr( $this->attribute['st_layout_hover_direction'] );
 		$image_size      = esc_attr( $this->attribute['sg_testimonials_image_size_imagesize_size'] );
@@ -233,7 +233,7 @@ class Testimonials_View extends View_Abstract {
 	private function render_testimonials_4() {
 		$testimonials    = '';
 		$height          = 'yes' === $this->attribute['st_wrapper_fix_height'] ? 'fix-height' : '';
-		$icon            = 'yes' === $this->attribute['sg_setting_quote'] ? '<i aria-hidden="true" class="' . esc_attr( $this->attribute['sg_setting_quote_icon']['value'] ) . '"></i>' : '';
+		$icon            = 'yes' === $this->attribute['sg_setting_quote'] ? $this->render_icon_element( $this->attribute['sg_setting_quote_icon'] ) : '';
 		$image_position  = esc_attr( $this->attribute['sg_layout_image_position'] );
 		$hover_direction = esc_attr( $this->attribute['st_layout_hover_direction'] );
 		$image_size      = esc_attr( $this->attribute['sg_testimonials_image_size_imagesize_size'] );
@@ -285,15 +285,15 @@ class Testimonials_View extends View_Abstract {
 	private function render_rating( $value ) {
 		$rating       = '';
 		$rating_round = floor( $value );
-		$rating_full  = esc_attr( $this->attribute['sg_setting_rating_icon_full']['value'] );
-		$rating_half  = esc_attr( $this->attribute['sg_setting_rating_icon_half']['value'] );
+		$rating_full  = $this->render_icon_element( $this->attribute['sg_setting_rating_icon_full'] );
+		$rating_half  = $this->render_icon_element( $this->attribute['sg_setting_rating_icon_half'] );
 
 		for ( $i = 0; $i < $rating_round; $i++ ) {
-			$rating = $rating . '<li><i class="' . $rating_full . '"></i></li>';
+			$rating = $rating . '<li>' . $rating_full . '</li>';
 		}
 
 		if ( ( $value - $rating_round ) > 0 ) {
-			$rating = $rating . '<li><i class="' . $rating_half . '"></i></li>';
+			$rating = $rating . '<li>' . $rating_half . '</li>';
 		}
 
 		return $rating;
@@ -303,6 +303,9 @@ class Testimonials_View extends View_Abstract {
 	 * Render Option
 	 */
 	private function render_option() {
+		$nav_left  = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_left'] ) );
+		$nav_right = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_right'] ) );
+
 		$options = array(
 			'items'                => intval( $this->attribute['sg_setting_slide_show_responsive']['size'] ),
 			'items_tablet'         => intval( $this->attribute['sg_setting_slide_show_responsive_tablet']['size'] ),
@@ -311,8 +314,8 @@ class Testimonials_View extends View_Abstract {
 			'autoplay_speed'       => intval( $this->attribute['sg_setting_autoplay_speed']['size'] ),
 			'autoplay_hover_pause' => 'yes' === $this->attribute['sg_setting_autoplay_pause'],
 			'show_navigation'      => 'yes' === $this->attribute['sg_setting_arrow'],
-			'navigation_left'      => esc_attr( $this->attribute['sg_setting_arrow_left']['value'] ),
-			'navigation_right'     => esc_attr( $this->attribute['sg_setting_arrow_right']['value'] ),
+			'navigation_left'      => $nav_left,
+			'navigation_right'     => $nav_right,
 			'show_dots'            => 'yes' === $this->attribute['sg_setting_dots'],
 			'margin'               => intval( $this->attribute['sg_setting_margin_responsive']['size'] ),
 			'margin_tablet'        => intval( $this->attribute['sg_setting_margin_responsive_tablet']['size'] ),

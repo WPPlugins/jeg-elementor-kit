@@ -96,7 +96,7 @@ class Pie_Chart_View extends View_Abstract {
 			$icon_type = esc_attr( $this->attribute['sg_content_icon_type'] );
 
 			if ( 'icon' === $icon_type ) {
-				$content = '<i aria-hidden="true" class="' . esc_attr( $this->attribute['sg_content_icon_icon']['value'] ) . '"></i>';
+				$content = $this->render_icon_element( $this->attribute['sg_content_icon_icon'] );
 			} elseif ( 'image' === $icon_type ) {
 				$image_size = $this->attribute['sg_content_image_size_imagesize_size'];
 				$content    = $this->render_image_element( $this->attribute['sg_content_icon_image'], $image_size );

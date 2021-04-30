@@ -51,7 +51,7 @@ class Fun_Fact_View extends View_Abstract {
 		$icon = null;
 
 		if ( 'icon' === $this->attribute['sg_icon_type'] ) {
-			$icon = '<i class="' . esc_attr( $this->attribute['sg_icon_choose']['value'] ) . '"></i>';
+			$icon = $this->render_icon_element( $this->attribute['sg_icon_choose'] );
 		} elseif ( 'image' === $this->attribute['sg_icon_type'] ) {
 			$image_size = $this->attribute['sg_icon_image_size_imagesize_size'];
 			$icon       = $this->render_image_element( $this->attribute['sg_icon_image'], $image_size );

@@ -30,10 +30,10 @@ class Accordion_View extends View_Abstract {
 		$left_icon  = '';
 		$right_icon = '';
 
-		$left_icon_normal  = esc_attr( $this->attribute['sg_icon_left']['value'] );
-		$left_icon_active  = esc_attr( $this->attribute['sg_icon_left_active']['value'] );
-		$right_icon_normal = esc_attr( $this->attribute['sg_icon_right']['value'] );
-		$right_icon_active = esc_attr( $this->attribute['sg_icon_right_active']['value'] );
+		$left_icon_normal  = $this->attribute['sg_icon_left'];
+		$left_icon_active  = $this->attribute['sg_icon_left_active'];
+		$right_icon_normal = $this->attribute['sg_icon_right'];
+		$right_icon_active = $this->attribute['sg_icon_right_active'];
 		$icon_position     = esc_attr( $this->attribute['sg_icon_position'] );
 		$number            = 'yes' === $this->attribute['sg_icon_number'] && 'right' === $this->attribute['sg_icon_position'] ? '<span class="number"></span>' : '';
 		$first_expand      = 'yes' === $this->attribute['sg_accordion_open'] ? 'expand' : '';
@@ -42,16 +42,16 @@ class Accordion_View extends View_Abstract {
 		if ( 'left' === $icon_position || 'both' === $icon_position ) {
 			$left_icon =
 			'<div class="left-icon-group">
-                <div class="normal-icon"><i aria-hidden="true" class="' . $left_icon_normal . '"></i></div>
-                <div class="active-icon"><i aria-hidden="true" class="' . $left_icon_active . '"></i></div>
+                <div class="normal-icon">' . $this->render_icon_element( $left_icon_normal ) . '</div>
+                <div class="active-icon">' . $this->render_icon_element( $left_icon_active ) . '</div>
             </div>';
 		}
 
 		if ( 'right' === $icon_position || 'both' === $icon_position ) {
 			$right_icon =
 			'<div class="right-icon-group">
-                <div class="normal-icon"><i aria-hidden="true" class="' . $right_icon_normal . '"></i></div>
-                <div class="active-icon"><i aria-hidden="true" class="' . $right_icon_active . '"></i></div>
+                <div class="normal-icon">' . $this->render_icon_element( $right_icon_normal ) . '</div>
+                <div class="active-icon">' . $this->render_icon_element( $right_icon_active ) . '</div>
             </div>';
 		}
 

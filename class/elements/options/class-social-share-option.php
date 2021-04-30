@@ -139,8 +139,8 @@ class Social_Share_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list i.icon-position-after'  => 'margin-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list i.icon-position-before' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-after > i, {{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-after > svg'     => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-before > i, {{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-before > svg '  => 'margin-right: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'dependency' => array(
@@ -247,7 +247,12 @@ class Social_Share_Option extends Option_Abstract {
 					'type'      => 'color',
 					'title'     => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
 					'segment'   => 'sg_social_list',
-					'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a',
+					'selectors' => array(
+						'custom' => array(
+							'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a'     => 'color: {{VALUE}};',
+							'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a svg' => 'fill: {{VALUE}};',
+						),
+					),
 				),
 				'sg_social_normal_background' => array(
 					'type'      => 'background',
@@ -536,8 +541,12 @@ class Social_Share_Option extends Option_Abstract {
 				'max'  => 200,
 				'step' => 1,
 			),
-			'selectors'  => '.jeg-elementor-kit.jkit-social-share .social-share-list > li a i',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li a i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li a svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 			'responsive' => true,
 			'dependency' => array(
 				array(

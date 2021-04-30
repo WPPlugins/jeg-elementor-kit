@@ -7,6 +7,9 @@
         display: none;
         color: var(--jkit-txt-color);
         border: solid 1px var(--jkit-border-color);
+        svg {
+            fill: var(--jkit-txt-color);
+        }
     }
     .jkit-menu-wrapper {
         z-index: 1000;
@@ -34,6 +37,9 @@
                 border-radius: 3px;
                 position: relative;
                 z-index: 10;
+                svg {
+                    fill: var(--jkit-txt-color);
+                }
             }
         }
         .jkit-menu {
@@ -70,6 +76,10 @@
                     font-size: 14px;
                     font-weight: 400;
                     width: 100%;
+                    svg {
+                        fill: #000000;
+                        width: 14px;
+                    }
                 }
             }
             li.menu-item-has-children {
@@ -86,7 +96,8 @@
                     opacity: 1;
                     visibility: visible;
                 }
-                >a i {
+                >a i,
+                >a svg {
                     margin-left: 5px;
                 }
             }
@@ -154,11 +165,14 @@
                     height: 100%;
                     overflow-y: auto;
                     li.menu-item-has-children {
-                        >a i {
+                        >a i,
+                        >a svg {
                             margin-left: auto;
-                            padding: 4px 15px;
                             border: 1px solid var(--jkit-border-color);
                             border-radius: 3px;
+                        }
+                        >a i {
+                            padding: 4px 15px;
                         }
                         .sub-menu {
                             position: inherit;
@@ -184,7 +198,7 @@
                         }
                         a {
                             display: block;
-                            i {
+                            i, svg {
                                 float: right;
                             }
                         }
@@ -247,11 +261,14 @@
                     height: 100%;
                     overflow-y: auto;
                     li.menu-item-has-children {
-                        >a i {
+                        >a i,
+                        >a svg {
                             margin-left: auto;
-                            padding: 4px 15px;
                             border: 1px solid var(--jkit-border-color);
                             border-radius: 3px;
+                        }
+                        >a i {
+                            padding: 4px 15px;
                         }
                         .sub-menu {
                             position: inherit;
@@ -277,7 +294,7 @@
                         }
                         a {
                             display: block;
-                            i {
+                            i, svg {
                                 float: right;
                             }
                         }

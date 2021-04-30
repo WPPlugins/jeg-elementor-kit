@@ -54,12 +54,11 @@ class Image_Box_View extends View_Abstract {
 	private function render_body() {
 		$title               = esc_attr( $this->attribute['sg_body_title'] );
 		$title_tag           = esc_attr( $this->attribute['sg_body_title_tag'] );
-		$title_icon          = esc_attr( $this->attribute['sg_body_title_icon']['value'] );
 		$title_icon_position = esc_attr( $this->attribute['sg_body_title_icon_position'] );
 		$description         = esc_attr( $this->attribute['sg_body_description'] );
 		$button              = $this->render_button();
 		$border_bottom       = $this->render_border_bottom();
-		$title_icon          = ! empty( $title_icon ) ? '<i aria-hidden="true" class="' . $title_icon . '"></i>' : '';
+		$title_icon          = $this->render_icon_element( $this->attribute['sg_body_title_icon'] );
 
 		if ( 'before' === $title_icon_position ) {
 			$title = '<' . $title_tag . ' class="body-title icon-position-' . $title_icon_position . '">' . $title_icon . $title . '</' . $title_tag . '>';
@@ -91,8 +90,7 @@ class Image_Box_View extends View_Abstract {
 			$icon_position = $this->attribute['sg_button_icon_position'];
 			$link          = $this->attribute['sg_button_link'];
 			$label         = esc_attr( $this->attribute['sg_button_label'] );
-			$icon          = esc_attr( $this->attribute['sg_button_icon']['value'] );
-			$icon          = ! empty( $icon ) ? '<i aria-hidden="true" class="' . $icon . '"></i>' : '';
+			$icon          = $this->render_icon_element( $this->attribute['sg_button_icon'] );
 
 			if ( 'before' === $icon_position ) {
 				$button = $this->render_url_element( $link, null, null, $icon . $label );

@@ -72,7 +72,7 @@
         color: var(--jkit-txt-color);
         border: 0px;
         background: none;
-        i {
+        i, svg {
             @include transition(false, false, all .4s ease);
         }
     }

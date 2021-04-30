@@ -70,12 +70,12 @@ class Portfolio_Gallery_View extends View_Abstract {
 
 		if ( $more_enable ) {
 			$more_text = esc_attr( $item['sg_gallery_list_more_text'] );
-			$more_icon = esc_attr( $item['sg_gallery_list_more_icon']['value'] );
+			$more_icon = $this->render_icon_element( $item['sg_gallery_list_more_icon'] );
 
 			if ( 'before' === $item['sg_gallery_list_more_icon_position'] ) {
-				$more = '<div class="row-item-more position-before">' . $this->render_url_element( $item['sg_gallery_list_more_link'], null, null, '<i aria-hidden="true" class="' . $more_icon . '"></i>' . $more_text ) . '</div>';
+				$more = '<div class="row-item-more position-before">' . $this->render_url_element( $item['sg_gallery_list_more_link'], null, null, $more_icon . $more_text ) . '</div>';
 			} else {
-				$more = '<div class="row-item-more position-after">' . $this->render_url_element( $item['sg_gallery_list_more_link'], null, null, $more_text . '<i aria-hidden="true" class="' . $more_icon . '"></i>' ) . '</div>';
+				$more = '<div class="row-item-more position-after">' . $this->render_url_element( $item['sg_gallery_list_more_link'], null, null, $more_text . $more_icon ) . '</div>';
 			}
 		}
 

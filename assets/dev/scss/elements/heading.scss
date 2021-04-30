@@ -1,21 +1,24 @@
 @import '../helpers/mixin';
-
 .jeg-elementor-kit.jkit-heading {
     position: relative;
     &.title-float-left {
         @include displayflex();
         @include alignitemscenter();
     }
-    .heading-section-title {
-        margin: 0;
-        margin-bottom: 20px;
+    .heading-title {
         font-size: 28px;
         font-weight: 500;
-        position: relative;
+        width: fit-content;
+        width: -moz-fit-content;
         >span {
             display: inline-block;
             font-weight: 700;
         }
+    }
+    .heading-section-title {
+        position: relative;
+        margin: 0;
+        margin-bottom: 20px;
         &.border-enable {
             position: relative;
             &.start,

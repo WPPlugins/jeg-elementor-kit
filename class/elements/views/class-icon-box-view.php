@@ -62,7 +62,7 @@ class Icon_Box_View extends View_Abstract {
 		$icon = null;
 
 		if ( 'icon' === $this->attribute['sg_icon_type'] ) {
-			$icon = '<i class="' . esc_attr( $this->attribute['sg_icon_header']['value'] ) . '"></i>';
+			$icon = $this->render_icon_element( $this->attribute['sg_icon_header'] );
 		} elseif ( 'image' === $this->attribute['sg_icon_type'] ) {
 			$image_size = $this->attribute['sg_icon_image_size_imagesize_size'];
 			$icon       = $this->render_image_element( $this->attribute['sg_icon_image'], $image_size, null, null, esc_attr( $this->attribute['sg_icon_text'] ) );
@@ -108,7 +108,7 @@ class Icon_Box_View extends View_Abstract {
 	private function render_button() {
 		$button        = null;
 		$icon_position = esc_attr( $this->attribute['sg_readmore_button_icon_position'] );
-		$icon          = 'yes' === $this->attribute['sg_readmore_button_enable_icon'] ? '<i aria-hidden="true" class="' . esc_attr( $this->attribute['sg_readmore_button_icon']['value'] ) . '"></i>' : '';
+		$icon          = 'yes' === $this->attribute['sg_readmore_button_enable_icon'] ? $this->render_icon_element( $this->attribute['sg_readmore_button_icon'] ) : '';
 		$icon_before   = 'before' === $icon_position ? $icon : '';
 		$icon_after    = 'after' === $icon_position ? $icon : '';
 		$hover         = 'yes' === $this->attribute['sg_readmore_enable_hover_button'] ? 'hover' : '';
@@ -136,7 +136,7 @@ class Icon_Box_View extends View_Abstract {
 		if ( 'yes' === $this->attribute['sg_setting_enable_hover_watermark'] ) {
 			$watermark =
 			'<div class=hover-watermark>
-                <i class="' . esc_attr( $this->attribute['sg_setting_hover_watermark_icon']['value'] ) . '"></i>
+                ' . $this->render_icon_element( $this->attribute['sg_setting_hover_watermark_icon'] ) . '
             </div>';
 		}
 

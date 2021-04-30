@@ -348,7 +348,12 @@ class Fun_Fact_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_icon',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_icon_bg_color'] = array(
@@ -392,7 +397,12 @@ class Fun_Fact_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_icon',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-fun-fact:hover .fun-fact-inner > .icon',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact:hover .fun-fact-inner > .icon'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact:hover .fun-fact-inner > .icon svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_icon_hover_bg_color'] = array(
@@ -446,10 +456,14 @@ class Fun_Fact_Option extends Option_Abstract {
 				'max'  => 300,
 				'step' => 1,
 			),
-			'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon',
-			'attribute'  => 'font-size',
 			'responsive' => true,
 			'separator'  => 'before',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_icon_rotate'] = array(

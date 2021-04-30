@@ -804,9 +804,14 @@ class Pie_Chart_Option extends Option_Abstract {
 		$this->options['st_chart_content_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Content Color', 'jeg-elementor-kit' ),
-			'selectors'  => '.jeg-elementor-kit.jkit-pie-chart .pie-chart-content',
 			'responsive' => true,
 			'segment'    => 'style_chart',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-pie-chart .pie-chart-content'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-pie-chart .pie-chart-content svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_chart_content_typography'] = array(
@@ -841,6 +846,37 @@ class Pie_Chart_Option extends Option_Abstract {
 					'field'    => 'sg_content_icon_type',
 					'operator' => '==',
 					'value'    => 'image',
+				),
+			),
+		);
+
+		$this->options['st_chart_icon_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Icon Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_chart',
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 200,
+				'step' => 1,
+			),
+			'units'      => array( 'px', 'em' ),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-pie-chart .pie-chart-content i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-pie-chart .pie-chart-content svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_content_chart',
+					'operator' => '==',
+					'value'    => 'icon',
+				),
+				array(
+					'field'    => 'sg_content_icon_type',
+					'operator' => '==',
+					'value'    => 'icon',
 				),
 			),
 		);

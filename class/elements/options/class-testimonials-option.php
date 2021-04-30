@@ -756,7 +756,12 @@ class Testimonials_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_quote',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_quote_normal_font_size'] = array(
@@ -769,8 +774,12 @@ class Testimonials_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .icon-content svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_quote_normal_margin_bottom'] = array(
@@ -832,7 +841,12 @@ class Testimonials_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_quote',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_quote_hover_font_size'] = array(
@@ -845,8 +859,12 @@ class Testimonials_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .icon-content svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_quote_hover_margin_bottom'] = array(
@@ -907,15 +925,25 @@ class Testimonials_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_rating',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .rating-stars li',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .rating-stars li'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .rating-stars li svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_rating_hover_color'] = array(
 			'type'       => 'color',
-			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_rating',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .rating-stars li',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .rating-stars li'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item:hover .testimonial-box .rating-stars li svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_rating_font_size'] = array(
@@ -928,8 +956,12 @@ class Testimonials_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .rating-stars li i',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .rating-stars li i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .testimonials-track .testimonial-item .testimonial-box .rating-stars li svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_rating_margin_right'] = array(
@@ -1262,8 +1294,12 @@ class Testimonials_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_arrow_tabs_start'] = array(
@@ -1282,14 +1318,21 @@ class Testimonials_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_arrow',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i'   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_arrow_normal_background'] = array(
 			'type'      => 'background',
 			'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
+			'selectors' => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg',
+			),
 			'options'   => array(
 				'classic',
 				'gradient',
@@ -1301,8 +1344,11 @@ class Testimonials_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Normal Padding', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
-			'attribute' => 'padding',
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_arrow_normal_margin'] = array(
@@ -1310,8 +1356,11 @@ class Testimonials_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Normal Margin', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
-			'attribute' => 'margin',
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_arrow_normal_border_radius'] = array(
@@ -1319,22 +1368,29 @@ class Testimonials_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
-			'attribute' => 'border-radius',
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_arrow_normal_boxshadow'] = array(
 			'type'      => 'boxshadow',
 			'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
+			'selectors' => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg',
+			),
 		);
 
 		$this->options['st_arrow_normal_border'] = array(
 			'type'      => 'border',
 			'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
+			'selectors' => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg',
+			),
 		);
 
 		$this->options['st_arrow_normal_opacity'] = array(
@@ -1349,9 +1405,12 @@ class Testimonials_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive'   => true,
-			'selectors'    => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i',
-			'attribute'    => 'opacity',
 			'units'        => array( '%' ),
+			'selectors'    => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg' => 'opacity: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_arrow_normal_tab_end'] = array(
@@ -1370,14 +1429,21 @@ class Testimonials_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_arrow',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover'   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg:hover' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_arrow_hover_background'] = array(
 			'type'      => 'background',
 			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
+			'selectors' => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg:hover',
+			),
 			'options'   => array(
 				'classic',
 				'gradient',
@@ -1389,8 +1455,11 @@ class Testimonials_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Hover Padding', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
-			'attribute' => 'padding',
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg:hover' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_arrow_hover_margin'] = array(
@@ -1398,8 +1467,11 @@ class Testimonials_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Hover Margin', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
-			'attribute' => 'margin',
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg:hover' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_arrow_hover_border_radius'] = array(
@@ -1407,22 +1479,29 @@ class Testimonials_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
-			'attribute' => 'border-radius',
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_arrow_hover_boxshadow'] = array(
 			'type'      => 'boxshadow',
 			'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
+			'selectors' => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg:hover',
+			),
 		);
 
 		$this->options['st_arrow_hover_border'] = array(
 			'type'      => 'border',
 			'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
-			'selectors' => '.jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover',
+			'selectors' => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials .tns-controls button svg:hover',
+			),
 		);
 
 		$this->options['st_arrow_hover_opacity'] = array(
@@ -1437,9 +1516,12 @@ class Testimonials_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive'   => true,
-			'selectors'    => '.jeg-elementor-kit.jkit-testimonials:hover .tns-controls button i',
-			'attribute'    => 'opacity',
 			'units'        => array( '%' ),
+			'selectors'    => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-testimonials:hover .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-testimonials:hover .tns-controls button svg' => 'opacity: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_arrow_hover_tab_end'] = array(

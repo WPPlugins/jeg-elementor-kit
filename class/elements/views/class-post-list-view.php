@@ -220,10 +220,10 @@ class Post_List_View extends View_Abstract {
 				$thumbnail = get_the_post_thumbnail( $post->ID, $image_size );
 			} else {
 				if ( 'yes' === $this->attribute['sg_content_icon_enable'] ) {
-					$icon = esc_attr( $this->attribute['sg_content_icon']['value'] );
+					$icon =  $this->render_icon_element( $this->attribute['sg_content_icon'] );
 
 					if ( $icon ) {
-						$thumbnail = '<span class="icon-list"><i aria-hidden="true" class="' . $icon . '"></i></span>';
+						$thumbnail = '<span class="icon-list">' . $icon . '</span>';
 					}
 				}
 			}
@@ -251,34 +251,34 @@ class Post_List_View extends View_Abstract {
 	 * @return mixed
 	 */
 	public function post_meta( $post ) {
-		$meta     = null;
-		$date     = null;
-		$category = null;
+		$meta          = null;
+		$meta_date     = null;
+		$meta_category = null;
 
 		if ( 'yes' === $this->attribute['sg_content_meta_enable'] ) {
 			if ( 'yes' === $this->attribute['sg_content_meta_date_enable'] ) {
-				$date_icon = esc_attr( $this->attribute['sg_content_meta_date_icon']['value'] );
+				$date_icon = $this->render_icon_element( $this->attribute['sg_content_meta_date_icon'] );
 				$date      = esc_attr( $this->format_date( $post ) );
 
 				if ( $date_icon ) {
-					$date = '<i aria-hidden="true" class="' . $date_icon . '"></i> ' . $date;
+					$meta_date = $date_icon . $date;
 				}
 
-				$date = '<span class="meta-date">' . $date . '</span>';
+				$meta_date = '<span class="meta-date">' . $meta_date . '</span>';
 			}
 
 			if ( 'yes' === $this->attribute['sg_content_meta_category_enable'] ) {
-				$category_icon = esc_attr( $this->attribute['sg_content_meta_category_icon']['value'] );
+				$category_icon =  $this->render_icon_element( $this->attribute['sg_content_meta_category_icon'] );
 				$category      = get_category( jeg_get_primary_category( $post->ID ) );
 
-				if ( $category_icon ) {
-					$category = ' <i aria-hidden="true" class="' . $category_icon . '"></i> ' . $category->name;
+				if ( $category_icon && isset( $category->name ) ) {
+					$meta_category = $category_icon . $category->name;
 				}
 
-				$category = '<span class="meta-category">' . $category . '</span>';
+				$meta_category = '<span class="meta-category">' . $meta_category . '</span>';
 			}
 
-			$meta = '<div class="meta-lists">' . $date . ' ' . $category . '</div>';
+			$meta = '<div class="meta-lists">' . $meta_date . ' ' . $meta_category . '</div>';
 		}
 
 		return apply_filters( 'jkit_post_list_meta', $meta, $post, $this );

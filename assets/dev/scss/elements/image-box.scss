@@ -31,6 +31,9 @@
             margin-bottom: 20px;
             color: var(--jkit-txt-h-color);
             font-weight: 700;
+            svg {
+                fill: var(--jkit-txt-h-color);
+            }
         }
     }
     .button-box {
@@ -54,12 +57,18 @@
                 &:hover {
                     background-color: var(--jkit-btn-bg-hover-color);
                 }
+                svg {
+                    @include transition(false, false, all .4s ease);
+                    fill: #fff;
+                }
             }
         }
-        &.icon-position-before i {
+        &.icon-position-before i,
+        &.icon-position-before svg {
             margin-right: 5px;
         }
-        &.icon-position-after i {
+        &.icon-position-after i,
+        &.icon-position-after svg {
             margin-left: 5px;
         }
     }

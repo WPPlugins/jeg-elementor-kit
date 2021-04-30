@@ -59,6 +59,9 @@
                             +.number-percentage-wrapper {
                                 padding-right: 57px;
                             }
+                            svg {
+                                fill: var(--jkit-bg-color);
+                            }
                         }
                         .number-percentage-wrapper {
                             top: 50%;

@@ -103,7 +103,7 @@ class Heading_View extends View_Abstract {
 			$class    = 'border-enable ' . $position;
 		}
 
-		$title = '<' . $html_tag . ' class="heading-section-title ' . $class . '">' . $before . $focused . $after . '</' . $html_tag . '>';
+		$title = '<div class="heading-section-title ' . $class . '"><' . $html_tag . ' class="heading-title">' . $before . $focused . $after . '</' . $html_tag . '></div>';
 
 		return $title;
 	}

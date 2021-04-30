@@ -19,6 +19,9 @@
                 position: relative;
                 line-height: 0;
             }
+            svg {
+                fill: var(--jkit-txt-h-color);
+            }
             .jkit-postlist-content {
                 z-index: 2;
                 width: 100%;
@@ -32,6 +35,10 @@
                 font-size: 12px;
                 display: inline-block;
                 @include transition(false, false, all .4s ease);
+                svg {
+                    fill: var(--jkit-txt-m-color);
+                    width: 12px;
+                }
             }
             .icon-list {
                 text-align: center;

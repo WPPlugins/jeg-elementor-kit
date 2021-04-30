@@ -9,6 +9,9 @@
         color: var(--jkit-txt-h-color);
         &:hover {
             color: var(--jkit-txt-h-color);
+            svg {
+                fill: var(--jkit-txt-h-color);
+            }
         }
         .jkit-categorylist-content {
             z-index: 2;
@@ -17,6 +20,9 @@
         }
         .icon-list {
             text-align: center;
+        }
+        svg {
+            fill: var(--jkit-txt-h-color);
         }
     }
     &.layout-horizontal {

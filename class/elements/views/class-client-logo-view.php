@@ -66,6 +66,9 @@ class Client_Logo_View extends View_Abstract {
 	 * Render Option
 	 */
 	private function render_option() {
+		$nav_left  = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_left'] ) );
+		$nav_right = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_right'] ) );
+
 		$options = array(
 			'items'                => intval( $this->attribute['sg_setting_slide_show_responsive']['size'] ),
 			'items_tablet'         => intval( $this->attribute['sg_setting_slide_show_responsive_tablet']['size'] ),
@@ -74,8 +77,8 @@ class Client_Logo_View extends View_Abstract {
 			'autoplay_speed'       => intval( $this->attribute['sg_setting_autoplay_speed']['size'] ),
 			'autoplay_hover_pause' => 'yes' === $this->attribute['sg_setting_autoplay_pause'],
 			'show_navigation'      => 'yes' === $this->attribute['sg_setting_arrow'],
-			'navigation_left'      => esc_attr( $this->attribute['sg_setting_arrow_left']['value'] ),
-			'navigation_right'     => esc_attr( $this->attribute['sg_setting_arrow_right']['value'] ),
+			'navigation_left'      => $nav_left,
+			'navigation_right'     => $nav_right,
 			'show_dots'            => 'yes' === $this->attribute['sg_setting_dots'],
 			'margin'               => intval( $this->attribute['sg_setting_margin_responsive']['size'] ),
 			'margin_tablet'        => intval( $this->attribute['sg_setting_margin_responsive_tablet']['size'] ),

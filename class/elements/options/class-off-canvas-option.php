@@ -230,9 +230,14 @@ class Off_Canvas_Option extends Option_Abstract {
 		$this->options['st_open_normal_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
-			'selectors'  => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button',
 			'responsive' => true,
 			'segment'    => 'style_open',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_open_normal_background'] = array(
@@ -267,9 +272,14 @@ class Off_Canvas_Option extends Option_Abstract {
 		$this->options['st_open_hover_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
-			'selectors'  => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button:hover',
 			'responsive' => true,
 			'segment'    => 'style_open',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button:hover'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button:hover svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_open_hover_background'] = array(
@@ -351,8 +361,12 @@ class Off_Canvas_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 			'dependency' => array(
 				array(
 					'field'    => 'sg_setting_open_type',
@@ -425,9 +439,14 @@ class Off_Canvas_Option extends Option_Abstract {
 		$this->options['st_close_normal_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
-			'selectors'  => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button',
 			'responsive' => true,
 			'segment'    => 'style_close',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_close_normal_background'] = array(
@@ -462,9 +481,14 @@ class Off_Canvas_Option extends Option_Abstract {
 		$this->options['st_close_hover_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
-			'selectors'  => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button:hover',
 			'responsive' => true,
 			'segment'    => 'style_close',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button:hover'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button:hover svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_close_hover_background'] = array(
@@ -546,8 +570,12 @@ class Off_Canvas_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_close_boxshadow'] = array(

@@ -29,6 +29,10 @@
             font-size: 40px;
             color: var(--jkit-txt-color);
             display: inline-block;
+            svg {
+                width: 40px;
+                fill: var(--jkit-txt-color);
+            }
         }
         .content {
             .number-wrapper {

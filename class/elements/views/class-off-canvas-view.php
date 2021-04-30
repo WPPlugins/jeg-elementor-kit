@@ -24,16 +24,16 @@ class Off_Canvas_View extends View_Abstract {
 	 */
 	public function build_content() {
 		$toggle         = '';
-		$close_icon     = esc_attr( $this->attribute['sg_setting_close_icon']['value'] );
 		$panel_position = esc_attr( $this->attribute['st_panel_position'] );
 		$toggle_type    = esc_attr( $this->attribute['sg_setting_open_type'] );
+		$close_icon     = $this->render_icon_element( $this->attribute['sg_setting_close_icon'] );
 		$template       = Plugin::$instance->frontend->get_builder_content( $this->attribute['sg_setting_template'], true );
 
 		if ( 'icon' === $toggle_type ) {
-			$icon = esc_attr( $this->attribute['sg_setting_open_icon']['value'] );
+			$icon = $this->render_icon_element( $this->attribute['sg_setting_open_icon'] );
 
 			if ( ! empty( $icon ) ) {
-				$toggle = '<a href="#" class="offcanvas-sidebar-button"><i aria-hidden="true" class="' . $icon . '"></i></a>';
+				$toggle = '<a href="#" class="offcanvas-sidebar-button">' . $icon . '</a>';
 			}
 		} else {
 			$text   = esc_attr( $this->attribute['sg_setting_open_text'] );
@@ -41,7 +41,7 @@ class Off_Canvas_View extends View_Abstract {
 		}
 
 		if ( ! empty( $close_icon ) ) {
-			$close_icon = '<a href="#" class="offcanvas-close-button"><i aria-hidden="true" class="' . $close_icon . '"></i></a>';
+			$close_icon = '<a href="#" class="offcanvas-close-button">' . $close_icon . '</a>';
 		}
 
 		$content =

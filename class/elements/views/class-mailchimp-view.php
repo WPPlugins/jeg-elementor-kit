@@ -58,13 +58,12 @@ class Mailchimp_View extends View_Abstract {
 		$input = '<input type="email" name="email" class="jkit-email jkit-form-control " placeholder="' . $placeholder . '" required="">';
 
 		if ( $icon_enable ) {
-			$icon          = esc_attr( $this->attribute['sg_form_email_icon']['value'] );
 			$icon_position = esc_attr( $this->attribute['sg_form_email_icon_position'] );
 
 			$icon_label =
 			'<div class="jkit-input-group-icon position-' . $icon_position . '">
                 <div class="jkit-input-group-text">
-                    <i aria-hidden="true" class="' . $icon . '"></i>
+                    ' . $this->render_icon_element( $this->attribute['sg_form_email_icon'] ) . '
                 </div>
             </div>';
 
@@ -109,13 +108,12 @@ class Mailchimp_View extends View_Abstract {
 			$input = '<input type="phone" name="phone" class="jkit-phone jkit-form-control " placeholder="' . $placeholder . '" required="">';
 
 			if ( $icon_enable ) {
-				$icon          = esc_attr( $this->attribute['sg_form_phone_icon']['value'] );
 				$icon_position = esc_attr( $this->attribute['sg_form_phone_icon_position'] );
 
 				$icon_label =
 				'<div class="jkit-input-group-icon position-' . $icon_position . '">
                     <div class="jkit-input-group-text">
-                        <i aria-hidden="true" class="' . $icon . '"></i>
+                        ' . $this->render_icon_element( $this->attribute['sg_form_phone_icon'] ) . '
                     </div>
                 </div>';
 
@@ -164,13 +162,12 @@ class Mailchimp_View extends View_Abstract {
 			$input = '<input type="text" name="first-name" class="jkit-first-name jkit-form-control " placeholder="' . $placeholder . '" required="">';
 
 			if ( $icon_enable ) {
-				$icon          = esc_attr( $this->attribute['sg_form_name_first_icon']['value'] );
 				$icon_position = esc_attr( $this->attribute['sg_form_name_first_icon_position'] );
 
 				$icon_label =
 				'<div class="jkit-input-group-icon position-' . $icon_position . '">
                     <div class="jkit-input-group-text">
-                        <i aria-hidden="true" class="' . $icon . '"></i>
+						' . $this->render_icon_element( $this->attribute['sg_form_name_first_icon'] ) . '
                     </div>
                 </div>';
 
@@ -207,13 +204,12 @@ class Mailchimp_View extends View_Abstract {
 			$input = '<input type="text" name="last-name" class="jkit-last-name jkit-form-control " placeholder="' . $placeholder . '" required="">';
 
 			if ( $icon_enable ) {
-				$icon          = esc_attr( $this->attribute['sg_form_name_last_icon']['value'] );
 				$icon_position = esc_attr( $this->attribute['sg_form_name_last_icon_position'] );
 
 				$icon_label =
 				'<div class="jkit-input-group-icon position-' . $icon_position . '">
                     <div class="jkit-input-group-text">
-                        <i aria-hidden="true" class="' . $icon . '"></i>
+						' . $this->render_icon_element( $this->attribute['sg_form_name_last_icon'] ) . '
                     </div>
                 </div>';
 
@@ -249,7 +245,7 @@ class Mailchimp_View extends View_Abstract {
 	protected function render_button() {
 		$text          = esc_attr( $this->attribute['sg_form_button_text'] );
 		$icon_position = esc_attr( $this->attribute['sg_form_button_icon_position'] );
-		$icon          = 'yes' === $this->attribute['sg_form_button_icon_enable'] ? '<i aria-hidden="true" class="' . esc_attr( $this->attribute['sg_form_button_icon']['value'] ) . '"></i>' : '';
+		$icon          = 'yes' === $this->attribute['sg_form_button_icon_enable'] ? $this->render_icon_element( $this->attribute['sg_form_button_icon'] ) : '';
 
 		if ( 'before' === $icon_position ) {
 			$text = $icon . $text;

@@ -388,7 +388,12 @@ class Team_Option extends Option_Abstract {
 					'type'      => 'color',
 					'title'     => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
 					'segment'   => 'sg_social_icon',
-					'selectors' => '.jeg-elementor-kit.jkit-team .social-list .social-icon{{CURRENT_ITEM}} a',
+					'selectors' => array(
+						'custom' => array(
+							'{{WRAPPER}} .jeg-elementor-kit.jkit-team .social-list .social-icon{{CURRENT_ITEM}} a'     => 'color: {{VALUE}};',
+							'{{WRAPPER}} .jeg-elementor-kit.jkit-team .social-list .social-icon{{CURRENT_ITEM}} a svg' => 'fill: {{VALUE}};',
+						),
+					),
 				),
 				'sg_social_normal_background' => array(
 					'type'      => 'background',
@@ -431,7 +436,12 @@ class Team_Option extends Option_Abstract {
 					'type'      => 'color',
 					'title'     => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
 					'segment'   => 'sg_social_icon',
-					'selectors' => '.jeg-elementor-kit.jkit-team .social-list .social-icon{{CURRENT_ITEM}}:hover a',
+					'selectors' => array(
+						'custom' => array(
+							'{{WRAPPER}} .jeg-elementor-kit.jkit-team .social-list .social-icon{{CURRENT_ITEM}}:hover a'     => 'color: {{VALUE}};',
+							'{{WRAPPER}} .jeg-elementor-kit.jkit-team .social-list .social-icon{{CURRENT_ITEM}}:hover a svg' => 'fill: {{VALUE}};',
+						),
+					),
 				),
 				'sg_social_hover_background'  => array(
 					'type'      => 'background',
@@ -619,7 +629,7 @@ class Team_Option extends Option_Abstract {
 			'default'    => 'center',
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-team,{{WRAPPER}} .jeg-elementor-kit.jkit-team.style-title-horizontal .profile-body .title-wrapper' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team, {{WRAPPER}} .jeg-elementor-kit.jkit-team.style-title-horizontal .profile-body .title-wrapper' => 'text-align: {{VALUE}};',
 				),
 			),
 		);
@@ -1355,8 +1365,12 @@ class Team_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-team .social-list .social-icon a',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .social-list .social-icon a'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .social-list .social-icon a svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_social_fix_height'] = array(
@@ -1667,8 +1681,12 @@ class Team_Option extends Option_Abstract {
 				'step' => 1,
 			),
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-team .jkit-modal-dialog .team-modal-close',
-			'attribute'  => 'font-size',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .jkit-modal-dialog .team-modal-close'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .jkit-modal-dialog .team-modal-close svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_close_padding'] = array(
@@ -1765,7 +1783,12 @@ class Team_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_close',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-team .jkit-modal-dialog .team-modal-close',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .jkit-modal-dialog .team-modal-close'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .jkit-modal-dialog .team-modal-close svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_close_normal_background'] = array(
@@ -1818,7 +1841,12 @@ class Team_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_close',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-team .jkit-modal-dialog .team-modal-close:hover',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .jkit-modal-dialog .team-modal-close:hover'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-team .jkit-modal-dialog .team-modal-close:hover svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_close_hover_background'] = array(

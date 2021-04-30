@@ -44,6 +44,10 @@
         font-size: 10px;
         border: 1px solid var(--jkit-form-border-color);
         border-radius: 5px 0 0 5px;
+        svg {
+            fill: var(--jkit-txt-color);
+            width: 10px;
+        }
     }
     .jkit-input-group-icon.position-before {
         margin-right: -1px;
@@ -87,8 +91,12 @@
         margin-top: 0;
         margin-bottom: 0;
         line-height: 26px;
-        >i {
+        > i,
+        > svg {
             margin-right: 10px;
+        }
+        svg {
+            fill: var(--jkit-txt-alt-color);
         }
         &:hover {
             background-color: var(--jkit-btn-bg-hover-color);

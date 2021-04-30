@@ -121,14 +121,14 @@ class Team_View extends View_Abstract {
 			$name        = esc_attr( $this->attribute['sg_member_name'] );
 			$position    = esc_attr( $this->attribute['sg_member_position'] );
 			$html_tag    = esc_attr( $this->attribute['sg_member_html_tag'] );
-			$close_icon  = esc_attr( $this->attribute['sg_popup_close_icon']['value'] );
+			$close_icon  = $this->render_icon_element( $this->attribute['sg_popup_close_icon'] );
 			$social_list = $this->render_social();
 
 			$popup =
 			'<div class="jkit-modal-popup mfp-hide" id="jkit-team-modal-' . $this->unique_id . '" tabindex="-1" role="dialog" aria-hidden="true">
                 <div class="jkit-modal-dialog">
                     <div class="team-modal-content">
-                        <button type="button" class="team-modal-close"><i aria-hidden="true" class="' . $close_icon . '"></i></button>
+                        <button type="button" class="team-modal-close">' . $close_icon . '</button>
                         <div class="team-modal-body">
                             <div class="team-modal-img">' . $image . ' </div>
                             <div class="team-modal-info ' . $has_img . '">
@@ -159,8 +159,8 @@ class Team_View extends View_Abstract {
 		if ( 'yes' === $this->attribute['sg_social_show'] ) {
 			foreach ( $this->attribute['sg_social_icon'] as $social ) {
 				$id          = 'elementor-repeater-item-' . esc_attr( $social['_id'] );
-				$social_icon = esc_attr( $social['sg_social_icon']['value'] );
-				$social_url  = $this->render_url_element( $social['sg_social_link'], null, null, '<i aria-hidden="true" class="' . $social_icon . '"></i>' );
+				$social_icon = $this->render_icon_element( $social['sg_social_icon'] );
+				$social_url  = $this->render_url_element( $social['sg_social_link'], null, null, $social_icon );
 				$social_list = $social_list . '<li class="social-icon ' . $id . '">' . $social_url . '</li>';
 			}
 		}

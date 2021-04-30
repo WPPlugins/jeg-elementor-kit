@@ -83,11 +83,10 @@ class Category_List_View extends View_Abstract {
 		$iconlist = '';
 
 		foreach ( $results as $category ) {
-			$icon        = esc_attr( $this->attribute['sg_content_icon']['value'] );
 			$icon_enable = 'yes' === $this->attribute['sg_content_icon_enable'];
 
-			if ( $icon_enable && $icon ) {
-				$iconlist = '<span class="icon-list"><i aria-hidden="true" class="' . $icon . '"></i></span>';
+			if ( $icon_enable ) {
+				$iconlist = '<span class="icon-list">' . $this->render_icon_element( $this->attribute['sg_content_icon'] ) . '</span>';
 			}
 
 			$block .=

@@ -610,9 +610,13 @@ class Image_Box_Option extends Option_Abstract {
 				'max'  => 200,
 				'step' => 1,
 			),
-			'selectors'  => '.jeg-elementor-kit.jkit-image-box .image-box-body .body-title i',
-			'attribute'  => 'font-size',
 			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .image-box-body .body-title i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .image-box-body .body-title svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_body_title_icon_spacing'] = array(
@@ -628,8 +632,8 @@ class Image_Box_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .image-box-body .body-title.icon-position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .image-box-body .body-title.icon-position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .image-box-body .body-title.icon-position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-image-box .image-box-body .body-title.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .image-box-body .body-title.icon-position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-image-box .image-box-body .body-title.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -658,7 +662,12 @@ class Image_Box_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Normal Icon Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_body',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-image-box .image-box-body .body-title i',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .image-box-body .body-title i'   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .image-box-body .body-title svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_body_title_normal_tab_end'] = array(
@@ -685,7 +694,12 @@ class Image_Box_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Hover Icon Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_body',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-image-box:hover .image-box-body .body-title i',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box:hover .image-box-body .body-title i'   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box:hover .image-box-body .body-title svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_body_title_hover_tab_end'] = array(
@@ -791,10 +805,14 @@ class Image_Box_Option extends Option_Abstract {
 				'max'  => 100,
 				'step' => 1,
 			),
-			'units'      => array( 'px', 'em' ),
-			'selectors'  => '.jeg-elementor-kit.jkit-image-box .button-box .button-wrapper a i',
-			'attribute'  => 'font-size',
 			'responsive' => true,
+			'units'      => array( 'px', 'em' ),
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box .button-wrapper a i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box .button-wrapper a svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_button_icon_spacing'] = array(
@@ -810,8 +828,8 @@ class Image_Box_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box.icon-position-before i' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box.icon-position-after i'  => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box.icon-position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box.icon-position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -841,7 +859,12 @@ class Image_Box_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_button',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-image-box .button-box .button-wrapper a',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box .button-wrapper a'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box .button-wrapper a svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_button_normal_background'] = array(
@@ -894,7 +917,12 @@ class Image_Box_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
 			'segment'    => 'style_button',
 			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-image-box .button-box .button-wrapper a:hover',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box .button-wrapper a:hover'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-image-box .button-box .button-wrapper a:hover svg' => 'fill: {{VALUE}};',
+				),
+			),
 		);
 
 		$this->options['st_button_hover_background'] = array(

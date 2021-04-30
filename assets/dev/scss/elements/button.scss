@@ -21,9 +21,13 @@
         &:hover {
             background-color: var(--jkit-btn-bg-hover-color);
         }
-        i {
+        i, svg {
             display: inline-block;
             vertical-align: middle;
+        }
+        svg {
+            fill: var(--jkit-txt-alt-color);
+            @include transition(false, false, all .4s ease);
         }
     }
 }

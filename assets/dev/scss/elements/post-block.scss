@@ -67,6 +67,10 @@
             content: '\2022';
             margin: 0 0.5rem;
         }
+        svg {
+            fill: var(--jkit-txt-m-color, #96989B);
+            width: 0.75rem;
+        }
     }
     .jkit-post-meta-bottom {
         @include displayflex();
@@ -89,9 +93,15 @@
         border-radius: 3px;
         @include userselect('none');
         @include transition(false, false, .2s ease);
+        svg {
+            fill: var(--jkit-btn-txt-color, #ffffff);
+        }
     }
     .jkit-meta-comment a {
         color: var(--jkit-txt-h-color, #181D23);
+        svg {
+            fill: var(--jkit-txt-h-color, #181D23);
+        }
     }
     .jkit-posts {
         display: grid;

@@ -146,5 +146,8 @@
         color: var(--jkit-txt-color);
         line-height: 1;
         text-align: center;
+        svg {
+            fill: var(--jkit-txt-color);
+        }
     }
 }
