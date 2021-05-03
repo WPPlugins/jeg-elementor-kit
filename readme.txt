@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.8.1
+Stable tag: 1.8.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -66,6 +66,9 @@ Yes, you can. This plugin works with any themes as long you use Elementor and th
 Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on admin dashboard.
 
 == Changelog ==
+
+= 1.8.2 - 2021-05-03 =
+* Fix heading title center alignment
 
 = 1.8.1 - 2021-04-30 =
 * Fix inline style mailchimp form and button width

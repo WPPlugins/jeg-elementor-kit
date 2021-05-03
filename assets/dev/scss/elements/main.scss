@@ -27,8 +27,7 @@
     --jkit-error-border-color:          #{$error-border-color};
 }
 
-html.jkit-nav-menu-loaded,
-html.jkit-nav-menu-loaded body {
+.jkit-nav-menu-loaded {
     overflow-x: hidden;
     overflow-y: visible;
 }

@@ -36,7 +36,7 @@ class JKitNavMenu extends elementorModules.frontend.handlers.Base {
 
   addBodyClass() {
     if (this.elements.$wrapper.length > 0) {
-      jQuery('html').addClass('jkit-nav-menu-loaded')
+      jQuery('body').addClass('jkit-nav-menu-loaded')
     }
   }
 
