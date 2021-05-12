@@ -557,9 +557,13 @@ class Style_Generator {
 	 * Add fonts.gstatic.com
 	 */
 	public function resource_hints( $urls, $relation_type ) {
-		if ( wp_style_is( 'jeg_customizer_font', 'queue' ) && 'dns-prefetch' === $relation_type ) {
-			$urls[] = 'https://fonts.googleapis.com/';
-			$urls[] = 'https://fonts.gstatic.com/';
+		if ( wp_style_is( 'jeg_customizer_font', 'queue' ) ) {
+			if ( 'dns-prefetch' === $relation_type ) {
+				$urls[] = 'https://fonts.googleapis.com/';
+			}
+			if ( 'preconnect' === $relation_type ) {
+				$urls[] = 'https://fonts.gstatic.com/';
+			}
 		}
 
 		return $urls;

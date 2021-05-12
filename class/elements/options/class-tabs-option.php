@@ -341,6 +341,166 @@ class Tabs_Option extends Option_Abstract {
 			'attribute' => 'border-radius',
 		);
 
+		$this->options['st_tab_full_width'] = array(
+			'type'       => 'checkbox',
+			'title'      => esc_html__( 'Full Width', 'jeg-elementor-kit' ),
+			'segment'    => 'style_tab',
+			'default'    => 'yes',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav' => 'width: 100%;',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_general_layout',
+					'operator' => '==',
+					'value'    => 'horizontal',
+				),
+			),
+		);
+
+		$this->options['st_tab_full_height'] = array(
+			'type'       => 'checkbox',
+			'title'      => esc_html__( 'Full Height', 'jeg-elementor-kit' ),
+			'segment'    => 'style_tab',
+			'default'    => '',
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav' => 'height: 100%;',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_general_layout',
+					'operator' => '==',
+					'value'    => 'vertical',
+				),
+			),
+		);
+
+		$this->options['st_tab_horizontal_alignment'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Tab Alignment', 'jeg-elementor-kit' ),
+			'segment'    => 'style_tab',
+			'options'    => array(
+				'flex-start'   => array(
+					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-left',
+				),
+				'center'       => array(
+					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-center',
+				),
+				'flex-end'     => array(
+					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-right',
+				),
+				'space-around' => array(
+					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-justify',
+				),
+			),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
+			'attribute'  => 'justify-content',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_general_layout',
+					'operator' => '==',
+					'value'    => 'horizontal',
+				),
+				array(
+					'field'    => 'st_tab_full_width!',
+					'operator' => '==',
+					'value'    => true,
+				),
+			),
+		);
+
+		$this->options['st_tab_vertical_alignment'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Tab Alignment', 'jeg-elementor-kit' ),
+			'segment'    => 'style_tab',
+			'options'    => array(
+				'flex-start'   => array(
+					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-angle-double-up',
+				),
+				'center'       => array(
+					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-center',
+				),
+				'flex-end'     => array(
+					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-angle-double-down',
+				),
+				'space-around' => array(
+					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-arrows-alt-v',
+				),
+			),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
+			'attribute'  => 'justify-content',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_general_layout',
+					'operator' => '==',
+					'value'    => 'vertical',
+				),
+				array(
+					'field'    => 'st_tab_full_height!',
+					'operator' => '==',
+					'value'    => true,
+				),
+			),
+		);
+
+		$this->options['st_tab_vertical_item_alignment'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Item Alignment', 'jeg-elementor-kit' ),
+			'segment'    => 'style_tab',
+			'options'    => array(
+				'flex-start'    => array(
+					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-angle-double-up',
+				),
+				'center'        => array(
+					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-center',
+				),
+				'flex-end'      => array(
+					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-angle-double-down',
+				),
+				'space-between' => array(
+					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-arrows-alt-v',
+				),
+			),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav'                   => 'align-items: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-top .tab-nav' => 'align-content: {{VALUE}};',
+				),
+			),
+			'default'    => 'center',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_general_layout',
+					'operator' => '==',
+					'value'    => 'vertical',
+				),
+				array(
+					'field'    => 'st_tab_full_height',
+					'operator' => '==',
+					'value'    => true,
+				),
+			),
+		);
+
 		$this->options['st_tab_text_alignment'] = array(
 			'type'       => 'radio',
 			'title'      => esc_html__( 'Text Alignment', 'jeg-elementor-kit' ),

@@ -56,6 +56,12 @@ class Option_Abstract extends Elements_Option_Abstract {
 	}
 
 	/**
+	 * Override function to avoid elements load on another page builder
+	 */
+	public function map_vc() {
+	}
+
+	/**
 	 * Override function to remove compatible column alert
 	 */
 	public function set_compatible_column_option() {

@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.8.2
+Stable tag: 1.8.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -66,6 +66,11 @@ Yes, you can. This plugin works with any themes as long you use Elementor and th
 Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on admin dashboard.
 
 == Changelog ==
+
+= 1.8.3 - 2021-05-12 =
+* Fix bootstrap modal conflict
+* Fix animated text line height
+* Improvement: Add tabs widget title box alignment
 
 = 1.8.2 - 2021-05-03 =
 * Fix heading title center alignment

@@ -1345,6 +1345,7 @@ span.CodeMirror-selectedtext {
   margin-right: 4px;
   border-radius: 2px;
   text-shadow: 0 1px 0 #fff;
+  display: inline-block;
 }
 
 .customize-control-jeg-radio-buttonset .buttonset .switch-label:last-child {

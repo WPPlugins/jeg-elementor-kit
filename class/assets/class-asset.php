@@ -57,6 +57,7 @@ class Asset {
 	 * Setup Hooks
 	 */
 	private function setup_hook() {
+		add_action( 'admin_init', array( $this, 'remove_form_control' ), 99 );
 		add_action( 'elementor/frontend/after_register_scripts', array( $this, 'load_frontend_scripts' ), 98 );
 		add_action( 'elementor/frontend/after_register_styles', array( $this, 'load_frontend_assets' ), 98 );
 		add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'load_editor_assets' ) );
@@ -364,5 +365,31 @@ class Asset {
 		);
 
 		return $icons;
+	}
+
+	/**
+	 * Remove form control script on edit.php page
+	 */
+	public function remove_form_control() {
+		global $pagenow;
+
+		if ( 'edit.php' === $pagenow ) {
+			remove_action( 'admin_enqueue_scripts', array( \Jeg\Form\Form_Builder::get_instance(), 'form_control_script' ), 10 );
+			wp_enqueue_script(
+				'jeg-form-builder-script',
+				JEG_URL . '/assets/js/form/form-builder.js',
+				array(
+					'jquery',
+					'underscore',
+					'wp-util',
+					'customize-controls',
+					'customize-base',
+					'wp-color-picker',
+					'jquery-ui-spinner',
+				),
+				jeg_get_version(),
+				true
+			);
+		}
 	}
 }

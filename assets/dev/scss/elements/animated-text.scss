@@ -9,14 +9,14 @@
     .animated-text {
         padding: 0;
         margin: 0;
-        font-size: 43px;
-        font-weight: 500;
-        line-height: 1.2;
         display: inline-block;
         .normal-text {
             z-index: 1;
             position: relative;
             vertical-align: bottom;
+            font-size: 43px;
+            font-weight: 500;
+            line-height: 1.2;
             &.style-gradient {
                 background: var(--jkit-element-darken-bg-color);
                 background: linear-gradient(180deg, var(--jkit-element-lighten-bg-color) 0%, var(--jkit-element-darken-bg-color) 100%);
@@ -60,6 +60,9 @@
             top: 0;
             left: 0;
             z-index: 1;
+            font-size: 43px;
+            font-weight: 500;
+            line-height: 1.2;
         }
         svg {
             position: absolute;

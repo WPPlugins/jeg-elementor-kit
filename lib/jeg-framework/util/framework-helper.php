@@ -20,12 +20,12 @@ if ( ! function_exists( 'jeg_get_version' ) ) {
 
 if ( ! function_exists( 'jeg_is_json' ) ) {
 	/**
-	* Check if string is json
-	*
-	* @param string $string string to check.
-	*
-	* @return bool
-	*/
+	 * Check if string is json
+	 *
+	 * @param string $string string to check.
+	 *
+	 * @return bool
+	 */
 	function jeg_is_json( $string ) {
 		if ( ! is_string( $string ) ) {
 			return false;
@@ -67,16 +67,16 @@ if ( ! function_exists( 'jeg_sanitize_input_field' ) ) {
 	}
 }
 
+/**
+ * Get Meta box value
+ *
+ * @param string $name Metabox Name.
+ * @param mixed  $default Default Value for Metabox.
+ * @param int    $post_id Post ID.
+ *
+ * @return mixed
+ */
 if ( ! function_exists( 'jeg_metabox' ) ) {
-	/**
-	 * Get Meta box value
-	 *
-	 * @param string $name Metabox Name.
-	 * @param mixed $default Default Value for Metabox.
-	 * @param int $post_id Post ID.
-	 *
-	 * @return mixed
-	 */
 	function jeg_metabox( $name, $default = null, $post_id = null ) {
 		global $post;
 
@@ -121,9 +121,10 @@ if ( ! function_exists( 'jeg_metabox' ) ) {
 	}
 }
 
-add_filter( 'wp_kses_allowed_html', 'jeg_allowed_html' );
-
 if ( ! function_exists( 'jeg_allowed_html' ) ) {
+
+	add_filter( 'wp_kses_allowed_html', 'jeg_allowed_html' );
+
 	/**
 	 * Extend Allowed HTML WP KSES.
 	 *
@@ -184,7 +185,7 @@ if ( ! function_exists( 'jeg_check_video_source' ) ) {
 
 		if ( strpos( $url, 'youtube' ) > 0 || strpos( $url, 'youtu.be' ) > 0 ) {
 			$source = 'youtube';
-		} else if ( strpos( $url, 'vimeo' ) > 0 ) {
+		} elseif ( strpos( $url, 'vimeo' ) > 0 ) {
 			$source = 'vimeo';
 		} else {
 			$format = strtolower( pathinfo( $url, PATHINFO_EXTENSION ) );
