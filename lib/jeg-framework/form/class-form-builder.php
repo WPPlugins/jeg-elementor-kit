@@ -179,6 +179,7 @@ class Form_Builder {
 			'textarea'   => 'Jeg\Form\Field\Textarea',
 			'number'     => 'Jeg\Form\Field\Number',
 			'image'      => 'Jeg\Form\Field\Image',
+			'upload'     => 'Jeg\Form\Field\Upload',
 			'repeater'   => 'Jeg\Form\Field\Repeater',
 		);
 

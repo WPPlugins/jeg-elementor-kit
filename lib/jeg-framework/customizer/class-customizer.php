@@ -980,6 +980,7 @@ class Customizer {
 			'jeg-textarea'        => 'Jeg\Customizer\Control\Textarea',
 			'jeg-radio'           => 'Jeg\Customizer\Control\Radio',
 			'jeg-image'           => 'Jeg\Customizer\Control\Image',
+			'jeg-upload'          => 'Jeg\Customizer\Control\Upload',
 			'jeg-spacing'         => 'Jeg\Customizer\Control\Spacing',
 			'jeg-repeater'        => 'Jeg\Customizer\Control\Repeater',
 			'jeg-typography'      => 'Jeg\Customizer\Control\Typography',
@@ -1046,6 +1047,7 @@ class Customizer {
 				$sanitize = array( $sanitize_class, 'sanitize_checkbox' );
 				break;
 			case 'image':
+			case 'upload':
 				$sanitize = array( $sanitize_class, 'sanitize_url' );
 				break;
 			case 'jeg-typography':
@@ -1479,6 +1481,12 @@ class Customizer {
 		$in_footer = 1;
 		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
 
+		$handle    = 'jeg-upload-control';
+		$src       = JEG_URL . '/assets/js/customizer-control/control-upload.js';
+		$deps      = array( 'jeg-default-control' );
+		$in_footer = 1;
+		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
+
 		$handle    = 'jeg-spacing-control';
 		$src       = JEG_URL . '/assets/js/customizer-control/control-spacing.js';
 		$deps      = array( 'jeg-default-control', 'jeg-validate-css' );
@@ -1545,6 +1553,7 @@ class Customizer {
 			'jeg-textarea-control',
 			'jeg-radio-control',
 			'jeg-image-control',
+			'jeg-upload-control',
 			'jeg-spacing-control',
 			'jeg-repeater-control',
 			'jeg-typography-control',

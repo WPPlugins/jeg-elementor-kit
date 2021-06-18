@@ -1,6 +1,6 @@
 <?php
 /**
- * Dashboard User Data Header
+ * Dashboard Header
  *
  * @author JegStudio
  * @since 1.3.0

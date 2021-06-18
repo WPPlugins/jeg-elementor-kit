@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.8.3
+Stable tag: 1.9.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -46,9 +46,6 @@ We include widgets that you can customize to your as you want.
 - **Post Author**. Show post author information.
 - **Social Share**. Add social button and share your post to social media when the button is clicked.
 - **Off Canvas**. Add off canvas content to the page. Choose the content from saved templates. You can choose to slide off canvas from left, right, top, or bottom.
-
-New Widgets
-
 - **Tabs**. Divide your contents into several tabs with the title in vertical or horizontal style. Show content by click the title.
 
 == Frequently Asked Questions ==
@@ -65,7 +62,19 @@ Yes, you can. This plugin works with any themes as long you use Elementor and th
 
 Please try to regenerate CSS via Elementor > Tools > Regenerate CSS option on admin dashboard.
 
+**My Elementor editor isn't loading. What should I do?**
+
+Please make sure the WP Memory Limit on your site has set to 128 MB or greater. You can check your site status on Elementor > System Info. Please read this article for further reading
+https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
+
 == Changelog ==
+
+= 1.9.0 - 2021-06-18 =
+* Add new feature: Enable / disable elements option
+* Improvement: Change deprecated function for Elementor 3.2.0 or later
+* Improvement: Add equal height option in image box widget
+* Improvement: Add icon shape and global color in social share widget
+* Improvement: Add background overlay on post block widget
 
 = 1.8.3 - 2021-05-12 =
 * Fix bootstrap modal conflict

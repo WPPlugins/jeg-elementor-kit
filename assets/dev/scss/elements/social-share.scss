@@ -1,5 +1,6 @@
 .jeg-elementor-kit.jkit-social-share {
     width: 100%;
+    --icon-size: 16px;
     .social-share-list {
         margin-left: 0;
         padding-left: 0;
@@ -8,6 +9,13 @@
             a {
                 display: block;
                 cursor: pointer;
+                overflow: hidden;
+                i {
+                    font-size: var(--icon-size);
+                }
+                svg {
+                    width: var(--icon-size);
+                }
             }
             i, svg {
                 vertical-align: middle;

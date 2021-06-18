@@ -4,7 +4,7 @@
  * https://github.com/aristath/kirki
  *
  * @author Jegstudio
- * @since 1.2.5
+ * @since 1.2.6
  * @package jeg-framework
  */
 
@@ -14,7 +14,7 @@ if ( defined( 'JEG_VERSION' ) ) {
 
 // Need to define JEG_URL on plugin / Themes.
 defined( 'JEG_URL' ) || define( 'JEG_URL', JEG_THEME_URL . '/lib/jeg-framework' );
-defined( 'JEG_VERSION' ) || define( 'JEG_VERSION', '1.2.5' );
+defined( 'JEG_VERSION' ) || define( 'JEG_VERSION', '1.2.6' );
 defined( 'JEG_DIR' ) || define( 'JEG_DIR', dirname( __FILE__ ) );
 defined( 'JEG_CLASSPATH' ) || define( 'JEG_CLASSPATH', JEG_DIR );
 

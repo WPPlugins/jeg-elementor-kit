@@ -235,6 +235,24 @@ class Icon_Box_Option extends Option_Abstract {
 			),
 		);
 
+		$this->options['sg_setting_equal_height'] = array(
+			'type'         => 'select',
+			'title'        => esc_html__( 'Equal Height', 'jeg-elementor-kit' ),
+			'default'      => 'disable',
+			'segment'      => 'segment_setting',
+			'options'      => array(
+				'disable' => esc_html__( 'Disable', 'jeg-elementor-kit' ),
+				'enable'  => esc_html__( 'Enable', 'jeg-elementor-kit' ),
+			),
+			'responsive'   => true,
+			'prefix_class' => 'jkit-equal-height-',
+			'selectors'    => array(
+				'custom' => array(
+					'{{WRAPPER}}.jkit-equal-height-enable, {{WRAPPER}}.jkit-equal-height-enable .elementor-widget-container, {{WRAPPER}}.jkit-equal-height-enable .jeg-elementor-kit.jkit-icon-box, {{WRAPPER}}.jkit-equal-height-enable .jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper' => 'height: 100%;',
+				),
+			),
+		);
+
 		$this->options['sg_icon_type'] = array(
 			'type'    => 'radio',
 			'title'   => esc_html__( 'Icon Type', 'jeg-elementor-kit' ),
@@ -1067,7 +1085,7 @@ class Icon_Box_Option extends Option_Abstract {
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link i'   => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link svg' => 'width: {{SIZE}}{{UNIT}};',
-				)
+				),
 			),
 			'responsive' => true,
 		);

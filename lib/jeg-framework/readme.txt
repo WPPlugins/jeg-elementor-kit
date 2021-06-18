@@ -1,3 +1,6 @@
+=== 1.2.6 ==
+- [BUG] Fix sanitize data
+
 === 1.2.5 ==
 - [BUG] Fix slider input issue
 

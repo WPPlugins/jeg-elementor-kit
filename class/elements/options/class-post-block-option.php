@@ -867,6 +867,17 @@ class Post_Block_Option extends Option_Abstract {
 			),
 		);
 
+		$this->options['st_thumbnail_background_overlay'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background Overlay', 'jeg-elementor-kit' ),
+			'segment'   => 'style_thumbnail',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-thumb .thumbnail-container:before',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+		);
+
 		$this->options['st_thumbnail_padding'] = array(
 			'type'      => 'dimension',
 			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),

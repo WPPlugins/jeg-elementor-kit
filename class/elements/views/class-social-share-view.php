@@ -45,7 +45,7 @@ class Social_Share_View extends View_Abstract {
 
 			$lists .=
 			'<li class="' . $id . '" data-social="' . $brand . '">
-				<a class="' . $brand . '">' . $label_icon . '</a>
+				<a class="' . $brand . ' social-icon">' . $label_icon . '</a>
 			</li>';
 		}
 

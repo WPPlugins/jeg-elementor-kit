@@ -10,7 +10,6 @@
 namespace Jeg\Elementor_Kit\Assets;
 
 use Elementor\Core\Responsive\Responsive;
-use Jeg\Elementor_Kit\Elements\Element;
 
 /**
  * Class Asset
@@ -213,15 +212,16 @@ class Asset {
 
 		$css         = '';
 		$settings    = $element->get_settings();
-		$breakpoints = Responsive::get_editable_breakpoints();
-		$selector    = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-portfolio-gallery .row-item';
+		$breakpoints = jkit_get_responsive_breakpoints();
+
+		$mobile_breakpoint = $breakpoints['mobile'];
+		$tablet_breakpoint = $breakpoints['tablet'];
+
+		$selector = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-portfolio-gallery .row-item';
 
 		$column_desktop = $settings['sg_setting_column_responsive'];
 		$column_tablet  = $settings['sg_setting_column_responsive_tablet'];
 		$column_mobile  = $settings['sg_setting_column_responsive_mobile'];
-
-		$tablet_breakpoint = isset( $breakpoints['lg'] ) ? strval( $breakpoints['lg'] - 1 ) : 1024;
-		$mobile_breakpoint = isset( $breakpoints['md'] ) ? strval( $breakpoints['md'] - 1 ) : 767;
 
 		$css .= $selector . ':nth-child(' . strval( $column_desktop['size'] ) . 'n) { border-right-width:0; }';
 		$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ':nth-child(' . strval( $column_tablet['size'] ) . 'n) { border-right-width:0; } }';
@@ -247,15 +247,16 @@ class Asset {
 
 		$css         = '';
 		$settings    = $element->get_settings();
-		$breakpoints = Responsive::get_editable_breakpoints();
-		$selector    = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-social-share .social-share-list > li a';
+		$breakpoints = jkit_get_responsive_breakpoints();
+
+		$mobile_breakpoint = $breakpoints['mobile'];
+		$tablet_breakpoint = $breakpoints['tablet'];
+
+		$selector = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-social-share .social-share-list > li a';
 
 		$align_desktop = $settings['sg_social_alignment_responsive'];
 		$align_tablet  = $settings['sg_social_alignment_responsive_tablet'];
 		$align_mobile  = $settings['sg_social_alignment_responsive_mobile'];
-
-		$tablet_breakpoint = isset( $breakpoints['lg'] ) ? strval( $breakpoints['lg'] - 1 ) : 1024;
-		$mobile_breakpoint = isset( $breakpoints['md'] ) ? strval( $breakpoints['md'] - 1 ) : 767;
 
 		if ( 'left' === $align_desktop ) {
 			$css .= $selector . ' { margin-right: auto; }';
@@ -305,9 +306,13 @@ class Asset {
 			return;
 		}
 
-		$css         = '';
-		$breakpoints = Responsive::get_editable_breakpoints();
-		$selector    = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-progress-bar .progress-group.stripe .progress-skill-bar .skill-bar .skill-track';
+		$css = '';
+
+		$breakpoints       = jkit_get_responsive_breakpoints();
+		$mobile_breakpoint = $breakpoints['mobile'];
+		$tablet_breakpoint = $breakpoints['tablet'];
+
+		$selector = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-progress-bar .progress-group.stripe .progress-skill-bar .skill-bar .skill-track';
 
 		$color_desktop = $settings['st_track_stripe_color_responsive'];
 		$color_tablet  = $settings['st_track_stripe_color_responsive_tablet'];
@@ -315,9 +320,6 @@ class Asset {
 		$bg_desktop    = $settings['st_track_stripe_background_color_responsive'];
 		$bg_tablet     = $settings['st_track_stripe_background_color_responsive_tablet'];
 		$bg_mobile     = $settings['st_track_stripe_background_color_responsive_mobile'];
-
-		$tablet_breakpoint = isset( $breakpoints['lg'] ) ? strval( $breakpoints['lg'] - 1 ) : 1024;
-		$mobile_breakpoint = isset( $breakpoints['md'] ) ? strval( $breakpoints['md'] - 1 ) : 767;
 
 		$color_default    = 'var(--jkit-txt-color)';
 		$bg_color_default = 'var(--jkit-bg-color)';

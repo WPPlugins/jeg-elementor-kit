@@ -579,11 +579,11 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							$args['label_block'] = true;
 						}
 
-						if ( isset( $option['selectors'] ) ) {
-							if ( isset( $option['prefix_class'] ) ) {
-								$args['prefix_class'] = $option['prefix_class'];
-							}
+						if ( isset( $option['prefix_class'] ) ) {
+							$args['prefix_class'] = $option['prefix_class'];
+						}
 
+						if ( isset( $option['selectors'] ) ) {
 							if ( isset( $option['attribute'] ) ) {
 								$args['selectors'] = array(
 									'{{WRAPPER}} ' . $option['selectors'] => $option['attribute'] . ': {{VALUE}}',

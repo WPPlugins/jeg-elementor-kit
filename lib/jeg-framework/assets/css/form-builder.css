@@ -817,3 +817,13 @@
 .jeg-repeater-wrapper .repeater-add-wrapper .repeater-add {
     width: 100px;
 }
+
+.jeg-repeater-wrapper .jeg-image-attachment  {
+    padding: 20px 0;
+    margin: 0;
+}
+
+.jeg-repeater-wrapper .jeg-image-attachment img {
+    max-width: 250px;
+    max-height: 500px;
+}

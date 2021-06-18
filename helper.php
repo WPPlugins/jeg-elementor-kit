@@ -235,3 +235,30 @@ if ( ! function_exists( 'jkit_create_global_nonce' ) ) {
 		return wp_create_nonce( jkit_get_nonce_identifier() );
 	}
 }
+
+if ( ! function_exists( 'jkit_get_responsive_breakpoints' ) ) {
+	/**
+	 * Get Elementor responsive breakpoints
+	 *
+	 * @return array
+	 */
+	function jkit_get_responsive_breakpoints() {
+		$mobile_breakpoint = 767;
+		$tablet_breakpoint = 1024;
+
+		if ( defined( 'ELEMENTOR_VERSION' ) && version_compare( ELEMENTOR_VERSION, '3.2.0', '>=' ) ) {
+			$breakpoints       = \Elementor\Plugin::$instance->breakpoints;
+			$mobile_breakpoint = $breakpoints->get_breakpoints( 'mobile' )->get_value();
+			$tablet_breakpoint = $breakpoints->get_breakpoints( 'tablet' )->get_value();
+		} else {
+			$breakpoints       = \Elementor\Core\Responsive\Responsive::get_editable_breakpoints();
+			$mobile_breakpoint = isset( $breakpoints['md'] ) ? strval( $breakpoints['md'] - 1 ) : $mobile_breakpoint;
+			$tablet_breakpoint = isset( $breakpoints['lg'] ) ? strval( $breakpoints['lg'] - 1 ) : $tablet_breakpoint;
+		}
+
+		return array(
+			'tablet' => $tablet_breakpoint,
+			'mobile' => $mobile_breakpoint,
+		);
+	}
+}

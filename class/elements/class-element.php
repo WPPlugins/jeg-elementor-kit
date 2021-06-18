@@ -78,14 +78,19 @@ class Element {
 	 * @return array
 	 */
 	public function register_element( $elements ) {
+		$element_config = get_option( 'jkit_elements_enable', array() );
+
 		foreach ( $this->list_elements() as $item ) {
-			$item_key              = 'jkit_' . strtolower( $item );
-			$namespace             = '\Jeg\Elementor_Kit\Elements';
-			$elements[ $item_key ] = array(
-				'option'    => $namespace . '\Options\\' . $item . '_Option',
-				'view'      => $namespace . '\Views\\' . $item . '_View',
-				'elementor' => $namespace . '\Elementor\\' . $item . '_Elementor',
-			);
+			$item_key = 'jkit_' . strtolower( $item );
+
+			if ( ! isset( $element_config[ $item_key ] ) || $element_config[ $item_key ] ) {
+				$namespace             = '\Jeg\Elementor_Kit\Elements';
+				$elements[ $item_key ] = array(
+					'option'    => $namespace . '\Options\\' . $item . '_Option',
+					'view'      => $namespace . '\Views\\' . $item . '_View',
+					'elementor' => $namespace . '\Elementor\\' . $item . '_Elementor',
+				);
+			}
 		}
 
 		return $elements;

@@ -91,7 +91,7 @@ class Dashboard {
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_style' ) );
 		}
 
-		if ( isset( $_REQUEST['page'] ) && in_array( $_REQUEST['page'], array( self::$slug, 'jkit-user-data' ), true ) ) {
+		if ( isset( $_REQUEST['page'] ) && in_array( $_REQUEST['page'], array( self::$slug, 'jkit-user-data', 'jkit-elements' ), true ) ) {
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_asset' ) );
 		}
 	}
@@ -128,6 +128,15 @@ class Dashboard {
 			'slug'         => self::$slug,
 			'action'       => array( &$this, 'user_data' ),
 			'priority'     => 57,
+			'show_on_menu' => true,
+		);
+
+		$menu[] = array(
+			'title'        => esc_html__( 'Elements', 'jeg-elementor-kit' ),
+			'menu'         => esc_html__( 'Elements', 'jeg-elementor-kit' ),
+			'slug'         => 'jkit-elements',
+			'action'       => array( &$this, 'elements' ),
+			'priority'     => 58,
 			'show_on_menu' => true,
 		);
 
@@ -208,6 +217,13 @@ class Dashboard {
 	 */
 	public function user_data() {
 		jkit_get_template_part( $this->template_slug, 'user-data' );
+	}
+
+	/**
+	 * Elements
+	 */
+	public function elements() {
+		jkit_get_template_part( $this->template_slug, 'elements' );
 	}
 
 	/**

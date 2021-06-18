@@ -136,6 +136,19 @@
                 color: var(--jkit-txt-alt-color, #FAFCFF);
                 z-index: -1;
             }
+            &:before {
+                content: "";
+                display: block;
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+                background-color: transparent;
+                @include transition(false, false, all .2s ease);
+            }
         }
     }
     &.postblock-type-1 {

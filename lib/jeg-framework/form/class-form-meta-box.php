@@ -135,6 +135,16 @@ class Form_Meta_Box {
 			} else {
 				update_post_meta( $post_id, $this->meta_box_id, $data );
 			}
+
+			foreach ( $this->fields as $key => $field ) {
+				if ( $field['single_meta'] ) {
+					if ( is_null( $data[ $key ] ) ) {
+						delete_post_meta( $post_id, $key );
+					} else {
+						update_post_meta( $post_id, $key, $data[ $key ] );
+					}
+				}
+			}
 		}
 	}
 
@@ -147,8 +157,8 @@ class Form_Meta_Box {
 	 */
 	protected function sanitize_value( $values ) {
 		foreach ( $values as $key => $value ) {
-			if ( isset( $this->fields[$key] ) && $this->fields[$key]['sanitize'] ) {
-				$sanitize = array( Sanitize::get_instance(), $this->fields[$key]['sanitize'] );
+			if ( isset( $this->fields[ $key ] ) && $this->fields[ $key ]['sanitize'] ) {
+				$sanitize = array( Sanitize::get_instance(), $this->fields[ $key ]['sanitize'] );
 
 				if ( is_callable( $sanitize ) ) {
 					$value = call_user_func( $sanitize, $value );
@@ -183,13 +193,13 @@ class Form_Meta_Box {
 	public static function get_post_id() {
 		global $post;
 
-		$p_post_id = isset( $_POST['post_ID'] ) && 0 !== intval( $_POST['post_ID'] ) ? intval( $_POST['post_ID'] ) : null;
-		$g_post_id = isset( $_GET['post'] ) && 0 !== intval( $_GET['post'] ) ? intval( $_GET['post'] ) : null;
+		$p_post_id = isset( $_POST['post_ID'] ) ? (int) sanitize_text_field( $_POST['post_ID'] ) : null;
+		$g_post_id = isset( $_GET['post'] ) ? (int) sanitize_text_field( $_GET['post'] ) : null;
 		$post_id   = $g_post_id ? $g_post_id : $p_post_id;
 		$post_id   = isset( $post->ID ) ? $post->ID : $post_id;
 
 		if ( isset( $post_id ) ) {
-			return (integer) $post_id;
+			return (int) $post_id;
 		}
 
 		return null;
@@ -245,7 +255,7 @@ class Form_Meta_Box {
 
 		if ( isset( $field['options'] ) ) {
 			if ( is_callable( $field['options'] ) ) {
-				return call_user_func_array( $field['options'], [ $value ] );
+				return call_user_func_array( $field['options'], array( $value ) );
 			} elseif ( is_array( $field['options'] ) ) {
 				return $field['options'];
 			}
@@ -296,15 +306,17 @@ class Form_Meta_Box {
 			$this->fields[ $key ]['ajax']        = isset( $field['ajax'] ) ? $field['ajax'] : '';
 			$this->fields[ $key ]['nonce']       = isset( $field['nonce'] ) ? $field['nonce'] : '';
 			$this->fields[ $key ]['sanitize']    = isset( $field['sanitize'] ) ? $field['sanitize'] : '';
+			$this->fields[ $key ]['mime_type']   = isset( $field['mime_type'] ) ? $field['mime_type'] : '';
+			$this->fields[ $key ]['single_meta'] = isset( $field['single_meta'] ) ? $field['single_meta'] : false;
 
 			if ( 'image' === $field['type'] ) {
 				if ( 1 < $this->fields[ $key ]['multiple'] && is_array( $value ) ) {
 					foreach ( $value as $item ) {
 						$image = wp_get_attachment_image_src( $item, 'thumbnail' );
 						if ( isset( $image[0] ) ) {
-							$this->fields[ $key ]['imageUrl'][] = array( 
-								'id' => $item,
-								'url' => $image[0]
+							$this->fields[ $key ]['imageUrl'][] = array(
+								'id'  => $item,
+								'url' => $image[0],
 							);
 						}
 					}
@@ -315,6 +327,46 @@ class Form_Meta_Box {
 					}
 				}
 			}
+
+			if ( 'upload' === $field['type'] ) {
+				$file = basename( wp_get_attachment_url( $value ) );
+
+				$this->fields[ $key ]['filename'] = $file;
+			}
+
+			if ( 'repeater' === $field['type'] ) {
+				if ( is_array( $value ) ) {
+					$temporary_value = array();
+					foreach ( $value as $id => $val ) {
+						$temporary = array();
+						foreach ( $field['fields'] as $field_key => $field_detail ) {
+							$temporary[ $field_key ] = $val[ $field_key ];
+
+							if ( 'image' === $field_detail['type'] ) {
+								$image = wp_get_attachment_image_src( $val[ $field_key ], 'full' );
+
+								$temporary[ $field_key ] = array(
+									'url' => $image[0],
+									'id'  => $val[ $field_key ],
+								);
+							}
+
+							if ( 'upload' === $field_detail['type'] ) {
+								$file = basename( wp_get_attachment_url( $val[ $field_key ] ) );
+
+								$temporary[ $field_key ] = array(
+									'filename' => $file,
+									'id'       => $val[ $field_key ],
+								);
+							}
+						}
+
+						$temporary_value[ $id ] = $temporary;
+					}
+
+					$this->fields[ $key ]['value'] = $temporary_value;
+				}
+			}
 		}
 	}
 
@@ -323,6 +375,7 @@ class Form_Meta_Box {
 	 * Enqueue Script
 	 */
 	public function enqueue_script() {
+		wp_enqueue_media();
 		wp_enqueue_script( 'jeg-form-meta-box-script', JEG_URL . '/assets/js/form/meta-box-container.js', array( 'jeg-form-builder-script' ), jeg_get_version(), true );
 	}
 
@@ -330,10 +383,17 @@ class Form_Meta_Box {
 	 * Initialize meta_box
 	 */
 	public function init() {
-		add_meta_box( $this->meta_box_id . '_meta_box', $this->meta_box_title, array(
-			$this,
-			'meta_box',
-		), $this->post_type, $this->context, $this->priority );
+		add_meta_box(
+			$this->meta_box_id . '_meta_box',
+			$this->meta_box_title,
+			array(
+				$this,
+				'meta_box',
+			),
+			$this->post_type,
+			$this->context,
+			$this->priority
+		);
 	}
 
 	/**

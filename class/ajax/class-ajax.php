@@ -11,6 +11,7 @@ namespace Jeg\Elementor_Kit\Ajax;
 
 use Jeg\Element\Element as Jeg_Element;
 use Jeg\Elementor_Kit\Elements\Views\View_Abstract;
+use Jeg\Elementor_Kit\Elements\Element;
 
 /**
  * Class Ajax
@@ -99,16 +100,28 @@ class Ajax {
 				$this->element_ajax( $element_name );
 			}
 
-			if ( 'save_user_data' === $action && isset( $_POST['form_data'], $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['nonce'] ), jkit_get_nonce_identifier() ) ) {
-				// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
-				$this->save_user_data( jeg_sanitize_input_field( wp_unslash( $_POST['form_data'] ) ) );
-				// @codingStandardsIgnoreEnd
-				wp_send_json(
-					array(
-						'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
-					),
-					200
-				);
+			if ( isset( $_POST['form_data'], $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['nonce'] ), jkit_get_nonce_identifier() ) ) {
+				if ( 'save_user_data' === $action ) {
+					// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
+					$this->save_user_data( jeg_sanitize_input_field( wp_unslash( $_POST['form_data'] ) ) );
+					// @codingStandardsIgnoreEnd
+					wp_send_json(
+						array(
+							'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
+						),
+						200
+					);
+				} elseif ( 'save_elements_enable' === $action ) {
+					// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
+					$this->save_elements_enable( jeg_sanitize_input_field( wp_unslash( $_POST['form_data'] ) ) );
+					// @codingStandardsIgnoreEnd
+					wp_send_json(
+						array(
+							'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
+						),
+						200
+					);
+				}
 			}
 
 			do_action( 'jkit_elements_ajax_' . $action );
@@ -187,5 +200,22 @@ class Ajax {
 		);
 
 		update_option( 'jkit_user_data', $save );
+	}
+
+	/**
+	 * Save Elements Enable Config Option
+	 *
+	 * @param array $data User data.
+	 */
+	public function save_elements_enable( $data ) {
+		$element_config = get_option( 'jkit_elements_enable', array() );
+
+		if ( is_array( $data ) ) {
+			foreach ( $data as $key => $value ) {
+				$element_config[ $key ] = $value;
+			}
+		}
+
+		update_option( 'jkit_elements_enable', $element_config );
 	}
 }
