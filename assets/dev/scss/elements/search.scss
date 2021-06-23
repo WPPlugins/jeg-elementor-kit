@@ -1,0 +1,76 @@
+.jeg-elementor-kit.jkit-search {
+    
+    .jkit-search-modal {
+        display: inline-block;
+    }
+ 
+    .mfp-close,
+    .jkit-modal-search-panel {
+        opacity: 0;
+        -webkit-transition: all 1s ease .8s;
+        transition: all 1s ease .8s;
+        -webkit-transform: translateY(-500px);
+        transform: translateY(-500px);
+    }
+
+    .jkit-search-panel {
+        max-width: 800px;
+        margin: 1.75rem auto;
+
+        .jkit-search-group {
+            position: relative;
+        }
+
+        input:not([type=submit]) {
+            height: 70px;
+            background-color: transparent;
+            border-radius: 50px;
+            border: 2px solid var(--jkit-txt-alt-color);
+            color: var(--jkit-txt-alt-color);
+            padding: 0 30px;
+            width: 100%;
+        }
+
+        .jkit-search-button {
+            background-color: transparent;
+            border: 0;
+            padding: 0;
+            color: var(--jkit-txt-alt-color);
+            position: absolute;
+            right: 0;
+            cursor: pointer;
+            top: 50%;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+            height: 100%;
+            width: 70px;
+            border-radius: 0 50px 50px 0;
+        }
+    }
+
+    .mfp-close {
+        position: fixed;
+    }
+
+    .mfp-ready {
+        .mfp-close,
+        .jkit-modal-search-panel {
+            opacity: 1;
+            -webkit-transform: translateY(0);
+            transform: translateY(0);
+        }
+
+        .mfp-close {
+            margin-top: 45px;
+        }
+    }
+
+    .mfp-bg {
+        background-color: rgba(0,0,0,.87);
+        overflow: hidden;
+        padding-bottom: 100%;
+		border-radius: 100%;
+        -webkit-animation: jkit-search-background .8s ease-out forwards;
+        animation: jkit-search-background .8s ease-out forwards;
+    }
+}

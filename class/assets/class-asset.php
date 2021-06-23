@@ -72,6 +72,9 @@ class Asset {
 		/** Add progress bar css custom handler */
 		add_action( 'elementor/element/parse_css', array( $this, 'add_progress_bar_css' ), 10, 2 );
 
+		/** Add dual button css custom handler */
+		add_action( 'elementor/element/parse_css', array( $this, 'add_dual_button_css' ), 10, 2 );
+
 		/** Register Additional Icons */
 		add_filter( 'elementor/icons_manager/additional_tabs', array( $this, 'register_icons' ) );
 	}
@@ -138,6 +141,7 @@ class Asset {
 		wp_register_script( 'jkit-element-mailchimp', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/mailchimp.js', array( 'elementor-frontend' ), JEG_ELEMENTOR_KIT_VERSION, true );
 		wp_register_script( 'jkit-element-offcanvas', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/off-canvas.js', array( 'elementor-frontend' ), JEG_ELEMENTOR_KIT_VERSION, true );
 		wp_register_script( 'jkit-element-tabs', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/tabs.js', array( 'elementor-frontend' ), JEG_ELEMENTOR_KIT_VERSION, true );
+		wp_register_script( 'jkit-element-search', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/search.js', array( 'elementor-frontend' ), JEG_ELEMENTOR_KIT_VERSION, true );
 
 		wp_register_script( 'jkit-element-pagination', JEG_ELEMENTOR_KIT_URL . '/assets/js/elements/post-pagination.js', array( 'elementor-frontend' ), JEG_ELEMENTOR_KIT_VERSION, true );
 		wp_localize_script( 'jkit-element-pagination', 'jkit_element_pagination_option', $this->localize_script() );
@@ -342,6 +346,61 @@ class Asset {
 			$color    = $color_mobile ? $color_mobile : $color_default;
 			$bg_color = $bg_mobile ? $bg_mobile : $bg_color_default;
 			$css     .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { background: -o-repeating-linear-gradient(left, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); background: repeating-linear-gradient(to right, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); } }';
+		}
+
+		$post_css->get_stylesheet()->add_raw_css( $css );
+	}
+
+	/**
+	 * Add Dual Button Custom CSS Handler
+	 *
+	 * @param object $post_css \Elementor\Core\DynamicTags\Dynamic_CSS.
+	 * @param object $element  Element_Base.
+	 */
+	public function add_dual_button_css( $post_css, $element ) {
+		if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+			return;
+		}
+
+		if ( 'jkit_dual_button' !== $element->get_unique_name() ) {
+			return;
+		}
+
+		$css         = '';
+		$settings    = $element->get_settings();
+		$breakpoints = jkit_get_responsive_breakpoints();
+
+		$mobile_breakpoint = $breakpoints['mobile'];
+		$tablet_breakpoint = $breakpoints['tablet'];
+
+		$selector = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-dual-button';
+
+		$align_desktop = $settings['sg_dual_alignment_responsive'];
+		$align_tablet  = $settings['sg_dual_alignment_responsive_tablet'];
+		$align_mobile  = $settings['sg_dual_alignment_responsive_mobile'];
+
+		if ( 'left' === $align_desktop ) {
+			$css .= $selector . ' { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; }';
+		} elseif ( 'center' === $align_desktop ) {
+			$css .= $selector . ' { -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; }';
+		} else {
+			$css .= $selector . ' { -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end; }';
+		}
+
+		if ( 'left' === $align_tablet ) {
+			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; } }';
+		} elseif ( 'center' === $align_tablet ) {
+			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; } }';
+		} else {
+			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end; } }';
+		}
+
+		if ( 'left' === $align_mobile ) {
+			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; } }';
+		} elseif ( 'center' === $align_mobile ) {
+			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; } }';
+		} else {
+			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end; } }';
 		}
 
 		$post_css->get_stylesheet()->add_raw_css( $css );

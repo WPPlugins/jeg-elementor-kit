@@ -235,7 +235,7 @@ class Icon_Box_Option extends Option_Abstract {
 			),
 		);
 
-		$this->options['sg_setting_equal_height'] = array(
+		$this->options['sg_setting_equal_height_responsive'] = array(
 			'type'         => 'select',
 			'title'        => esc_html__( 'Equal Height', 'jeg-elementor-kit' ),
 			'default'      => 'disable',
@@ -244,7 +244,6 @@ class Icon_Box_Option extends Option_Abstract {
 				'disable' => esc_html__( 'Disable', 'jeg-elementor-kit' ),
 				'enable'  => esc_html__( 'Enable', 'jeg-elementor-kit' ),
 			),
-			'responsive'   => true,
 			'prefix_class' => 'jkit-equal-height-',
 			'selectors'    => array(
 				'custom' => array(

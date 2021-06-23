@@ -25,7 +25,7 @@ class Tabs_Elementor extends Elementor_Kit_Abstract {
 	}
 
 	/**
-	 * Enqueue custom styles.
+	 * Enqueue custom scripts.
 	 *
 	 * @return array
 	 */

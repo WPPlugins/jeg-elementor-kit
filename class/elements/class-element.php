@@ -105,6 +105,7 @@ class Element {
 		return array(
 			'Nav_Menu',
 			'Off_Canvas',
+			'Search',
 			'Icon_Box',
 			'Image_Box',
 			'Fun_Fact',
@@ -121,6 +122,7 @@ class Element {
 			'Heading',
 			'Countdown',
 			'Button',
+			'Dual_Button',
 			'Video_Button',
 			'Social_Share',
 			'Post_Block',

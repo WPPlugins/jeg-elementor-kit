@@ -170,7 +170,7 @@ class Post_Block_View extends View_Abstract {
 
 		if ( $comment_enable ) {
 			$number        = jkit_get_comments_number( $post->ID );
-			$icon          = $this->render_icon_element($this->attribute['sg_content_comment_icon'] );
+			$icon          = $this->render_icon_element( $this->attribute['sg_content_comment_icon'] );
 			$icon_position = esc_attr( $this->attribute['sg_content_comment_icon_position'] );
 
 			if ( 'before' === $icon_position ) {
