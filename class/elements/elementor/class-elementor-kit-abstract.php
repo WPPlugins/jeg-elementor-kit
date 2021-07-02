@@ -692,10 +692,10 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 
 					case 'background':
 						$args = array(
-							'name'     => $id . '_background',
-							'label'    => $option['title'],
-							'types'    => isset( $option['options'] ) ? $option['options'] : array(),
-							'selector' => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+							'name'       => $id . '_background',
+							'label'      => $option['title'],
+							'types'      => isset( $option['options'] ) ? $option['options'] : array(),
+							'selector'   => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
 						);
 
 						if ( isset( $option['dependency'] ) ) {

@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.10.0
+Stable tag: 1.10.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -48,11 +48,6 @@ We include widgets that you can customize to your as you want.
 - **Off Canvas**. Add off canvas content to the page. Choose the content from saved templates. You can choose to slide off canvas from left, right, top, or bottom.
 - **Tabs**. Divide your contents into several tabs with the title in vertical or horizontal style. Show content by click the title.
 
-New Widgets
-
-- **Dual Button**. Add two buttons side by side. Also you can add middle text.
-- **Search**. Add search functionality with popup form. Let your visitors find what they are searching on your site.
-
 == Frequently Asked Questions ==
 
 **Is this plugin require any plugin to be installed?**
@@ -73,6 +68,9 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+= 1.10.1 - 2021-07-02 =
+* Improvement: Add form style option in search widget
 
 = 1.10.0 - 2021-06-23 =
 * Add new widget: Dual Button and Search

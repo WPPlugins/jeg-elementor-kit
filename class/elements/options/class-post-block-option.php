@@ -91,7 +91,7 @@ class Post_Block_Option extends Option_Abstract {
 
 		$this->segments['segment_content'] = array(
 			'name'     => esc_html__( 'Content Setting', 'jeg-elementor-kit' ),
-			'priority' => 20,
+			'priority' => 5,
 		);
 
 		$this->set_pagination_segment();

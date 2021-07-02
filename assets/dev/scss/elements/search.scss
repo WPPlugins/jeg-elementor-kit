@@ -1,5 +1,4 @@
 .jeg-elementor-kit.jkit-search {
-    
     .jkit-search-modal {
         display: inline-block;
     }
@@ -11,12 +10,24 @@
         transition: all 1s ease .8s;
         -webkit-transform: translateY(-500px);
         transform: translateY(-500px);
+
+        .jkit-search-panel {
+            max-width: 800px;
+            margin: 1.75rem auto;
+
+            input:not([type=submit]) {
+                border-radius: 50px;
+                color: var(--jkit-border-color);
+            }
+        }
+    }
+
+    > .jkit-search-panel {
+        display: inline-block;
+        max-width: 100%;
     }
 
     .jkit-search-panel {
-        max-width: 800px;
-        margin: 1.75rem auto;
-
         .jkit-search-group {
             position: relative;
         }
@@ -24,9 +35,7 @@
         input:not([type=submit]) {
             height: 70px;
             background-color: transparent;
-            border-radius: 50px;
-            border: 2px solid var(--jkit-txt-alt-color);
-            color: var(--jkit-txt-alt-color);
+            border: 2px solid var(--jkit-border-color);
             padding: 0 30px;
             width: 100%;
         }
@@ -35,16 +44,15 @@
             background-color: transparent;
             border: 0;
             padding: 0;
-            color: var(--jkit-txt-alt-color);
+            color: var(--jkit-border-color);
+            cursor: pointer;
+            height: 100%;
+            width: 70px;
             position: absolute;
             right: 0;
-            cursor: pointer;
             top: 50%;
             -webkit-transform: translateY(-50%);
             transform: translateY(-50%);
-            height: 100%;
-            width: 70px;
-            border-radius: 0 50px 50px 0;
         }
     }
 
