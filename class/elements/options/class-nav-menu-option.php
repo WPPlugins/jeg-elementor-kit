@@ -410,6 +410,13 @@ class Nav_Menu_Option extends Option_Abstract {
 			),
 		);
 
+		$this->options['st_menu_item_text_normal_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Item Text Normal Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_menu_item',
+			'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a',
+		);
+
 		$this->options['st_menu_item_text_normal_tab_end'] = array(
 			'type'    => 'control_tab_end',
 			'segment' => 'style_menu_item',
@@ -443,6 +450,13 @@ class Nav_Menu_Option extends Option_Abstract {
 				'classic',
 				'gradient',
 			),
+		);
+
+		$this->options['st_menu_item_text_hover_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Item Text Hover Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_menu_item',
+			'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li:hover > a',
 		);
 
 		$this->options['st_menu_item_text_hover_tab_end'] = array(
@@ -479,6 +493,15 @@ class Nav_Menu_Option extends Option_Abstract {
 			'options'   => array(
 				'classic',
 				'gradient',
+			),
+		);
+
+		$this->options['st_menu_item_text_active_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Item Text Active Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_menu_item',
+			'selectors' => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-item > a, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li.current-menu-ancestor > a',
 			),
 		);
 
