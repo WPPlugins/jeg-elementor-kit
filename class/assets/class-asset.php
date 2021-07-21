@@ -75,6 +75,9 @@ class Asset {
 		/** Add dual button css custom handler */
 		add_action( 'elementor/element/parse_css', array( $this, 'add_dual_button_css' ), 10, 2 );
 
+		/** Add feature list css custom handler */
+		add_action( 'elementor/element/parse_css', array( $this, 'add_feature_list_css' ), 10, 2 );
+
 		/** Register Additional Icons */
 		add_filter( 'elementor/icons_manager/additional_tabs', array( $this, 'register_icons' ) );
 	}
@@ -401,6 +404,171 @@ class Asset {
 			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; } }';
 		} else {
 			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end; } }';
+		}
+
+		$post_css->get_stylesheet()->add_raw_css( $css );
+	}
+
+	/**
+	 * Add Feature List Custom CSS Handler
+	 *
+	 * @param object $post_css \Elementor\Core\DynamicTags\Dynamic_CSS.
+	 * @param object $element  Element_Base.
+	 */
+	public function add_feature_list_css( $post_css, $element ) {
+		if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+			return;
+		}
+
+		if ( 'jkit_feature_list' !== $element->get_unique_name() ) {
+			return;
+		}
+
+		$css         = '';
+		$settings    = $element->get_settings();
+		$breakpoints = jkit_get_responsive_breakpoints();
+
+		$mobile_breakpoint = $breakpoints['mobile'];
+		$tablet_breakpoint = $breakpoints['tablet'];
+
+		$selector = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-feature-list';
+
+		$position_desktop = $settings['sg_setting_icon_position_responsive'];
+		$position_tablet  = $settings['sg_setting_icon_position_responsive_tablet'];
+		$position_mobile  = $settings['sg_setting_icon_position_responsive_mobile'];
+		$connector_enable = $settings['sg_setting_connector_enable'];
+
+		if ( 'left' === $position_desktop ) {
+			$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: left; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -ms-flex-direction: row; flex-direction: row; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+			$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-right: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+		} elseif ( 'right' === $position_desktop ) {
+			$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: right; -webkit-box-orient: horizontal; -webkit-box-direction: reverse; -ms-flex-direction: row-reverse; flex-direction: row-reverse; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+			$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+		} else {
+			$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-right: 0 !important;  margin-bottom: 0 !important; } }';
+		}
+
+		if ( 'left' === $position_tablet ) {
+			$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: left; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -ms-flex-direction: row; flex-direction: row; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+			$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-right: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+		} elseif ( 'right' === $position_tablet ) {
+			$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: right; -webkit-box-orient: horizontal; -webkit-box-direction: reverse; -ms-flex-direction: row-reverse; flex-direction: row-reverse; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+			$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+		} else {
+			$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-right: 0 !important;  margin-bottom: 0 !important; } }';
+		}
+
+		if ( 'left' === $position_mobile ) {
+			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: left; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -ms-flex-direction: row; flex-direction: row; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-right: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+		} elseif ( 'right' === $position_mobile ) {
+			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: right; -webkit-box-orient: horizontal; -webkit-box-direction: reverse; -ms-flex-direction: row-reverse; flex-direction: row-reverse; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+		} else {
+			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-right: 0 !important;  margin-bottom: 0 !important; } }';
+		}
+
+		if ( $connector_enable ) {
+			$icon_size_desktop = $settings['st_icon_circle_size_responsive'];
+			$icon_size_tablet  = $settings['st_icon_circle_size_responsive_tablet'];
+			$icon_size_mobile  = $settings['st_icon_circle_size_responsive_mobile'];
+			$connector_type    = $settings['st_list_connector_type'];
+			$icon_shape        = $settings['sg_setting_icon_shape'];
+			$shape_view        = $settings['sg_setting_shape_view'];
+
+			$offset_desktop = $icon_size_desktop['size'] !== '' ? intval( $icon_size_desktop['size'] ) : 70;
+			$offset_tablet  = $icon_size_tablet['size'] !== '' ? intval( $icon_size_tablet['size'] ) : $offset_desktop;
+			$offset_mobile  = $icon_size_mobile['size'] !== '' ? intval( $icon_size_mobile['size'] ) : $offset_tablet;
+
+			if ( 'rhombus' === $icon_shape ) {
+				$offset_desktop += 30;
+				$offset_tablet  += 30;
+				$offset_mobile  += 30;
+			}
+
+			if ( 'framed' === $shape_view ) {
+				$border_width_desktop = $settings['st_icon_border_width_responsive'];
+				$border_width_tablet  = $settings['st_icon_border_width_responsive_tablet'];
+				$border_width_mobile  = $settings['st_icon_border_width_responsive_mobile'];
+
+				$border_width_size_desktop = $border_width_desktop['size'] !== '' ? intval( $border_width_desktop['size'] ) : 0;
+				$border_width_size_tablet  = $border_width_tablet['size'] !== '' ? intval( $border_width_tablet['size'] ) : $border_width_size_desktop;
+				$border_width_size_mobile  = $border_width_mobile['size'] !== '' ? intval( $border_width_mobile['size'] ) : $border_width_size_tablet;
+
+				$offset_desktop += 2 * $border_width_size_desktop;
+				$offset_tablet  += 2 * $border_width_size_tablet;
+				$offset_mobile  += 2 * $border_width_size_mobile;
+			}
+
+			if ( 'left' === $position_desktop ) {
+				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: 0; right: calc(100% - ' . $offset_desktop . $icon_size_desktop['unit'] . '); } }';
+			} elseif ( 'right' === $position_desktop ) {
+				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: calc(100% - ' . $offset_desktop . $icon_size_desktop['unit'] . '); right: 0; } }';
+			} else {
+				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { display: none; } }';
+				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { padding-left: 50px; } }';
+				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:before { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 0px; top: 0; z-index: 1; border-right: none !important; height: 100%; } }';
+				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:after { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 5px; top: 50%; width: 23px; z-index: 2; border-top: none !important; } }';
+				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:not(:last-child):before { height: calc(100% + 8px); } }';
+			}
+
+			if ( 'left' === $position_tablet ) {
+				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: 0; right: calc(100% - ' . $offset_tablet . $icon_size_tablet['unit'] . ');} }';
+			} elseif ( 'right' === $position_tablet ) {
+				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: calc(100% - ' . $offset_tablet . $icon_size_tablet['unit'] . '); right: 0; } }';
+			} else {
+				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { display: none; } }';
+				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { padding-left: 50px; } }';
+				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:before { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 0px; top: 0; z-index: 1; border-right: none !important; height: 100%; } }';
+				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:after { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 5px; top: 50%; width: 23px; z-index: 2; border-top: none !important; } }';
+				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:not(:last-child):before { height: calc(100% + 8px); } }';
+			}
+
+			if ( 'left' === $position_mobile ) {
+				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: 0; right: calc(100% - ' . $offset_mobile . $icon_size_mobile['unit'] . '); } }';
+			} elseif ( 'right' === $position_mobile ) {
+				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: calc(100% - ' . $offset_mobile . $icon_size_mobile['unit'] . '); right: 0; } }';
+			} else {
+				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { display: none; } }';
+				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { padding-left: 30px; } }';
+				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:before { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 0px; top: 0; z-index: 1; border-right: none !important; height: 100%; } }';
+				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:after { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 5px; top: 50%; width: 23px; z-index: 2; border-top: none !important; } }';
+				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:not(:last-child):before { height: calc(100% + 8px); } }';
+			}
+
+			if ( 'modern' === $connector_type ) {
+				if ( 'right' === $position_desktop ) {
+					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-right: 50px; } }';
+					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { right: 0 } }';
+					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { right: 5px } }';
+				} else {
+					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-left: 50px; } }';
+					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { left: 0; } }';
+					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { left: 5px; } }';
+				}
+
+				if ( 'right' === $position_tablet ) {
+					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-right: 50px; } }';
+					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { right: 0; } }';
+					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { right: 5px; } }';
+				} else {
+					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-left: 50px; } }';
+					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { left: 0; } }';
+					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { left: 5px; } }';
+				}
+
+				if ( 'right' === $position_mobile ) {
+					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-right: 30px; } }';
+					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { right: 0; } }';
+					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { right: 5px; } }';
+
+				} else {
+					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-left: 30px; } }';
+					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { left: 0; } }';
+					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { after: 5px; } }';
+
+				}
+			}
 		}
 
 		$post_css->get_stylesheet()->add_raw_css( $css );

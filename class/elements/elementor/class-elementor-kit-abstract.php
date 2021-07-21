@@ -692,10 +692,10 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 
 					case 'background':
 						$args = array(
-							'name'       => $id . '_background',
-							'label'      => $option['title'],
-							'types'      => isset( $option['options'] ) ? $option['options'] : array(),
-							'selector'   => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+							'name'     => $id . '_background',
+							'label'    => $option['title'],
+							'types'    => isset( $option['options'] ) ? $option['options'] : array(),
+							'selector' => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
 						);
 
 						if ( isset( $option['dependency'] ) ) {
@@ -707,6 +707,15 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 						}
 
 						if ( $repeater_options ) {
+							$repeater->add_control(
+								$id,
+								array(
+									'label'     => $option['title'],
+									'type'      => Controls_Manager::HEADING,
+									'condition' => isset( $option['dependency'] ) ? $this->parse_dependency_option( $option['dependency'] ) : '',
+									'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
+								)
+							);
 							$repeater->add_group_control( Group_Control_Background::get_type(), $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 						} else {
 							$this->add_control(
@@ -911,6 +920,10 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							$repeater->add_control( $id, $args );
 						} else {
 							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
+								$args['desktop_default'] = isset( $option['desktop_default'] ) ? $option['desktop_default'] : '';
+								$args['tablet_default']  = isset( $option['tablet_default'] ) ? $option['tablet_default'] : '';
+								$args['mobile_default']  = isset( $option['mobile_default'] ) ? $option['mobile_default'] : '';
+
 								$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 							} else {
 								$this->add_control( $id, $args );

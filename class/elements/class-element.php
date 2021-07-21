@@ -128,6 +128,7 @@ class Element {
 			'Post_Block',
 			'Post_List',
 			'Category_List',
+			'Feature_List',
 			'Contact_Form_7',
 			'Mailchimp',
 			'Post_Title',

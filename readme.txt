@@ -4,13 +4,13 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 7.0
-Stable tag: 1.10.2
+Stable tag: 1.11.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Additional widgets for Elementor page builder. It has 34 highly customizable widgets.
+Additional widgets for Elementor page builder. It has 35 highly customizable widgets.
 
 == Essential Widgets ==
 We include widgets that you can customize to your as you want.
@@ -50,6 +50,10 @@ We include widgets that you can customize to your as you want.
 - **Dual Button**. Add two buttons side by side. Also you can add middle text.
 - **Search**. Add search functionality with popup form. Let your visitors find what they are searching on your site.
 
+New Widget
+
+- **Feature List**. Add feature lists with icons.
+
 == Frequently Asked Questions ==
 
 **Is this plugin require any plugin to be installed?**
@@ -70,6 +74,9 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+= 1.11.0 - 2021-07-21 =
+* Add new widget: Feature List
 
 = 1.10.2 - 2021-07-05 =
 * Improvement: Add border style in menu item
