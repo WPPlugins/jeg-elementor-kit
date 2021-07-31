@@ -3,7 +3,7 @@
  * Pie Chart Elementor Class
  *
  * @package jeg-elementor-kit
- * @author JegStudio
+ * @author Jegstudio
  * @since 1.1.0
  */
 

@@ -3,7 +3,7 @@
  * Tabs View Class
  *
  * @package jeg-elementor-kit
- * @author JegStudio
+ * @author Jegstudio
  * @since 1.8.0
  */
 

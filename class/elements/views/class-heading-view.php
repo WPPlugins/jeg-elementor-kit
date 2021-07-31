@@ -3,7 +3,7 @@
  * Heading View Class
  *
  * @package jeg-elementor-kit
- * @author JegStudio
+ * @author Jegstudio
  * @since 1.4.0
  */
 

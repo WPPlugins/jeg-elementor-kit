@@ -2,7 +2,7 @@
 /**
  * Jeg Element Autoload
  *
- * @author JegStudio
+ * @author Jegstudio
  * @since 1.0.0
  * @package jeg-element
  */

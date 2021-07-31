@@ -2,7 +2,7 @@
 /**
  * Dashboard User Data Template
  *
- * @author JegStudio
+ * @author Jegstudio
  * @since 1.3.0
  * @package jeg-element
  */

@@ -3,7 +3,7 @@
  * Jeg Elementor Kit Class
  *
  * @package jeg-elementor-kit
- * @author JegStudio
+ * @author Jegstudio
  * @since 1.2.0
  */
 
@@ -587,7 +587,7 @@ class Asset {
 			'enqueue'       => array(),
 			'prefix'        => 'jki-',
 			'displayPrefix' => '',
-			'labelIcon'     => 'jki jki-jeg-kit-logo-solid',
+			'labelIcon'     => 'jki jki-jeg-kit-logo',
 			'ver'           => JEG_ELEMENTOR_KIT_VERSION,
 			'fetchJson'     => JEG_ELEMENTOR_KIT_URL . '/assets/fonts/jkiticon/jkiticon.js',
 			'native'        => true,

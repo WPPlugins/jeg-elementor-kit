@@ -3,7 +3,7 @@
  * Post Author View Class
  *
  * @package jeg-elementor-kit
- * @author JegStudio
+ * @author Jegstudio
  * @since 1.5.0
  */
 
