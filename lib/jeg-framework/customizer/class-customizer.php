@@ -962,7 +962,7 @@ class Customizer {
 	 * @return array
 	 */
 	public function get_all_control_class() {
-		$handler = [
+		$handler = array(
 			'jeg-alert'           => 'Jeg\Customizer\Control\Alert',
 			'jeg-header'          => 'Jeg\Customizer\Control\Header',
 			'jeg-color'           => 'Jeg\Customizer\Control\Color',
@@ -977,6 +977,7 @@ class Customizer {
 			'jeg-preset'          => 'Jeg\Customizer\Control\Preset',
 			'jeg-preset-image'    => 'Jeg\Customizer\Control\Preset_Image',
 			'jeg-text'            => 'Jeg\Customizer\Control\Text',
+			'jeg-password'        => 'Jeg\Customizer\Control\Password',
 			'jeg-textarea'        => 'Jeg\Customizer\Control\Textarea',
 			'jeg-radio'           => 'Jeg\Customizer\Control\Radio',
 			'jeg-image'           => 'Jeg\Customizer\Control\Image',
@@ -985,7 +986,7 @@ class Customizer {
 			'jeg-repeater'        => 'Jeg\Customizer\Control\Repeater',
 			'jeg-typography'      => 'Jeg\Customizer\Control\Typography',
 			'jeg-gradient'        => 'Jeg\Customizer\Control\Gradient',
-		];
+		);
 
 		return $handler;
 	}
@@ -1458,6 +1459,12 @@ class Customizer {
 		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
 
 		$handle    = 'jeg-text-control';
+		$src       = JEG_URL . '/assets/js/customizer-control/control-text.js';
+		$deps      = array( 'jeg-default-control' );
+		$in_footer = 1;
+		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
+
+		$handle    = 'jeg-password-control';
 		$src       = JEG_URL . '/assets/js/customizer-control/control-text.js';
 		$deps      = array( 'jeg-default-control' );
 		$in_footer = 1;

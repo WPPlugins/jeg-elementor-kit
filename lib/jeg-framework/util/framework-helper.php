@@ -133,39 +133,41 @@ if ( ! function_exists( 'jeg_allowed_html' ) ) {
 	 * @return array
 	 */
 	function jeg_allowed_html( $allowedtags ) {
-		$allowedtags['br']   = array();
-		$allowedtags['ul']   = array(
-			'class' => true,
-			'style' => true,
-		);
-		$allowedtags['ol']   = array();
-		$allowedtags['li']   = array();
-		$allowedtags['a']    = array(
-			'href'   => true,
-			'title'  => true,
-			'target' => true,
-			'class'  => true,
-			'style'  => true,
-		);
-		$allowedtags['span'] = array(
-			'class' => true,
-			'style' => true,
-		);
-		$allowedtags['i']    = array(
-			'class' => true,
-		);
-		$allowedtags['div']  = array(
-			'id'         => true,
-			'class'      => true,
-			'data-id'    => true,
-			'data-video' => true,
-		);
-		$allowedtags['img']  = array(
-			'class'  => true,
-			'src'    => true,
-			'alt'    => true,
-			'srcset' => true,
-		);
+        $allowedtags['br']   = array_merge( isset( $allowedtags['br'] ) ? $allowedtags['br'] : [], [] );
+        $allowedtags['ul']   = array_merge( isset( $allowedtags['ul'] ) ? $allowedtags['ul'] : [], [
+            'class' => true,
+            'style' => true
+        ] );
+        $allowedtags['ol']   = array_merge( isset( $allowedtags['ol'] ) ? $allowedtags['ol'] : [], [] );
+        $allowedtags['li']   = array_merge( isset( $allowedtags['li'] ) ? $allowedtags['li'] : [], [] );
+        $allowedtags['a']    = array_merge( isset( $allowedtags['a'] ) ? $allowedtags['a'] : [], [
+            'href'   => true,
+            'title'  => true,
+            'target' => true,
+            'class'  => true,
+            'style'  => true
+        ] );
+        $allowedtags['span'] = array_merge( isset( $allowedtags['span'] ) ? $allowedtags['span'] : [], [
+            'class' => true,
+            'style' => true
+        ] );
+        $allowedtags['i']    = array_merge( isset( $allowedtags['i'] ) ? $allowedtags['i'] : [], [
+            'class' => true
+        ] );
+        $allowedtags['div']  = array_merge( isset( $allowedtags['div'] ) ? $allowedtags['div'] : [], [
+            'id'         => true,
+            'class'      => true,
+            'data-id'    => true,
+            'data-video' => true
+        ] );
+        $allowedtags['img']  = array_merge( isset( $allowedtags['img'] ) ? $allowedtags['img'] : [], [
+            'class'  => true,
+            'src'    => true,
+            'alt'    => true,
+            'srcset' => true,
+            'width'  => true,
+            'height' => true
+        ] );
 
 		return $allowedtags;
 	}

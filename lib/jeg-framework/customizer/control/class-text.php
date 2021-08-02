@@ -25,6 +25,14 @@ class Text extends Control_Abstract {
 	public $type = 'jeg-text';
 
 	/**
+	 * The input type
+	 *
+	 * @access public
+	 * @var string
+	 */
+	public $input_type = 'text';
+
+	/**
 	 * An Underscore (JS) template for this control's content (but not its container).
 	 *
 	 * Class variables for this control class are available in the `data` JS object;
@@ -44,7 +52,7 @@ class Text extends Control_Abstract {
 				<span class="description customize-control-description">{{{ data.description }}}</span>
 			<# } #>
 			<div>
-				<input type="text" {{{ data.link }}} value="{{ data.value }}"/>
+				<input type="<?php echo esc_attr( $this->input_type ); ?>" {{{ data.link }}} value="{{ data.value }}"/>
 			</div>
 		</label>
 		<?php

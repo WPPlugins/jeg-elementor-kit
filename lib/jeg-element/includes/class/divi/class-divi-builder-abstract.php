@@ -32,9 +32,9 @@ abstract class Divi_Builder_Abstract extends \ET_Builder_Module {
 	 * @var array
 	 */
 	protected $module_credits = array(
-		'module_uri' => 'https://jegstudio.com/jeg-news-element/',
-		'author'     => 'Jegstudio: Pro Version',
-		'author_uri' => 'https://jegstudio.com',
+		'module_uri' => 'https://support.jegtheme.com/',
+		'author'     => 'Jegtheme',
+		'author_uri' => 'https://support.jegtheme.com/',
 	);
 
 	/**

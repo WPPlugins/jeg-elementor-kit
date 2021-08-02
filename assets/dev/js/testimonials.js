@@ -56,7 +56,7 @@ class JKitTestimonials extends elementorModules.frontend.handlers.Base {
             }
 
         tns(attr)
-        this.elements.$wrapper.find('button[data-action="stop"]').remove()
+        this.elements.$wrapper.find('button[data-action]').remove()
 
         if (!options.show_navigation) {
             this.elements.$wrapper.find('.tns-controls').remove()

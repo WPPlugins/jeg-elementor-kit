@@ -168,6 +168,7 @@ class Form_Builder {
 		$type = array(
 			'standart'   => 'Jeg\Form\Field\Standart',
 			'text'       => 'Jeg\Form\Field\Text',
+			'password'   => 'Jeg\Form\Field\Password',
 			'color'      => 'Jeg\Form\Field\Color',
 			'select'     => 'Jeg\Form\Field\Select',
 			'checkbox'   => 'Jeg\Form\Field\Checkbox',

@@ -24,6 +24,13 @@ class Text extends Field_Abstract {
 	protected $type = 'text';
 
 	/**
+	 * Input Type
+	 *
+	 * @var string
+	 */
+	protected $input_type = 'text';
+
+	/**
 	 * An Underscore (JS) template for this control's content
 	 */
 	public function js_template() {
@@ -33,7 +40,7 @@ class Text extends Field_Abstract {
 				<label for="{{ data.fieldID }}">{{{ data.title }}}</label>
 			</div>
 			<div class="widget-right">
-				<input class="widefat" id="{{ data.fieldID }}" name="{{ data.fieldName }}" autocomplete="off" type="text" value="{{ data.value }}" />
+				<input class="widefat" id="{{ data.fieldID }}" name="{{ data.fieldName }}" autocomplete="off" type="<?php echo esc_attr( $this->input_type ); ?>" value="{{ data.value }}" />
 				<i>{{{ data.description }}}</i>
 			</div>
 		</div>

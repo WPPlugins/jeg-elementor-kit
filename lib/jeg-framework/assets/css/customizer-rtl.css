@@ -8,6 +8,10 @@
     border-right: none;
 }
 
+#customize-header-actions .button-primary {
+    margin-right: unset;
+}
+
 .customizer-search-wrapper .customizer-search-toggle {
     left: 0;
     right: auto;
