@@ -179,7 +179,7 @@ class Post_Terms_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_term',
 			'selectors' => array(
-				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-post-terms .post-terms, {{WRAPPER}} .jeg-elementor-kit.jkit-post-terms .term-list',
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-post-terms .post-terms, {{WRAPPER}} .jeg-elementor-kit.jkit-post-terms .term-list, {{WRAPPER}} .jeg-elementor-kit.jkit-post-terms .term-list a',
 			),
 		);
 

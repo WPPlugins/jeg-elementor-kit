@@ -324,7 +324,7 @@ class Category_List_Option extends Option_Abstract {
 			'type'      => 'typography',
 			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_text',
-			'selectors' => '.jeg-elementor-kit.jkit-categorylist .category-list-item',
+			'selectors' => '.jeg-elementor-kit.jkit-categorylist .category-list-item > a',
 		);
 
 		$this->options['st_icon_color'] = array(

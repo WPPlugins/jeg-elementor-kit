@@ -109,10 +109,12 @@ class Animated_Text_View extends View_Abstract {
 
 		if ( in_array( $rotate_style, array( 'typing', 'swirl', 'blinds', 'wave' ), true ) ) {
 			foreach ( $lists as $list ) {
-				$text_list = $text_list . '<span class="dynamic-text">';
+				$text_string = $list['sg_text_rotating_list_text'];
+				$text_length = mb_strlen( $text_string, 'UTF-8' );
+				$text_list   = $text_list . '<span class="dynamic-text">';
 
-				foreach ( str_split( $list['sg_text_rotating_list_text'] ) as $letter ) {
-					$text_list = $text_list . '<span class="dynamic-text-letter">' . $letter . '</span>';
+				for ( $i = 0; $i < $text_length; $i++ ) {
+					$text_list = $text_list . '<span class="dynamic-text-letter">' . mb_substr( $text_string, $i, 1, 'UTF-8' ) . '</span>';
 				}
 
 				$text_list = $text_list . '</span>';

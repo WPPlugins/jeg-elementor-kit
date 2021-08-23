@@ -1126,7 +1126,7 @@ class Post_Block_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_category',
 			'selectors' => array(
-				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-category, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-3 .jkit-post-category',
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-category span a, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-3 .jkit-post-category span a',
 			),
 		);
 
@@ -1254,7 +1254,7 @@ class Post_Block_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Normal Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_title',
 			'selectors' => array(
-				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-title, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-4 .jkit-post-title',
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-title a, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-4 .jkit-post-title a',
 			),
 		);
 
@@ -1282,7 +1282,7 @@ class Post_Block_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Hover Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_title',
 			'selectors' => array(
-				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-title:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-4 .jkit-post-title:hover',
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-title a:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-4 .jkit-post-title a:hover',
 			),
 		);
 
@@ -1541,7 +1541,7 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment a'     => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment svg' => 'width: {{SIZE}}{{UNIT}};',
 				),
 			),

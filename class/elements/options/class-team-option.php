@@ -1061,7 +1061,9 @@ class Team_Option extends Option_Abstract {
 			'type'      => 'typography',
 			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_name',
-			'selectors' => '.jeg-elementor-kit.jkit-team .profile-body .profile-title',
+			'selectors' => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-team .profile-body .profile-title, {{WRAPPER}} .jeg-elementor-kit.jkit-team .profile-body .profile-title a',
+			),
 		);
 
 		$this->options['st_name_normal_color'] = array(

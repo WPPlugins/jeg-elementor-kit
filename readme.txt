@@ -2,9 +2,9 @@
 Contributors: Jegstudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 5.7
+Tested up to: 5.8
 Requires PHP: 7.0
-Stable tag: 1.11.2
+Stable tag: 1.11.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -49,9 +49,6 @@ We include widgets that you can customize to your as you want.
 - **Tabs**. Divide your contents into several tabs with the title in vertical or horizontal style. Show content by click the title.
 - **Dual Button**. Add two buttons side by side. Also you can add middle text.
 - **Search**. Add search functionality with popup form. Let your visitors find what they are searching on your site.
-
-New Widget
-
 - **Feature List**. Add feature lists with icons.
 
 == Frequently Asked Questions ==
@@ -75,103 +72,108 @@ https://elementor.com/help/requirements/ Also you can disable some widgets that 
 
 == Changelog ==
 
-= 1.11.2 - 2021-08-02 =
+= 1.11.3 - 23-08-2021 =
+* Fix: Animated text UTF8 characters splitting
+* Fix: Typography issue in post block, category list, post terms, team, and nav menu
+* Fix: Typography gradient color in post title
+
+= 1.11.2 - 02-08-2021 =
 * Fix: Remove unnecessary stop button in client logo widget
 
-= 1.11.1 - 2021-07-31 =
+= 1.11.1 - 31-07-2021 =
 * Improvement: Update logo assets
 
-= 1.11.0 - 2021-07-21 =
+= 1.11.0 - 21-07-2021 =
 * Add new widget: Feature List
 
-= 1.10.2 - 2021-07-05 =
+= 1.10.2 - 05-07-2021 =
 * Improvement: Add border style in menu item
 
-= 1.10.1 - 2021-07-02 =
+= 1.10.1 - 02-07-2021 =
 * Improvement: Add form style option in search widget
 
-= 1.10.0 - 2021-06-23 =
+= 1.10.0 - 23-06-2021 =
 * Add new widget: Dual Button and Search
 * Fix team popup overflow on tablet and mobile
 
-= 1.9.0 - 2021-06-18 =
+= 1.9.0 - 18-06-2021 =
 * Add new feature: Enable / disable elements option
 * Improvement: Change deprecated function for Elementor 3.2.0 or later
 * Improvement: Add equal height option in image box widget
 * Improvement: Add icon shape and global color in social share widget
 * Improvement: Add background overlay on post block widget
 
-= 1.8.3 - 2021-05-12 =
+= 1.8.3 - 12-05-2021 =
 * Fix bootstrap modal conflict
 * Fix animated text line height
 * Improvement: Add tabs widget title box alignment
 
-= 1.8.2 - 2021-05-03 =
+= 1.8.2 - 03-05-2021 =
 * Fix heading title center alignment
 
-= 1.8.1 - 2021-04-30 =
+= 1.8.1 - 30-04-2021 =
 * Fix inline style mailchimp form and button width
 
-= 1.8.0 - 2021-04-30 =
+= 1.8.0 - 30-04-2021 =
 * Add new widget: Tabs
 * Improvement: Add title inline background option in heading widget
 * Fix inline style mailchimp button width
 * Fix SVG icon
 
-= 1.7.0 - 2021-04-23 =
+= 1.7.0 - 23-04-2021 =
 * Add new widget: Off Canvas
 * Improvement: Elementor tested up to: 3.2.1
 
-= 1.6.2 - 2021-04-21 =
+= 1.6.2 - 21-04-2021 =
 * Improvement: Change rotate transform CSS to avoid conflict with entrance animation
 
-= 1.6.1 - 2021-04-20 =
+= 1.6.1 - 20-04-2021 =
 * Improvement: Add tooltip background color option to the progress bar
 * Improvement: Add switch color and background color option to the progress bar with switch style
 * Improvement: Add stripe color option to the progress bar with stripe style
 * Improvement: Add icon style option to the progress bar with inner content style
 
-= 1.6.0 - 2021-04-16 =
+= 1.6.0 - 16-04-2021 =
 * Add new widget: Social Share
 * Fix custom css on Elementor editor
 * Fix dashboard javascript error
 
-= 1.5.0 - 2021-04-09 =
+= 1.5.0 - 09-04-2021 =
 * Add single post widget: Post Title, Post Feature Image, Post Comment, Post Terms, Post Excerpt, Post Date, and Post Author
 * Improvement: Add new style to team widget
 * Fix mailchimp form submit error
 * Fix deprecation warning php 8
 
-= 1.4.5 - 2021-03-31 =
+= 1.4.5 - 31-03-2021 =
 * Improvement: Add responsive style pie chart size
 
-= 1.4.4 - 2021-03-29 =
+= 1.4.4 - 29-03-2021 =
 * Improvement: Icon box button hover style
 * Fix pie chart size
 * Fix pie chart content z-index
 
-= 1.4.3 - 2021-03-24 =
+= 1.4.3 - 24-03-2021 =
 * Improvement: Adjust mailchimp responsive style
 * Improvement: Add mailchimp message typography
 
-= 1.4.2 - 2021-03-24 =
+= 1.4.2 - 24-03-2021 =
 * Fix active menu item background
 * Fix not full active sub menu background
 * Fix double nav menu indicator icon in elementor editor
 
-= 1.4.1 - 2021-03-23 =
+= 1.4.1 - 23-03-2021 =
 * Fix category style post block widget type 3 on pagination load
 * Fix icon style icon box widget
 
-= 1.4.0 - 2021-03-19 =
+= 1.4.0 - 19-03-2021 =
 * Add new widget: Heading
 * Improvement: Add related post option to Post Block and Post List widgets
 * Improvement: Add no content style setting to Post Block and Post List widgets
 
-= 1.3.1 - 2021-03-18 =
+= 1.3.1 - 18-03-2021 =
 * Fix post block and list pagination
 
-= 1.3.0 - 2021-03-17 =
+= 1.3.0 - 17-03-2021 =
 * Add new widgets: Category List and Mailchimp
 * Improvement: Change button color to gradient background option
 * Improvement: Add gradient icon to icon box widget
@@ -179,12 +181,12 @@ https://elementor.com/help/requirements/ Also you can disable some widgets that 
 * Fix icon box with global link style
 * Fix icon box icon margin option
 
-= 1.2.0 - 2021-03-12 =
+= 1.2.0 - 12-03-2021 =
 * Improvement: Filter params to ajax post
 * Add new widgets: Countdown, Button, Video Button, and Post List
 * Add glass blur effect on advanced style
 
-= 1.1.5 - 2021-03-10 =
+= 1.1.5 - 10-03-2021 =
 * Improvement: Add no icon option fun fact widget
 * Improvement: Add hamburger and icon size option navigation menu widget
 * Improvement: Remove pagination when not in use
@@ -194,13 +196,13 @@ https://elementor.com/help/requirements/ Also you can disable some widgets that 
 * Fix image height gallery widget
 * Fix post block title link
 
-= 1.1.4 - 2021-03-04 =
+= 1.1.4 - 04-03-2021 =
 * Improvement: Use built JS files
 
-= 1.1.3 - 2021-03-03 =
+= 1.1.3 - 03-03-2021 =
 * Fix current menu style, navigation menu widget
 
-= 1.1.2 - 2021-03-03 =
+= 1.1.2 - 03-03-2021 =
 * Fix element icons not show on light mode editor
 * Fix accordion white background
 * Improvement: Add no icon option icon box
@@ -209,16 +211,16 @@ https://elementor.com/help/requirements/ Also you can disable some widgets that 
 * Improvement: Add category position option on postblock style 3
 * Improvement: Use locale number format on fun fact
 
-= 1.1.1 - 2021-03-01 =
+= 1.1.1 - 01-03-2021 =
 * Add global rotate option
 * Fix team widget style option
 
-= 1.1.0 - 2021-02-18 =
+= 1.1.0 - 18-02-2021 =
 * Add new widgets: Team, Pie Chart, Portfolio Gallery, Image Box, and Animated Text
 * Add new font icons
 * Fix syntax error on PHP 7.2 or below
 * Fix CSS Box
 * Improvement: Use tab on widget style settings
 
-= 1.0.0 - 2021-01-18 =
+= 1.0.0 - 18-01-2021 =
 * Initial Release

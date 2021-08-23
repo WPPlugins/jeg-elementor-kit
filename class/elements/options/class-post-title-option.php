@@ -223,7 +223,7 @@ class Post_Title_Option extends Option_Abstract {
 			'type'       => 'background',
 			'title'      => esc_html__( 'Normal Gradient', 'jeg-elementor-kit' ),
 			'segment'    => 'style_title',
-			'selectors'  => 'jeg-elementor-kit.jkit-post-title .post-title.style-gradient',
+			'selectors'  => '.jeg-elementor-kit.jkit-post-title .post-title.style-gradient',
 			'options'    => array( 'gradient' ),
 			'dependency' => array(
 				array(
