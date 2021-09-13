@@ -10,6 +10,8 @@
 namespace Jeg\Elementor_Kit\Ajax;
 
 use Jeg\Element\Element as Jeg_Element;
+use Jeg\Elementor_Kit\Dashboard\Dashboard;
+use Jeg\Elementor_Kit\Dashboard\Template\Template_Dashboard_Abstract;
 use Jeg\Elementor_Kit\Elements\Views\View_Abstract;
 use Jeg\Elementor_Kit\Elements\Element;
 
@@ -68,6 +70,17 @@ class Ajax {
 	private function setup_hook() {
 		add_action( 'parse_request', array( $this, 'ajax_parse_request' ) );
 		add_filter( 'query_vars', array( $this, 'ajax_query_vars' ) );
+
+		add_action( 'wp_ajax_jkit_create_element', array( $this, 'create_element' ) );
+		add_action( 'wp_ajax_jkit_delete_element', array( $this, 'delete_element' ) );
+		add_action( 'wp_ajax_jkit_update_sequence', array( $this, 'update_sequence' ) );
+		add_action( 'wp_ajax_jkit_clone_element', array( $this, 'clone_element' ) );
+		add_action( 'wp_ajax_jkit_detail_element', array( $this, 'detail_element' ) );
+		add_action( 'wp_ajax_jkit_update_element', array( $this, 'update_element' ) );
+
+		add_action( 'wp_ajax_jkit_find_taxonomy', array( $this, 'find_taxonomy' ) );
+		add_action( 'wp_ajax_jkit_find_author', array( $this, 'find_author' ) );
+		add_action( 'wp_ajax_jkit_find_posts_object', array( $this, 'find_posts' ) );
 	}
 
 	/**
@@ -200,6 +213,336 @@ class Ajax {
 		);
 
 		update_option( 'jkit_user_data', $save );
+	}
+
+	/**
+	 * Find Taxonomy
+	 */
+	public function find_taxonomy() {
+		if ( $this->is_nonce_valid() ) {
+			$result = array();
+			$query  = sanitize_text_field( wp_unslash( $_POST['query'] ) );
+
+			if ( '' !== $query ) {
+				$terms = get_terms(
+					array(
+						'name__like' => $query,
+					)
+				);
+
+				foreach ( $terms as $key => $term ) {
+					$taxonomy = get_taxonomy( $term->taxonomy );
+					$result[] = array(
+						'value' => $term->term_id,
+						'text'  => $term->name . ' - ' . $taxonomy->label,
+					);
+				}
+			}
+
+			wp_send_json_success( $result );
+		}
+
+		wp_send_json_error();
+	}
+
+	/**
+	 * Find all post type
+	 */
+	public function find_posts() {
+		if ( $this->is_nonce_valid() ) {
+			$query = sanitize_text_field( wp_unslash( $_REQUEST['query'] ) );
+
+			add_filter(
+				'posts_where',
+				function ( $where ) use ( $query ) {
+					global $wpdb;
+					$where .= $wpdb->prepare( "AND {$wpdb->posts}.post_title LIKE %s", '%' . $wpdb->esc_like( $query ) . '%' );
+
+					return $where;
+				}
+			);
+
+			$args = array(
+				'post_type'      => jkit_get_public_post_type_array(),
+				'posts_per_page' => '15',
+				'post_status'    => 'publish',
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+			);
+
+			$query = new \WP_Query( $args );
+
+			$result = array();
+
+			if ( $query->have_posts() ) {
+				while ( $query->have_posts() ) {
+					$query->the_post();
+
+					$result[] = array(
+						'value' => get_the_ID(),
+						'text'  => get_the_title(),
+					);
+				}
+			}
+
+			wp_reset_postdata();
+			wp_send_json_success( $result );
+		}
+		wp_send_json_error();
+	}
+
+	/**
+	 * Find Author
+	 */
+	public function find_author() {
+		if ( $this->is_nonce_valid() ) {
+			$values = sanitize_text_field( wp_unslash( $_POST['value'] ) );
+			wp_send_json_success( $values );
+		}
+		wp_send_json_error();
+	}
+
+	/**
+	 * Nonce valid
+	 *
+	 * @return bool
+	 */
+	public function is_nonce_valid() {
+		return isset( $_POST['action'], $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['nonce'] ), jkit_get_nonce_identifier() );
+	}
+
+	/**
+	 * Clone
+	 */
+	public function clone_element() {
+		if ( $this->is_nonce_valid() ) {
+			$data    = jeg_sanitize_input_field( $_POST );
+			$post_id = $this->duplicate_element( $data['id'] );
+
+			$published = jkit_get_element_data( $_POST['type'] )['publish'];
+			$keys      = jkit_extract_ids( $published );
+			$keys      = jkit_remove_array( $post_id, $keys );
+			array_unshift( $keys, $post_id );
+			$this->update_post_sequence( $keys );
+
+			$element = jkit_get_element_data( $_POST['type'] );
+			wp_send_json_success( $element );
+		}
+	}
+
+
+	/**
+	 * JKit Update Sequence
+	 *
+	 * @param $ids
+	 */
+	public function update_post_sequence( $ids ) {
+		foreach ( $ids as $sequence => $id ) {
+			wp_update_post(
+				array(
+					'ID'         => $id,
+					'menu_order' => $sequence,
+				)
+			);
+		}
+	}
+
+
+	/**
+	 * Duplicate Element
+	 *
+	 * @param $post_id
+	 *
+	 * @return int|\WP_Error
+	 */
+	public function duplicate_element( $post_id ) {
+		$title       = get_the_title( $post_id ) . ' ' . esc_html__( 'Clone', 'jeg-elementor-kit' );
+		$oldpost     = get_post( $post_id );
+		$post        = array(
+			'post_title'  => $title,
+			'post_status' => 'publish',
+			'post_type'   => $oldpost->post_type,
+			'post_author' => 1,
+		);
+		$new_post_id = wp_insert_post( $post );
+
+		$data = get_post_custom( $post_id );
+		foreach ( $data as $key => $values ) {
+			$value = get_post_meta( $post_id, $key, true );
+			add_post_meta( $new_post_id, $key, $value );
+		}
+
+		return $new_post_id;
+	}
+
+
+	/**
+	 * Create Element
+	 */
+	public function create_element() {
+		if ( $this->is_nonce_valid() ) {
+			$published = jkit_get_element_data( $_POST['type'] )['publish'];
+			$keys      = jkit_extract_ids( $published );
+			$data      = jeg_sanitize_input_field( $_POST ['data'] );
+			$condition = isset( $data['condition'] ) ? $data['condition'] : '';
+
+			$post_id = wp_insert_post(
+				array(
+					'post_title'  => $data['option']['title'],
+					'post_type'   => $_POST['type'],
+					'post_status' => 'publish',
+					'meta_input'  => array(
+						'_elementor_edit_mode'     => 'builder',
+						'_elementor_template_type' => 'page',
+						'_elementor_data'          => array(),
+						'_wp_page_template'        => 'elementor_canvas',
+					),
+				)
+			);
+
+			update_post_meta( $post_id, Dashboard::$jkit_condition, $condition );
+			array_unshift( $keys, $post_id );
+			$this->update_post_sequence( $keys );
+
+			$element = jkit_get_element_data( $_POST['type'] );
+			wp_send_json_success( $element );
+		}
+		wp_send_json_error();
+	}
+
+	/**
+	 * Detail Element
+	 */
+	public function detail_element() {
+		if ( $this->is_nonce_valid() ) {
+			$data   = jeg_sanitize_input_field( $_POST );
+			$result = $this->get_fields( $data['id'] );
+			wp_send_json_success( $result );
+		}
+		wp_send_json_error();
+	}
+
+	/**
+	 * @param $post_id
+	 *
+	 * @return array
+	 */
+	public function get_fields( $post_id ) {
+		return array(
+			'option'    => $this->get_option_fields( $post_id ),
+			'condition' => $this->get_condition_fields( $post_id ),
+		);
+	}
+
+	/**
+	 * @param $post_id
+	 *
+	 * @return array
+	 */
+	public function get_option_fields( $post_id ) {
+		$option = array();
+		foreach ( Template_Dashboard_Abstract::main_fields() as $key => $field ) {
+			$option[ $key ] = jeg_prepare_field(
+				$key,
+				$field,
+				array(
+					'title' => get_the_title( $post_id ),
+				)
+			);
+		}
+
+		return $option;
+	}
+
+	/**
+	 * @param $post_id
+	 *
+	 * @return array
+	 */
+	public function get_condition_fields( $post_id ) {
+		$conditions = get_post_meta( $post_id, Dashboard::$jkit_condition, true );
+		$result     = array();
+
+		if ( $conditions && ! empty( $conditions ) ) {
+			foreach ( $conditions as $idx => $condition ) {
+				$result[ $idx ] = array();
+				$fields         = Template_Dashboard_Abstract::condition_fields( $condition );
+
+				foreach ( $fields as $key => $field ) {
+					$result[ $idx ][ $key ] = jeg_prepare_field( $key, $field, $condition );
+				}
+			}
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Update Element
+	 */
+	public function update_element() {
+		if ( $this->is_nonce_valid() ) {
+			$data      = jeg_sanitize_input_field( $_POST )['data'];
+			$condition = isset( $data['condition'] ) ? $data['condition'] : '';
+
+			wp_update_post(
+				array(
+					'ID'         => $_POST['id'],
+					'post_title' => $data['option']['title'],
+				)
+			);
+
+			update_post_meta( $_POST['id'], Dashboard::$jkit_condition, $condition );
+			wp_send_json_success( $condition );
+		}
+		wp_send_json_error();
+	}
+
+	/**
+	 * Delete Element
+	 */
+	public function delete_element() {
+		if ( $this->is_nonce_valid() ) {
+			$data = jeg_sanitize_input_field( $_POST );
+			wp_delete_post( $data['id'], true );
+			wp_send_json_success( $data );
+		}
+		wp_send_json_error();
+	}
+
+	/**
+	 * Update Sequence
+	 */
+	public function update_sequence() {
+		if ( $this->is_nonce_valid() ) {
+			$data = jeg_sanitize_input_field( $_POST );
+
+			if ( isset( $data['publish'] ) && count( $data['publish'] ) ) {
+				foreach ( $data['publish'] as $key => $id ) {
+					wp_update_post(
+						array(
+							'ID'          => $id,
+							'menu_order'  => $key,
+							'post_status' => 'publish',
+						)
+					);
+				}
+			}
+
+			if ( isset( $data['draft'] ) && count( $data['draft'] ) ) {
+				foreach ( $data['draft'] as $key => $id ) {
+					wp_update_post(
+						array(
+							'ID'          => $id,
+							'menu_order'  => $key,
+							'post_status' => 'draft',
+						)
+					);
+				}
+			}
+
+			wp_send_json_success();
+		}
 	}
 
 	/**

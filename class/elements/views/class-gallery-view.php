@@ -19,9 +19,6 @@ class Gallery_View extends View_Abstract {
 	 * Build block content
 	 */
 	public function build_content() {
-		$grid_desktop       = ! empty( $this->attribute['sg_setting_column_responsive']['size'] ) ? 'grid-desktop-' . esc_attr( $this->attribute['sg_setting_column_responsive']['size'] ) : '';
-		$grid_tablet        = ! empty( $this->attribute['sg_setting_column_responsive_tablet']['size'] ) ? 'grid-tablet-' . esc_attr( $this->attribute['sg_setting_column_responsive_tablet']['size'] ) : '';
-		$grid_mobile        = ! empty( $this->attribute['sg_setting_column_responsive_mobile']['size'] ) ? 'grid-mobile-' . esc_attr( $this->attribute['sg_setting_column_responsive_mobile']['size'] ) : '';
 		$layout_type        = ! empty( $this->attribute['sg_setting_layout'] ) ? 'layout-' . esc_attr( $this->attribute['sg_setting_layout'] ) : esc_attr( $this->attribute['sg_setting_layout'] );
 		$item_loadmore      = ! empty( $this->attribute['sg_loadmore_item_show']['size'] ) && 'yes' === $this->attribute['sg_loadmore_enable'] ? esc_attr( $this->attribute['sg_loadmore_item_show']['size'] ) : '0';
 		$item_show          = esc_attr( $this->attribute['sg_setting_item_show']['size'] );
@@ -39,7 +36,7 @@ class Gallery_View extends View_Abstract {
 		return $this->render_wrapper(
 			'gallery',
 			$output,
-			array( $grid_desktop, $grid_tablet, $grid_mobile, $layout_type ),
+			array( $layout_type ),
 			array(
 				'grid'               => $grid_type,
 				'id'                 => $this->unique_id,

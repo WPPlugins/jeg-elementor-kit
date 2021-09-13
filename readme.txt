@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.8
 Requires PHP: 7.0
-Stable tag: 1.11.3
+Stable tag: 2.0.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,6 +51,9 @@ We include widgets that you can customize to your as you want.
 - **Search**. Add search functionality with popup form. Let your visitors find what they are searching on your site.
 - **Feature List**. Add feature lists with icons.
 
+== New Feature ==
+- **Header and Footer Template**. Create Header or Footer template for the entire site or with specific conditions.
+
 == Frequently Asked Questions ==
 
 **Is this plugin require any plugin to be installed?**
@@ -71,6 +74,12 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+= 2.0.0 - 13-09-2021 =
+* New Feature: Header and Footer Template
+* Improvement: Additional Custom Breakpoints support
+* Improvement: Add border radius for Sub Menu Item in Nav Menu
+* Fix: padding sub menu in nav menu
 
 = 1.11.3 - 23-08-2021 =
 * Fix: Animated text UTF8 characters splitting

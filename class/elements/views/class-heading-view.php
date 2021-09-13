@@ -29,9 +29,9 @@ class Heading_View extends View_Abstract {
 		$description        = $this->render_description();
 		$float_left         = 'yes' === $this->attribute['sg_title_float_left'];
 		$separator_position = $this->attribute['sg_separator_position'];
-		$desktop_alignment  = esc_attr( $this->attribute['st_general_alignment_responsive'] );
-		$tablet_alignment   = esc_attr( $this->attribute['st_general_alignment_responsive_tablet'] );
-		$mobile_alignment   = esc_attr( $this->attribute['st_general_alignment_responsive_mobile'] );
+		$desktop_alignment  = isset( $this->attribute['st_general_alignment_responsive'] ) ? esc_attr( $this->attribute['st_general_alignment_responsive'] ) : '';
+		$tablet_alignment   = isset( $this->attribute['st_general_alignment_responsive_tablet'] ) ? esc_attr( $this->attribute['st_general_alignment_responsive_tablet'] ) : '';
+		$mobile_alignment   = isset( $this->attribute['st_general_alignment_responsive_mobile'] ) ? esc_attr( $this->attribute['st_general_alignment_responsive_mobile'] ) : '';
 
 		if ( $float_left ) {
 			$class = 'title-float-left';

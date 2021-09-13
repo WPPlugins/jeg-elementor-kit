@@ -392,16 +392,20 @@ class Feature_List_Option extends Option_Abstract {
 		);
 
 		$this->options['sg_setting_icon_position'] = array(
-			'type'            => 'radio',
-			'title'           => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
-			'segment'         => 'segment_setting',
-			'default'         => 'left',
-			'desktop_default' => 'left',
-			'tablet_default'  => 'left',
-			'mobile_default'  => 'left',
-			'responsive'      => true,
-			'render_type'     => 'ui',
-			'options'         => array(
+			'type'                 => 'radio',
+			'title'                => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
+			'segment'              => 'segment_setting',
+			'default'              => 'left',
+			'widescreen_default'   => 'left',
+			'desktop_default'      => 'left',
+			'laptop_default'       => 'left',
+			'tablet_extra_default' => 'left',
+			'tablet_default'       => 'left',
+			'mobile_extra_default' => 'left',
+			'mobile_default'       => 'left',
+			'responsive'           => true,
+			'render_type'          => 'ui',
+			'options'              => array(
 				'left'  => array(
 					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
 					'icon'  => 'fas fa-align-left',
@@ -792,6 +796,18 @@ class Feature_List_Option extends Option_Abstract {
 			),
 			'mobile_default' => array(
 				'size' => 10,
+			),
+			'widescreen_default' => array(
+				'size' => 40,
+			),
+			'laptop_default' => array(
+				'size' => 30,
+			),
+			'tablet_extra_default' => array(
+				'size' => 30,
+			),
+			'mobile_extra_default' => array(
+				'size' => 20,
 			),
 			'options'        => array(
 				'min'  => 0,

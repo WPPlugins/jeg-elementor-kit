@@ -20,9 +20,6 @@ class Testimonials_View extends View_Abstract {
 	 */
 	public function build_content() {
 		$quote_position = 'yes' === $this->attribute['st_quote_override_position'] ? 'quote-override' : '';
-		$grid_desktop   = ! empty( $this->attribute['sg_setting_slide_show_responsive']['size'] ) ? 'grid-desktop-' . esc_attr( $this->attribute['sg_setting_slide_show_responsive']['size'] ) : '';
-		$grid_tablet    = ! empty( $this->attribute['sg_setting_slide_show_responsive_tablet']['size'] ) ? 'grid-tablet-' . esc_attr( $this->attribute['sg_setting_slide_show_responsive_tablet']['size'] ) : '';
-		$grid_mobile    = ! empty( $this->attribute['sg_setting_slide_show_responsive_mobile']['size'] ) ? 'grid-mobile-' . esc_attr( $this->attribute['sg_setting_slide_show_responsive_mobile']['size'] ) : '';
 		$arrow_position = 'arrow-' . esc_attr( $this->attribute['sg_setting_arrow_position'] );
 		$layout         = esc_attr( $this->attribute['sg_layout_testimonial_choose'] );
 
@@ -34,7 +31,7 @@ class Testimonials_View extends View_Abstract {
 		return $this->render_wrapper(
 			'testimonials',
 			$output,
-			array( $arrow_position, $layout, $grid_desktop, $grid_tablet, $grid_mobile, $quote_position ),
+			array( $arrow_position, $layout, $quote_position ),
 			array(
 				'id'       => $this->unique_id,
 				'settings' => $this->render_option(),
@@ -303,24 +300,47 @@ class Testimonials_View extends View_Abstract {
 	 * Render Option
 	 */
 	private function render_option() {
-		$nav_left  = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_left'] ) );
-		$nav_right = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_right'] ) );
+		$responsive = array();
+		$nav_left   = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_left'] ) );
+		$nav_right  = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_right'] ) );
+		$items      = $this->attribute['sg_setting_slide_show_responsive']['size'];
+		$margin     = $this->attribute['sg_setting_margin_responsive']['size'];
+
+		$prev_key              = 'desktop';
+		$responsive['desktop'] = array(
+			'items'      => $items,
+			'margin'     => $margin,
+			'breakpoint' => 0,
+		);
+
+		foreach ( jkit_get_responsive_breakpoints() as $breakpoint ) {
+			$responsive[ $breakpoint['key'] ]      = array(
+				'items'      => '',
+				'margin'     => '',
+				'breakpoint' => 0,
+			);
+			$responsive[ $prev_key ]['breakpoint'] = $breakpoint['value'] + 1;
+			$prev_key                              = $breakpoint['key'];
+
+			if ( isset( $this->attribute[ 'sg_setting_slide_show_responsive_' . $breakpoint['key'] ] ) ) {
+				$responsive[ $breakpoint['key'] ]['items'] = $this->attribute[ 'sg_setting_slide_show_responsive_' . $breakpoint['key'] ]['size'];
+			}
+
+			if ( isset( $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoint['key'] ] ) ) {
+				$responsive[ $breakpoint['key'] ]['margin'] = $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoint['key'] ]['size'];
+			}
+		}
 
 		$options = array(
-			'items'                => intval( $this->attribute['sg_setting_slide_show_responsive']['size'] ),
-			'items_tablet'         => intval( $this->attribute['sg_setting_slide_show_responsive_tablet']['size'] ),
-			'items_mobile'         => intval( $this->attribute['sg_setting_slide_show_responsive_mobile']['size'] ),
 			'autoplay'             => 'yes' === $this->attribute['sg_setting_autoplay'],
-			'autoplay_speed'       => intval( $this->attribute['sg_setting_autoplay_speed']['size'] ),
+			'autoplay_speed'       => ! empty( $this->attribute['sg_setting_autoplay_speed']['size'] ) ? intval( $this->attribute['sg_setting_autoplay_speed']['size'] ) : '',
 			'autoplay_hover_pause' => 'yes' === $this->attribute['sg_setting_autoplay_pause'],
 			'show_navigation'      => 'yes' === $this->attribute['sg_setting_arrow'],
 			'navigation_left'      => $nav_left,
 			'navigation_right'     => $nav_right,
 			'show_dots'            => 'yes' === $this->attribute['sg_setting_dots'],
-			'margin'               => intval( $this->attribute['sg_setting_margin_responsive']['size'] ),
-			'margin_tablet'        => intval( $this->attribute['sg_setting_margin_responsive_tablet']['size'] ),
-			'margin_mobile'        => intval( $this->attribute['sg_setting_margin_responsive_mobile']['size'] ),
 			'arrow_position'       => 'top-left' === $this->attribute['sg_setting_arrow_position'] || 'top-right' === $this->attribute['sg_setting_arrow_position'] ? 'top' : 'bottom',
+			'responsive'           => $responsive,
 		);
 
 		return htmlspecialchars( wp_json_encode( $options ), ENT_QUOTES, 'UTF-8' );

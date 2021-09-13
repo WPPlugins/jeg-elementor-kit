@@ -197,7 +197,6 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							$repeater->add_control( $id, $args );
 						} else {
 							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
-								$args['devices'] = isset( $option['devices'] ) ? $option['devices'] : array( 'mobile', 'tablet', 'desktop' );
 								$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 							} else {
 								$this->add_control( $id, $args );
@@ -352,7 +351,7 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 						}
 
 						foreach ( $args['size_units'] as $unit ) {
-							if ( ! in_array( $unit, array( 'px', '%', 'em' ) ) ) {
+							if ( ! in_array( $unit, array( 'px', '%', 'em' ), true ) ) {
 								$args['range'][ $unit ] = array(
 									'min'  => $option['options']['min'],
 									'max'  => $option['options']['max'],
@@ -377,19 +376,21 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							}
 						} else {
 							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
-								$args['devices']         = array( 'desktop', 'tablet', 'mobile' );
+								$default_unit = isset( $option['default_unit'] ) ? $option['default_unit'] : 'px';
+								$default_size = isset( $option['default'] ) ? $option['default'] : '';
+
 								$args['desktop_default'] = array(
-									'unit' => isset( $option['default_unit'] ) ? $option['default_unit'] : 'px',
-									'size' => isset( $option['default'] ) ? $option['default'] : '',
+									'unit' => $default_unit,
+									'size' => $default_size,
 								);
-								$args['tablet_default']  = array(
-									'unit' => isset( $option['default_unit'] ) ? $option['default_unit'] : 'px',
-									'size' => isset( $option['tablet_default']['size'] ) ? $option['tablet_default']['size'] : ( isset( $option['default'] ) ? $option['default'] : '' ),
-								);
-								$args['mobile_default']  = array(
-									'unit' => isset( $option['default_unit'] ) ? $option['default_unit'] : 'px',
-									'size' => isset( $option['mobile_default']['size'] ) ? $option['mobile_default']['size'] : ( isset( $option['default'] ) ? $option['default'] : '' ),
-								);
+
+								foreach ( jkit_get_responsive_breakpoints() as $breakpoint ) {
+									$default_size = isset( $option[$breakpoint['key'] . '_default']['size'] ) ? $option[$breakpoint['key'] . '_default']['size'] : $default_size;
+									$args[$breakpoint['key'] . '_default'] = array(
+										'unit' => $default_unit,
+										'size' => $default_size,
+									);
+								}
 								$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 							} else {
 								$this->add_control( $id, $args );
@@ -920,9 +921,13 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							$repeater->add_control( $id, $args );
 						} else {
 							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
-								$args['desktop_default'] = isset( $option['desktop_default'] ) ? $option['desktop_default'] : '';
-								$args['tablet_default']  = isset( $option['tablet_default'] ) ? $option['tablet_default'] : '';
-								$args['mobile_default']  = isset( $option['mobile_default'] ) ? $option['mobile_default'] : '';
+								$args['widescreen_default']   = isset( $option['widescreen_default'] ) ? $option['widescreen_default'] : '';
+								$args['desktop_default']      = isset( $option['desktop_default'] ) ? $option['desktop_default'] : '';
+								$args['laptop_default']       = isset( $option['laptop_default'] ) ? $option['laptop_default'] : '';
+								$args['tablet_extra_default'] = isset( $option['tablet_extra_default'] ) ? $option['tablet_extra_default'] : '';
+								$args['tablet_default']       = isset( $option['tablet_default'] ) ? $option['tablet_default'] : '';
+								$args['mobile_extra_default'] = isset( $option['mobile_extra_default'] ) ? $option['mobile_extra_default'] : '';
+								$args['mobile_default']       = isset( $option['mobile_default'] ) ? $option['mobile_default'] : '';
 
 								$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 							} else {

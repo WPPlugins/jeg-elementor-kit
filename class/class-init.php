@@ -13,6 +13,7 @@ use Jeg\Elementor_Kit\Ajax\Ajax;
 use Jeg\Elementor_Kit\Dashboard\Dashboard;
 use Jeg\Elementor_Kit\Assets\Asset;
 use Jeg\Elementor_Kit\Elements\Element;
+use Jeg\Elementor_Kit\Templates\Template;
 
 /**
  * Class Init
@@ -43,6 +44,7 @@ class Init {
 		Asset::instance();
 		Ajax::instance();
 		Dashboard::instance();
+		Template::instance();
 	}
 
 	/**

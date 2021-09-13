@@ -6,10 +6,13 @@
  *
  * @author Jegstudio
  *
- * @since 1.3.0
+ * @since 2.0.0
  */
 
 namespace Jeg\Elementor_Kit\Dashboard;
+
+use Jeg\Elementor_Kit\Dashboard\Template\Header_Dashboard_Template;
+use Jeg\Elementor_Kit\Dashboard\Template\Footer_Dashboard_Template;
 
 /**
  * Class Dashboard
@@ -25,12 +28,32 @@ class Dashboard {
 	public static $slug = 'jkit-dashboard';
 
 	/**
+	 * Slug for accessing JKit Header Post Type
+	 *
+	 * @var string
+	 */
+	public static $jkit_header = 'jkit-header';
+
+	/**
+	 * Slug for accessing JKit Footer Post Type
+	 *
+	 * @var string
+	 */
+	public static $jkit_footer = 'jkit-footer';
+
+	/**
+	 * Slug for meta condition
+	 *
+	 * @var string
+	 */
+	public static $jkit_condition = 'jkit-condition';
+
+	/**
 	 * Ajax endpoint
 	 *
 	 * @var string
 	 */
 	private $endpoint = 'jkit-ajax-request';
-
 
 	/**
 	 * Template slug
@@ -64,10 +87,14 @@ class Dashboard {
 	 * Setup Hooks
 	 */
 	private function setup_hook() {
+		add_action( 'init', array( $this, 'post_type' ), 9 );
 		add_action( 'admin_init', array( $this, 'init_dashboard' ) );
 
 		add_action( 'admin_menu', array( $this, 'parent_menu' ) );
 		add_action( 'admin_menu', array( $this, 'child_menu' ) );
+
+		add_action( 'admin_footer', array( $this, 'admin_footer' ) );
+		add_action( 'admin_footer', array( $this, 'print_script_template' ) );
 	}
 
 	/**
@@ -117,6 +144,41 @@ class Dashboard {
 	}
 
 	/**
+	 * Type List
+	 *
+	 * @return array
+	 */
+	public static function post_type_list() {
+		return array(
+			self::$jkit_header,
+			self::$jkit_footer,
+		);
+	}
+
+	/**
+	 * Post Type
+	 */
+	public function post_type() {
+		foreach ( self::post_type_list() as $list ) {
+			register_post_type(
+				$list,
+				array(
+					'public'          => true,
+					'show_ui'         => false,
+					'capability_type' => 'post',
+					'hierarchical'    => false,
+					'supports'        => array( 'title', 'revisions', 'page-attributes', 'elementor' ),
+					'map_meta_cap'    => true,
+					'rewrite'         => array(
+						'slug'       => $list,
+						'with_front' => false,
+					),
+				)
+			);
+		}
+	}
+
+	/**
 	 * Admin Menu
 	 *
 	 * @return array
@@ -137,6 +199,24 @@ class Dashboard {
 			'slug'         => 'jkit-elements',
 			'action'       => array( &$this, 'elements' ),
 			'priority'     => 58,
+			'show_on_menu' => true,
+		);
+
+		$menu[] = array(
+			'title'        => esc_html__( 'Header Template', 'jeg-elementor-kit' ),
+			'menu'         => esc_html__( 'Header Template', 'jeg-elementor-kit' ),
+			'slug'         => self::$jkit_header,
+			'action'       => array( &$this, 'header_template' ),
+			'priority'     => 59,
+			'show_on_menu' => true,
+		);
+
+		$menu[] = array(
+			'title'        => esc_html__( 'Footer Template', 'jeg-elementor-kit' ),
+			'menu'         => esc_html__( 'Footer Template', 'jeg-elementor-kit' ),
+			'slug'         => self::$jkit_footer,
+			'action'       => array( &$this, 'footer_template' ),
+			'priority'     => 60,
 			'show_on_menu' => true,
 		);
 
@@ -220,6 +300,20 @@ class Dashboard {
 	}
 
 	/**
+	 * Header
+	 */
+	public function header_template() {
+		new Header_Dashboard_Template();
+	}
+
+	/**
+	 * Footer
+	 */
+	public function footer_template() {
+		new Footer_Dashboard_Template();
+	}
+
+	/**
 	 * Elements
 	 */
 	public function elements() {
@@ -240,6 +334,24 @@ class Dashboard {
 	}
 
 	/**
+	 * Get URL to Elementor Builder
+	 *
+	 * @param int $post_id Post ID.
+	 *
+	 * @return string
+	 */
+	public static function editor_url( $post_id ) {
+		$the_id = ( strlen( $post_id ) > 0 ? $post_id : get_the_ID() );
+
+		$parameter = array(
+			'post'   => $the_id,
+			'action' => 'elementor',
+		);
+
+		return admin_url( 'post.php' ) . '?' . build_query( $parameter );
+	}
+
+	/**
 	 * Localize Script
 	 */
 	public function localize_array() {
@@ -247,5 +359,126 @@ class Dashboard {
 			'something_wrong' => esc_html__( 'Something went wrong', 'jeg-elementor-kit' ),
 			'save_failed'     => esc_html__( 'Save Failed', 'jeg-elementor-kit' ),
 		);
+	}
+
+	/**
+	 * Admin footer
+	 */
+	public function admin_footer() {
+		?>
+		<div class="create-element-builder-overlay" id="create-element-popup-overlay"></div>
+		<div class="create-element-builder-wrapper"></div>
+		<?php
+	}
+
+	/**
+	 * Print Script Template
+	 */
+	public function print_script_template() {
+		?>
+		<script id="tmpl-jkit-builder-empty" type="text/html">
+			<div class="empty-content">
+				<div class="empty-content-wrapper">
+					<h1>{{ data.lang.createfirst }}</h1>
+					<p>{{ data.lang.createdescription }}</p>
+					<button type="button" class='create-element-button jkit-button'>
+						{{ data.lang.addnewelement }}
+					</button>
+				</div>
+			</div>
+		</script>
+		<script id="tmpl-jkit-popup" type="text/html">
+			<div class="popup-option">
+				<div class="popup-header">
+					<h2>{{ data.lang.createelement }}</h2>
+					<span class="close">
+						<i class="fa fa-close"></i>
+					</span>
+				</div>
+				<div class="popup-body">
+					<div class="popup-content"></div>
+				</div>
+				<div class="popup-footer">
+					<div class="close">{{ data.lang.close }}</div>
+					<div class="generate">{{ data.lang.create }}</div>
+				</div>
+			</div>
+		</script>
+		<script id="tmpl-jkit-condition-container" type="text/html">
+			<div class="jkit-condition-container">
+				<div class="jkit-condition-empty">
+					<h1>{{data.lang.createcondition}}</h1>
+					<p>{{data.lang.createconditiondesc}}</p>
+				</div>
+				<div class="jkit-condition-wrapper"></div>
+				<div class="jkit-condition-add">
+					<button type="button"> {{data.lang.addcondition}}</button>
+				</div>
+			</div>
+			<div class="jkit-condition-global">
+				{{data.lang.globalelement}}
+			</div>
+		</script>
+		<script id="tmpl-form-segment-multi" type="text/html">
+			<div class="jkit-condition-item">
+				<div class="jkit-condition-header" data-id="{{ data.id }}">
+					{{{ data.name }}} <span class="tab-delete dashicons dashicons-trash" title="<?php esc_html_e( 'Delete', 'jeg-elementor-kit' ); ?>"></span>
+				</div>
+				<div class="jkit-condition-content" data-id="{{ data.id }}"></div>
+			</div>
+		</script>
+		<script id="tmpl-jkit-builder-content" type="text/html">
+			<div class="content-exist">
+				<h2>{{ data.lang.manageelement }}</h2>
+				<p>{{ data.lang.managedescription }}</p>
+				<div class="active-element-wrapper">
+					<h2>{{data.lang.activeelement}}</h2>
+					<div class="active-element-heading">
+						<ul>
+							<li class="name">{{data.lang.elementname}}</li>
+							<li class="priority">{{data.lang.priority}}</li>
+							<li class="edit">{{data.lang.edit}}</li>
+							<li class="clone">{{data.lang.clone}}</li>
+							<li class="delete">{{data.lang.delete}}</li>
+						</ul>
+					</div>
+					<div class="content-body connectedSortable" id="active-element"></div>
+					<div class="content-button">
+						<button type="button" class='create-element-button jkit-button'>
+							{{ data.lang.addnewelement }}
+						</button>
+					</div>
+				</div>
+				<div class="inactive-element-wrapper">
+					<h2>{{data.lang.inactiveelement}}</h2>
+					<div class="content-body connectedSortable" id="inactive-element"></div>
+				</div>
+			</div>
+		</script>
+		<script id="tmpl-jkit-element-container" type="text/html">
+			<div class="jkit-element-container" data-id="{{ data.id }}">
+				<div class="jkit-container-header">
+					<h3 title="<?php esc_html_e( 'Setup Condition', 'jeg-elementor-kit' ); ?>"><i class="fa fa-cog"></i> <span>{{{ data.title }}}</span></h3>
+					<div class="jkit-header-action">
+						<div class="tab-delete" title="<?php esc_html_e( 'Delete', 'jeg-elementor-kit' ); ?>">
+							<i class="fa fa-trash-o"></i>
+						</div>
+						<div class="tab-clone" title="<?php esc_html_e( 'Clone', 'jeg-elementor-kit' ); ?>">
+							<i class="fa fa-clone"></i>
+						</div>
+						<div class="tab-edit" title="<?php esc_html_e( 'Modify', 'jeg-elementor-kit' ); ?>">
+							<a href="{{ data.url }}" target="_blank">
+								<i class="fa fa-pencil"></i>
+							</a>
+						</div>
+						<div class="tab-priority">&nbsp;</div>
+					</div>
+				</div>
+				<div class="jkit-container-body">
+					<div class="jkit-loading">{{data.lang.loading}}</div>
+				</div>
+			</div>
+		</script>
+		<?php
 	}
 }

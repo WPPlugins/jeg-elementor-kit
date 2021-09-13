@@ -28,14 +28,13 @@ class Post_Block_View extends View_Abstract {
 
 		$content        = $this->render_block_element();
 		$settings       = $this->render_settings();
-		$breakpoint     = 'type-1' === $this->attribute['sg_content_postblock_type'] || 'type-4' === $this->attribute['sg_content_postblock_type'] ? 'break-point-' . esc_attr( $this->attribute['sg_content_breakpoint'] ) : '';
 		$postblock_type = 'postblock-' . esc_attr( $this->attribute['sg_content_postblock_type'] );
 		$pagination     = 'jkit-pagination-' . esc_attr( $this->attribute['pagination_mode'] );
 
 		return $this->render_wrapper(
 			'postblock',
 			$content,
-			array( $postblock_type, $pagination, $breakpoint, 'post-element' ),
+			array( $postblock_type, $pagination, 'post-element' ),
 			array(
 				'id'       => $this->unique_id,
 				'settings' => $settings,

@@ -17,7 +17,7 @@ $mailchimp_api = is_array( $user_data ) && isset( $user_data['mailchimp']['api_k
 			<div class="jkit-form-tab ">
 				<div class="jkit-form-content">
 					<div class="jkit-form-info">
-						<span class="jkit-form-name">Mailchimp</span>
+						<span class="jkit-form-name"><?php echo esc_html__( 'Mailchimp', 'jeg-elementor-kit' ); ?></span>
 					</div>
 				</div>
 				<div class="jkit-form-tab-content">

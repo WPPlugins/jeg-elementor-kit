@@ -188,6 +188,151 @@ if ( ! function_exists( 'jkit_get_template_path' ) ) {
 }
 /** End custom template directory */
 
+if ( ! function_exists( 'jkit_get_nonce_identifier' ) ) {
+	/**
+	 * Get nonce identifier
+	 *
+	 * @return string
+	 */
+	function jkit_get_nonce_identifier() {
+		return 'jkit-nonce';
+	}
+}
+
+if ( ! function_exists( 'jkit_create_global_nonce' ) ) {
+	/**
+	 * Get nonce identifier
+	 *
+	 * @return string
+	 */
+	function jkit_create_global_nonce() {
+		return wp_create_nonce( jkit_get_nonce_identifier() );
+	}
+}
+
+if ( ! function_exists( 'jkit_load_resource_limit' ) ) {
+	/**
+	 * Number of limit we can load resouce to prevent system crash
+	 *
+	 * @return int
+	 */
+	function jkit_load_resource_limit() {
+		return apply_filters( 'jkit_load_resource_limit', 25 );
+	}
+}
+
+if ( ! function_exists( 'jkit_get_public_post_type_array' ) ) {
+	/**
+	 * Get public post type
+	 *
+	 * @return array
+	 */
+	function jkit_get_public_post_type_array() {
+		$types = get_post_types(
+			array(
+				'public'  => true,
+				'show_ui' => true,
+			)
+		);
+
+		/** Remove header builder post type */
+		foreach ( \Jeg\Elementor_Kit\Dashboard\Dashboard::post_type_list() as $list ) {
+			unset( $types[ $list ] );
+		}
+
+		return array_keys( $types );
+	}
+}
+
+if ( ! function_exists( 'jkit_get_element_data' ) ) {
+	/**
+	 * JKit Get Element Data
+	 *
+	 * @param $type
+	 *
+	 * @return array
+	 */
+	function jkit_get_element_data( $type ) {
+		return array(
+			'publish' => jkit_get_element( 'publish', $type ),
+			'draft'   => jkit_get_element( 'draft', $type ),
+		);
+	}
+}
+
+if ( ! function_exists( 'jkit_get_element' ) ) {
+	/**
+	 * JKit Get Element
+	 *
+	 * @param $status
+	 * @param $type
+	 *
+	 * @return array
+	 */
+	function jkit_get_element( $status, $type ) {
+		$query = get_posts(
+			array(
+				'post_type'   => $type,
+				'orderby'     => 'menu_order',
+				'order'       => 'ASC',
+				'post_status' => $status,
+			)
+		);
+
+		$result = array();
+
+		if ( $query ) {
+			foreach ( $query as $post ) {
+				$result[] = array(
+					'id'    => $post->ID,
+					'title' => $post->post_title,
+					'url'   => \Jeg\Elementor_Kit\Dashboard\Dashboard::editor_url( $post->ID ),
+				);
+			}
+		}
+
+		wp_reset_postdata();
+
+		return $result;
+	}
+}
+
+if ( ! function_exists( 'jkit_extract_ids' ) ) {
+	/**
+	 * Extract ID from Query
+	 *
+	 * @param $items
+	 *
+	 * @return array
+	 */
+	function jkit_extract_ids( $items ) {
+		$id = array();
+		foreach ( $items as $item ) {
+			$id[] = $item['id'];
+		}
+
+		return $id;
+	}
+}
+
+if ( ! function_exists( 'jkit_remove_array' ) ) {
+	/**
+	 * Remove Array from List
+	 *
+	 * @param $key
+	 * @param $array
+	 *
+	 * @return mixed
+	 */
+	function jkit_remove_array( $key, $array ) {
+		if ( ( $key = array_search( $key, $array ) ) !== false ) {
+			unset( $array[ $key ] );
+		}
+
+		return $array;
+	}
+}
+
 if ( ! function_exists( 'jkit_get_elementor_saved_template_option' ) ) {
 	/**
 	 * Get elementor saved template option
@@ -243,22 +388,47 @@ if ( ! function_exists( 'jkit_get_responsive_breakpoints' ) ) {
 	 * @return array
 	 */
 	function jkit_get_responsive_breakpoints() {
-		$mobile_breakpoint = 767;
-		$tablet_breakpoint = 1024;
+		$breakpoints = array();
 
 		if ( defined( 'ELEMENTOR_VERSION' ) && version_compare( ELEMENTOR_VERSION, '3.2.0', '>=' ) ) {
-			$breakpoints       = \Elementor\Plugin::$instance->breakpoints;
-			$mobile_breakpoint = $breakpoints->get_breakpoints( 'mobile' )->get_value();
-			$tablet_breakpoint = $breakpoints->get_breakpoints( 'tablet' )->get_value();
+			$elementor = \Elementor\Plugin::$instance->breakpoints->get_active_breakpoints();
+
+			foreach ( $elementor as $key => $breakpoint ) {
+				array_push(
+					$breakpoints,
+					array(
+						'key'   => $key,
+						'value' => $breakpoint->get_value(),
+					)
+				);
+			}
 		} else {
-			$breakpoints       = \Elementor\Core\Responsive\Responsive::get_editable_breakpoints();
-			$mobile_breakpoint = isset( $breakpoints['md'] ) ? strval( $breakpoints['md'] - 1 ) : $mobile_breakpoint;
-			$tablet_breakpoint = isset( $breakpoints['lg'] ) ? strval( $breakpoints['lg'] - 1 ) : $tablet_breakpoint;
+			$elementor = \Elementor\Core\Responsive\Responsive::get_editable_breakpoints();
+
+			array_push(
+				$breakpoints,
+				array(
+					'key'   => 'tablet',
+					'value' => isset( $elementor['lg'] ) ? strval( $elementor['lg'] - 1 ) : 1024,
+				)
+			);
+
+			array_push(
+				$breakpoints,
+				array(
+					'key'   => 'mobile',
+					'value' => isset( $elementor['md'] ) ? strval( $elementor['md'] - 1 ) : 767,
+				)
+			);
 		}
 
-		return array(
-			'tablet' => $tablet_breakpoint,
-			'mobile' => $mobile_breakpoint,
+		usort(
+			$breakpoints,
+			function( $a, $b ) {
+				return $b['value'] - $a['value'];
+			}
 		);
+
+		return $breakpoints;
 	}
 }

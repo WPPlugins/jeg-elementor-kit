@@ -9,8 +9,6 @@
 
 namespace Jeg\Elementor_Kit\Assets;
 
-use Elementor\Core\Responsive\Responsive;
-
 /**
  * Class Asset
  *
@@ -77,6 +75,27 @@ class Asset {
 
 		/** Add feature list css custom handler */
 		add_action( 'elementor/element/parse_css', array( $this, 'add_feature_list_css' ), 10, 2 );
+
+		/** Add testimonials css custom handler */
+		add_action( 'elementor/element/parse_css', array( $this, 'add_testimonials_css' ), 10, 2 );
+
+		/** Add client logo css custom handler */
+		add_action( 'elementor/element/parse_css', array( $this, 'add_client_logo_css' ), 10, 2 );
+
+		/** Add mailchimp css custom handler */
+		add_action( 'elementor/element/parse_css', array( $this, 'add_mailchimp_css' ), 10, 2 );
+
+		/** Add tabs css custom handler */
+		add_action( 'elementor/element/parse_css', array( $this, 'add_tabs_css' ), 10, 2 );
+
+		/** Add post block css custom handler */
+		add_action( 'elementor/element/parse_css', array( $this, 'add_post_block_css' ), 10, 2 );
+
+		/** Add gallery css custom handler */
+		add_action( 'elementor/element/parse_css', array( $this, 'add_gallery_css' ), 10, 2 );
+
+		/** Add nav menu css custom handler */
+		add_action( 'elementor/element/parse_css', array( $this, 'add_nav_menu_css' ), 10, 2 );
 
 		/** Register Additional Icons */
 		add_filter( 'elementor/icons_manager/additional_tabs', array( $this, 'register_icons' ) );
@@ -217,22 +236,28 @@ class Asset {
 			return;
 		}
 
-		$css         = '';
-		$settings    = $element->get_settings();
-		$breakpoints = jkit_get_responsive_breakpoints();
+		$css               = '';
+		$settings          = $element->get_settings();
+		$breakpoints       = jkit_get_responsive_breakpoints();
+		$count_breakpoints = count( $breakpoints );
+		$selector          = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-portfolio-gallery .row-item';
+		$column            = $settings['sg_setting_column_responsive'];
 
-		$mobile_breakpoint = $breakpoints['mobile'];
-		$tablet_breakpoint = $breakpoints['tablet'];
+		if ( $count_breakpoints > 0 ) {
+			$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ':nth-child(' . strval( $column['size'] ) . 'n) { border-right-width:0; } }';
+		} else {
+			$css .= $selector . ':nth-child(' . strval( $column['size'] ) . 'n) { border-right-width:0; }';
+		}
 
-		$selector = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-portfolio-gallery .row-item';
+		for ( $i = 0; $i < $count_breakpoints - 1; $i++ ) {
+			$column = $settings[ 'sg_setting_column_responsive_' . $breakpoints[ $i ]['key'] ];
+			$css   .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ':nth-child(' . strval( $column['size'] ) . 'n) { border-right-width:0; } }';
+		}
 
-		$column_desktop = $settings['sg_setting_column_responsive'];
-		$column_tablet  = $settings['sg_setting_column_responsive_tablet'];
-		$column_mobile  = $settings['sg_setting_column_responsive_mobile'];
-
-		$css .= $selector . ':nth-child(' . strval( $column_desktop['size'] ) . 'n) { border-right-width:0; }';
-		$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ':nth-child(' . strval( $column_tablet['size'] ) . 'n) { border-right-width:0; } }';
-		$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ':nth-child(' . strval( $column_mobile['size'] ) . 'n) { border-right-width:0; } }';
+		if ( $count_breakpoints > 0 ) {
+			$column = $settings[ 'sg_setting_column_responsive_' . $breakpoints[ $count_breakpoints - 1 ]['key'] ];
+			$css   .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ':nth-child(' . strval( $column['size'] ) . 'n) { border-right-width:0; } }';
+		}
 
 		$post_css->get_stylesheet()->add_raw_css( $css );
 	}
@@ -255,38 +280,27 @@ class Asset {
 		$css         = '';
 		$settings    = $element->get_settings();
 		$breakpoints = jkit_get_responsive_breakpoints();
+		$selector    = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-social-share .social-share-list > li a';
+		$align       = $settings['sg_social_alignment_responsive'];
 
-		$mobile_breakpoint = $breakpoints['mobile'];
-		$tablet_breakpoint = $breakpoints['tablet'];
-
-		$selector = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-social-share .social-share-list > li a';
-
-		$align_desktop = $settings['sg_social_alignment_responsive'];
-		$align_tablet  = $settings['sg_social_alignment_responsive_tablet'];
-		$align_mobile  = $settings['sg_social_alignment_responsive_mobile'];
-
-		if ( 'left' === $align_desktop ) {
+		if ( 'left' === $align ) {
 			$css .= $selector . ' { margin-right: auto; }';
-		} elseif ( 'center' === $align_desktop ) {
+		} elseif ( 'center' === $align ) {
 			$css .= $selector . ' { margin-left:auto; margin-right: auto; }';
 		} else {
 			$css .= $selector . ' { margin-left: auto; }';
 		}
 
-		if ( 'left' === $align_tablet ) {
-			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { margin-left: unset; margin-right: auto; } }';
-		} elseif ( 'center' === $align_tablet ) {
-			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { margin-left:auto; margin-right: auto; } }';
-		} else {
-			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { margin-left: auto; margin-right: unset; } }';
-		}
+		foreach ( $breakpoints as $breakpoint ) {
+			$align = $settings[ 'sg_social_alignment_responsive_' . $breakpoint['key'] ];
 
-		if ( 'left' === $align_mobile ) {
-			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { margin-left: unset; margin-right: auto; } }';
-		} elseif ( 'center' === $align_mobile ) {
-			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { margin-left:auto; margin-right: auto; } }';
-		} else {
-			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { margin-left: auto; margin-right: unset; } }';
+			if ( 'left' === $align ) {
+				$css .= '@media (max-width: ' . strval( $breakpoint['value'] ) . 'px) {' . $selector . ' { margin-left: unset; margin-right: auto; } }';
+			} elseif ( 'center' === $align ) {
+				$css .= '@media (max-width: ' . strval( $breakpoint['value'] ) . 'px) {' . $selector . ' { margin-left:auto; margin-right: auto; } }';
+			} else {
+				$css .= '@media (max-width: ' . strval( $breakpoint['value'] ) . 'px) {' . $selector . ' { margin-left: auto; margin-right: unset; } }';
+			}
 		}
 
 		$post_css->get_stylesheet()->add_raw_css( $css );
@@ -315,40 +329,48 @@ class Asset {
 
 		$css = '';
 
-		$breakpoints       = jkit_get_responsive_breakpoints();
-		$mobile_breakpoint = $breakpoints['mobile'];
-		$tablet_breakpoint = $breakpoints['tablet'];
-
-		$selector = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-progress-bar .progress-group.stripe .progress-skill-bar .skill-bar .skill-track';
-
-		$color_desktop = $settings['st_track_stripe_color_responsive'];
-		$color_tablet  = $settings['st_track_stripe_color_responsive_tablet'];
-		$color_mobile  = $settings['st_track_stripe_color_responsive_mobile'];
-		$bg_desktop    = $settings['st_track_stripe_background_color_responsive'];
-		$bg_tablet     = $settings['st_track_stripe_background_color_responsive_tablet'];
-		$bg_mobile     = $settings['st_track_stripe_background_color_responsive_mobile'];
+		$breakpoints = jkit_get_responsive_breakpoints();
+		$selector    = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-progress-bar .progress-group.stripe .progress-skill-bar .skill-bar .skill-track';
+		$globals     = $settings['__globals__'];
+		$track_color = $settings['st_track_stripe_color_responsive'];
+		$track_bg    = $settings['st_track_stripe_background_color_responsive'];
 
 		$color_default    = 'var(--jkit-txt-color)';
 		$bg_color_default = 'var(--jkit-bg-color)';
 		$color            = 'var(--jkit-txt-color)';
 		$bg_color         = 'var(--jkit-bg-color)';
 
-		if ( $color_desktop || $bg_desktop ) {
-			$color    = $color_desktop ? $color_desktop : $color_default;
-			$bg_color = $bg_desktop ? $bg_desktop : $bg_color_default;
+		if ( isset( $globals ) && isset( $globals['st_track_stripe_color_responsive'] ) && '' !== $globals['st_track_stripe_color_responsive'] ) {
+			$track_color = 'var(--e-global-color-' . str_replace( 'globals/colors?id=', '', $globals['st_track_stripe_color_responsive'] ) . ')';
+		}
+
+		if ( isset( $globals ) && isset( $globals['st_track_stripe_background_color_responsive'] ) && '' !== $globals['st_track_stripe_background_color_responsive'] ) {
+			$track_bg = 'var(--e-global-color-' . str_replace( 'globals/colors?id=', '', $globals['st_track_stripe_background_color_responsive'] ) . ')';
+		}
+
+		if ( $track_color || $track_bg ) {
+			$color    = $track_color ? $track_color : $color_default;
+			$bg_color = $track_bg ? $track_bg : $bg_color_default;
 			$css     .= $selector . ' { background: -o-repeating-linear-gradient(left, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); background: repeating-linear-gradient(to right, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); }';
 		}
 
-		if ( $color_tablet || $bg_tablet ) {
-			$color    = $color_tablet ? $color_tablet : $color_default;
-			$bg_color = $bg_tablet ? $bg_tablet : $bg_color_default;
-			$css     .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { background: -o-repeating-linear-gradient(left, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); background: repeating-linear-gradient(to right, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); } }';
-		}
+		foreach ( $breakpoints as $breakpoint ) {
+			$track_color = $settings[ 'st_track_stripe_color_responsive_' . $breakpoint['key'] ];
+			$track_bg    = $settings[ 'st_track_stripe_background_color_responsive_' . $breakpoint['key'] ];
 
-		if ( $color_mobile || $bg_mobile ) {
-			$color    = $color_mobile ? $color_mobile : $color_default;
-			$bg_color = $bg_mobile ? $bg_mobile : $bg_color_default;
-			$css     .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { background: -o-repeating-linear-gradient(left, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); background: repeating-linear-gradient(to right, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); } }';
+			if ( isset( $globals ) && isset( $globals[ 'st_track_stripe_color_responsive_' . $breakpoint['key'] ] ) && '' !== $globals[ 'st_track_stripe_color_responsive_' . $breakpoint['key'] ] ) {
+				$track_color = 'var(--e-global-color-' . str_replace( 'globals/colors?id=', '', $globals[ 'st_track_stripe_color_responsive_' . $breakpoint['key'] ] ) . ')';
+			}
+
+			if ( isset( $globals ) && isset( $globals[ 'st_track_stripe_background_color_responsive_' . $breakpoint['key'] ] ) && '' !== $globals[ 'st_track_stripe_background_color_responsive_' . $breakpoint['key'] ] ) {
+				$track_bg = 'var(--e-global-color-' . str_replace( 'globals/colors?id=', '', $globals[ 'st_track_stripe_background_color_responsive_' . $breakpoint['key'] ] ) . ')';
+			}
+
+			if ( $track_color || $track_bg ) {
+				$color    = $track_color ? $track_color : $color_default;
+				$bg_color = $track_bg ? $track_bg : $bg_color_default;
+				$css     .= '@media (max-width: ' . strval( $breakpoint['value'] ) . 'px) {' . $selector . ' { background: -o-repeating-linear-gradient(left, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); background: repeating-linear-gradient(to right, ' . $color . ', ' . $color . ' 4px, ' . $bg_color . ' 4px, ' . $bg_color . ' 8px); } }';
+			}
 		}
 
 		$post_css->get_stylesheet()->add_raw_css( $css );
@@ -372,38 +394,27 @@ class Asset {
 		$css         = '';
 		$settings    = $element->get_settings();
 		$breakpoints = jkit_get_responsive_breakpoints();
+		$selector    = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-dual-button';
+		$align       = $settings['sg_dual_alignment_responsive'];
 
-		$mobile_breakpoint = $breakpoints['mobile'];
-		$tablet_breakpoint = $breakpoints['tablet'];
-
-		$selector = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-dual-button';
-
-		$align_desktop = $settings['sg_dual_alignment_responsive'];
-		$align_tablet  = $settings['sg_dual_alignment_responsive_tablet'];
-		$align_mobile  = $settings['sg_dual_alignment_responsive_mobile'];
-
-		if ( 'left' === $align_desktop ) {
+		if ( 'left' === $align ) {
 			$css .= $selector . ' { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; }';
-		} elseif ( 'center' === $align_desktop ) {
+		} elseif ( 'center' === $align ) {
 			$css .= $selector . ' { -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; }';
 		} else {
 			$css .= $selector . ' { -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end; }';
 		}
 
-		if ( 'left' === $align_tablet ) {
-			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; } }';
-		} elseif ( 'center' === $align_tablet ) {
-			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; } }';
-		} else {
-			$css .= '@media (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end; } }';
-		}
+		foreach ( $breakpoints as $breakpoint ) {
+			$align = $settings[ 'sg_dual_alignment_responsive_' . $breakpoint['key'] ];
 
-		if ( 'left' === $align_mobile ) {
-			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; } }';
-		} elseif ( 'center' === $align_mobile ) {
-			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; } }';
-		} else {
-			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' { -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end; } }';
+			if ( 'left' === $align ) {
+				$css .= '@media (max-width: ' . strval( $breakpoint['value'] ) . 'px) {' . $selector . ' { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; } }';
+			} elseif ( 'center' === $align ) {
+				$css .= '@media (max-width: ' . strval( $breakpoint['value'] ) . 'px) {' . $selector . ' { -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; } }';
+			} else {
+				$css .= '@media (max-width: ' . strval( $breakpoint['value'] ) . 'px) {' . $selector . ' { -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end; } }';
+			}
 		}
 
 		$post_css->get_stylesheet()->add_raw_css( $css );
@@ -424,151 +435,560 @@ class Asset {
 			return;
 		}
 
-		$css         = '';
-		$settings    = $element->get_settings();
-		$breakpoints = jkit_get_responsive_breakpoints();
+		$css               = '';
+		$settings          = $element->get_settings();
+		$breakpoints       = jkit_get_responsive_breakpoints();
+		$count_breakpoints = count( $breakpoints );
+		$selector          = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-feature-list';
+		$position          = $settings['sg_setting_icon_position_responsive'];
+		$connector_enable  = $settings['sg_setting_connector_enable'];
 
-		$mobile_breakpoint = $breakpoints['mobile'];
-		$tablet_breakpoint = $breakpoints['tablet'];
-
-		$selector = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-feature-list';
-
-		$position_desktop = $settings['sg_setting_icon_position_responsive'];
-		$position_tablet  = $settings['sg_setting_icon_position_responsive_tablet'];
-		$position_mobile  = $settings['sg_setting_icon_position_responsive_mobile'];
-		$connector_enable = $settings['sg_setting_connector_enable'];
-
-		if ( 'left' === $position_desktop ) {
-			$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: left; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -ms-flex-direction: row; flex-direction: row; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
-			$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-right: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
-		} elseif ( 'right' === $position_desktop ) {
-			$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: right; -webkit-box-orient: horizontal; -webkit-box-direction: reverse; -ms-flex-direction: row-reverse; flex-direction: row-reverse; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
-			$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+		if ( $count_breakpoints > 0 ) {
+			if ( 'left' === $position ) {
+				$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: left; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -ms-flex-direction: row; flex-direction: row; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+				$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-right: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+			} elseif ( 'right' === $position ) {
+				$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: right; -webkit-box-orient: horizontal; -webkit-box-direction: reverse; -ms-flex-direction: row-reverse; flex-direction: row-reverse; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+				$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+			} else {
+				$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-right: 0 !important;  margin-bottom: 0 !important; } }';
+			}
 		} else {
-			$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-right: 0 !important;  margin-bottom: 0 !important; } }';
+			if ( 'left' === $position ) {
+				$css .= $selector . ' .feature-list-items .feature-list-item { text-align: left; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -ms-flex-direction: row; flex-direction: row; display: -webkit-box; display: -ms-flexbox; display: flex; }';
+				$css .= $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-right: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; }';
+			} elseif ( 'right' === $position ) {
+				$css .= $selector . ' .feature-list-items .feature-list-item { text-align: right; -webkit-box-orient: horizontal; -webkit-box-direction: reverse; -ms-flex-direction: row-reverse; flex-direction: row-reverse; display: -webkit-box; display: -ms-flexbox; display: flex; }';
+				$css .= $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; }';
+			} else {
+				$css .= $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-right: 0 !important;  margin-bottom: 0 !important; }';
+			}
 		}
 
-		if ( 'left' === $position_tablet ) {
-			$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: left; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -ms-flex-direction: row; flex-direction: row; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
-			$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-right: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
-		} elseif ( 'right' === $position_tablet ) {
-			$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: right; -webkit-box-orient: horizontal; -webkit-box-direction: reverse; -ms-flex-direction: row-reverse; flex-direction: row-reverse; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
-			$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
-		} else {
-			$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-right: 0 !important;  margin-bottom: 0 !important; } }';
+		for ( $i = 0; $i < $count_breakpoints - 1; $i++ ) {
+			$position = $settings[ 'sg_setting_icon_position_responsive_' . $breakpoints[ $i ]['key'] ];
+
+			if ( 'left' === $position ) {
+				$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: left; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -ms-flex-direction: row; flex-direction: row; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+				$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-right: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+			} elseif ( 'right' === $position ) {
+				$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: right; -webkit-box-orient: horizontal; -webkit-box-direction: reverse; -ms-flex-direction: row-reverse; flex-direction: row-reverse; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+				$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+			} else {
+				$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-right: 0 !important;  margin-bottom: 0 !important; } }';
+			}
 		}
 
-		if ( 'left' === $position_mobile ) {
-			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: left; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -ms-flex-direction: row; flex-direction: row; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
-			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-right: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
-		} elseif ( 'right' === $position_mobile ) {
-			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: right; -webkit-box-orient: horizontal; -webkit-box-direction: reverse; -ms-flex-direction: row-reverse; flex-direction: row-reverse; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
-			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
-		} else {
-			$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-right: 0 !important;  margin-bottom: 0 !important; } }';
+		if ( $count_breakpoints > 0 ) {
+			$position = $settings[ 'sg_setting_icon_position_responsive_' . $breakpoints[ $count_breakpoints - 1 ]['key'] ];
+
+			if ( 'left' === $position ) {
+				$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: left; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -ms-flex-direction: row; flex-direction: row; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+				$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-right: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+			} elseif ( 'right' === $position ) {
+				$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { text-align: right; -webkit-box-orient: horizontal; -webkit-box-direction: reverse; -ms-flex-direction: row-reverse; flex-direction: row-reverse; display: -webkit-box; display: -ms-flexbox; display: flex; } }';
+				$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-top: 0 !important;  margin-bottom: 0 !important; } }';
+			} else {
+				$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .feature-list-content-box { margin-left: 0 !important; margin-right: 0 !important;  margin-bottom: 0 !important; } }';
+			}
 		}
 
 		if ( $connector_enable ) {
-			$icon_size_desktop = $settings['st_icon_circle_size_responsive'];
-			$icon_size_tablet  = $settings['st_icon_circle_size_responsive_tablet'];
-			$icon_size_mobile  = $settings['st_icon_circle_size_responsive_mobile'];
+			$position          = $settings['sg_setting_icon_position_responsive'];
+			$icon_size         = $settings['st_icon_circle_size_responsive'];
 			$connector_type    = $settings['st_list_connector_type'];
 			$icon_shape        = $settings['sg_setting_icon_shape'];
 			$shape_view        = $settings['sg_setting_shape_view'];
-
-			$offset_desktop = $icon_size_desktop['size'] !== '' ? intval( $icon_size_desktop['size'] ) : 70;
-			$offset_tablet  = $icon_size_tablet['size'] !== '' ? intval( $icon_size_tablet['size'] ) : $offset_desktop;
-			$offset_mobile  = $icon_size_mobile['size'] !== '' ? intval( $icon_size_mobile['size'] ) : $offset_tablet;
+			$border_width      = $settings['st_icon_border_width_responsive'];
+			$border_width_size = '' !== $border_width['size'] ? intval( $border_width['size'] ) : 0;
+			$offset            = '' !== $icon_size['size'] ? intval( $icon_size['size'] ) : 70;
+			$prev_offset       = $offset;
+			$prev_border_width = $border_width_size;
 
 			if ( 'rhombus' === $icon_shape ) {
-				$offset_desktop += 30;
-				$offset_tablet  += 30;
-				$offset_mobile  += 30;
+				$offset += 30;
 			}
 
 			if ( 'framed' === $shape_view ) {
-				$border_width_desktop = $settings['st_icon_border_width_responsive'];
-				$border_width_tablet  = $settings['st_icon_border_width_responsive_tablet'];
-				$border_width_mobile  = $settings['st_icon_border_width_responsive_mobile'];
-
-				$border_width_size_desktop = $border_width_desktop['size'] !== '' ? intval( $border_width_desktop['size'] ) : 0;
-				$border_width_size_tablet  = $border_width_tablet['size'] !== '' ? intval( $border_width_tablet['size'] ) : $border_width_size_desktop;
-				$border_width_size_mobile  = $border_width_mobile['size'] !== '' ? intval( $border_width_mobile['size'] ) : $border_width_size_tablet;
-
-				$offset_desktop += 2 * $border_width_size_desktop;
-				$offset_tablet  += 2 * $border_width_size_tablet;
-				$offset_mobile  += 2 * $border_width_size_mobile;
+				$offset += 2 * $border_width_size;
 			}
 
-			if ( 'left' === $position_desktop ) {
-				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: 0; right: calc(100% - ' . $offset_desktop . $icon_size_desktop['unit'] . '); } }';
-			} elseif ( 'right' === $position_desktop ) {
-				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: calc(100% - ' . $offset_desktop . $icon_size_desktop['unit'] . '); right: 0; } }';
+			if ( $count_breakpoints > 0 ) {
+				if ( 'left' === $position ) {
+					$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: 0; right: calc(100% - ' . $offset . $icon_size['unit'] . '); } }';
+				} elseif ( 'right' === $position ) {
+					$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: calc(100% - ' . $offset . $icon_size['unit'] . '); right: 0; } }';
+				} else {
+					$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { display: none; } }';
+					$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { padding-left: 50px; } }';
+					$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:before { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 0px; top: 0; z-index: 1; border-right: none !important; height: 100%; } }';
+					$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:after { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 5px; top: 50%; width: 23px; z-index: 2; border-top: none !important; } }';
+					$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:not(:last-child):before { height: calc(100% + 8px); } }';
+				}
 			} else {
-				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { display: none; } }';
-				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { padding-left: 50px; } }';
-				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:before { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 0px; top: 0; z-index: 1; border-right: none !important; height: 100%; } }';
-				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:after { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 5px; top: 50%; width: 23px; z-index: 2; border-top: none !important; } }';
-				$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:not(:last-child):before { height: calc(100% + 8px); } }';
+				if ( 'left' === $position ) {
+					$css .= $selector . ' .feature-list-items .feature-list-item .connector { left: 0; right: calc(100% - ' . $offset . $icon_size['unit'] . '); }';
+				} elseif ( 'right' === $position ) {
+					$css .= $selector . ' .feature-list-items .feature-list-item .connector { left: calc(100% - ' . $offset . $icon_size['unit'] . '); right: 0; }';
+				} else {
+					$css .= $selector . ' .feature-list-items .feature-list-item .connector { display: none; }';
+					$css .= $selector . ' .feature-list-items .feature-list-item { padding-left: 50px; }';
+					$css .= $selector . ' .feature-list-items .feature-list-item:before { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 0px; top: 0; z-index: 1; border-right: none !important; height: 100%; }';
+					$css .= $selector . ' .feature-list-items .feature-list-item:after { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 5px; top: 50%; width: 23px; z-index: 2; border-top: none !important; }';
+					$css .= $selector . ' .feature-list-items .feature-list-item:not(:last-child):before { height: calc(100% + 8px); }';
+				}
 			}
 
-			if ( 'left' === $position_tablet ) {
-				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: 0; right: calc(100% - ' . $offset_tablet . $icon_size_tablet['unit'] . ');} }';
-			} elseif ( 'right' === $position_tablet ) {
-				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: calc(100% - ' . $offset_tablet . $icon_size_tablet['unit'] . '); right: 0; } }';
-			} else {
-				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { display: none; } }';
-				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { padding-left: 50px; } }';
-				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:before { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 0px; top: 0; z-index: 1; border-right: none !important; height: 100%; } }';
-				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:after { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 5px; top: 50%; width: 23px; z-index: 2; border-top: none !important; } }';
-				$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:not(:last-child):before { height: calc(100% + 8px); } }';
+			for ( $i = 0; $i < $count_breakpoints - 1; $i++ ) {
+				$position    = $settings[ 'sg_setting_icon_position_responsive_' . $breakpoints[ $i ]['key'] ];
+				$icon_size   = $settings[ 'st_icon_circle_size_responsive_' . $breakpoints[ $i ]['key'] ];
+				$offset      = '' !== $icon_size['size'] ? intval( $icon_size['size'] ) : $prev_offset;
+				$prev_offset = $offset;
+
+				if ( 'rhombus' === $icon_shape ) {
+					$offset += 30;
+				}
+
+				if ( 'framed' === $shape_view ) {
+					$border_width      = $settings[ 'st_icon_border_width_responsive_' . $breakpoints[ $i ]['key'] ];
+					$border_width_size = '' !== $border_width['size'] ? intval( $border_width['size'] ) : $prev_border_width;
+					$prev_border_width = $border_width_size;
+
+					$offset += 2 * $border_width_size;
+				}
+
+				if ( 'left' === $position ) {
+					$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: 0; right: calc(100% - ' . $offset . $icon_size['unit'] . ');} }';
+				} elseif ( 'right' === $position ) {
+					$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: calc(100% - ' . $offset . $icon_size['unit'] . '); right: 0; } }';
+				} else {
+					$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { display: none; } }';
+					$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { padding-left: 50px; } }';
+					$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:before { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 0px; top: 0; z-index: 1; border-right: none !important; height: 100%; } }';
+					$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:after { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 5px; top: 50%; width: 23px; z-index: 2; border-top: none !important; } }';
+					$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:not(:last-child):before { height: calc(100% + 8px); } }';
+				}
 			}
 
-			if ( 'left' === $position_mobile ) {
-				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: 0; right: calc(100% - ' . $offset_mobile . $icon_size_mobile['unit'] . '); } }';
-			} elseif ( 'right' === $position_mobile ) {
-				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: calc(100% - ' . $offset_mobile . $icon_size_mobile['unit'] . '); right: 0; } }';
-			} else {
-				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { display: none; } }';
-				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { padding-left: 30px; } }';
-				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:before { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 0px; top: 0; z-index: 1; border-right: none !important; height: 100%; } }';
-				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:after { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 5px; top: 50%; width: 23px; z-index: 2; border-top: none !important; } }';
-				$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:not(:last-child):before { height: calc(100% + 8px); } }';
+			if ( $count_breakpoints > 0 ) {
+				$position    = $settings[ 'sg_setting_icon_position_responsive_' . $breakpoints[ $count_breakpoints - 1 ]['key'] ];
+				$icon_size   = $settings[ 'st_icon_circle_size_responsive_' . $breakpoints[ $count_breakpoints - 1 ]['key'] ];
+				$offset      = '' !== $icon_size['size'] ? intval( $icon_size['size'] ) : $prev_offset;
+				$prev_offset = $offset;
+
+				if ( 'rhombus' === $icon_shape ) {
+					$offset += 30;
+				}
+
+				if ( 'framed' === $shape_view ) {
+					$border_width      = $settings[ 'st_icon_border_width_responsive_' . $breakpoints[ $count_breakpoints - 1 ]['key'] ];
+					$border_width_size = '' !== $border_width['size'] ? intval( $border_width['size'] ) : $prev_border_width;
+					$prev_border_width = $border_width_size;
+
+					$offset += 2 * $border_width_size;
+				}
+
+				if ( 'left' === $position ) {
+					$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: 0; right: calc(100% - ' . $offset . $icon_size['unit'] . '); } }';
+				} elseif ( 'right' === $position ) {
+					$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { left: calc(100% - ' . $offset . $icon_size['unit'] . '); right: 0; } }';
+				} else {
+					$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item .connector { display: none; } }';
+					$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item { padding-left: 30px; } }';
+					$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:before { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 0px; top: 0; z-index: 1; border-right: none !important; height: 100%; } }';
+					$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:after { content: ""; position: absolute; display: block; border-style: solid; border-color: var(--jkit-element-bg-color); border-width: 1px; left: 5px; top: 50%; width: 23px; z-index: 2; border-top: none !important; } }';
+					$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items .feature-list-item:not(:last-child):before { height: calc(100% + 8px); } }';
+				}
 			}
 
 			if ( 'modern' === $connector_type ) {
-				if ( 'right' === $position_desktop ) {
-					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-right: 50px; } }';
-					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { right: 0 } }';
-					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { right: 5px } }';
+				$position = $settings['sg_setting_icon_position_responsive'];
+
+				if ( $count_breakpoints > 0 ) {
+					if ( 'right' === $position ) {
+						$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-right: 50px; } }';
+						$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { right: 0 } }';
+						$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { right: 5px } }';
+					} else {
+						$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-left: 50px; } }';
+						$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { left: 0; } }';
+						$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { left: 5px; } }';
+					}
 				} else {
-					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-left: 50px; } }';
-					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { left: 0; } }';
-					$css .= '@media (min-width: ' . strval( $tablet_breakpoint + 1 ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { left: 5px; } }';
+					if ( 'right' === $position ) {
+						$css .= $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-right: 50px; }';
+						$css .= $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { right: 0 }';
+						$css .= $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { right: 5px }';
+					} else {
+						$css .= $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-left: 50px; }';
+						$css .= $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { left: 0; }';
+						$css .= $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { left: 5px; }';
+					}
 				}
 
-				if ( 'right' === $position_tablet ) {
-					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-right: 50px; } }';
-					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { right: 0; } }';
-					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { right: 5px; } }';
-				} else {
-					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-left: 50px; } }';
-					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { left: 0; } }';
-					$css .= '@media (min-width: ' . strval( $mobile_breakpoint + 1 ) . 'px) and (max-width: ' . strval( $tablet_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { left: 5px; } }';
+				for ( $i = 0; $i < $count_breakpoints - 1; $i++ ) {
+					$position = $settings[ 'sg_setting_icon_position_responsive_' . $breakpoints[ $i ]['key'] ];
+
+					if ( 'right' === $position ) {
+						$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-right: 50px; } }';
+						$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { right: 0; } }';
+						$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { right: 5px; } }';
+					} else {
+						$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-left: 50px; } }';
+						$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { left: 0; } }';
+						$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { left: 5px; } }';
+					}
 				}
 
-				if ( 'right' === $position_mobile ) {
-					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-right: 30px; } }';
-					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { right: 0; } }';
-					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { right: 5px; } }';
+				if ( $count_breakpoints > 0 ) {
+					$position = $settings[ 'sg_setting_icon_position_responsive_' . $breakpoints[ $count_breakpoints - 1 ]['key'] ];
 
-				} else {
-					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-left: 30px; } }';
-					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { left: 0; } }';
-					$css .= '@media (max-width: ' . strval( $mobile_breakpoint ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { after: 5px; } }';
+					if ( 'right' === $position ) {
+						$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-right: 30px; } }';
+						$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { right: 0; } }';
+						$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:after { right: 5px; } }';
 
+					} else {
+						$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item { padding-left: 30px; } }';
+						$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { left: 0; } }';
+						$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .feature-list-items.connector-type-modern .feature-list-item:before { after: 5px; } }';
+
+					}
 				}
 			}
+		}
+
+		$post_css->get_stylesheet()->add_raw_css( $css );
+	}
+
+	/**
+	 * Add Testimonials Custom CSS Handler
+	 *
+	 * @param object $post_css \Elementor\Core\DynamicTags\Dynamic_CSS.
+	 * @param object $element  Element_Base.
+	 */
+	public function add_testimonials_css( $post_css, $element ) {
+		if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+			return;
+		}
+
+		if ( 'jkit_testimonials' !== $element->get_unique_name() ) {
+			return;
+		}
+
+		$css               = '';
+		$settings          = $element->get_settings();
+		$breakpoints       = jkit_get_responsive_breakpoints();
+		$count_breakpoints = count( $breakpoints );
+		$selector          = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-testimonials';
+		$items             = $settings['sg_setting_slide_show_responsive'];
+
+		if ( $count_breakpoints > 0 ) {
+			$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider) { display: flex; flex-direction: row; } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider) .testimonial-item { width: calc(' . strval( $items['size'] ) . ') } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider) .testimonial-item:nth-child(n+' . strval( $items['size'] + 1 ) . ') { display: none; } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider):not(:nth-child(' . strval( $items['size'] ) . ')) { margin-right: 10px; } }';
+		} else {
+			$css .= $selector . ' .testimonials-track:not(.tns-slider) { display: flex; flex-direction: row; }';
+			$css .= $selector . ' .testimonials-track:not(.tns-slider) .testimonial-item { width: calc(' . strval( $items['size'] ) . ') }';
+			$css .= $selector . ' .testimonials-track:not(.tns-slider) .testimonial-item:nth-child(n+' . strval( $items['size'] + 1 ) . ') { display: none; }';
+			$css .= $selector . ' .testimonials-track:not(.tns-slider):not(:nth-child(' . strval( $items['size'] ) . ')) { margin-right: 10px; }';
+		}
+
+		for ( $i = 0; $i < $count_breakpoints - 1; $i++ ) {
+			$items = $settings[ 'sg_setting_slide_show_responsive_' . $breakpoints[ $i ]['key'] ];
+
+			$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider) { display: flex; flex-direction: row; } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider) .testimonial-item { width: calc(' . strval( $items['size'] ) . ') } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider) .testimonial-item:nth-child(n+' . strval( $items['size'] + 1 ) . ') { display: none; } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider):not(:nth-child(' . strval( $items['size'] ) . ')) { margin-right: 10px; } }';
+		}
+
+		if ( $count_breakpoints > 0 ) {
+			$items = $settings[ 'sg_setting_slide_show_responsive_' . $breakpoints[ $count_breakpoints - 1 ]['key'] ];
+
+			$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider) { display: flex; flex-direction: row; } }';
+			$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider) .testimonial-item { width: calc(' . strval( $items['size'] ) . ') } }';
+			$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider) .testimonial-item:nth-child(n+' . strval( $items['size'] + 1 ) . ') { display: none; } }';
+			$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .testimonials-track:not(.tns-slider):not(:nth-child(' . strval( $items['size'] ) . ')) { margin-right: 10px; } }';
+		}
+
+		$post_css->get_stylesheet()->add_raw_css( $css );
+	}
+
+	/**
+	 * Add Client Logo Custom CSS Handler
+	 *
+	 * @param object $post_css \Elementor\Core\DynamicTags\Dynamic_CSS.
+	 * @param object $element  Element_Base.
+	 */
+	public function add_client_logo_css( $post_css, $element ) {
+		if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+			return;
+		}
+
+		if ( 'jkit_client_logo' !== $element->get_unique_name() ) {
+			return;
+		}
+
+		$css               = '';
+		$settings          = $element->get_settings();
+		$breakpoints       = jkit_get_responsive_breakpoints();
+		$count_breakpoints = count( $breakpoints );
+		$selector          = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-client-logo';
+		$items             = $settings['sg_setting_slide_show_responsive'];
+
+		if ( $count_breakpoints > 0 ) {
+			$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .client-track:not(.tns-slider) { display: flex; flex-direction: row; } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .client-track:not(.tns-slider) .client-slider { width: calc(' . strval( $items['size'] ) . ') } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .client-track:not(.tns-slider) .client-slider:nth-child(n+' . strval( $items['size'] + 1 ) . ') { display: none; } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .client-track:not(.tns-slider):not(:nth-child(' . strval( $items['size'] ) . ')) { margin-right: 10px; } }';
+		} else {
+			$css .= $selector . ' .client-track:not(.tns-slider) { display: flex; flex-direction: row; }';
+			$css .= $selector . ' .client-track:not(.tns-slider) .client-slider { width: calc(' . strval( $items['size'] ) . ') }';
+			$css .= $selector . ' .client-track:not(.tns-slider) .client-slider:nth-child(n+' . strval( $items['size'] + 1 ) . ') { display: none; }';
+			$css .= $selector . ' .client-track:not(.tns-slider):not(:nth-child(' . strval( $items['size'] ) . ')) { margin-right: 10px; }';
+		}
+
+		for ( $i = 0; $i < $count_breakpoints - 1; $i++ ) {
+			$items = $settings[ 'sg_setting_slide_show_responsive_' . $breakpoints[ $i ]['key'] ];
+
+			$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .client-track:not(.tns-slider) { display: flex; flex-direction: row; } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .client-track:not(.tns-slider) .client-slider { width: calc(' . strval( $items['size'] ) . ') } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .client-track:not(.tns-slider) .client-slider:nth-child(n+' . strval( $items['size'] + 1 ) . ') { display: none; } }';
+			$css .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .client-track:not(.tns-slider):not(:nth-child(' . strval( $items['size'] ) . ')) { margin-right: 10px; } }';
+		}
+
+		if ( $count_breakpoints > 0 ) {
+			$items = $settings[ 'sg_setting_slide_show_responsive_' . $breakpoints[ $count_breakpoints - 1 ]['key'] ];
+
+			$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .client-track:not(.tns-slider) { display: flex; flex-direction: row; } }';
+			$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .client-track:not(.tns-slider) .client-slider { width: calc(' . strval( $items['size'] ) . ') } }';
+			$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .client-track:not(.tns-slider) .client-slider:nth-child(n+' . strval( $items['size'] + 1 ) . ') { display: none; } }';
+			$css .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .client-track:not(.tns-slider):not(:nth-child(' . strval( $items['size'] ) . ')) { margin-right: 10px; } }';
+		}
+
+		$post_css->get_stylesheet()->add_raw_css( $css );
+	}
+
+	/**
+	 * Add Mailchimp Custom CSS Handler
+	 *
+	 * @param object $post_css \Elementor\Core\DynamicTags\Dynamic_CSS.
+	 * @param object $element  Element_Base.
+	 */
+	public function add_mailchimp_css( $post_css, $element ) {
+		if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+			return;
+		}
+
+		if ( 'jkit_mailchimp' !== $element->get_unique_name() ) {
+			return;
+		}
+
+		$css               = '';
+		$settings          = $element->get_settings();
+		$breakpoints       = jkit_get_responsive_breakpoints();
+		$style             = $settings['sg_form_style'];
+		$selector          = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-mailchimp';
+		$mobile_breakpoint = array_filter(
+			$breakpoints,
+			function( $v, $k ) {
+				return 'mobile' === $v['key'];
+			},
+			ARRAY_FILTER_USE_BOTH
+		);
+
+		if ( count( $mobile_breakpoint ) > 0 && 'inline' === $style ) {
+			sort( $mobile_breakpoint );
+			$breakpoint_value = $mobile_breakpoint[0]['value'];
+
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . '.style-inline .jkit-form-wrapper.extra-fields .jkit-submit-input-holder{ -webkit-box-flex:0; -ms-flex:0 0 100%; flex:0 0 100%; max-width:100%; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . '.jeg-elementor-kit.jkit-mailchimp.style-inline .jkit-form-wrapper.extra-fields .jkit-input-wrapper:nth-last-child(2) { margin-right: 0!important; } }';
+		}
+
+		$post_css->get_stylesheet()->add_raw_css( $css );
+	}
+
+	/**
+	 * Add Post Block Custom CSS Handler
+	 *
+	 * @param object $post_css \Elementor\Core\DynamicTags\Dynamic_CSS.
+	 * @param object $element  Element_Base.
+	 */
+	public function add_post_block_css( $post_css, $element ) {
+		if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+			return;
+		}
+
+		if ( 'jkit_post_block' !== $element->get_unique_name() ) {
+			return;
+		}
+
+		$css                = '';
+		$settings           = $element->get_settings();
+		$breakpoints        = jkit_get_responsive_breakpoints();
+		$type               = $settings['sg_content_postblock_type'];
+		$content_breakpoint = $settings['sg_content_breakpoint'];
+		$selector           = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-postblock';
+		$custom_breakpoint  = array_filter(
+			$breakpoints,
+			function( $v, $k ) use ( $content_breakpoint ) {
+				return $content_breakpoint === $v['key'];
+			},
+			ARRAY_FILTER_USE_BOTH
+		);
+
+		if ( count( $custom_breakpoint ) > 0 ) {
+			sort( $custom_breakpoint );
+			$breakpoint_value = $custom_breakpoint[0]['value'];
+
+			if ( 'type-1' === $type ) {
+				$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . '.postblock-type-1 .jkit-post { display: block; -webkit-box-align: stretch; -ms-flex-align: stretch; align-items: stretch; } }';
+				$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . '.postblock-type-1 .jkit-thumb { -webkit-box-flex: 1; -ms-flex: 1 0 auto; flex: 1 0 auto; max-width: 100%; } }';
+			} elseif ( 'type-4' === $type ) {
+				$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . '.postblock-type-4 .jkit-post { display: block; } }';
+				$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . '.postblock-type-4 .jkit-thumb { -webkit-box-ordinal-group: 1; -ms-flex-order: 0; order: 0; -webkit-box-flex: 1; -ms-flex: 1 0 auto; flex: 1 0 auto; max-width: 100%; } }';
+			}
+		}
+
+		$post_css->get_stylesheet()->add_raw_css( $css );
+	}
+
+	/**
+	 * Add Tabs Custom CSS Handler
+	 *
+	 * @param object $post_css \Elementor\Core\DynamicTags\Dynamic_CSS.
+	 * @param object $element  Element_Base.
+	 */
+	public function add_tabs_css( $post_css, $element ) {
+		if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+			return;
+		}
+
+		if ( 'jkit_tabs' !== $element->get_unique_name() ) {
+			return;
+		}
+
+		$css               = '';
+		$breakpoints       = jkit_get_responsive_breakpoints();
+		$selector          = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-tabs';
+		$mobile_breakpoint = array_filter(
+			$breakpoints,
+			function( $v, $k ) {
+				return 'mobile' === $v['key'];
+			},
+			ARRAY_FILTER_USE_BOTH
+		);
+
+		if ( count( $mobile_breakpoint ) > 0 ) {
+			sort( $mobile_breakpoint );
+			$breakpoint_value = $mobile_breakpoint[0]['value'];
+
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .tab-nav-list { -ms-flex-wrap: wrap; flex-wrap: wrap; -webkit-box-orient: horizontal; -webkit-box-direction: normal; -ms-flex-flow: row wrap; flex-flow: row wrap; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .tab-nav-list .tab-nav { -webkit-box-flex: 1; -ms-flex: 1 1 auto; flex: 1 1 auto; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .tab-nav-list.caret-on .tab-nav.active::after { display: none; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . '.layout-vertical { -ms-flex-wrap: wrap; flex-wrap: wrap; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . '.layout-vertical .tab-navigation { -webkit-box-flex: 1; -ms-flex: 1 100%; flex: 1 100%; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . '.layout-vertical .tab-nav-list { -webkit-box-flex: 1; -ms-flex: 1 100%; flex: 1 100%; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . '.layout-vertical .tab-nav-list .tab-nav { width: 100%; height: auto !important; -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . '.layout-vertical .tab-nav-list.caret-on .tab-nav.active::after { display: none; } }';
+		}
+
+		$post_css->get_stylesheet()->add_raw_css( $css );
+	}
+
+	/**
+	 * Add Gallery Custom CSS Handler
+	 *
+	 * @param object $post_css \Elementor\Core\DynamicTags\Dynamic_CSS.
+	 * @param object $element  Element_Base.
+	 */
+	public function add_gallery_css( $post_css, $element ) {
+		if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+			return;
+		}
+
+		if ( 'jkit_gallery' !== $element->get_unique_name() ) {
+			return;
+		}
+
+		$css               = '';
+		$settings          = $element->get_settings();
+		$breakpoints       = jkit_get_responsive_breakpoints();
+		$count_breakpoints = count( $breakpoints );
+		$selector          = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-gallery';
+		$columns           = $settings['sg_setting_column_responsive'];
+
+		if ( $count_breakpoints > 0 ) {
+			$css .= '@media (min-width: ' . strval( $breakpoints[0]['value'] + 1 ) . 'px) {' . $selector . ' .gallery-items .gallery-item-wrap { width: calc(100% / ' . strval( intval( $columns['size'] ) ) . ' ); float: left; } }';
+		} else {
+			$css .= $selector . ' .gallery-items .gallery-item-wrap { width: calc(100% / ' . strval( intval( $columns['size'] ) ) . ' ); float: left; }';
+		}
+
+		for ( $i = 0; $i < $count_breakpoints - 1; $i++ ) {
+			$columns = $settings[ 'sg_setting_column_responsive_' . $breakpoints[ $i ]['key'] ];
+			$css    .= '@media (min-width: ' . strval( $breakpoints[ $i + 1 ]['value'] + 1 ) . 'px) and (max-width: ' . strval( $breakpoints[ $i ]['value'] ) . 'px) {' . $selector . ' .gallery-items .gallery-item-wrap { width: calc(100% / ' . strval( intval( $columns['size'] ) ) . ' ); float: left; } }';
+		}
+
+		if ( $count_breakpoints > 0 ) {
+			$columns = $settings[ 'sg_setting_column_responsive_' . $breakpoints[ $count_breakpoints - 1 ]['key'] ];
+			$css    .= '@media (max-width: ' . strval( $breakpoints[ $count_breakpoints - 1 ]['value'] ) . 'px) {' . $selector . ' .gallery-items .gallery-item-wrap { width: calc(100% / ' . strval( intval( $columns['size'] ) ) . ' ); float: left; } }';
+		}
+
+		$post_css->get_stylesheet()->add_raw_css( $css );
+	}
+
+	/**
+	 * Add Nav Menu Custom CSS Handler
+	 *
+	 * @param object $post_css \Elementor\Core\DynamicTags\Dynamic_CSS.
+	 * @param object $element  Element_Base.
+	 */
+	public function add_nav_menu_css( $post_css, $element ) {
+		if ( $post_css instanceof \Elementor\Core\DynamicTags\Dynamic_CSS ) {
+			return;
+		}
+
+		if ( 'jkit_nav_menu' !== $element->get_unique_name() ) {
+			return;
+		}
+
+		$css                = '';
+		$settings           = $element->get_settings();
+		$breakpoints        = jkit_get_responsive_breakpoints();
+		$content_breakpoint = $settings['sg_menu_breakpoint'];
+		$selector           = '.elementor-element.elementor-element-' . $element->get_id() . ' .jeg-elementor-kit.jkit-nav-menu';
+		$custom_breakpoint  = array_filter(
+			$breakpoints,
+			function( $v, $k ) use ( $content_breakpoint ) {
+				return $content_breakpoint === $v['key'];
+			},
+			ARRAY_FILTER_USE_BOTH
+		);
+
+		if ( count( $custom_breakpoint ) > 0 ) {
+			sort( $custom_breakpoint );
+			$breakpoint_value = $custom_breakpoint[0]['value'];
+
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-hamburger-menu { display: block; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper { width: 100%; max-width: 360px; border-radius: 0; background-color: #f7f7f7; width: 100%; position: fixed; top: 0; left: -110%; height: 100%!important; box-shadow: 0 10px 30px 0 rgba(255,165,0,0); overflow-y: auto; overflow-x: hidden; padding-top: 0; padding-left: 0; padding-right: 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; -moz-transition: left .6s cubic-bezier(.6,.1,.68,.53); -webkit-transition: left .6s cubic-bezier(.6,.1,.68,.53); -o-transition: left .6s cubic-bezier(.6,.1,.68,.53); -ms-transition: left .6s cubic-bezier(.6,.1,.68,.53); transition: left .6s cubic-bezier(.6,.1,.68,.53); } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper.active { left: 0; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu-container { overflow-y: hidden; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-nav-identity-panel { padding: 10px 0px 10px 0px; display: block; position: relative; z-index: 5; width: 100%; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-nav-site-title { display: inline-block; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-close-menu { display: block; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu { display: block; height: 100%; overflow-y: auto; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a i { margin-left: auto; border: 1px solid var(--jkit-border-color); border-radius: 3px; padding: 4px 15px; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu li.menu-item-has-children > a svg { margin-left: auto; border: 1px solid var(--jkit-border-color); border-radius: 3px; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu li.menu-item-has-children .sub-menu { position: inherit; box-shadow: none; background: none; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu li { display: block; width: 100%; position: inherit; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu li .sub-menu { display: none; max-height: 2500px; opacity: 0; visibility: hidden; transition: max-height 5s ease-out; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu li .sub-menu.dropdown-open { display: block; opacity: 1; visibility: visible; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu li a { display: block; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu li a i { float: right; } }';
+			$css .= '@media (max-width: ' . $breakpoint_value . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu li a svg { float: right } }';
+			$css .= '@media (min-width: ' . strval( $breakpoint_value + 1 ) . 'px) {' . $selector . ' .jkit-menu-wrapper .jkit-menu-container { height: 100%; } }';
 		}
 
 		$post_css->get_stylesheet()->add_raw_css( $css );
