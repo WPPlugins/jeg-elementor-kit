@@ -250,6 +250,8 @@ class Template {
 						break;
 				}
 			}
+		} else {
+			$flag = false;
 		}
 
 		return $flag;

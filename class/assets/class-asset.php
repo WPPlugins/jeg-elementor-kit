@@ -1021,8 +1021,15 @@ class Asset {
 	 */
 	public function remove_form_control() {
 		global $pagenow;
+		$conditions = false;
 
-		if ( 'edit.php' === $pagenow ) {
+		if ( isset( $_GET['page'] ) ) {
+			if ( strpos( $_GET['page'], 'gf_' ) !== false ) {
+				$conditions = true;
+			}
+		}
+
+		if ( 'edit.php' === $pagenow || $conditions ) {
 			remove_action( 'admin_enqueue_scripts', array( \Jeg\Form\Form_Builder::get_instance(), 'form_control_script' ), 10 );
 			wp_enqueue_script(
 				'jeg-form-builder-script',

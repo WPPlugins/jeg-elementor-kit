@@ -318,9 +318,9 @@ class Mailchimp_View extends View_Abstract {
 			'status'        => 'subscribed',
 			'status_if_new' => 'subscribed',
 			'merge_fields'  => array(
-				'FNAME' => $data['first_name'],
-				'LNAME' => $data['last_name'],
-				'PHONE' => $data['phone'],
+				'FNAME' => isset( $data['first_name'] ) ? $data['first_name'] : '',
+				'LNAME' => isset( $data['last_name'] ) ? $data['last_name'] : '',
+				'PHONE' => isset( $data['phone'] ) ? $data['phone'] : '',
 			),
 		);
 

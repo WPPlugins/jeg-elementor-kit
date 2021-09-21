@@ -2,9 +2,9 @@
 Contributors: Jegstudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 5.8
+Tested up to: 5.8.1
 Requires PHP: 7.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -74,6 +74,12 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+= 2.0.1 - 21-09-2021 =
+- Fix: Header and Footer conditions issue
+- Fix: Empty responsive value in Client Logo and Testimonials Elements
+- Fix: Mailchimp subscribe issue
+- Fix: Bootstrap conflict with Gravity Forms plugin
 
 = 2.0.0 - 13-09-2021 =
 * New Feature: Header and Footer Template
