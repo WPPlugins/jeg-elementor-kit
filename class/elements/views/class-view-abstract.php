@@ -431,10 +431,12 @@ class View_Abstract extends Elements_View_Abstract {
 				}
 			}
 
-			if ( ! empty( $attr['exclude_post'] ) ) {
-				$attr['exclude_post'] .= ',' . $post_id;
-			} else {
-				$attr['exclude_post'] = $post_id;
+			if ( ! is_archive() ) {
+				if ( ! empty( $attr['exclude_post'] ) ) {
+					$attr['exclude_post'] .= ',' . $post_id;
+				} else {
+					$attr['exclude_post'] = $post_id;
+				}
 			}
 
 			if ( ! empty( $post_type ) ) {

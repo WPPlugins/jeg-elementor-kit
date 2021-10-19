@@ -21,6 +21,13 @@ use Jeg\Elementor_Kit\Dashboard\Template\Footer_Dashboard_Template;
  */
 class Dashboard {
 	/**
+	 * Slug for accessing JKit Settings
+	 *
+	 * @var string
+	 */
+	public static $settings = 'jkit-settings';
+
+	/**
 	 * Slug for accessing JKit Dashboard
 	 *
 	 * @var string
@@ -118,7 +125,7 @@ class Dashboard {
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_style' ) );
 		}
 
-		if ( isset( $_REQUEST['page'] ) && in_array( $_REQUEST['page'], array( self::$slug, 'jkit-user-data', 'jkit-elements' ), true ) ) {
+		if ( isset( $_REQUEST['page'] ) && in_array( $_REQUEST['page'], array( self::$slug, 'jkit-settings', 'jkit-user-data', 'jkit-elements' ), true ) ) {
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_asset' ) );
 		}
 	}
@@ -185,6 +192,15 @@ class Dashboard {
 	 */
 	public function get_admin_menu() {
 		$menu[] = array(
+			'title'        => esc_html__( 'Settings', 'jeg-elementor-kit' ),
+			'menu'         => esc_html__( 'Settings', 'jeg-elementor-kit' ),
+			'slug'         => self::$settings,
+			'action'       => array( &$this, 'settings' ),
+			'priority'     => 56,
+			'show_on_menu' => true,
+		);
+
+		$menu[] = array(
 			'title'        => esc_html__( 'User Data', 'jeg-elementor-kit' ),
 			'menu'         => esc_html__( 'User Data', 'jeg-elementor-kit' ),
 			'slug'         => self::$slug,
@@ -233,7 +249,7 @@ class Dashboard {
 			'page_title' => esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' ),
 			'menu_title' => esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' ),
 			'capability' => 'edit_theme_options',
-			'menu_slug'  => self::$slug,
+			'menu_slug'  => self::$settings,
 			'function'   => null,
 			'icon_url'   => JEG_ELEMENTOR_KIT_URL . '/assets/img/admin/icon.svg',
 			'position'   => 76,
@@ -255,7 +271,7 @@ class Dashboard {
 			if ( $menu['show_on_menu'] ) {
 				if ( $menu['action'] ) {
 					add_submenu_page(
-						self::$slug,
+						self::$settings,
 						$menu['title'],
 						$menu['menu'],
 						'edit_theme_options',
@@ -267,7 +283,7 @@ class Dashboard {
 					);
 				} else {
 					add_submenu_page(
-						self::$slug,
+						self::$settings,
 						$menu['title'],
 						$menu['menu'],
 						'edit_theme_options',
@@ -290,6 +306,13 @@ class Dashboard {
 	 */
 	public function dashboard_content() {
 		jkit_get_template_part( $this->template_slug, 'content' );
+	}
+
+	/**
+	 * User Data
+	 */
+	public function settings() {
+		jkit_get_template_part( $this->template_slug, 'settings' );
 	}
 
 	/**

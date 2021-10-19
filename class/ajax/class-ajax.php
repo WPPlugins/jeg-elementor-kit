@@ -134,6 +134,16 @@ class Ajax {
 						),
 						200
 					);
+				} elseif ( 'save_settings' === $action ) {
+					// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
+					$this->save_settings( jeg_sanitize_input_field( wp_unslash( $_POST['form_data'] ) ) );
+					// @codingStandardsIgnoreEnd
+					wp_send_json(
+						array(
+							'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
+						),
+						200
+					);
 				}
 			}
 
@@ -213,6 +223,17 @@ class Ajax {
 		);
 
 		update_option( 'jkit_user_data', $save );
+	}
+
+	/**
+	 * Save User Data
+	 *
+	 * @param array $data User data.
+	 */
+	public function save_settings( $data ) {
+		$global_style_id = isset( $data['global_style'] ) ? $data['global_style'] : '';
+
+		update_option( 'elementor_active_kit', $global_style_id );
 	}
 
 	/**

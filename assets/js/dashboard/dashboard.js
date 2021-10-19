@@ -17,14 +17,14 @@
             Notiflix.Notify.Init({ position: "right-top", zindex: 999999 });
             base.button_save = base.container.find('.jkit-dashboard-body-wrap .jkit-form-submit>button');
 
-            base.user_data();
+            base.form_handler();
             base.elements();
         },
-        user_data: function() {
+        form_handler: function() {
             var base = this,
-                user_data_form = base.container.find('#jkit-user-data-form');
+                form_handler = base.container.find('#jkit-user-data-form, #jkit-settings-form');
 
-            user_data_form.find('.jkit-form-content').on('click', function(e) {
+				form_handler.find('.jkit-form-content').on('click', function(e) {
                 e.preventDefault();
 
                 var tab = $(this).parents('.jkit-form-tab ');
@@ -36,12 +36,23 @@
                 }
             });
 
-            user_data_form.on('submit', function(e) {
+            form_handler.on('submit', function(e) {
                 e.preventDefault();
+				var formId = $(this).attr('id'),
+					formData = {},
+					action = '';
 
-                var formData = {
-                    'mailchimp_api': $('input[name="data[mailchimp][api_key]"]').val(),
-                };
+				if ( 'jkit-user-data-form' === formId ) {
+					action = 'save_user_data';
+					formData = {
+						'mailchimp_api': $('input[name="data[mailchimp][api_key]"]').val(),
+					};
+				} else if ( 'jkit-settings-form' === formId ) {
+					action = 'save_settings';
+					formData = {
+						'global_style': $('select[name="data[global_style]"]').val(),
+					};
+				}
 
                 base.button_save.addClass('saving');
                 base.button_save.find('i').removeClass('fa-save').addClass('fa-spinner fa-spin');
@@ -51,7 +62,7 @@
                         url: jkit_ajax_url,
                         data: {
                             form_data: formData,
-                            action: 'save_user_data',
+                            action: action,
                             nonce: jkit_nonce
                         },
                         dataType: 'json',
