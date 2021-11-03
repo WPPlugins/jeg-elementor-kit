@@ -140,6 +140,7 @@ class Element {
 			'Post_Excerpt',
 			'Post_Date',
 			'Post_Author',
+			'Post_Content',
 		);
 	}
 
@@ -275,14 +276,73 @@ class Element {
 					'both' => esc_html__( 'On Both', 'elementor' ),
 				),
 				'prefix_class' => 'jkit-sticky-element-on--',
-				'selectors'    => array(
-					'{{WRAPPER}}.elementor-column.jkit-sticky-element--enabled.jkit-sticky-element-on--down' => 'top: -1px;',
-					'{{WRAPPER}}.elementor-column.jkit-sticky-element--enabled.jkit-sticky-element-on--up' => 'bottom: -1px;',
-					'{{WRAPPER}}.elementor-column.jkit-sticky-element--enabled.jkit-sticky-element-on--both' => 'top: -1px; bottom: -1px;',
-				),
 				'condition'    => array(
 					'jkit_sticky_section' => 'enabled',
 				),
+			)
+		);
+
+		$column->add_control(
+			'jkit_sticky_top_position',
+			array(
+				'label'      => esc_html__( 'Top Position', 'jeg-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 500,
+					),
+					'%'  => array(
+						'min' => 0,
+						'max' => 100,
+					),
+				),
+				'default'    => array(
+					'size' => 0,
+					'unit' => 'px',
+				),
+				'selectors'  => array(
+					'{{WRAPPER}}.elementor-column.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--down' => 'top: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}}.elementor-column.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--both' => 'top: {{SIZE}}{{UNIT}};',
+				),
+				'condition'  => array(
+					'jkit_sticky_section' => 'enabled',
+					'jkit_sticky_trigger' => array( 'down', 'both' ),
+				),
+				'frontend_available' => true,
+			)
+		);
+
+		$column->add_control(
+			'jkit_sticky_bottom_position',
+			array(
+				'label'      => esc_html__( 'Bottom Position', 'jeg-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 500,
+					),
+					'%'  => array(
+						'min' => 0,
+						'max' => 100,
+					),
+				),
+				'default'    => array(
+					'size' => 0,
+					'unit' => 'px',
+				),
+				'selectors'  => array(
+					'{{WRAPPER}}.elementor-column.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--up' => 'bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.elementor-column.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--both' => 'bottom: {{SIZE}}{{UNIT}};',
+				),
+				'condition'  => array(
+					'jkit_sticky_section' => 'enabled',
+					'jkit_sticky_trigger' => array( 'up', 'both' ),
+				),
+				'frontend_available' => true,
 			)
 		);
 
@@ -356,9 +416,6 @@ class Element {
 				'label'        => esc_html__( 'Enable Sticky Element', 'jeg-elementor-kit' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'enabled',
-				'selectors'    => array(
-					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled' => 'position: -webkit-sticky; position: sticky;',
-				),
 				'prefix_class' => 'jkit-sticky-element--',
 			)
 		);
@@ -375,14 +432,91 @@ class Element {
 					'both' => esc_html__( 'On Both', 'elementor' ),
 				),
 				'prefix_class' => 'jkit-sticky-element-on--',
-				'selectors'    => array(
-					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.jkit-sticky-element-on--down' => 'top: -1px;',
-					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.jkit-sticky-element-on--up' => 'bottom: -1px;',
-					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.jkit-sticky-element-on--both' => 'top: -1px; bottom: -1px;',
-				),
 				'condition'    => array(
 					'jkit_sticky_section' => 'enabled',
 				),
+			)
+		);
+
+		$section->add_control(
+			'jkit_sticky_position',
+			array(
+				'label'        => esc_html__( 'Sticky Position', 'jeg-elementor-kit' ),
+				'type'         => Controls_Manager::SELECT,
+				'default'      => 'sticky',
+				'options'      => array(
+					'sticky'   => esc_html__( 'Sticky', 'elementor' ),
+					'fixed' => esc_html__( 'Fixed', 'elementor' ),
+				),
+				'prefix_class' => 'jkit-sticky-position--',
+				'condition'    => array(
+					'jkit_sticky_section' => 'enabled',
+					'jkit_sticky_trigger!' => 'both',
+				),
+			)
+		);
+
+		$section->add_control(
+			'jkit_sticky_top_position',
+			array(
+				'label'      => esc_html__( 'Top Position', 'jeg-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 500,
+					),
+					'%'  => array(
+						'min' => 0,
+						'max' => 100,
+					),
+				),
+				'default'    => array(
+					'size' => 0,
+					'unit' => 'px',
+				),
+				'selectors'  => array(
+					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--down' => 'top: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--both' => 'top: {{SIZE}}{{UNIT}};',
+				),
+				'condition'  => array(
+					'jkit_sticky_section' => 'enabled',
+					'jkit_sticky_trigger' => array( 'down', 'both' ),
+				),
+				'frontend_available' => true,
+			)
+		);
+
+		$section->add_control(
+			'jkit_sticky_bottom_position',
+			array(
+				'label'      => esc_html__( 'Bottom Position', 'jeg-elementor-kit' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 500,
+					),
+					'%'  => array(
+						'min' => 0,
+						'max' => 100,
+					),
+				),
+				'default'    => array(
+					'size' => 0,
+					'unit' => 'px',
+				),
+				'selectors'  => array(
+					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--up' => 'bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--both' => 'bottom: {{SIZE}}{{UNIT}};',
+				),
+				'condition'  => array(
+					'jkit_sticky_section' => 'enabled',
+					'jkit_sticky_trigger' => array( 'up', 'both' ),
+				),
+				'frontend_available' => true,
 			)
 		);
 
@@ -417,6 +551,7 @@ class Element {
 				),
 				'selectors'     => array(
 					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned' => 'transition: margin {{SIZE}}s, padding {{SIZE}}s, background {{SIZE}}s, box-shadow {{SIZE}}s',
+					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled' => 'transition: margin {{SIZE}}s, padding {{SIZE}}s, background {{SIZE}}s, box-shadow {{SIZE}}s',
 				),
 				'condition'     => array(
 					'jkit_sticky_section'           => 'enabled',

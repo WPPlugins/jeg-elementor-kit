@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.8.1
 Requires PHP: 7.0
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,6 +51,9 @@ We include widgets that you can customize to your as you want.
 - **Search**. Add search functionality with popup form. Let your visitors find what they are searching on your site.
 - **Feature List**. Add feature lists with icons.
 
+== New Widget  ==
+- **Post Content**. Show the content of single post.
+
 == New Elements ==
 - **Sticky Element**. Create Sticky element for Section and Column.
 
@@ -80,6 +83,10 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+= 2.2.0 - 03-11-2021 =
+- Add New Widget: Post Content
+- Fix: Sticky Element for Header and Footer Template
 
 = 2.1.0 - 19-10-2021 =
 - New Feature: Global Style options
