@@ -254,7 +254,7 @@ class Image_Box_Option extends Option_Abstract {
 		);
 
 		$this->options['sg_body_description'] = array(
-			'type'    => 'textarea',
+			'type'    => 'wysiwyg',
 			'segment' => 'segment_body',
 			'title'   => esc_html__( 'Description', 'jeg-elementor-kit' ),
 			'default' => esc_html__( 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.', 'jeg-elementor-kit' ),
