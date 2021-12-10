@@ -144,6 +144,15 @@ class Ajax {
 						),
 						200
 					);
+				}elseif ( 'save_notfound' === $action ) {
+					$this->save_notfound( jeg_sanitize_input_field( wp_unslash( $_POST['form_data'] ) ) );
+
+					wp_send_json(
+						array(
+							'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
+						),
+						200
+					);
 				}
 			}
 
@@ -234,6 +243,17 @@ class Ajax {
 		$global_style_id = isset( $data['global_style'] ) ? $data['global_style'] : '';
 
 		update_option( 'elementor_active_kit', $global_style_id );
+	}
+
+	/**
+	 * Save Notfound Template
+	 *
+	 * @param array $data Notfound template
+	 */
+	public function save_notfound( $data ) {
+		$notfound_template = isset( $data['notfound_template'] ) ? $data['notfound_template'] : '';
+
+		update_option( 'jkit_notfound_template', $notfound_template );
 	}
 
 	/**

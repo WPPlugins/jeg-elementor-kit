@@ -1,3 +1,6 @@
+=== 1.2.8 ==
+- [BUG] Fix customizer style
+
 === 1.2.7 ==
 - [BUG] Fix console error in wp 5.8 on gutenberg editor
 

@@ -28,6 +28,13 @@ class Dashboard {
 	public static $settings = 'jkit-settings';
 
 	/**
+	 * Slug for accessing JKit Templates
+	 *
+	 * @var string
+	 */
+	public static $templates = 'jkit-manage-template';
+
+	/**
 	 * Slug for accessing JKit Dashboard
 	 *
 	 * @var string
@@ -125,8 +132,15 @@ class Dashboard {
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_style' ) );
 		}
 
-		if ( isset( $_REQUEST['page'] ) && in_array( $_REQUEST['page'], array( self::$slug, 'jkit-settings', 'jkit-user-data', 'jkit-elements' ), true ) ) {
+		if ( isset( $_REQUEST['page'] ) && in_array( $_REQUEST['page'], array( self::$slug, 'jkit-settings', 'jkit-user-data', 'jkit-elements', 'jkit-404' ), true ) ) {
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_asset' ) );
+		}
+
+		global $pagenow;
+
+		if ( $pagenow == 'admin.php' && isset( $_GET['page'] ) && self::$templates === $_GET['page'] ) {
+			wp_safe_redirect( menu_page_url( self::$jkit_header, false ) );
+			exit;
 		}
 	}
 
@@ -192,48 +206,62 @@ class Dashboard {
 	 */
 	public function get_admin_menu() {
 		$menu[] = array(
-			'title'        => esc_html__( 'Settings', 'jeg-elementor-kit' ),
-			'menu'         => esc_html__( 'Settings', 'jeg-elementor-kit' ),
-			'slug'         => self::$settings,
-			'action'       => array( &$this, 'settings' ),
-			'priority'     => 56,
-			'show_on_menu' => true,
+			'title'    => esc_html__( 'Settings', 'jeg-elementor-kit' ),
+			'menu'     => esc_html__( 'Settings', 'jeg-elementor-kit' ),
+			'slug'     => self::$settings,
+			'action'   => array( &$this, 'settings' ),
+			'priority' => 56,
 		);
 
 		$menu[] = array(
-			'title'        => esc_html__( 'User Data', 'jeg-elementor-kit' ),
-			'menu'         => esc_html__( 'User Data', 'jeg-elementor-kit' ),
-			'slug'         => self::$slug,
-			'action'       => array( &$this, 'user_data' ),
-			'priority'     => 57,
-			'show_on_menu' => true,
+			'title'    => esc_html__( 'User Data', 'jeg-elementor-kit' ),
+			'menu'     => esc_html__( 'User Data', 'jeg-elementor-kit' ),
+			'slug'     => self::$slug,
+			'action'   => array( &$this, 'user_data' ),
+			'priority' => 57,
 		);
 
 		$menu[] = array(
-			'title'        => esc_html__( 'Elements', 'jeg-elementor-kit' ),
-			'menu'         => esc_html__( 'Elements', 'jeg-elementor-kit' ),
-			'slug'         => 'jkit-elements',
-			'action'       => array( &$this, 'elements' ),
-			'priority'     => 58,
-			'show_on_menu' => true,
+			'title'    => esc_html__( 'Elements', 'jeg-elementor-kit' ),
+			'menu'     => esc_html__( 'Elements', 'jeg-elementor-kit' ),
+			'slug'     => 'jkit-elements',
+			'action'   => array( &$this, 'elements' ),
+			'priority' => 58,
 		);
 
 		$menu[] = array(
-			'title'        => esc_html__( 'Header Template', 'jeg-elementor-kit' ),
-			'menu'         => esc_html__( 'Header Template', 'jeg-elementor-kit' ),
-			'slug'         => self::$jkit_header,
-			'action'       => array( &$this, 'header_template' ),
-			'priority'     => 59,
-			'show_on_menu' => true,
+			'title'    => esc_html__( 'Templates', 'jeg-elementor-kit' ),
+			'menu'     => esc_html__( 'Templates', 'jeg-elementor-kit' ),
+			'slug'     => self::$templates,
+			'action'   => array( &$this, 'manage_template' ),
+			'priority' => 59,
 		);
 
 		$menu[] = array(
-			'title'        => esc_html__( 'Footer Template', 'jeg-elementor-kit' ),
-			'menu'         => esc_html__( 'Footer Template', 'jeg-elementor-kit' ),
-			'slug'         => self::$jkit_footer,
-			'action'       => array( &$this, 'footer_template' ),
-			'priority'     => 60,
-			'show_on_menu' => true,
+			'title'    => esc_html__( 'Header Template', 'jeg-elementor-kit' ),
+			'menu'     => esc_html__( 'Header Template', 'jeg-elementor-kit' ),
+			'slug'     => self::$jkit_header,
+			'action'   => array( &$this, 'header_template' ),
+			'parent'   => self::$templates,
+			'priority' => 60,
+		);
+
+		$menu[] = array(
+			'title'    => esc_html__( 'Footer Template', 'jeg-elementor-kit' ),
+			'menu'     => esc_html__( 'Footer Template', 'jeg-elementor-kit' ),
+			'slug'     => self::$jkit_footer,
+			'action'   => array( &$this, 'footer_template' ),
+			'parent'   => self::$templates,
+			'priority' => 61,
+		);
+
+		$menu[] = array(
+			'title'    => esc_html__( '404 Template', 'jeg-elementor-kit' ),
+			'menu'     => esc_html__( '404 Template', 'jeg-elementor-kit' ),
+			'slug'     => 'jkit-404',
+			'action'   => array( &$this, 'not_found_template' ),
+			'parent'   => self::$templates,
+			'priority' => 62,
 		);
 
 		return apply_filters( 'jkit_admin_menu', $menu );
@@ -268,29 +296,17 @@ class Dashboard {
 		$menus = $this->get_admin_menu();
 
 		foreach ( $menus as $menu ) {
-			if ( $menu['show_on_menu'] ) {
-				if ( $menu['action'] ) {
-					add_submenu_page(
-						self::$settings,
-						$menu['title'],
-						$menu['menu'],
-						'edit_theme_options',
-						$menu['slug'],
-						function () use ( $self, $menu ) {
-							$self->render_header();
-							call_user_func( $menu['action'] );
-						}
-					);
-				} else {
-					add_submenu_page(
-						self::$settings,
-						$menu['title'],
-						$menu['menu'],
-						'edit_theme_options',
-						$menu['slug']
-					);
+			add_submenu_page(
+				self::$settings,
+				$menu['title'],
+				$menu['menu'],
+				'edit_theme_options',
+				$menu['slug'],
+				function () use ( $self, $menu ) {
+					$self->render_header();
+					call_user_func( $menu['action'] );
 				}
-			}
+			);
 		}
 	}
 
@@ -335,6 +351,18 @@ class Dashboard {
 	public function footer_template() {
 		new Footer_Dashboard_Template();
 	}
+
+	/**
+	 * 404 Template
+	 */
+	public function not_found_template() {
+		jkit_get_template_part( $this->template_slug, 'notfound' );
+	}
+
+	/**
+	 * Manage Template
+	 */
+	public function manage_template() {}
 
 	/**
 	 * Elements

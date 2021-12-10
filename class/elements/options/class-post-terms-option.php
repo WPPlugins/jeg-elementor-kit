@@ -112,7 +112,7 @@ class Post_Terms_Option extends Option_Abstract {
 			'type'        => 'text',
 			'title'       => esc_html__( 'Separator', 'jeg-elementor-kit' ),
 			'segment'     => 'segment_term',
-			'default'     => ',',
+			'default'     => ', ',
 			'label_block' => false,
 		);
 

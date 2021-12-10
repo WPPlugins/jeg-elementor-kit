@@ -13,18 +13,57 @@ $dashboard = new Dashboard();
 ?>
 <div class="jkit-dashboard-header-wrap">
 	<h2 class="jkit-dashboard-header-tab">
-		<?php
-		$allmenu = $dashboard->get_admin_menu();
-		foreach ( $allmenu as $menu ) {
-			$tabactive = isset( $_GET['page'] ) && ( $_GET['page'] === $menu['slug'] ) ? 'tab-active' : '';
-			$pageurl   = menu_page_url( $menu['slug'], false );
-			if ( 'customize.php' === $menu['slug'] ) {
-				$pageurl = admin_url() . 'customize.php';
+		<ul>
+			<?php
+			$allmenu  = $dashboard->get_admin_menu();
+			$tempmenu = array();
+
+			foreach ( $allmenu as $menu ) {
+				$tabactive = isset( $_GET['page'] ) && ( $_GET['page'] === $menu['slug'] ) ? 'tab-active' : '';
+				$pageurl   = menu_page_url( $menu['slug'], false );
+
+				if ( isset( $menu['parent'] ) && $menu['parent'] ) {
+					$menuitem =
+						'<li>
+							<a href="' . esc_url( $pageurl ) . '" class="' . esc_attr( $tabactive ) . '">
+								' . esc_html( $menu['title'] ) . '
+							</a>
+						</li>';
+
+					if ( $tabactive ) {
+						$tempmenu[ $menu['parent'] ]['class'] = 'tab-active';
+					}
+
+					if ( isset( $tempmenu[ $menu['parent'] ]['child'] ) ) {
+						$tempmenu[ $menu['parent'] ]['child'] .= $menuitem;
+					} else {
+						$tempmenu[ $menu['parent'] ]['child'] = $menuitem;
+					}
+				} else {
+					$tempmenu[ $menu['slug'] ]['parent'] =
+						'<a href="' . esc_url( $pageurl ) . '" class="' . esc_attr( $tabactive ) . '">
+							' . esc_html( $menu['title'] ) . '
+						</a>';
+				}
+			}
+
+			foreach ( $tempmenu as $menu ) {
+				$classmenu = '';
+				$menuitem  = $menu['parent'];
+
+				if ( isset( $menu['child'] ) && $menu['child'] ) {
+					$menuitem .= '<ul class="jkit-submenu">' . $menu['child'] . '</ul>';
+				}
+
+				if ( isset( $menu['class'] ) && $menu['class'] ) {
+					$classmenu = 'class="' . $menu['class'] . '"';
+				}
+
+				?>
+				<li <?php echo $classmenu; ?>><?php echo $menuitem; ?></li>
+				<?php
 			}
 			?>
-			<a href="<?php echo esc_url( $pageurl ); ?>" class="<?php echo esc_attr( $tabactive ); ?>"><?php echo esc_html( $menu['title'] ); ?></a>
-			<?php
-		}
-		?>
+		</ul>
 	</h2>
 </div>

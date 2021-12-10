@@ -9,7 +9,7 @@
 </head>
 
 <body <?php body_class(); ?>>
-<?php do_action( 'wp_body_open' ); ?>
+<?php wp_body_open(); ?>
 <div id="page" class="jkit-template site">
 
 <?php do_action( 'jkit_header' ); ?>

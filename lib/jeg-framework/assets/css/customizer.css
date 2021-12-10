@@ -2508,7 +2508,7 @@ h2.customize-control-title {
   margin-top: 15px;
 }
 
-.customize-alert.customize-alert-warning {
+.customize-alert.customize-alert-danger {
   color: #d21616;
   background-color: #ffe7e7;
   border-color: #d21616;

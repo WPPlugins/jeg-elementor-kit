@@ -26,7 +26,7 @@ $existing_global_styles       = get_posts( $existing_global_styles_query );
 <div class="jkit-dashboard-body-wrap">
 	<form method="POST" id="jkit-settings-form">
 		<div id="jkit-form-content">
-			<div class="jkit-form-tab ">
+			<div class="jkit-form-tab collapse">
 				<div class="jkit-form-content">
 					<div class="jkit-form-info">
 						<span class="jkit-form-name"><?php echo esc_html__( 'Global Style', 'jeg-elementor-kit' ); ?></span>
@@ -34,7 +34,7 @@ $existing_global_styles       = get_posts( $existing_global_styles_query );
 				</div>
 				<div class="jkit-form-tab-content">
 					<div class="jkit-form-input-group global-style-option">
-						<label for="data[global_style]">Choose Global Style</label>
+						<label for="data[global_style]"><?php echo esc_html__( 'Choose Global Style', 'jeg-elementor-kit' ); ?></label>
 						<select id="data[global_style]" name="data[global_style]">
 							<?php
 							if ( empty( $existing_global_styles ) ) {

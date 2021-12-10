@@ -14,7 +14,7 @@ $mailchimp_api = is_array( $user_data ) && isset( $user_data['mailchimp']['api_k
 <div class="jkit-dashboard-body-wrap">
 	<form method="POST" id="jkit-user-data-form">
 		<div id="jkit-form-content">
-			<div class="jkit-form-tab ">
+			<div class="jkit-form-tab collapse">
 				<div class="jkit-form-content">
 					<div class="jkit-form-info">
 						<span class="jkit-form-name"><?php echo esc_html__( 'Mailchimp', 'jeg-elementor-kit' ); ?></span>
@@ -22,7 +22,7 @@ $mailchimp_api = is_array( $user_data ) && isset( $user_data['mailchimp']['api_k
 				</div>
 				<div class="jkit-form-tab-content">
 					<div class="jkit-form-input-group mailchimp-api-key">
-						<label for="data[mailchimp][api_key]">API Key</label>
+						<label for="data[mailchimp][api_key]"><?php echo esc_html__( 'API Key', 'jeg-elementor-kit' ); ?></label>
 						<input type="text" id="data[mailchimp][api_key]" name="data[mailchimp][api_key]" value="<?php echo esc_html( $mailchimp_api ); ?>">
 					</div>
 				</div>

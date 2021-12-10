@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 5.8.2
 Requires PHP: 7.0
-Stable tag: 2.2.1
+Stable tag: 2.3.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,17 +50,16 @@ We include widgets that you can customize to your as you want.
 - **Dual Button**. Add two buttons side by side. Also you can add middle text.
 - **Search**. Add search functionality with popup form. Let your visitors find what they are searching on your site.
 - **Feature List**. Add feature lists with icons.
-
-== New Widget  ==
 - **Post Content**. Show the content of single post.
 
-== New Elements ==
+== New Feature ==
+- **404 Template**. Choose your 404 Template for your site.
+
+== Elements ==
 - **Sticky Element**. Create Sticky element for Section and Column.
 
-== New Feature ==
-- **Global Style options**. Choose your Global Style Template Kit for your site.
-
 == Feature ==
+- **Global Style options**. Choose your Global Style Template Kit for your site.
 - **Header and Footer Template**. Create Header or Footer template for the entire site or with specific conditions.
 
 == Frequently Asked Questions ==
@@ -83,6 +82,14 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+= 2.3.0 - 10-12-2021 =
+- New Feature: Custom 404 Template
+- Improvement: Set collapse as default for accordion element on the plugin setting
+- Improvement: Set Dummy data for empty data in the Post Terms widget
+- Improvement: Add image margin option on the Post List Widget
+- Fix: Burger Menu issue
+- Fix: Sticky Element with fixed position issue
 
 = 2.2.1 - 24-11-2021 =
 - Improvement: Close Burger Menu when a link to the HTML ID attribute

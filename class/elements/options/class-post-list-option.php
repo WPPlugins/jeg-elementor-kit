@@ -749,6 +749,23 @@ class Post_List_Option extends Option_Abstract {
 			'attribute'  => 'width',
 		);
 
+		$this->options['st_image_margin'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+			'segment'   => 'style_image',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-postlist article a img',
+			'attribute' => 'margin',
+			'default'   => array(
+				'top'      => '0',
+				'right'    => '15',
+				'bottom'   => '0',
+				'left'     => '0',
+				'unit'     => 'px',
+				'isLinked' => false,
+			),
+		);
+
 		$this->options['st_image_border_radius'] = array(
 			'type'      => 'dimension',
 			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),

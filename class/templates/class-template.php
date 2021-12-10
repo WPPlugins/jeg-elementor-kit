@@ -56,6 +56,7 @@ class Template {
 	private function setup_hook() {
 		add_action( 'wp', array( $this, 'header_footer_template' ) );
 		add_filter( 'template_include', array( $this, 'custom_template' ) );
+		add_filter( 'template_include', array( $this, 'notfound_template' ) );
 	}
 
 	/**
@@ -84,6 +85,25 @@ class Template {
 		if ( null !== $post && is_single() && ( 'jkit-header' === $post->post_type || 'jkit-footer' === $post->post_type ) ) {
 			if ( file_exists( JEG_ELEMENTOR_KIT_DIR . 'templates/single-template.php' ) ) {
 				return JEG_ELEMENTOR_KIT_DIR . 'templates/single-template.php';
+			}
+		}
+
+		return $template;
+	}
+
+	/**
+	 * Get custom 404 page template
+	 *
+	 * @param string $template
+	 *
+	 * @return string
+	 */
+	public function notfound_template( $template ) {
+		if ( is_404() ) {
+			$notfound_template = get_option( 'jkit_notfound_template' );
+
+			if ( $notfound_template && 'publish' === get_post_status( $notfound_template ) ) {
+				return JEG_ELEMENTOR_KIT_DIR . 'templates/404-template.php';
 			}
 		}
 

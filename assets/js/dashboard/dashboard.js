@@ -22,7 +22,7 @@
         },
         form_handler: function() {
             var base = this,
-                form_handler = base.container.find('#jkit-user-data-form, #jkit-settings-form');
+                form_handler = base.container.find('#jkit-user-data-form, #jkit-settings-form, #jkit-notfound-form');
 
 				form_handler.find('.jkit-form-content').on('click', function(e) {
                 e.preventDefault();
@@ -51,6 +51,11 @@
 					action = 'save_settings';
 					formData = {
 						'global_style': $('select[name="data[global_style]"]').val(),
+					};
+				} else if ( 'jkit-notfound-form' === formId ) {
+					action = 'save_notfound';
+					formData = {
+						'notfound_template': $('select[name="data[notfound_template]"]').val(),
 					};
 				}
 
