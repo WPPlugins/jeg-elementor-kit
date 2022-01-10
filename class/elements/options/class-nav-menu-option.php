@@ -1179,7 +1179,7 @@ class Nav_Menu_Option extends Option_Abstract {
 			'segment'    => 'style_mobile_menu',
 			'options'    => array(
 				'min'  => 0,
-				'max'  => 120,
+				'max'  => 360,
 				'step' => 1,
 			),
 			'responsive' => true,
@@ -1193,7 +1193,7 @@ class Nav_Menu_Option extends Option_Abstract {
 			'segment'    => 'style_mobile_menu',
 			'options'    => array(
 				'min'  => 0,
-				'max'  => 120,
+				'max'  => 360,
 				'step' => 1,
 			),
 			'responsive' => true,

@@ -113,7 +113,7 @@ class Gallery_View extends View_Abstract {
 		if ( 'yes' === $gallery_enable ) {
 			foreach ( $gallery_list as $list ) {
 				$item_title       = esc_attr( $list['sg_gallery_list_item_name'] );
-				$filter_id        = ! empty( $list['sg_gallery_list_control_name'] ) ? 'jkit-gcf-' . $this->get_filter_id( $list['sg_gallery_list_control_name'] ) : '';
+				$filter_id        = ! empty( $list['sg_gallery_list_control_name'] ) ? $this->add_filter_id( $list['sg_gallery_list_control_name'] ) : '';
 				$media_url        = ! empty( $image_attachment[0] ) ? $image_attachment[0] : $list['sg_gallery_list_image']['url'];
 				$enable_video     = 'yes' === $list['sg_gallery_list_enable_video'];
 				$lightbox_caption = 'yes' === $this->attribute['sg_setting_popup_caption'] ? 'data-elementor-lightbox-title="' . $item_title . '"' : '';
@@ -440,5 +440,21 @@ class Gallery_View extends View_Abstract {
 		}
 
 		return $filter_id;
+	}
+
+	/**
+	 * Add filter ID
+	 *
+	 * @param string $text Filter text.
+	 */
+	private function add_filter_id( $text ) {
+		$class = '';
+		$text  = explode( ',', $text );
+
+		foreach ( $text as $value ) {
+			$class .= ' jkit-gcf-' . $this->get_filter_id( $value );
+		}
+
+		return $class;
 	}
 }

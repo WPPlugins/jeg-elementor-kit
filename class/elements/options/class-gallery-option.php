@@ -580,9 +580,10 @@ class Gallery_Option extends Option_Abstract {
 					),
 				),
 				'sg_gallery_list_control_name'     => array(
-					'type'    => 'text',
-					'segment' => 'sg_gallery_list',
-					'title'   => esc_html__( 'Control Name', 'jeg-elementor-kit' ),
+					'type'        => 'text',
+					'segment'     => 'sg_gallery_list',
+					'title'       => esc_html__( 'Control Name', 'jeg-elementor-kit' ),
+					'description' => esc_html__( 'For Multi Control Name, please separate it with a comma.', 'jeg-elementor-kit' ),
 				),
 				'sg_gallery_list_item_name'        => array(
 					'type'    => 'text',

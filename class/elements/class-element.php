@@ -171,7 +171,7 @@ class Element {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .elementor-widget-container' => '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);',
+					'{{WRAPPER}} > .elementor-widget-container' =>  ( ( defined( 'ELEMENTOR_VERSION' ) && version_compare( ELEMENTOR_VERSION, '3.5.0', '<' ) ) ? '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);' : '--e-transform-rotateZ: {{SIZE}}deg;' ),
 				),
 			)
 		);
@@ -271,9 +271,9 @@ class Element {
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'down',
 				'options'      => array(
-					'up'   => esc_html__( 'On Scroll Up', 'elementor' ),
-					'down' => esc_html__( 'On Scroll Down', 'elementor' ),
-					'both' => esc_html__( 'On Both', 'elementor' ),
+					'up'   => esc_html__( 'On Scroll Up', 'jeg-elementor-kit' ),
+					'down' => esc_html__( 'On Scroll Down', 'jeg-elementor-kit' ),
+					'both' => esc_html__( 'On Both', 'jeg-elementor-kit' ),
 				),
 				'prefix_class' => 'jkit-sticky-element-on--',
 				'condition'    => array(
@@ -427,9 +427,9 @@ class Element {
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'down',
 				'options'      => array(
-					'up'   => esc_html__( 'On Scroll Up', 'elementor' ),
-					'down' => esc_html__( 'On Scroll Down', 'elementor' ),
-					'both' => esc_html__( 'On Both', 'elementor' ),
+					'up'   => esc_html__( 'On Scroll Up', 'jeg-elementor-kit' ),
+					'down' => esc_html__( 'On Scroll Down', 'jeg-elementor-kit' ),
+					'both' => esc_html__( 'On Both', 'jeg-elementor-kit' ),
 				),
 				'prefix_class' => 'jkit-sticky-element-on--',
 				'condition'    => array(
@@ -445,8 +445,8 @@ class Element {
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'sticky',
 				'options'      => array(
-					'sticky'   => esc_html__( 'Sticky', 'elementor' ),
-					'fixed' => esc_html__( 'Fixed', 'elementor' ),
+					'sticky'   => esc_html__( 'Sticky', 'jeg-elementor-kit' ),
+					'fixed' => esc_html__( 'Fixed', 'jeg-elementor-kit' ),
 				),
 				'prefix_class' => 'jkit-sticky-position--',
 				'condition'    => array(
@@ -523,7 +523,7 @@ class Element {
 		$section->add_control(
 			'jkit_sticky_background_color',
 			array(
-				'label'         => esc_html__( 'Background Color', 'elementskit' ),
+				'label'         => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
 				'type'          => Controls_Manager::COLOR,
 				'selectors'     => array(
 					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned' => 'background-color: {{VALUE}};',
@@ -538,7 +538,7 @@ class Element {
 		$section->add_control(
 			'jkit_sticky_transition',
 			array(
-				'label'         => esc_html__( 'Transition', 'elementskit' ),
+				'label'         => esc_html__( 'Transition', 'jeg-elementor-kit' ),
 				'type'          => Controls_Manager::SLIDER,
 				'default'       => array(
 					'size' => 0.1,

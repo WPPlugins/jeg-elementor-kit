@@ -3,13 +3,13 @@
  * Plugin Name: Jeg Elementor Kit
  * Plugin URI: http://jegtheme.com/
  * Description: Additional highly customizable widgets for Elementor page builder
- * Version: 2.3.0
+ * Version: 2.3.1
  * Author: Jegstudio
  * Author URI: http://jegtheme.com
  * License: GPLv3
  * Text Domain: jeg-elementor-kit
  *
- * Elementor tested up to: 3.4.8
+ * Elementor tested up to: 3.5.3
  * Elementor Pro tested up to: 3.5.2
  *
  * @author: Jegstudio

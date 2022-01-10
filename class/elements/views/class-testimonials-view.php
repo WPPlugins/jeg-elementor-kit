@@ -82,8 +82,13 @@ class Testimonials_View extends View_Abstract {
 			$id                 = 'elementor-repeater-item-' . esc_attr( $testimonial['_id'] );
 			$rating_stars       = 'yes' === $this->attribute['sg_setting_rating'] ? $this->render_rating( floatval( $testimonial['sg_testimonials_list_rating']['size'] ) ) : '';
 			$icon_content       = '<div class="icon-content">' . $icon . '</div>';
-			$profile_image      = $this->render_image_element( $testimonial['sg_testimonials_list_client_avatar'], $image_size, null, null, esc_attr( $testimonial['sg_testimonials_list_client_name'] ) );
 			$content            = null;
+
+			if ( \Elementor\Utils::get_placeholder_image_src() === $testimonial['sg_testimonials_list_client_avatar']['url'] ) {
+				$profile_image = '';
+			} else {
+				$profile_image = $this->render_image_element( $testimonial['sg_testimonials_list_client_avatar'], $image_size, null, null, esc_attr( $testimonial['sg_testimonials_list_client_name'] ) );
+			}
 
 			$comment_bio =
 			'<div class="comment-bio">
