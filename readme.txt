@@ -2,9 +2,9 @@
 Contributors: Jegstudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 5.8.2
+Tested up to: 5.8.3
 Requires PHP: 7.0
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -82,6 +82,13 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+= 2.3.2 - 04-02-2022 =
+- Improvement: Add hooks filter for remove form control
+- Fix: Link URL in Content Description Accordion Widget
+- Fix: Bootstrap conflict with Formidable Forms plugin and Bookly plugin
+- Fix: Mobile menu logo width issue
+- Fix: Pagination issue
 
 = 2.3.1 - 10-01-2022 =
 - Improvement: Multi Control Name Filter in the Gallery widget

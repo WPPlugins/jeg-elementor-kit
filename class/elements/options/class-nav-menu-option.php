@@ -1173,6 +1173,26 @@ class Nav_Menu_Option extends Option_Abstract {
 			'attribute' => 'padding',
 		);
 
+		$this->options['st_mobile_menu_max_width'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Max Width', 'jeg-elementor-kit' ),
+			'segment'    => 'style_mobile_menu',
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 360,
+				'step' => 1,
+			),
+			'tablet_default' => array(
+				'size' =>  260,
+			),
+			'mobile_default' => array(
+				'size' => 240,
+			),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-nav-site-title .jkit-nav-logo img',
+			'attribute'  => 'max-width',
+		);
+
 		$this->options['st_mobile_menu_width'] = array(
 			'type'       => 'slider',
 			'title'      => esc_html__( 'Width', 'jeg-elementor-kit' ),

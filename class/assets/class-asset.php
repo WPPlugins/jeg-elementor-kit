@@ -1029,13 +1029,8 @@ class Asset {
 	 */
 	public function remove_form_control() {
 		global $pagenow;
-		$conditions = false;
 
-		if ( isset( $_GET['page'] ) ) {
-			if ( strpos( $_GET['page'], 'gf_' ) !== false ) {
-				$conditions = true;
-			}
-		}
+		$conditions = jkit_remove_form_control();
 
 		if ( 'edit.php' === $pagenow || $conditions ) {
 			remove_action( 'admin_enqueue_scripts', array( \Jeg\Form\Form_Builder::get_instance(), 'form_control_script' ), 10 );

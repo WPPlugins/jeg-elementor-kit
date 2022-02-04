@@ -432,3 +432,29 @@ if ( ! function_exists( 'jkit_get_responsive_breakpoints' ) ) {
 		return $breakpoints;
 	}
 }
+
+
+if ( ! function_exists( 'jkit_remove_form_control' ) ) {
+	/**
+	 * Remove Form Control.
+	 * Conditions for not using the Form Control from the Jeg Elementor Kit. Usually used when there is a conflict with another version of Bootstrap.
+	 *
+	 * @return bool
+	 */
+	function jkit_remove_form_control() {
+		$conditions = false;
+
+		if ( isset( $_GET['page'] ) ) {
+			$lists = array( 'gf_', 'formidable', 'bookly-' ) ;
+
+			foreach ( $lists as $list ) {
+				if ( strpos( $_GET['page'], $list ) !== false ) {
+					$conditions = true;
+					break;
+				}
+			}
+		}
+
+		return apply_filters( 'jkit_remove_form_control_conditions', $conditions );
+	}
+}

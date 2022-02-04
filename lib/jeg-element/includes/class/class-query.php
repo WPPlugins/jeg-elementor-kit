@@ -73,6 +73,7 @@ class Query {
 		$args['posts_per_page']      = ( $args['paged'] > 1 ) ? $attr['pagination_number_post'] : $attr['number_post'];
 		$args['no_found_rows']       = ! isset( $attr['pagination_mode'] ) || 'disable' === $attr['pagination_mode'];
 		$args['ignore_sticky_posts'] = 1;
+		$args['tax_query']           = array();
 
 		if ( ! empty( $attr['include_post'] ) ) {
 			$args['post__in'] = explode( ',', $attr['include_post'] );
