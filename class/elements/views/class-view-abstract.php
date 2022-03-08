@@ -245,7 +245,7 @@ class View_Abstract extends Elements_View_Abstract {
 	 * @param array $results Results.
 	 */
 	public function render_result_block_element( $results ) {
-		$pagination       = $this->render_pagination( true, intval( $this->attribute['max_num_pages'] ) );
+		$pagination       = $this->render_pagination( true, false, intval( $this->attribute['max_num_pages'] ) );
 		$pagination_align = isset( $this->attribute['pagination_align'] ) ? esc_attr( $this->attribute['pagination_align'] ) : '';
 
 		if ( ! empty( $results ) ) {
@@ -254,36 +254,96 @@ class View_Abstract extends Elements_View_Abstract {
 			$content = $this->empty_content();
 		}
 
-		return '<div class="jkit-block-container">' . apply_filters( 'jkit_module_block_container_extend', $content, $this->attribute ) . '</div>
-		<div class="jkit-block-pagination jkit-align' . $pagination_align . '">' . apply_filters( 'jkit_module_block_pagination_extend', $pagination, $this->attribute ) . '</div>';
+		$block      = '<div class="jkit-block-container">' . apply_filters( 'jkit_module_block_container_extend', $content, $this->attribute ) . '</div>';
+		$pagination = '<div class="jkit-block-pagination jkit-align' . $pagination_align . '">' . apply_filters( 'jkit_module_block_pagination_extend', $pagination, $this->attribute ) . '</div>';
+
+		if ( 'nextprev' === $this->attribute['pagination_mode'] && 'top' === $this->attribute['pagination_position'] ) {
+			$wrapper = $pagination . $block;
+		} else {
+			$wrapper = $block . $pagination;
+		}
+
+		return $wrapper;
 	}
 
 	/**
 	 * Render pagination
 	 *
 	 * @param  bool $next Next.
+	 * @param  bool $prev Previous.
 	 * @param  int  $total Total page.
 	 * @return string
 	 */
-	protected function render_pagination( $next = false, $total = 1 ) {
-		$output           = '';
-		$icon             = $this->render_icon_element( $this->attribute['pagination_icon'] );
-		$icon_position    = esc_attr( $this->attribute['pagination_icon_position'] );
-		$pagination_align = isset( $this->attribute['pagination_align'] ) ? esc_attr( $this->attribute['pagination_align'] ) : '';
+	protected function render_pagination( $next = false, $prev = false, $total = 1 ) {
+		$output = '';
 
-		if ( in_array( $this->attribute['pagination_mode'], array( 'loadmore', 'scrollload' ), true ) && $next ) {
-			$output = '<a href="#" data-load="' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '" data-loading="' . esc_attr( $this->attribute['pagination_loading_text'] ) . '"> ' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '</a>';
+		if ( isset( $this->attribute['pagination_mode'] ) ) {
+			$pagination_align = isset( $this->attribute['pagination_align'] ) ? esc_attr( $this->attribute['pagination_align'] ) : '';
+			if ( 'nextprev' === $this->attribute['pagination_mode'] ) {
+				$pagination_button_display = isset( $this->attribute['pagination_button_display'] ) ? esc_attr( $this->attribute['pagination_button_display'] ) : '';
 
-			if ( ! empty( $icon ) ) {
-				if ( 'before' === $icon_position ) {
-					$output = $icon . $output;
-				} else {
-					$output = $output . $icon;
+				$prev_class = $prev ? '' : 'disabled';
+				$next_class = $next ? '' : 'disabled';
+
+				if ( 'text' === $pagination_button_display ) {
+					$prev = isset( $this->attribute['pagination_prev_text'] ) ? $this->attribute['pagination_prev_text'] : '';
+					$next = isset( $this->attribute['pagination_next_text'] ) ? $this->attribute['pagination_next_text'] : '';
+				} elseif ( 'icon' === $pagination_button_display ) {
+					$prev = $this->render_icon_element( $this->attribute['pagination_prev_icon'] );
+					$next = $this->render_icon_element( $this->attribute['pagination_next_icon'] );
 				}
-			}
 
-			$output = '<div class="jkit-block-loadmore icon-position-' . $icon_position . '">' . $output . '</div>';
-			$output = '<div class="jkit-block-pagination jkit-align' . $pagination_align . '">' . apply_filters( 'jkit_module_block_pagination_extend', $output, $this->attribute ) . '</div>';
+				$class = sprintf(
+					'jkit-block-%s jkit-nextprev-%s',
+					$this->attribute['pagination_mode'],
+					isset( $this->attribute['pagination_style'] ) ? $this->attribute['pagination_style'] : ''
+				);
+
+				$output =
+					'<div class="jkit-pagination-button ' . $class . '">
+						<a href="#" class="prev ' . $prev_class . '" title="' . esc_html__( 'Previous', 'jeg-elementor-kit' ) . '">' . $prev . '</a>
+						<a href="#" class="next ' . $next_class . '" title="' . esc_html__( 'Next', 'jeg-elementor-kit' ) . '">' . $next . '</a>
+					</div>';
+				$output = '<div class="jkit-block-pagination jkit-align' . $pagination_align . '">' . apply_filters( 'jkit_module_block_pagination_extend', $output, $this->attribute ) . '</div>';
+			} elseif ( in_array( $this->attribute['pagination_mode'], array( 'loadmore', 'scrollload' ), true ) && $next ) {
+				$icon          = $this->render_icon_element( $this->attribute['pagination_icon'] );
+				$icon_position = esc_attr( $this->attribute['pagination_icon_position'] );
+
+				$output = '<a href="#" data-load="' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '" data-loading="' . esc_attr( $this->attribute['pagination_loading_text'] ) . '">' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '</a>';
+
+				if ( ! empty( $icon ) ) {
+					if ( 'before' === $icon_position ) {
+						$output = $icon . $output;
+					} else {
+						$output = $output . $icon;
+					}
+				}
+
+				$output = '<div class="jkit-pagination-button jkit-block-' . $this->attribute['pagination_mode'] . ' icon-position-' . $icon_position . '">' . $output . '</div>';
+				$output = '<div class="jkit-block-pagination jkit-align' . $pagination_align . '">' . apply_filters( 'jkit_module_block_pagination_extend', $output, $this->attribute ) . '</div>';
+			}
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Render Preloader
+	 *
+	 * @return string
+	 */
+	protected function render_preloader() {
+		$output = '';
+
+		if ( ( isset( $this->attribute['pagination_mode'] ) && 'nextprev' === $this->attribute['pagination_mode'] ) || ( isset( $this->attribute['sg_content_sorting'] ) && 'yes' === $this->attribute['sg_content_sorting'] ) ) {
+			$output =
+				'<div class="jkit-preloader-overlay">
+					<div class="jkit-preloader-type jkit-preloader-dot">
+						<div class="jkit-preloader">
+							<span></span><span></span><span></span>
+						</div>
+					</div>
+				</div>';
 		}
 
 		return $output;
@@ -325,9 +385,9 @@ class View_Abstract extends Elements_View_Abstract {
 		$args['number_post'] = $attr['attr']['number_post'];
 
 		if ( is_array( $attr['attr']['pagination_number_post'] ) ) {
-			$args['pagination_number_post'] = $attr['attr']['pagination_number_post']['size'];
+			$args['pagination_number_post'] = 'nextprev' === $attr['attr']['pagination_mode'] ? $attr['attr']['number_post']['size'] : $attr['attr']['pagination_number_post']['size'];
 		} else {
-			$args['pagination_number_post'] = $attr['attr']['pagination_number_post'];
+			$args['pagination_number_post'] = 'nextprev' === $attr['attr']['pagination_mode'] ? $attr['attr']['number_post'] : $attr['attr']['pagination_number_post'];
 		}
 
 		return $args;
@@ -336,8 +396,7 @@ class View_Abstract extends Elements_View_Abstract {
 	/**
 	 * Ajax request handler. Override in element view class.
 	 */
-	public function ajax_request() {
-	}
+	public function ajax_request() {}
 
 	/**
 	 * Render column method
@@ -391,11 +450,16 @@ class View_Abstract extends Elements_View_Abstract {
 			$content = $this->empty_content();
 		}
 
-		$pagination = $this->render_pagination( $results['next'], $results['total_page'] );
+		$pagination = $this->render_pagination( $results['next'], $results['prev'], $results['total_page'] );
+		$block      = '<div class="jkit-block-container">' . apply_filters( 'jkit_module_block_container_extend', $content, $this->attribute ) . $this->render_preloader() . '</div>';
 
-		return '<div class="jkit-block-container">
-            ' . apply_filters( 'jkit_module_block_container_extend', $content, $this->attribute ) . '
-        </div>' . $pagination;
+		if ( ( isset( $this->attribute['pagination_mode'] ) && 'nextprev' === $this->attribute['pagination_mode'] ) && 'top' === $this->attribute['pagination_position'] ) {
+			$wrapper = $pagination . $block;
+		} else {
+			$wrapper = $block . $pagination;
+		}
+
+		return $wrapper;
 	}
 
 	/**
@@ -474,4 +538,35 @@ class View_Abstract extends Elements_View_Abstract {
 
 		return $attr;
 	}
+
+	/**
+	 * Check if current page is on the Elementor editor
+	 *
+	 * @return boolean
+	 */
+	protected function is_on_editor() {
+		if ( isset( $_REQUEST['action'] ) ) {
+			if ( ( $_REQUEST['action'] === 'elementor' || $_REQUEST['action'] === 'elementor_ajax' ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Build block content separately
+	 */
+	protected function build_content_separately( $name ) {
+		if ( $this->is_on_editor() ) {
+			return $this->build_content_backend( $name );
+		} else {
+			return $this->build_content_frontend( $name );
+		}
+	}
+
+
+	protected function build_content_backend( $name ) {}
+	protected function build_content_frontend( $name ) {}
+	protected function build_column( $result ) {}
 }

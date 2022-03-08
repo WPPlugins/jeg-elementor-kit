@@ -145,7 +145,7 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 						$args = array(
 							'label'       => $option['title'],
 							'type'        => Controls_Manager::TEXTAREA,
-							'default'     => isset( $option['default'] ) ? $option['default'] : 0,
+							'default'     => isset( $option['default'] ) ? $option['default'] : '',
 							'label_block' => true,
 							'description' => isset( $option['description'] ) ? $option['description'] : '',
 							'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
@@ -194,9 +194,21 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 						}
 
 						if ( $repeater_options ) {
-							$repeater->add_control( $id, $args );
+							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
+								$repeater->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
+							} else {
+								$repeater->add_control( $id, $args );
+							}
 						} else {
 							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
+								$default_value = isset( $option['default'] ) ? $option['default'] : '';
+
+								$args['desktop_default'] = $default_value;
+
+								foreach ( jkit_get_responsive_breakpoints() as $breakpoint ) {
+									$args[ $breakpoint['key'] . '_default' ] = isset( $option[ $breakpoint['key'] . '_default' ] ) ? $option[ $breakpoint['key'] . '_default' ] : $default_value;
+								}
+
 								$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 							} else {
 								$this->add_control( $id, $args );
@@ -385,12 +397,14 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 								);
 
 								foreach ( jkit_get_responsive_breakpoints() as $breakpoint ) {
-									$default_size = isset( $option[$breakpoint['key'] . '_default']['size'] ) ? $option[$breakpoint['key'] . '_default']['size'] : $default_size;
-									$args[$breakpoint['key'] . '_default'] = array(
+									$default_size = isset( $option[ $breakpoint['key'] . '_default' ]['size'] ) ? $option[ $breakpoint['key'] . '_default' ]['size'] : $default_size;
+
+									$args[ $breakpoint['key'] . '_default' ] = array(
 										'unit' => $default_unit,
 										'size' => $default_size,
 									);
 								}
+
 								$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 							} else {
 								$this->add_control( $id, $args );
@@ -542,41 +556,39 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 						break;
 
 					case 'select':
-						$options  = jeg_field_select_option( $option );
-						$multiple = isset( $option['multiple'] ) ? $option['multiple'] : 1;
+					case 'select2':
+						$options = jeg_field_select_option( $option );
+						$args    = array(
+							'label'       => $option['title'],
+							'default'     => isset( $option['default'] ) ? $option['default'] : '',
+							'label_block' => isset( $option['label_block'] ) ? $option['label_block'] : false,
+							'description' => isset( $option['description'] ) ? $option['description'] : '',
+							'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+						);
 
-						if ( ! isset( $option['ajax'] ) && 1 === $multiple ) {
-							$args = array(
-								'label'       => $option['title'],
-								'type'        => Controls_Manager::SELECT,
-								'default'     => isset( $option['default'] ) ? $option['default'] : '',
-								'options'     => $options,
-								'label_block' => false,
-								'description' => isset( $option['description'] ) ? $option['description'] : '',
-								'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
-							);
+						if ( ! isset( $option['ajax'] ) ) {
+							if ( isset( $option['multiple'] ) || 'select2' === $option['type'] ) {
+								$args['type']     = Controls_Manager::SELECT2;
+								$args['multiple'] = isset( $option['multiple'] ) ? $option['multiple'] : true;
+							} else {
+								$args['type'] = Controls_Manager::SELECT;
+							}
+							$args['options'] = $options;
 						} else {
 							if ( isset( $option['options'] ) && 'jeg_get_custom_term_option' === $option['options'] ) {
 								$options = call_user_func_array( $option['options'], array( '', $option['slug'] ) );
 							}
 
-							$args = array(
-								'label'       => $option['title'],
-								'type'        => 'dynamic-select',
-								'default'     => isset( $option['default'] ) ? $option['default'] : '',
-								'label_block' => false,
-								'multiple'    => $multiple,
-								'ajax'        => isset( $option['ajax'] ) ? $option['ajax'] : '',
-								'slug'        => isset( $option['slug'] ) ? $option['slug'] : '',
-								'nonce'       => isset( $option['nonce'] ) ? $option['nonce'] : '',
-								'retriever'   => isset( $option['options'] ) ? $option['options'] : '',
-								'options'     => wp_json_encode( $options ),
-								'description' => isset( $option['description'] ) ? $option['description'] : '',
-								'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
-							);
+							$args['type']      = 'dynamic-select';
+							$args['multiple']  = isset( $option['multiple'] ) ? $option['multiple'] : 1;
+							$args['ajax']      = isset( $option['ajax'] ) ? $option['ajax'] : '';
+							$args['slug']      = isset( $option['slug'] ) ? $option['slug'] : '';
+							$args['nonce']     = isset( $option['nonce'] ) ? $option['nonce'] : '';
+							$args['retriever'] = isset( $option['options'] ) ? $option['options'] : '';
+							$args['options']   = wp_json_encode( $options );
 						}
 
-						if ( 'content-filter' === $segment ) {
+						if ( 'content-filter' === $segment || 'segment_filter' === $segment ) {
 							$args['label_block'] = true;
 						}
 
@@ -607,9 +619,21 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 						}
 
 						if ( $repeater_options ) {
-							$repeater->add_control( $id, $args );
+							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
+								$repeater->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
+							} else {
+								$repeater->add_control( $id, $args );
+							}
 						} else {
 							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
+								$default_value = isset( $option['default'] ) ? $option['default'] : '';
+
+								$args['desktop_default'] = $default_value;
+
+								foreach ( jkit_get_responsive_breakpoints() as $breakpoint ) {
+									$args[ $breakpoint['key'] . '_default' ] = isset( $option[ $breakpoint['key'] . '_default' ] ) ? $option[ $breakpoint['key'] . '_default' ] : $default_value;
+								}
+
 								$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 							} else {
 								$this->add_control( $id, $args );
@@ -688,6 +712,14 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							}
 						}
 
+						$default_value = isset( $option['default'] ) ? $option['default'] : array();
+
+						$args['desktop_default'] = $default_value;
+
+						foreach ( jkit_get_responsive_breakpoints() as $breakpoint ) {
+							$args[ $breakpoint['key'] . '_default' ] = isset( $option[ $breakpoint['key'] . '_default' ] ) ? $option[ $breakpoint['key'] . '_default' ] : $default_value;
+						}
+
 						$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 						break;
 
@@ -696,6 +728,7 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							'name'     => $id . '_background',
 							'label'    => $option['title'],
 							'types'    => isset( $option['options'] ) ? $option['options'] : array(),
+							'exclude'  => isset( $option['exclude'] ) ? $option['exclude'] : '',
 							'selector' => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
 						);
 
@@ -892,6 +925,7 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							'type'      => Controls_Manager::CHOOSE,
 							'options'   => isset( $option['options'] ) ? $option['options'] : array(),
 							'default'   => isset( $option['default'] ) ? $option['default'] : '',
+							'toggle'    => isset( $option['toggle'] ) ? $option['toggle'] : '',
 							'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
 						);
 
@@ -918,16 +952,20 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 						}
 
 						if ( $repeater_options ) {
-							$repeater->add_control( $id, $args );
+							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
+								$repeater->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
+							} else {
+								$repeater->add_control( $id, $args );
+							}
 						} else {
 							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
-								$args['widescreen_default']   = isset( $option['widescreen_default'] ) ? $option['widescreen_default'] : '';
-								$args['desktop_default']      = isset( $option['desktop_default'] ) ? $option['desktop_default'] : '';
-								$args['laptop_default']       = isset( $option['laptop_default'] ) ? $option['laptop_default'] : '';
-								$args['tablet_extra_default'] = isset( $option['tablet_extra_default'] ) ? $option['tablet_extra_default'] : '';
-								$args['tablet_default']       = isset( $option['tablet_default'] ) ? $option['tablet_default'] : '';
-								$args['mobile_extra_default'] = isset( $option['mobile_extra_default'] ) ? $option['mobile_extra_default'] : '';
-								$args['mobile_default']       = isset( $option['mobile_default'] ) ? $option['mobile_default'] : '';
+								$default_value = isset( $option['default'] ) ? $option['default'] : '';
+
+								$args['desktop_default'] = $default_value;
+
+								foreach ( jkit_get_responsive_breakpoints() as $breakpoint ) {
+									$args[ $breakpoint['key'] . '_default' ] = isset( $option[ $breakpoint['key'] . '_default' ] ) ? $option[ $breakpoint['key'] . '_default' ] : $default_value;
+								}
 
 								$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 							} else {

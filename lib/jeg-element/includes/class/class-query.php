@@ -73,7 +73,7 @@ class Query {
 		$args['posts_per_page']      = ( $args['paged'] > 1 ) ? $attr['pagination_number_post'] : $attr['number_post'];
 		$args['no_found_rows']       = ! isset( $attr['pagination_mode'] ) || 'disable' === $attr['pagination_mode'];
 		$args['ignore_sticky_posts'] = 1;
-		$args['tax_query']           = array();
+		$args['tax_query']           = isset( $attr['taxonomy'] ) && ! empty( $attr['taxonomy'] ) ? $attr['taxonomy'] : array();
 
 		if ( ! empty( $attr['include_post'] ) ) {
 			$args['post__in'] = explode( ',', $attr['include_post'] );
@@ -230,10 +230,13 @@ class Query {
 					break;
 			}
 
-			$top_posts = stats_get_csv( 'postviews', array(
-				'days'  => $days,
-				'limit' => $attr['number_post'] + 5,
-			) );
+			$top_posts = stats_get_csv(
+				'postviews',
+				array(
+					'days'  => $days,
+					'limit' => $attr['number_post'] + 5,
+				)
+			);
 
 			if ( ! $top_posts ) {
 				return array();
@@ -332,6 +335,7 @@ class Query {
 			'year',
 			'monthnum',
 			'day',
+			'taxonomy',
 		);
 
 		$accepted = apply_filters( 'jeg_accept_query_attribute', $accepted, $attr );

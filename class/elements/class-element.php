@@ -55,7 +55,6 @@ class Element {
 		add_action( 'elementor/element/common/_section_style/after_section_end', array( $this, 'add_widget_options' ), 10 );
 		add_action( 'elementor/element/column/section_advanced/after_section_end', array( $this, 'add_column_options' ), 10, 2 );
 		add_action( 'elementor/element/section/section_advanced/after_section_end', array( $this, 'add_section_options' ), 10, 2 );
-
 		add_action( 'elementor/element/after_section_end', array( $this, 'enqueue_scripts' ), 10, 2 );
 	}
 
@@ -104,7 +103,7 @@ class Element {
 	 * @return array
 	 */
 	public function list_elements() {
-		return array(
+		$default = array(
 			'Nav_Menu',
 			'Off_Canvas',
 			'Search',
@@ -141,7 +140,20 @@ class Element {
 			'Post_Date',
 			'Post_Author',
 			'Post_Content',
+			'Banner',
 		);
+
+		if ( class_exists( 'WooCommerce' ) ) {
+			$woo_elements = array(
+				'Product_Grid',
+				'Product_Carousel',
+				'Product_Categories',
+			);
+
+			$default = array_merge( $default, $woo_elements );
+		}
+
+		return apply_filters( 'jkit_list_elements', $default );
 	}
 
 	/**
@@ -171,7 +183,7 @@ class Element {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} > .elementor-widget-container' =>  ( ( defined( 'ELEMENTOR_VERSION' ) && version_compare( ELEMENTOR_VERSION, '3.5.0', '<' ) ) ? '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);' : '--e-transform-rotateZ: {{SIZE}}deg;' ),
+					'{{WRAPPER}} > .elementor-widget-container' => ( ( defined( 'ELEMENTOR_VERSION' ) && version_compare( ELEMENTOR_VERSION, '3.5.0', '<' ) ) ? '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);' : '--e-transform-rotateZ: {{SIZE}}deg;' ),
 				),
 			)
 		);
@@ -285,10 +297,10 @@ class Element {
 		$column->add_control(
 			'jkit_sticky_top_position',
 			array(
-				'label'      => esc_html__( 'Top Position', 'jeg-elementor-kit' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( 'px', '%' ),
-				'range'      => array(
+				'label'              => esc_html__( 'Top Position', 'jeg-elementor-kit' ),
+				'type'               => Controls_Manager::SLIDER,
+				'size_units'         => array( 'px', '%' ),
+				'range'              => array(
 					'px' => array(
 						'min' => 0,
 						'max' => 500,
@@ -298,15 +310,15 @@ class Element {
 						'max' => 100,
 					),
 				),
-				'default'    => array(
+				'default'            => array(
 					'size' => 0,
 					'unit' => 'px',
 				),
-				'selectors'  => array(
+				'selectors'          => array(
 					'{{WRAPPER}}.elementor-column.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--down' => 'top: {{SIZE}}{{UNIT}}',
 					'{{WRAPPER}}.elementor-column.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--both' => 'top: {{SIZE}}{{UNIT}};',
 				),
-				'condition'  => array(
+				'condition'          => array(
 					'jkit_sticky_section' => 'enabled',
 					'jkit_sticky_trigger' => array( 'down', 'both' ),
 				),
@@ -317,10 +329,10 @@ class Element {
 		$column->add_control(
 			'jkit_sticky_bottom_position',
 			array(
-				'label'      => esc_html__( 'Bottom Position', 'jeg-elementor-kit' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( 'px', '%' ),
-				'range'      => array(
+				'label'              => esc_html__( 'Bottom Position', 'jeg-elementor-kit' ),
+				'type'               => Controls_Manager::SLIDER,
+				'size_units'         => array( 'px', '%' ),
+				'range'              => array(
 					'px' => array(
 						'min' => 0,
 						'max' => 500,
@@ -330,15 +342,15 @@ class Element {
 						'max' => 100,
 					),
 				),
-				'default'    => array(
+				'default'            => array(
 					'size' => 0,
 					'unit' => 'px',
 				),
-				'selectors'  => array(
+				'selectors'          => array(
 					'{{WRAPPER}}.elementor-column.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--up' => 'bottom: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.elementor-column.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--both' => 'bottom: {{SIZE}}{{UNIT}};',
 				),
-				'condition'  => array(
+				'condition'          => array(
 					'jkit_sticky_section' => 'enabled',
 					'jkit_sticky_trigger' => array( 'up', 'both' ),
 				),
@@ -445,12 +457,12 @@ class Element {
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'sticky',
 				'options'      => array(
-					'sticky'   => esc_html__( 'Sticky', 'jeg-elementor-kit' ),
-					'fixed' => esc_html__( 'Fixed', 'jeg-elementor-kit' ),
+					'sticky' => esc_html__( 'Sticky', 'jeg-elementor-kit' ),
+					'fixed'  => esc_html__( 'Fixed', 'jeg-elementor-kit' ),
 				),
 				'prefix_class' => 'jkit-sticky-position--',
 				'condition'    => array(
-					'jkit_sticky_section' => 'enabled',
+					'jkit_sticky_section'  => 'enabled',
 					'jkit_sticky_trigger!' => 'both',
 				),
 			)
@@ -459,10 +471,10 @@ class Element {
 		$section->add_control(
 			'jkit_sticky_top_position',
 			array(
-				'label'      => esc_html__( 'Top Position', 'jeg-elementor-kit' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( 'px', '%' ),
-				'range'      => array(
+				'label'              => esc_html__( 'Top Position', 'jeg-elementor-kit' ),
+				'type'               => Controls_Manager::SLIDER,
+				'size_units'         => array( 'px', '%' ),
+				'range'              => array(
 					'px' => array(
 						'min' => 0,
 						'max' => 500,
@@ -472,15 +484,15 @@ class Element {
 						'max' => 100,
 					),
 				),
-				'default'    => array(
+				'default'            => array(
 					'size' => 0,
 					'unit' => 'px',
 				),
-				'selectors'  => array(
+				'selectors'          => array(
 					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--down' => 'top: {{SIZE}}{{UNIT}}',
 					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--both' => 'top: {{SIZE}}{{UNIT}};',
 				),
-				'condition'  => array(
+				'condition'          => array(
 					'jkit_sticky_section' => 'enabled',
 					'jkit_sticky_trigger' => array( 'down', 'both' ),
 				),
@@ -491,10 +503,10 @@ class Element {
 		$section->add_control(
 			'jkit_sticky_bottom_position',
 			array(
-				'label'      => esc_html__( 'Bottom Position', 'jeg-elementor-kit' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( 'px', '%' ),
-				'range'      => array(
+				'label'              => esc_html__( 'Bottom Position', 'jeg-elementor-kit' ),
+				'type'               => Controls_Manager::SLIDER,
+				'size_units'         => array( 'px', '%' ),
+				'range'              => array(
 					'px' => array(
 						'min' => 0,
 						'max' => 500,
@@ -504,15 +516,15 @@ class Element {
 						'max' => 100,
 					),
 				),
-				'default'    => array(
+				'default'            => array(
 					'size' => 0,
 					'unit' => 'px',
 				),
-				'selectors'  => array(
+				'selectors'          => array(
 					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--up' => 'bottom: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned.jkit-sticky-element-on--both' => 'bottom: {{SIZE}}{{UNIT}};',
 				),
-				'condition'  => array(
+				'condition'          => array(
 					'jkit_sticky_section' => 'enabled',
 					'jkit_sticky_trigger' => array( 'up', 'both' ),
 				),
@@ -582,10 +594,10 @@ class Element {
 		$section->add_group_control(
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			array(
-				'name'         => 'jkit_sticky_shadow',
-				'label'        => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
-				'selector'     => '{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned',
-				'condition'    => array(
+				'name'      => 'jkit_sticky_shadow',
+				'label'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+				'selector'  => '{{WRAPPER}}.elementor-section.jkit-sticky-element--enabled.sticky-pinned',
+				'condition' => array(
 					'jkit_sticky_section' => 'enabled',
 				),
 			)

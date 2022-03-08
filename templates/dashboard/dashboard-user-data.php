@@ -24,12 +24,13 @@ $mailchimp_api = is_array( $user_data ) && isset( $user_data['mailchimp']['api_k
 					<div class="jkit-form-input-group mailchimp-api-key">
 						<label for="data[mailchimp][api_key]"><?php echo esc_html__( 'API Key', 'jeg-elementor-kit' ); ?></label>
 						<input type="text" id="data[mailchimp][api_key]" name="data[mailchimp][api_key]" value="<?php echo esc_html( $mailchimp_api ); ?>">
+						<p><?php echo wp_kses( sprintf( __( 'Insert your Mailchimp API key. For more info, you can check out this <a href="%s" target="_blank">article</a>.', 'jeg-elementor-kit' ), 'https://mailchimp.com/help/about-api-keys/#Find_or_generate_your_API_key' ), wp_kses_allowed_html() ); ?></p>
 					</div>
 				</div>
 			</div>
 		</div>
 		<div class="jkit-form-submit jkit-input-wraper">
-			<button type="submit" class="jkit-submit"> 
+			<button type="submit" class="jkit-submit">
 				<i aria-hidden="true" class="fa fa-save"></i> <?php echo esc_html__( 'Save Changes', 'jeg-elementor-kit' ); ?>
 			</button>
 		</div>

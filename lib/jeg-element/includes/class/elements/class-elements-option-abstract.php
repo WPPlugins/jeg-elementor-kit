@@ -68,7 +68,7 @@ abstract class Elements_Option_Abstract {
 	}
 
 	/**
-	 * Map Visual Composer (WPBakery Page Builder) Option
+	 * Map WPBakery Page Builder Option
 	 */
 	public function map_vc() {
 		if ( class_exists( 'WPBakeryVisualComposerAbstract' ) ) {

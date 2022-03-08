@@ -46,6 +46,7 @@ $existing_page_template  = get_posts(
 							}
 							?>
 						</select>
+						<p><?php esc_html_e( 'Choose which page that you want to set as a 404 page.', 'jeg-elementor-kit' ); ?></p>
 					</div>
 				</div>
 			</div>

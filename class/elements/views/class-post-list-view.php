@@ -86,11 +86,7 @@ class Post_List_View extends View_Abstract {
 		$this->set_attribute( $attr['attr'] );
 
 		if ( ! empty( $results['result'] ) ) {
-			if ( 1 === intval( $attr['current_page'] ) ) {
-				$content = $this->render_column( $results['result'] );
-			} else {
-				$content = $this->render_column_alt( $results['result'] );
-			}
+			$content = $this->render_column_alt( $results['result'] );
 		} else {
 			$content = $this->empty_content();
 		}
@@ -220,7 +216,7 @@ class Post_List_View extends View_Abstract {
 				$thumbnail = get_the_post_thumbnail( $post->ID, $image_size );
 			} else {
 				if ( 'yes' === $this->attribute['sg_content_icon_enable'] ) {
-					$icon =  $this->render_icon_element( $this->attribute['sg_content_icon'] );
+					$icon = $this->render_icon_element( $this->attribute['sg_content_icon'] );
 
 					if ( $icon ) {
 						$thumbnail = '<span class="icon-list">' . $icon . '</span>';
@@ -268,7 +264,7 @@ class Post_List_View extends View_Abstract {
 			}
 
 			if ( 'yes' === $this->attribute['sg_content_meta_category_enable'] ) {
-				$category_icon =  $this->render_icon_element( $this->attribute['sg_content_meta_category_icon'] );
+				$category_icon = $this->render_icon_element( $this->attribute['sg_content_meta_category_icon'] );
 				$category      = get_category( jeg_get_primary_category( $post->ID ) );
 
 				if ( $category_icon && isset( $category->name ) ) {

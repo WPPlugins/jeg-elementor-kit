@@ -14,13 +14,11 @@ $existing_global_styles_query = array(
 			'value' => 'kit',
 		),
 	),
-	'post_type'      => 'elementor_library',
 	'post_status'    => 'publish',
 	'posts_per_page' => 50,
 );
 $current_active_global_style  = get_option( 'elementor_active_kit' );
-$existing_global_styles       = get_posts( $existing_global_styles_query );
-
+$existing_global_styles       = jkit_get_elementor_saved_template_option( $existing_global_styles_query );
 ?>
 
 <div class="jkit-dashboard-body-wrap">
@@ -40,16 +38,17 @@ $existing_global_styles       = get_posts( $existing_global_styles_query );
 							if ( empty( $existing_global_styles ) ) {
 								echo '<option value="">No Global Styles Found</option>';
 							} else {
-								foreach ( $existing_global_styles as $post ) {
+								foreach ( $existing_global_styles as $post_id => $post_title ) {
 									$selected = '';
-									if ( $current_active_global_style == $post->ID ) {
+									if ( $current_active_global_style == $post_id ) {
 										$selected = 'selected';
 									}
-									echo '<option value="' . esc_html( $post->ID ) . '" ' . esc_html( $selected ) . '>' . esc_html( $post->post_title ) . '</option>';
+									echo '<option value="' . esc_html( $post_id ) . '" ' . esc_html( $selected ) . '>' . esc_html( $post_title ) . '</option>';
 								}
 							}
 							?>
 						</select>
+						<p><?php esc_html_e( 'Here you can switch the Elementor global style.', 'jeg-elementor-kit' ); ?></p>
 					</div>
 				</div>
 			</div>

@@ -74,6 +74,15 @@ class Init {
 	 */
 	public function load_body_class( $classes ) {
 		$classes[] = 'jkit-color-scheme';
+
+		if ( jkit_is_preview_mode() ) {
+			$meta = get_post_meta( get_the_ID(), 'jkit-template-type', true );
+
+			if ( Dashboard::$jkit_single_product === $meta ) {
+				$classes[] = 'woocommerce';
+			}
+		}
+
 		return $classes;
 	}
 }

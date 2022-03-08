@@ -62,11 +62,17 @@ class Client_Logo_View extends View_Abstract {
 	 * Render Option
 	 */
 	private function render_option() {
+		$default    = array(
+			'dekstop' => array(
+				'items'  => 3,
+				'margin' => 10,
+			),
+		);
 		$responsive = array();
 		$nav_left   = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_left'] ) );
 		$nav_right  = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_right'] ) );
-		$items      = $this->attribute['sg_setting_slide_show_responsive']['size'];
-		$margin     = $this->attribute['sg_setting_margin_responsive']['size'];
+		$items      = ! empty( $this->attribute['sg_setting_slide_show_responsive']['size'] ) ? $this->attribute['sg_setting_slide_show_responsive']['size'] : $default['dekstop']['items'];
+		$margin     = ! empty( $this->attribute['sg_setting_margin_responsive']['size'] ) ? $this->attribute['sg_setting_margin_responsive']['size'] : $default['dekstop']['margin'];
 
 		$prev_key              = 'desktop';
 		$responsive['desktop'] = array(
@@ -77,12 +83,11 @@ class Client_Logo_View extends View_Abstract {
 
 		foreach ( jkit_get_responsive_breakpoints() as $breakpoint ) {
 			$responsive[ $breakpoint['key'] ]      = array(
-				'items'      => '',
-				'margin'     => '',
+				'items'      => $items,
+				'margin'     => $margin,
 				'breakpoint' => 0,
 			);
 			$responsive[ $prev_key ]['breakpoint'] = $breakpoint['value'] + 1;
-			$prev_key                              = $breakpoint['key'];
 
 			if ( isset( $this->attribute[ 'sg_setting_slide_show_responsive_' . $breakpoint['key'] ] ) ) {
 				$responsive[ $breakpoint['key'] ]['items'] = ! empty( $this->attribute[ 'sg_setting_slide_show_responsive_' . $breakpoint['key'] ]['size'] ) ? $this->attribute[ 'sg_setting_slide_show_responsive_' . $breakpoint['key'] ]['size'] : $items;
@@ -91,6 +96,8 @@ class Client_Logo_View extends View_Abstract {
 			if ( isset( $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoint['key'] ] ) ) {
 				$responsive[ $breakpoint['key'] ]['margin'] = ! empty( $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoint['key'] ]['size'] ) ? $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoint['key'] ]['size'] : $margin;
 			}
+
+			$prev_key = $breakpoint['key'];
 		}
 
 		$options = array(

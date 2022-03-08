@@ -56,6 +56,20 @@ class Dashboard {
 	public static $jkit_footer = 'jkit-footer';
 
 	/**
+	 * Slug for accessing JKit Single Product
+	 *
+	 * @var string
+	 */
+	public static $jkit_single_product = 'jkit-single-product';
+
+	/**
+	 * JKit Template Post Type
+	 *
+	 * @var string
+	 */
+	public static $jkit_template = 'jkit-template';
+
+	/**
 	 * Slug for meta condition
 	 *
 	 * @var string
@@ -173,6 +187,7 @@ class Dashboard {
 		return array(
 			self::$jkit_header,
 			self::$jkit_footer,
+			self::$jkit_template,
 		);
 	}
 
@@ -211,6 +226,7 @@ class Dashboard {
 			'slug'     => self::$settings,
 			'action'   => array( &$this, 'settings' ),
 			'priority' => 56,
+			'icon'     => 'fa-cogs',
 		);
 
 		$menu[] = array(
@@ -219,6 +235,7 @@ class Dashboard {
 			'slug'     => self::$slug,
 			'action'   => array( &$this, 'user_data' ),
 			'priority' => 57,
+			'icon'     => 'fa-user-circle-o',
 		);
 
 		$menu[] = array(
@@ -227,6 +244,7 @@ class Dashboard {
 			'slug'     => 'jkit-elements',
 			'action'   => array( &$this, 'elements' ),
 			'priority' => 58,
+			'icon'     => 'fa-tasks',
 		);
 
 		$menu[] = array(
@@ -235,31 +253,32 @@ class Dashboard {
 			'slug'     => self::$templates,
 			'action'   => array( &$this, 'manage_template' ),
 			'priority' => 59,
+			'icon'     => 'fa-file-text-o',
 		);
 
 		$menu[] = array(
-			'title'    => esc_html__( 'Header Template', 'jeg-elementor-kit' ),
-			'menu'     => esc_html__( 'Header Template', 'jeg-elementor-kit' ),
+			'title'    => esc_html__( 'Header', 'jeg-elementor-kit' ),
+			'menu'     => esc_html__( 'Header', 'jeg-elementor-kit' ),
 			'slug'     => self::$jkit_header,
-			'action'   => array( &$this, 'header_template' ),
+			'action'   => array( $this, 'header_template' ),
 			'parent'   => self::$templates,
 			'priority' => 60,
 		);
 
 		$menu[] = array(
-			'title'    => esc_html__( 'Footer Template', 'jeg-elementor-kit' ),
-			'menu'     => esc_html__( 'Footer Template', 'jeg-elementor-kit' ),
+			'title'    => esc_html__( 'Footer', 'jeg-elementor-kit' ),
+			'menu'     => esc_html__( 'Footer', 'jeg-elementor-kit' ),
 			'slug'     => self::$jkit_footer,
-			'action'   => array( &$this, 'footer_template' ),
+			'action'   => array( $this, 'footer_template' ),
 			'parent'   => self::$templates,
 			'priority' => 61,
 		);
 
 		$menu[] = array(
-			'title'    => esc_html__( '404 Template', 'jeg-elementor-kit' ),
-			'menu'     => esc_html__( '404 Template', 'jeg-elementor-kit' ),
+			'title'    => esc_html__( 'Not Found 404', 'jeg-elementor-kit' ),
+			'menu'     => esc_html__( 'Not Found 404', 'jeg-elementor-kit' ),
 			'slug'     => 'jkit-404',
-			'action'   => array( &$this, 'not_found_template' ),
+			'action'   => array( $this, 'not_found_template' ),
 			'parent'   => self::$templates,
 			'priority' => 62,
 		);
@@ -294,6 +313,9 @@ class Dashboard {
 	public function child_menu() {
 		$self  = $this;
 		$menus = $this->get_admin_menu();
+
+		$position = array_column( $menus, 'priority' );
+		array_multisort( $position, SORT_ASC, $menus );
 
 		foreach ( $menus as $menu ) {
 			add_submenu_page(
@@ -502,6 +524,7 @@ class Dashboard {
 				</div>
 				<div class="inactive-element-wrapper">
 					<h2>{{data.lang.inactiveelement}}</h2>
+					<p>{{data.lang.inactiveelementdesc}}</p>
 					<div class="content-body connectedSortable" id="inactive-element"></div>
 				</div>
 			</div>

@@ -2,15 +2,15 @@
 Contributors: Jegstudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 5.8.3
+Tested up to: 5.9.1
 Requires PHP: 7.0
-Stable tag: 2.3.2
+Stable tag: 2.4.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 == Description ==
 
-Additional widgets for Elementor page builder. It has 35 highly customizable widgets.
+Additional widgets for Elementor page builder. It has 40 highly customizable widgets.
 
 == Essential Widgets ==
 We include widgets that you can customize to your as you want.
@@ -52,8 +52,11 @@ We include widgets that you can customize to your as you want.
 - **Feature List**. Add feature lists with icons.
 - **Post Content**. Show the content of single post.
 
-== New Feature ==
-- **404 Template**. Choose your 404 Template for your site.
+== New Widgets ==
+- **Product Grid**. Display products in a grid.
+- **Product Carousel**. Display products with a carousel.
+- **Product Categories**. Displays the product category that you created.
+- **Banner**. You can promote your products with banners.
 
 == Elements ==
 - **Sticky Element**. Create Sticky element for Section and Column.
@@ -61,6 +64,7 @@ We include widgets that you can customize to your as you want.
 == Feature ==
 - **Global Style options**. Choose your Global Style Template Kit for your site.
 - **Header and Footer Template**. Create Header or Footer template for the entire site or with specific conditions.
+- **404 Template**. Choose your 404 Template for your site.
 
 == Frequently Asked Questions ==
 
@@ -83,47 +87,54 @@ https://elementor.com/help/requirements/ Also you can disable some widgets that 
 
 == Changelog ==
 
+= 2.4.0 - 07-03-2022 =
+* Add New Widget: Product Grid, Product Carousel, Product Categories, and Banner
+* Improvement: Update dashboard
+* Improvement: Add Next Prev for Pagination elements
+* Fix: Cannot read properties of undefined issue
+* Fix: Testimonials responsive issue
+
 = 2.3.2 - 04-02-2022 =
-- Improvement: Add hooks filter for remove form control
-- Fix: Link URL in Content Description Accordion Widget
-- Fix: Bootstrap conflict with Formidable Forms plugin and Bookly plugin
-- Fix: Mobile menu logo width issue
-- Fix: Pagination issue
+* Improvement: Add hooks filter for remove form control
+* Fix: Link URL in Content Description Accordion Widget
+* Fix: Bootstrap conflict with Formidable Forms plugin and Bookly plugin
+* Fix: Mobile menu logo width issue
+* Fix: Pagination issue
 
 = 2.3.1 - 10-01-2022 =
-- Improvement: Multi Control Name Filter in the Gallery widget
-- Improvement: Increase max-width Logo in the Nav Menu widget 
-- Fix: Remove profile image placeholder on testimonial element
-- Fix: Conflict transform setting with Elementor 3.5.0
-- Fix: Sticky Element in Elementor not Working
+* Improvement: Multi Control Name Filter in the Gallery widget
+* Improvement: Increase max-width Logo in the Nav Menu widget
+* Fix: Remove profile image placeholder on Testimonials widget
+* Fix: Conflict transform setting with Elementor 3.5.0
+* Fix: Sticky Element in Elementor not Working
 
 = 2.3.0 - 10-12-2021 =
-- New Feature: Custom 404 Template
-- Improvement: Set collapse as default for accordion element on the plugin setting
-- Improvement: Set Dummy data for empty data in the Post Terms widget
-- Improvement: Add image margin option on the Post List Widget
-- Fix: Burger Menu issue
-- Fix: Sticky Element with fixed position issue
+* New Feature: Custom 404 Template
+* Improvement: Set collapse as default for accordion element on the plugin setting
+* Improvement: Set Dummy data for empty data in the Post Terms widget
+* Improvement: Add image margin option on the Post List Widget
+* Fix: Burger Menu issue
+* Fix: Sticky Element with fixed position issue
 
 = 2.2.1 - 24-11-2021 =
-- Improvement: Close Burger Menu when a link to the HTML ID attribute
-- Fix: Image Box Description cannot use HTML
+* Improvement: Close Burger Menu when a link to the HTML ID attribute
+* Fix: Image Box Description cannot use HTML
 
 = 2.2.0 - 03-11-2021 =
-- Add New Widget: Post Content
-- Fix: Sticky Element for Header and Footer Template
+* Add New Widget: Post Content
+* Fix: Sticky Element for Header and Footer Template
 
 = 2.1.0 - 19-10-2021 =
-- New Feature: Global Style options
-- Add New Element: Sticky Element on Advanced Section and Column
-- Fix: Post Block and Post List filter issue
-- Fix: Fix icon issue in Elementor editor
+* New Feature: Global Style options
+* Add New Widget: Sticky Element on Advanced Section and Column
+* Fix: Post Block and Post List filter issue
+* Fix: Fix icon issue in Elementor editor
 
 = 2.0.1 - 21-09-2021 =
-- Fix: Header and Footer conditions issue
-- Fix: Empty responsive value in Client Logo and Testimonials Elements
-- Fix: Mailchimp subscribe issue
-- Fix: Bootstrap conflict with Gravity Forms plugin
+* Fix: Header and Footer conditions issue
+* Fix: Empty responsive value in Client Logo and Testimonials widget
+* Fix: Mailchimp subscribe issue
+* Fix: Bootstrap conflict with Gravity Forms plugin
 
 = 2.0.0 - 13-09-2021 =
 * New Feature: Header and Footer Template
@@ -143,7 +154,7 @@ https://elementor.com/help/requirements/ Also you can disable some widgets that 
 * Improvement: Update logo assets
 
 = 1.11.0 - 21-07-2021 =
-* Add new widget: Feature List
+* Add New Widget: Feature List
 
 = 1.10.2 - 05-07-2021 =
 * Improvement: Add border style in menu item

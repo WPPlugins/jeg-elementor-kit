@@ -31,6 +31,7 @@ $elements = Jeg\Elementor_Kit\Elements\Element::instance()->list_elements();
 					?>
 					<div class="element-checkbox-option">
 						<div class="element-info">
+							<i class="<?php echo esc_attr( $item_key ); ?>"></i>
 							<p class="element-title"><?php echo esc_attr( $item_name ); ?></p>
 						</div>
 						<input 

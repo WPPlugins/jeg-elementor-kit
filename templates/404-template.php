@@ -24,8 +24,10 @@ if ( 'elementor_canvas' === $page_template ) {
 	</html>
 	<?php
 } else {
-	$notfound_template_content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $notfound_template, true );
+	ob_start();
 	get_header();
-	echo $notfound_template_content;
+	echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $notfound_template, true );
 	get_footer();
+
+	echo ob_get_clean();
 }

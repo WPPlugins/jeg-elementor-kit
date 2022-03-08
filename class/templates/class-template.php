@@ -40,14 +40,7 @@ class Template {
 	 * Module constructor.
 	 */
 	private function __construct() {
-		$this->setup_init();
 		$this->setup_hook();
-	}
-
-	/**
-	 * Setup Classes
-	 */
-	private function setup_init() {
 	}
 
 	/**
@@ -55,8 +48,7 @@ class Template {
 	 */
 	private function setup_hook() {
 		add_action( 'wp', array( $this, 'header_footer_template' ) );
-		add_filter( 'template_include', array( $this, 'custom_template' ) );
-		add_filter( 'template_include', array( $this, 'notfound_template' ) );
+		add_filter( 'template_include', array( $this, 'custom_template' ), 11 );
 	}
 
 	/**
@@ -88,17 +80,6 @@ class Template {
 			}
 		}
 
-		return $template;
-	}
-
-	/**
-	 * Get custom 404 page template
-	 *
-	 * @param string $template
-	 *
-	 * @return string
-	 */
-	public function notfound_template( $template ) {
 		if ( is_404() ) {
 			$notfound_template = get_option( 'jkit_notfound_template' );
 
@@ -185,7 +166,6 @@ class Template {
 	 * Render custom footer template
 	 */
 	public function render_footer() {
-		$index     = 0;
 		$post_id   = get_the_ID();
 		$footers   = $this->get_footer_template();
 		$footer_id = null;
@@ -197,8 +177,6 @@ class Template {
 				$footer_id = $footer['id'];
 				break;
 			}
-
-			$index++;
 		}
 
 		if ( $footer_id ) {
@@ -214,7 +192,6 @@ class Template {
 	 * Render custom header template
 	 */
 	public function render_header() {
-		$index     = 0;
 		$post_id   = get_the_ID();
 		$headers   = $this->get_header_template();
 		$header_id = null;
@@ -226,8 +203,6 @@ class Template {
 				$header_id = $header['id'];
 				break;
 			}
-
-			$index++;
 		}
 
 		if ( $header_id ) {
@@ -268,6 +243,13 @@ class Template {
 					case 'archives':
 						$flag = $flag && $this->condition_archive( $condition );
 						break;
+					case 'product_cat':
+					case 'product_tag':
+						$flag = $flag && $this->condition_product_terms( $post_id, $condition, $condition['location'] );
+						break;
+					case 'product_single':
+						$flag = $flag && $this->condition_product( $post_id, $condition );
+						break;
 				}
 			}
 		} else {
@@ -275,6 +257,46 @@ class Template {
 		}
 
 		return $flag;
+	}
+
+	/**
+	 * Check single product condition
+	 */
+	public function condition_product( $post_id, $condition ) {
+		$flag = in_array( $post_id, explode( ',', $condition['product'] ) );
+
+		if ( 'include' === $condition['enclose'] ) {
+			if ( ! $flag ) {
+				return false;
+			}
+		} else {
+			if ( $flag ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Check product taxonomy condition
+	 */
+	public function condition_product_terms( $post_id, $condition, $taxonomy ) {
+		$product_terms_now    = wc_get_product_term_ids( $post_id, $taxonomy );
+		$product_terms_filter = explode( ',', $condition[ $taxonomy ] );
+		$flag                 = array_intersect( $product_terms_now, $product_terms_filter );
+
+		if ( 'include' === $condition['enclose'] ) {
+			if ( empty( $flag ) ) {
+				return false;
+			}
+		} else {
+			if ( $flag ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**
@@ -303,6 +325,8 @@ class Template {
 	 * Check archive condition
 	 */
 	public function condition_archive( $condition ) {
+		$flag = true;
+
 		switch ( $condition['archives'] ) {
 			case 'date':
 				$flag = is_date();
@@ -329,7 +353,7 @@ class Template {
 				$object = get_queried_object();
 				$flag   = is_archive();
 
-				if ( ! empty( $condition['archive_taxonomy'] ) ) {
+				if ( ! empty( $condition['archive_taxonomy'] ) && $object ) {
 					$terms   = explode( ',', $condition['archive_taxonomy'] );
 					$term_id = $object->term_id;
 
@@ -340,8 +364,20 @@ class Template {
 					}
 				}
 				break;
-			default:
-				$flag = is_archive() || is_search();
+		}
+
+		$taxonomies = jkit_get_taxonomies( false );
+		$object     = get_queried_object();
+
+		if ( in_array( $condition['archives'], $taxonomies ) && $object ) {
+
+			if ( $object->taxonomy === $condition['archives'] ) {
+				if ( $condition['archive_taxonomy'] && ! in_array( $object->term_id, explode( ',', $condition['archive_taxonomy'] ) ) ) {
+					$flag = false;
+				}
+			} else {
+				$flag = false;
+			}
 		}
 
 		if ( 'include' === $condition['enclose'] ) {

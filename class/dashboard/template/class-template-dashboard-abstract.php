@@ -9,6 +9,8 @@
 
 namespace Jeg\Elementor_Kit\Dashboard\Template;
 
+use Jeg\Elementor_Kit\Dashboard\Dashboard;
+
 /**
  * Class Template_Dashboard_Abstract
  *
@@ -27,6 +29,9 @@ abstract class Template_Dashboard_Abstract {
 	 * Enqueue script
 	 */
 	protected function enqueue() {
+		wp_enqueue_style( 'notiflix', JEG_ELEMENTOR_KIT_URL . '/assets/js/notiflix/notiflix.min.css', null, '2.7.0' );
+		wp_enqueue_script( 'notiflix', JEG_ELEMENTOR_KIT_URL . '/assets/js/notiflix/notiflix.min.js', array(), '2.7.0', true );
+
 		wp_register_script( 'jkit-dashboard-container', JEG_ELEMENTOR_KIT_URL . '/assets/js/dashboard/dashboard-container.js', array( 'jeg-form-builder-script' ), JEG_ELEMENTOR_KIT_VERSION, true );
 		wp_register_script( 'jkit-dashboard-template', JEG_ELEMENTOR_KIT_URL . '/assets/js/dashboard/dashboard-template.js', array( 'underscore', 'jquery', 'jquery-ui-draggable', 'jquery-ui-sortable', 'jkit-dashboard-container' ), JEG_ELEMENTOR_KIT_VERSION, true );
 		wp_localize_script( 'jkit-dashboard-template', 'JKitTemplateConfig', $this->config() );
@@ -47,12 +52,13 @@ abstract class Template_Dashboard_Abstract {
 
 		/** Option */
 		$condition = array();
-		foreach ( static::condition_fields() as $key => $field ) {
+		$page      = isset( $_GET['page'] ) ? $_GET['page'] : '';
+		foreach ( static::condition_fields( null, $page ) as $key => $field ) {
 			$condition[ $key ] = jeg_prepare_field( $key, $field );
 		}
 
 		return array(
-			'tab'   => array(
+			'tab'     => array(
 				array(
 					'id'      => 'option',
 					'type'    => 'single',
@@ -66,9 +72,11 @@ abstract class Template_Dashboard_Abstract {
 					'default' => $condition,
 				),
 			),
-			'nonce' => wp_create_nonce( jkit_get_nonce_identifier() ),
-			'ajax'  => admin_url( 'admin-ajax.php' ),
-			'lang'  => $this->language(),
+			'nonce'   => wp_create_nonce( jkit_get_nonce_identifier() ),
+			'ajax'    => admin_url( 'admin-ajax.php' ),
+			'page'    => isset( $_GET['page'] ) ? $_GET['page'] : '',
+			'lang'    => $this->language(),
+			'success' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
 		);
 	}
 
@@ -84,7 +92,7 @@ abstract class Template_Dashboard_Abstract {
 
 		$fields['title'] = array(
 			'type'    => 'text',
-			'title'   => esc_html__( 'Title', 'jeg-elementor-kit' ),
+			'title'   => esc_html__( 'Template Title', 'jeg-elementor-kit' ),
 			'segment' => 'main',
 			'default' => static::default_title(),
 		);
@@ -108,70 +116,166 @@ abstract class Template_Dashboard_Abstract {
 	 *
 	 * @return array
 	 */
-	public static function condition_fields( $value = null ) {
+	public static function condition_fields( $value = null, $page = null ) {
 		$fields = array();
 
 		$fields['location'] = array(
-			'type'    => 'select',
-			'title'   => esc_html__( 'Location', 'jeg-elementor-kit' ),
-			'options' => array(
+			'type'        => 'select',
+			'title'       => esc_html__( 'Location', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Set where should this template will be shown.', 'jeg-elementor-kit' ),
+			'options'     => array(
 				''         => esc_html__( 'All Site', 'jeg-elementor-kit' ),
-				'singular' => esc_html__( 'Singular', 'jeg-elementor-kit' ),
-				'archives' => esc_html__( 'Archives', 'jeg-elementor-kit' ),
+				'singular' => esc_html__( 'Singular Page', 'jeg-elementor-kit' ),
+				'archives' => esc_html__( 'Archive Page', 'jeg-elementor-kit' ),
 			),
-			'default' => '',
+			'default'     => '',
 		);
 
 		$fields['enclose'] = array(
-			'type'       => 'select',
-			'title'      => esc_html__( 'Enclose Status', 'jeg-elementor-kit' ),
-			'options'    => array(
+			'type'        => 'select',
+			'title'       => esc_html__( 'Enclose Status', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Choose the enclosed status.', 'jeg-elementor-kit' ),
+			'options'     => array(
 				'include' => esc_html__( 'Include', 'jeg-elementor-kit' ),
 				'exclude' => esc_html__( 'Exclude', 'jeg-elementor-kit' ),
 			),
-			'dependency' => array(
+			'dependency'  => array(
 				array(
 					'field'    => 'location',
 					'operator' => '!=',
 					'value'    => '',
 				),
 			),
-			'default'    => 'include',
+			'default'     => 'include',
 		);
 
-		/** Archive */
+		/**
+		 * WooCommerce
+		 */
+		if ( $page && Dashboard::$jkit_single_product === $page ) {
+			$fields['location']['title']                     = esc_html__( 'Filter By', 'jeg-elementor-kit' );
+			$fields['location']['options']['']               = esc_html__( 'All Products', 'jeg-elementor-kit' );
+			$fields['location']['options']['product_single'] = esc_html__( 'Single Product', 'jeg-elementor-kit' );
+			$fields['location']['options']['product_cat']    = esc_html__( 'Product Categories', 'jeg-elementor-kit' );
+			$fields['location']['options']['product_tag']    = esc_html__( 'Product Tags', 'jeg-elementor-kit' );
+
+			unset( $fields['location']['options']['archives'] );
+			unset( $fields['location']['options']['singular'] );
+
+			$fields['product_cat'] = array(
+				'type'        => 'select',
+				'multiple'    => 100,
+				'title'       => esc_html__( 'Product Categories', 'jeg-elementor-kit' ),
+				'description' => esc_html__( 'Write product category name to search.', 'jeg-elementor-kit' ),
+				'ajax'        => 'jkit_find_taxonomy',
+				'slug'        => 'product_cat',
+				'nonce'       => jkit_create_global_nonce(),
+				'options'     => call_user_func(
+					function () use ( $value ) {
+						if ( isset( $value['product_cat'] ) && $value['product_cat'] ) {
+							return static::get_taxonomy_options( $value['product_cat'], false );
+						}
+					}
+				),
+				'dependency'  => array(
+					array(
+						'field'    => 'location',
+						'operator' => '===',
+						'value'    => 'product_cat',
+					),
+				),
+				'default'     => '',
+			);
+
+			$fields['product_tag'] = array(
+				'type'        => 'select',
+				'multiple'    => 100,
+				'title'       => esc_html__( 'Product Tags', 'jeg-elementor-kit' ),
+				'description' => esc_html__( 'Write product tag name to search.', 'jeg-elementor-kit' ),
+				'ajax'        => 'jkit_find_taxonomy',
+				'slug'        => 'product_tag',
+				'nonce'       => jkit_create_global_nonce(),
+				'options'     => call_user_func(
+					function () use ( $value ) {
+						if ( isset( $value['product_tag'] ) && $value['product_tag'] ) {
+							return static::get_taxonomy_options( $value['product_tag'], false );
+						}
+					}
+				),
+				'dependency'  => array(
+					array(
+						'field'    => 'location',
+						'operator' => '===',
+						'value'    => 'product_tag',
+					),
+				),
+				'default'     => '',
+			);
+
+			$fields['product'] = array(
+				'type'        => 'select',
+				'multiple'    => 100,
+				'title'       => esc_html__( 'Insert Products', 'jeg-elementor-kit' ),
+				'description' => esc_html__( 'Write product title to search.', 'jeg-elementor-kit' ),
+				'ajax'        => 'jkit_find_posts_object',
+				'slug'        => 'product',
+				'nonce'       => jkit_create_global_nonce(),
+				'options'     => call_user_func(
+					function () use ( $value ) {
+						if ( isset( $value['product'] ) && $value['product'] ) {
+							return static::get_post_options( $value['product'] );
+						}
+					}
+				),
+				'dependency'  => array(
+					array(
+						'field'    => 'location',
+						'operator' => '===',
+						'value'    => 'product_single',
+					),
+				),
+				'default'     => '',
+			);
+		}
+
+		/**
+		 * Archive
+		 */
 		$fields['archives'] = array(
-			'type'       => 'select',
-			'title'      => esc_html__( 'Archives', 'jeg-elementor-kit' ),
-			'options'    => array(
-				''         => esc_html__( 'All Archives - Search', 'jeg-elementor-kit' ),
-				'author'   => esc_html__( 'Author Archives', 'jeg-elementor-kit' ),
-				'date'     => esc_html__( 'Date Archives', 'jeg-elementor-kit' ),
-				'search'   => esc_html__( 'Search', 'jeg-elementor-kit' ),
-				'taxonomy' => esc_html__( 'Taxonomy Archives', 'jeg-elementor-kit' ),
+			'type'        => 'select',
+			'title'       => esc_html__( 'Archive Type', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Choose the archive page type.', 'jeg-elementor-kit' ),
+			'options'     => array(
+				''       => esc_html__( 'All Archives', 'jeg-elementor-kit' ),
+				'author' => esc_html__( 'Author', 'jeg-elementor-kit' ),
+				'date'   => esc_html__( 'Date', 'jeg-elementor-kit' ),
+				'search' => esc_html__( 'Search', 'jeg-elementor-kit' ),
 			),
-			'dependency' => array(
+			'dependency'  => array(
 				array(
 					'field'    => 'location',
 					'operator' => '===',
 					'value'    => 'archives',
 				),
 			),
-			'default'    => '',
+			'default'     => '',
 		);
 
+		$fields['archives']['options'] = array_merge( $fields['archives']['options'], jkit_get_taxonomies() );
+
 		$fields['archives_author'] = array(
-			'type'       => 'select',
-			'multiple'   => 100,
-			'title'      => esc_html__( 'Archive Author', 'jeg-elementor-kit' ),
-			'ajax'       => 'jkit_find_author',
-			'nonce'      => jkit_create_global_nonce(),
-			'options'    => call_user_func(
+			'type'        => 'select',
+			'multiple'    => 100,
+			'title'       => esc_html__( 'Archive Author', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Write the author name to search.', 'jeg-elementor-kit' ),
+			'ajax'        => 'jkit_find_author',
+			'nonce'       => jkit_create_global_nonce(),
+			'options'     => call_user_func(
 				function () use ( $value ) {
 					return static::get_user_options( $value );
 				}
 			),
-			'dependency' => array(
+			'dependency'  => array(
 				array(
 					'field'    => 'location',
 					'operator' => '===',
@@ -183,21 +287,24 @@ abstract class Template_Dashboard_Abstract {
 					'value'    => 'author',
 				),
 			),
-			'default'    => '',
+			'default'     => '',
 		);
 
 		$fields['archive_taxonomy'] = array(
-			'type'       => 'select',
-			'multiple'   => 100,
-			'title'      => esc_html__( 'Archive Taxonomy', 'jeg-elementor-kit' ),
-			'ajax'       => 'jkit_find_taxonomy',
-			'nonce'      => jkit_create_global_nonce(),
-			'options'    => call_user_func(
+			'type'        => 'select',
+			'multiple'    => 100,
+			'title'       => esc_html__( 'Archive Taxonomy', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Write the terms name to search. Leave empty to select all terms.', 'jeg-elementor-kit' ),
+			'ajax'        => 'jkit_find_taxonomy',
+			'nonce'       => jkit_create_global_nonce(),
+			'options'     => call_user_func(
 				function () use ( $value ) {
-					return static::get_taxonomy_options( $value );
+					if ( isset( $value['archive_taxonomy'] ) && $value['archive_taxonomy'] ) {
+						return static::get_taxonomy_options( $value['archive_taxonomy'] );
+					}
 				}
 			),
-			'dependency' => array(
+			'dependency'  => array(
 				array(
 					'field'    => 'location',
 					'operator' => '===',
@@ -205,37 +312,41 @@ abstract class Template_Dashboard_Abstract {
 				),
 				array(
 					'field'    => 'archives',
-					'operator' => '===',
-					'value'    => 'taxonomy',
+					'operator' => 'in',
+					'value'    => jkit_get_taxonomies( false ),
 				),
 			),
-			'default'    => '',
+			'default'     => '',
 		);
 
-		/** Singular */
+		/**
+		 * Singular
+		 */
 		$fields['singular'] = array(
-			'type'       => 'select',
-			'title'      => esc_html__( 'Singular', 'jeg-elementor-kit' ),
-			'options'    => array(
+			'type'        => 'select',
+			'title'       => esc_html__( 'Singular Type', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Choose singular type.', 'jeg-elementor-kit' ),
+			'options'     => array(
 				''         => esc_html__( 'Singular', 'jeg-elementor-kit' ),
 				'front'    => esc_html__( 'Front Page', 'jeg-elementor-kit' ),
 				'notfound' => esc_html__( '404 Page', 'jeg-elementor-kit' ),
 			),
-			'dependency' => array(
+			'dependency'  => array(
 				array(
 					'field'    => 'location',
 					'operator' => '===',
 					'value'    => 'singular',
 				),
 			),
-			'default'    => '',
+			'default'     => '',
 		);
 
 		$fields['posttype'] = array(
-			'type'       => 'select',
-			'title'      => esc_html__( 'Post Type Filter', 'jeg-elementor-kit' ),
-			'options'    => 'jkit_get_public_post_type',
-			'dependency' => array(
+			'type'        => 'select',
+			'title'       => esc_html__( 'Post Type Filter', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Choose post type as filter.', 'jeg-elementor-kit' ),
+			'options'     => jkit_get_public_post_type(),
+			'dependency'  => array(
 				array(
 					'field'    => 'location',
 					'operator' => '===',
@@ -247,19 +358,21 @@ abstract class Template_Dashboard_Abstract {
 					'value'    => '',
 				),
 			),
-			'default'    => '',
+			'default'     => '',
 		);
 
 		$fields['singular_post'] = array(
 			'type'        => 'select',
 			'multiple'    => 100,
-			'title'       => esc_html__( 'Post / Page', 'jeg-elementor-kit' ),
-			'description' => esc_html__( 'Write post name to search', 'jeg-elementor-kit' ),
+			'title'       => esc_html__( 'Include Post / Page', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Write post or page name to search.', 'jeg-elementor-kit' ),
 			'ajax'        => 'jkit_find_posts_object',
 			'nonce'       => jkit_create_global_nonce(),
 			'options'     => call_user_func(
 				function () use ( $value ) {
-					return static::get_post_options( $value );
+					if ( isset( $value['singular_post'] ) && $value['singular_post'] ) {
+						return static::get_post_options( $value['singular_post'] );
+					}
 				}
 			),
 			'dependency'  => array(
@@ -280,8 +393,8 @@ abstract class Template_Dashboard_Abstract {
 		$fields['singular_taxonomy'] = array(
 			'type'        => 'select',
 			'multiple'    => 100,
-			'title'       => esc_html__( 'Taxonomy', 'jeg-elementor-kit' ),
-			'description' => esc_html__( 'Write taxonomy name (category, tag, etc) to search', 'jeg-elementor-kit' ),
+			'title'       => esc_html__( 'Terms Name', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Write terms name (Ex: category name, tag name, etc) to search.', 'jeg-elementor-kit' ),
 			'ajax'        => 'jkit_find_taxonomy',
 			'nonce'       => jkit_create_global_nonce(),
 			'dependency'  => array(
@@ -308,7 +421,7 @@ abstract class Template_Dashboard_Abstract {
 			'type'        => 'select',
 			'multiple'    => 100,
 			'title'       => esc_html__( 'Author Name', 'jeg-elementor-kit' ),
-			'description' => esc_html__( 'Write author name to search', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Write the author name to search.', 'jeg-elementor-kit' ),
 			'ajax'        => 'jkit_find_author',
 			'nonce'       => jkit_create_global_nonce(),
 			'options'     => call_user_func(
@@ -333,8 +446,6 @@ abstract class Template_Dashboard_Abstract {
 
 		return $fields;
 	}
-
-
 
 	/**
 	 * Get user option list
@@ -374,17 +485,17 @@ abstract class Template_Dashboard_Abstract {
 	public static function get_post_options( $value ) {
 		$result = array();
 
-		if ( ! empty( $value['singular_post'] ) ) {
-			$posts = get_posts(
-				array(
-					'post_type' => jkit_get_public_post_type_array(),
-					'include'   => $value['singular_post'],
-				)
-			);
+		$posts = get_posts(
+			array(
+				'post_type' => jkit_get_public_post_type_array(),
+				'include'   => $value,
+			)
+		);
 
-			foreach ( $posts as $value ) {
-				$result[ $value->ID ] = $value->post_title;
-			}
+		foreach ( $posts as $value ) {
+			$post_type = get_post_type_object( $value->post_type );
+
+			$result[ $value->ID ] = $value->post_title . ' - ' . $post_type->labels->singular_name;
 		}
 
 		return $result;
@@ -394,23 +505,26 @@ abstract class Template_Dashboard_Abstract {
 	 * Get taxonomy option list
 	 *
 	 * @param array $value Array that contains archive_taxonomy field.
+	 * @param bool  $label Show taxonomy label
 	 *
 	 * @return array
 	 */
-	public static function get_taxonomy_options( $value ) {
+	public static function get_taxonomy_options( $value, $label = true ) {
 		$result = array();
 
-		if ( ! empty( $value['archive_taxonomy'] ) ) {
-			$terms = get_terms(
-				array(
-					'include' => $value['archive_taxonomy'],
-				)
-			);
+		$terms = get_terms(
+			array(
+				'include' => $value,
+			)
+		);
 
-			foreach ( $terms as $key => $term ) {
-				$taxonomy                 = get_taxonomy( $term->taxonomy );
-				$result[ $term->term_id ] = $term->name . ' - ' . $taxonomy->label;
+		foreach ( $terms as $key => $term ) {
+			if ( $label ) {
+				$taxonomy = get_taxonomy( $term->taxonomy );
+				$label    = ' - ' . $taxonomy->label;
 			}
+
+			$result[ $term->term_id ] = $term->name . $label;
 		}
 
 		return $result;

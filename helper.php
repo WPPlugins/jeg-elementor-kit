@@ -7,6 +7,9 @@
  * @since 1.0.0
  */
 
+use Jeg\Elementor_Kit\Dashboard\Dashboard;
+use Jeg\Elementor_Kit\Templates\Template;
+
 if ( ! function_exists( 'jkit_get_menu_option' ) ) {
 	/**
 	 * Get menu list using cache
@@ -221,6 +224,62 @@ if ( ! function_exists( 'jkit_load_resource_limit' ) ) {
 	}
 }
 
+if ( ! function_exists( 'jkit_get_taxonomies' ) ) {
+	/**
+	 * Retrieves a list of registered taxonomy names or objects.
+	 *
+	 * @return array
+	 */
+	function jkit_get_taxonomies( $label = true ) {
+		$taxonomies = get_taxonomies(
+			array(
+				'public'  => true,
+				'show_ui' => true,
+			)
+		);
+
+		if ( $label ) {
+			foreach ( $taxonomies as $taxonomy ) {
+				$object                  = get_taxonomy( $taxonomy );
+				$taxonomies[ $taxonomy ] = $object->labels->name;
+			}
+		} else {
+			$taxonomies = array_keys( $taxonomies );
+		}
+
+		return $taxonomies;
+	}
+}
+
+if ( ! function_exists( 'jkit_get_public_post_type' ) ) {
+	/**
+	 * Get public post type with label
+	 *
+	 * @return array
+	 */
+	function jkit_get_public_post_type() {
+		$types = get_post_types(
+			array(
+				'public'  => true,
+				'show_ui' => true,
+			)
+		);
+
+		$exclude = \Jeg\Elementor_Kit\Dashboard\Dashboard::post_type_list();
+
+		foreach ( $types as $type ) {
+			if ( in_array( $type, $exclude ) ) {
+				unset( $types[ $type ] );
+			} else {
+				$object         = get_post_type_object( $type );
+				$types[ $type ] = $object->labels->singular_name;
+			}
+		}
+
+		return $types;
+	}
+}
+
 if ( ! function_exists( 'jkit_get_public_post_type_array' ) ) {
 	/**
 	 * Get public post type
@@ -249,13 +308,14 @@ if ( ! function_exists( 'jkit_get_element_data' ) ) {
 	 * JKit Get Element Data
 	 *
 	 * @param $type
+	 * @param $meta
 	 *
 	 * @return array
 	 */
-	function jkit_get_element_data( $type ) {
+	function jkit_get_element_data( $type, $meta = null ) {
 		return array(
-			'publish' => jkit_get_element( 'publish', $type ),
-			'draft'   => jkit_get_element( 'draft', $type ),
+			'publish' => jkit_get_element( 'publish', $type, $meta ),
+			'draft'   => jkit_get_element( 'draft', $type, $meta ),
 		);
 	}
 }
@@ -266,19 +326,28 @@ if ( ! function_exists( 'jkit_get_element' ) ) {
 	 *
 	 * @param $status
 	 * @param $type
+	 * @param $meta
 	 *
 	 * @return array
 	 */
-	function jkit_get_element( $status, $type ) {
-		$query = get_posts(
-			array(
-				'post_type'   => $type,
-				'orderby'     => 'menu_order',
-				'order'       => 'ASC',
-				'post_status' => $status,
-			)
+	function jkit_get_element( $status, $type, $meta = null ) {
+		$args = array(
+			'post_type'   => $type,
+			'orderby'     => 'menu_order',
+			'order'       => 'ASC',
+			'post_status' => $status,
 		);
 
+		if ( $meta ) {
+			$args['meta_query'] = array(
+				array(
+					'key'   => 'jkit-template-type',
+					'value' => $meta,
+				),
+			);
+		}
+
+		$query  = get_posts( $args );
 		$result = array();
 
 		if ( $query ) {
@@ -337,15 +406,19 @@ if ( ! function_exists( 'jkit_get_elementor_saved_template_option' ) ) {
 	/**
 	 * Get elementor saved template option
 	 *
+	 * @param array $args Query args.
+	 *
 	 * @return array
 	 */
-	function jkit_get_elementor_saved_template_option() {
+	function jkit_get_elementor_saved_template_option( $args = array() ) {
 		$options = array();
 
-		$args = array(
+		$default_args = array(
 			'post_type'      => 'elementor_library',
 			'posts_per_page' => -1,
 		);
+
+		$args = array_replace( $default_args, $args );
 
 		$page_templates = get_posts( $args );
 
@@ -433,6 +506,20 @@ if ( ! function_exists( 'jkit_get_responsive_breakpoints' ) ) {
 	}
 }
 
+if ( ! function_exists( 'jkit_is_preview_mode' ) ) {
+	/**
+	 * Check if current page is on the Elementor preview mode
+	 *
+	 * @return boolean
+	 */
+	function jkit_is_preview_mode() {
+		if ( ! defined( 'ELEMENTOR_VERSION' ) ) {
+			return;
+		}
+
+		return \Elementor\Plugin::instance()->preview->is_preview_mode();
+	}
+}
 
 if ( ! function_exists( 'jkit_remove_form_control' ) ) {
 	/**
@@ -445,7 +532,7 @@ if ( ! function_exists( 'jkit_remove_form_control' ) ) {
 		$conditions = false;
 
 		if ( isset( $_GET['page'] ) ) {
-			$lists = array( 'gf_', 'formidable', 'bookly-' ) ;
+			$lists = array( 'gf_', 'formidable', 'bookly-' );
 
 			foreach ( $lists as $list ) {
 				if ( strpos( $_GET['page'], $list ) !== false ) {

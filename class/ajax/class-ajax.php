@@ -144,7 +144,7 @@ class Ajax {
 						),
 						200
 					);
-				}elseif ( 'save_notfound' === $action ) {
+				} elseif ( 'save_notfound' === $action ) {
 					$this->save_notfound( jeg_sanitize_input_field( wp_unslash( $_POST['form_data'] ) ) );
 
 					wp_send_json(
@@ -263,19 +263,30 @@ class Ajax {
 		if ( $this->is_nonce_valid() ) {
 			$result = array();
 			$query  = sanitize_text_field( wp_unslash( $_POST['query'] ) );
+			$slug   = isset( $_POST['slug'] ) ? sanitize_text_field( wp_unslash( $_POST['slug'] ) ) : '';
 
 			if ( '' !== $query ) {
-				$terms = get_terms(
-					array(
-						'name__like' => $query,
-					)
+				$args = array(
+					'name__like' => $query,
 				);
 
+				if ( $slug ) {
+					$args['taxonomy'] = $slug;
+				}
+
+				$terms = get_terms( $args );
+
 				foreach ( $terms as $key => $term ) {
-					$taxonomy = get_taxonomy( $term->taxonomy );
+					$label = '';
+
+					if ( ! $slug ) {
+						$taxonomy = get_taxonomy( $term->taxonomy );
+						$label    = ' - ' . $taxonomy->label;
+					}
+
 					$result[] = array(
 						'value' => $term->term_id,
-						'text'  => $term->name . ' - ' . $taxonomy->label,
+						'text'  => $term->name . $label,
 					);
 				}
 			}
@@ -304,12 +315,17 @@ class Ajax {
 			);
 
 			$args = array(
-				'post_type'      => jkit_get_public_post_type_array(),
 				'posts_per_page' => '15',
 				'post_status'    => 'publish',
 				'orderby'        => 'date',
 				'order'          => 'DESC',
 			);
+
+			if ( isset( $_REQUEST['slug'] ) && $_REQUEST['slug'] ) {
+				$args['post_type'] = array( sanitize_text_field( wp_unslash( $_REQUEST['slug'] ) ) );
+			} else {
+				$args['post_type'] = jkit_get_public_post_type_array();
+			}
 
 			$query = new \WP_Query( $args );
 
@@ -319,9 +335,10 @@ class Ajax {
 				while ( $query->have_posts() ) {
 					$query->the_post();
 
-					$result[] = array(
+					$post_type = get_post_type_object( get_post_type() );
+					$result[]  = array(
 						'value' => get_the_ID(),
-						'text'  => get_the_title(),
+						'text'  => get_the_title() . ' - ' . $post_type->labels->singular_name,
 					);
 				}
 			}
@@ -337,7 +354,12 @@ class Ajax {
 	 */
 	public function find_author() {
 		if ( $this->is_nonce_valid() ) {
-			$values = sanitize_text_field( wp_unslash( $_POST['value'] ) );
+			$values = '';
+
+			if ( isset( $_POST['value'] ) && $_POST['value'] ) {
+				$values = sanitize_text_field( wp_unslash( $_POST['value'] ) );
+			}
+
 			wp_send_json_success( $values );
 		}
 		wp_send_json_error();
@@ -426,20 +448,24 @@ class Ajax {
 			$keys      = jkit_extract_ids( $published );
 			$data      = jeg_sanitize_input_field( $_POST ['data'] );
 			$condition = isset( $data['condition'] ) ? $data['condition'] : '';
-
-			$post_id = wp_insert_post(
-				array(
-					'post_title'  => $data['option']['title'],
-					'post_type'   => $_POST['type'],
-					'post_status' => 'publish',
-					'meta_input'  => array(
-						'_elementor_edit_mode'     => 'builder',
-						'_elementor_template_type' => 'page',
-						'_elementor_data'          => array(),
-						'_wp_page_template'        => 'elementor_canvas',
-					),
-				)
+			$post_args = array(
+				'post_title'  => $data['option']['title'],
+				'post_type'   => $_POST['type'],
+				'post_status' => 'publish',
+				'meta_input'  => array(
+					'_elementor_edit_mode'     => 'builder',
+					'_elementor_template_type' => 'page',
+					'_elementor_data'          => array(),
+					'_wp_page_template'        => 'elementor_canvas',
+				),
 			);
+
+			if ( isset( $_POST['type'] ) && 'jkit-template' === $_POST['type'] ) {
+				$post_args['meta_input']['_wp_page_template']  = 'elementor_header_footer';
+				$post_args['meta_input']['jkit-template-type'] = $_POST['page'];
+			}
+
+			$post_id = wp_insert_post( $post_args );
 
 			update_post_meta( $post_id, Dashboard::$jkit_condition, $condition );
 			array_unshift( $keys, $post_id );
@@ -457,7 +483,7 @@ class Ajax {
 	public function detail_element() {
 		if ( $this->is_nonce_valid() ) {
 			$data   = jeg_sanitize_input_field( $_POST );
-			$result = $this->get_fields( $data['id'] );
+			$result = $this->get_fields( $data['id'], $data['page'] );
 			wp_send_json_success( $result );
 		}
 		wp_send_json_error();
@@ -468,10 +494,10 @@ class Ajax {
 	 *
 	 * @return array
 	 */
-	public function get_fields( $post_id ) {
+	public function get_fields( $post_id, $page ) {
 		return array(
 			'option'    => $this->get_option_fields( $post_id ),
-			'condition' => $this->get_condition_fields( $post_id ),
+			'condition' => $this->get_condition_fields( $post_id, $page ),
 		);
 	}
 
@@ -500,14 +526,14 @@ class Ajax {
 	 *
 	 * @return array
 	 */
-	public function get_condition_fields( $post_id ) {
+	public function get_condition_fields( $post_id, $page ) {
 		$conditions = get_post_meta( $post_id, Dashboard::$jkit_condition, true );
 		$result     = array();
 
 		if ( $conditions && ! empty( $conditions ) ) {
 			foreach ( $conditions as $idx => $condition ) {
 				$result[ $idx ] = array();
-				$fields         = Template_Dashboard_Abstract::condition_fields( $condition );
+				$fields         = Template_Dashboard_Abstract::condition_fields( $condition, $page );
 
 				foreach ( $fields as $key => $field ) {
 					$result[ $idx ][ $key ] = jeg_prepare_field( $key, $field, $condition );

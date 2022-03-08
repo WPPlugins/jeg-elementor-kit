@@ -175,11 +175,114 @@ class Option_Abstract extends Elements_Option_Abstract {
 			'default'     => 'disable',
 			'options'     => array(
 				'disable'    => esc_html__( 'No Pagination', 'jeg-elementor-kit' ),
+				'nextprev'   => esc_html__( 'Next Prev', 'jeg-elementor-kit' ),
 				'loadmore'   => esc_html__( 'Load More', 'jeg-elementor-kit' ),
 				'scrollload' => esc_html__( 'Auto Load on Scroll', 'jeg-elementor-kit' ),
 			),
 			'dependency'  => array(
 				$this->dependency,
+			),
+		);
+
+		$this->options['pagination_style'] = array(
+			'type'       => 'select',
+			'title'      => esc_html__( 'Style', 'jeg-elementor-kit' ),
+			'default'    => 'edge',
+			'segment'    => 'segment_pagination',
+			'options'    => array(
+				'normal' => esc_html__( 'Normal', 'jeg-elementor-kit' ),
+				'edge'   => esc_html__( 'Edge', 'jeg-elementor-kit' ),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'pagination_mode',
+					'operator' => '==',
+					'value'    => 'nextprev',
+				),
+			),
+		);
+		
+
+		$this->options['pagination_position'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Position', 'jeg-elementor-kit' ),
+			'default'    => 'bottom',
+			'segment'    => 'segment_pagination',
+			'options'    => array(
+				'top' => array(
+					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
+					'icon'  => 'jki jki-arrow-alt-circle-up-solid',
+				),
+				'bottom' => array(
+					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
+					'icon'  => 'jki jki-arrow-alt-circle-down-solid',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'pagination_mode',
+					'operator' => '==',
+					'value'    => 'nextprev',
+				),
+			),
+		);
+
+		$this->options['pagination_button_display'] = array(
+			'type'       => 'select',
+			'title'      => esc_html__( 'Button', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_pagination',
+			'default'    => 'icon',
+			'options'    => array(
+				'icon' => esc_html__( 'Icon', 'jeg-elementor-kit' ),
+				'text' => esc_html__( 'Text', 'jeg-elementor-kit' ),
+			),
+			'dependency' => array(
+				$this->dependency,
+				array(
+					'field'    => 'pagination_mode',
+					'operator' => '==',
+					'value'    => 'nextprev',
+				),
+			),
+		);
+
+		$this->options['pagination_prev_text'] = array(
+			'type'       => 'text',
+			'title'      => esc_html__( 'Previous Text', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_pagination',
+			'default'    => 'Previous',
+			'dependency' => array(
+				$this->dependency,
+				array(
+					'field'    => 'pagination_mode',
+					'operator' => '==',
+					'value'    => 'nextprev',
+				),
+				array(
+					'field'    => 'pagination_button_display',
+					'operator' => '==',
+					'value'    => 'text',
+				),
+			),
+		);
+
+		$this->options['pagination_next_text'] = array(
+			'type'       => 'text',
+			'title'      => esc_html__( 'Next Text', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_pagination',
+			'default'    => 'Next',
+			'dependency' => array(
+				$this->dependency,
+				array(
+					'field'    => 'pagination_mode',
+					'operator' => '==',
+					'value'    => 'nextprev',
+				),
+				array(
+					'field'    => 'pagination_button_display',
+					'operator' => '==',
+					'value'    => 'text',
+				),
 			),
 		);
 
@@ -251,6 +354,52 @@ class Option_Abstract extends Elements_Option_Abstract {
 					'field'    => 'pagination_mode',
 					'operator' => '==',
 					'value'    => array( 'scrollload' ),
+				),
+			),
+		);
+
+		$this->options['pagination_prev_icon'] = array(
+			'type'       => 'iconpicker',
+			'title'      => esc_html__( 'Prev Icon', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_pagination',
+			'default'    => array(
+				'value'   => 'jki jki-angle-left-solid',
+				'library' => 'jkiticon',
+			),
+			'dependency' => array(
+				$this->dependency,
+				array(
+					'field'    => 'pagination_mode',
+					'operator' => '==',
+					'value'    => 'nextprev',
+				),
+				array(
+					'field'    => 'pagination_button_display',
+					'operator' => '==',
+					'value'    => 'icon',
+				),
+			),
+		);
+
+		$this->options['pagination_next_icon'] = array(
+			'type'       => 'iconpicker',
+			'title'      => esc_html__( 'Next Icon', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_pagination',
+			'default'    => array(
+				'value'   => 'jki jki-angle-right-solid',
+				'library' => 'jkiticon',
+			),
+			'dependency' => array(
+				$this->dependency,
+				array(
+					'field'    => 'pagination_mode',
+					'operator' => '==',
+					'value'    => 'nextprev',
+				),
+				array(
+					'field'    => 'pagination_button_display',
+					'operator' => '==',
+					'value'    => 'icon',
 				),
 			),
 		);

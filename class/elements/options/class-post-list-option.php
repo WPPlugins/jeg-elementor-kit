@@ -158,15 +158,21 @@ class Post_List_Option extends Option_Abstract {
 			),
 		);
 
+		$this->segments['style_preload'] = array(
+			'name'      => esc_html__( 'Preload', 'jeg-elementor-kit' ),
+			'priority'  => 16,
+			'kit_style' => true,
+		);
+
 		$this->segments['style_pagination'] = array(
 			'name'       => esc_html__( 'Pagination', 'jeg-elementor-kit' ),
-			'priority'   => 16,
+			'priority'   => 17,
 			'kit_style'  => true,
 			'dependency' => array(
 				array(
 					'field'    => 'pagination_mode',
 					'operator' => 'in',
-					'value'    => array( 'loadmore', 'scrollload' ),
+					'value'    => array( 'loadmore', 'scrollload', 'nextprev' ),
 				),
 			),
 		);
@@ -1112,15 +1118,32 @@ class Post_List_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
 			'units'     => array( 'px', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a',
 			'attribute' => 'padding',
 		);
 
 		$this->options['st_pagination_typography'] = array(
-			'type'      => 'typography',
-			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
-			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+			'type'       => 'typography',
+			'title'      => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+			'segment'    => 'style_pagination',
+			'selectors'  => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button a',
+			'dependency' => array(
+				'custom' => array(
+					'relation' => 'or',
+					'terms'    => array(
+						array(
+							'name'     => 'pagination_button_display',
+							'operator' => 'in',
+							'value'    => array( 'loadmore', 'scrollload', 'nextprev' ),
+						),
+						array(
+							'name'     => 'pagination_button_display',
+							'operator' => '!==',
+							'value'    => 'icon',
+						),
+					),
+				),
+			),
 		);
 
 		$this->options['st_pagination_width'] = array(
@@ -1136,8 +1159,15 @@ class Post_List_Option extends Option_Abstract {
 			'units'        => array( '%' ),
 			'default_unit' => '%',
 			'responsive'   => true,
-			'selectors'    => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+			'selectors'    => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button',
 			'attribute'    => 'width',
+			'dependency'   => array(
+				array(
+					'field'    => 'pagination_mode!',
+					'operator' => '==',
+					'value'    => 'nextprev',
+				),
+			),
 		);
 
 		$this->options['st_pagination_icon_spacing'] = array(
@@ -1153,8 +1183,15 @@ class Post_List_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.icon-position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.icon-position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'pagination_mode!',
+					'operator' => '==',
+					'value'    => 'nextprev',
 				),
 			),
 		);
@@ -1172,8 +1209,25 @@ class Post_List_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button svg' => 'width: {{SIZE}}{{UNIT}};',
+				),
+			),
+			'dependency' => array(
+				'custom' => array(
+					'relation' => 'or',
+					'terms'    => array(
+						array(
+							'name'     => 'pagination_button_display',
+							'operator' => 'in',
+							'value'    => array( 'loadmore', 'scrollload', 'nextprev' ),
+						),
+						array(
+							'name'     => 'pagination_button_display',
+							'operator' => '!==',
+							'value'    => 'text',
+						),
+					),
 				),
 			),
 		);
@@ -1200,6 +1254,47 @@ class Post_List_Option extends Option_Abstract {
 			'default'    => 'center',
 			'selectors'  => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination',
 			'attribute'  => 'text-align',
+			'dependency' => array(
+				'custom' => array(
+					'relation' => 'or',
+					'terms'    => array(
+						array(
+							'name'     => 'pagination_button_display',
+							'operator' => 'in',
+							'value'    => array( 'loadmore', 'scrollload', 'nextprev' ),
+						),
+						array(
+							'name'     => 'pagination_style',
+							'operator' => '!==',
+							'value'    => 'edge',
+						),
+					),
+				),
+			),
+		);
+
+		$this->options['st_preload_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_preload',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-preloader-overlay',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+		);
+
+		$this->options['st_preload_dot_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Dots Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_preload',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-preloader-overlay span',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'exclude'   => array( 'image' ),
+			'separator' => 'before',
 		);
 
 		$this->options['st_pagination_tabs_start'] = array(
@@ -1219,8 +1314,8 @@ class Post_List_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore a' => 'color: {{VALUE}}',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore svg'                                                                                         => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button a' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button svg'                                                                                         => 'fill: {{VALUE}}',
 				),
 			),
 		);
@@ -1229,7 +1324,7 @@ class Post_List_Option extends Option_Abstract {
 			'type'      => 'background',
 			'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a',
 			'options'   => array(
 				'classic',
 				'gradient',
@@ -1241,7 +1336,7 @@ class Post_List_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a',
 			'attribute' => 'border-radius',
 		);
 
@@ -1249,14 +1344,14 @@ class Post_List_Option extends Option_Abstract {
 			'type'      => 'border',
 			'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a',
 		);
 
 		$this->options['st_pagination_normal_boxshadow'] = array(
 			'type'      => 'boxshadow',
 			'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a',
 		);
 
 		$this->options['st_pagination_normal_tab_end'] = array(
@@ -1277,8 +1372,8 @@ class Post_List_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover a' => 'color: {{VALUE}}',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover svg'                                                                                               => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev) a, {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev) svg' => 'fill: {{VALUE}}',
 				),
 			),
 		);
@@ -1287,7 +1382,7 @@ class Post_List_Option extends Option_Abstract {
 			'type'      => 'background',
 			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover',
 			'options'   => array(
 				'classic',
 				'gradient',
@@ -1299,7 +1394,7 @@ class Post_List_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover',
 			'attribute' => 'border-radius',
 		);
 
@@ -1307,17 +1402,98 @@ class Post_List_Option extends Option_Abstract {
 			'type'      => 'border',
 			'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover',
 		);
 
 		$this->options['st_pagination_hover_boxshadow'] = array(
 			'type'      => 'boxshadow',
 			'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-block-loadmore:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover',
 		);
 
 		$this->options['st_pagination_hover_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_pagination',
+		);
+
+		$this->options['st_pagination_disabled_tab_start'] = array(
+			'type'       => 'control_tab_start',
+			'title'      => esc_html__( 'Disabled', 'jeg-elementor-kit' ),
+			'segment'    => 'style_pagination',
+			'dependency' => array(
+				array(
+					'field'    => 'pagination_mode',
+					'operator' => '==',
+					'value'    => 'nextprev',
+				),
+			),
+		);
+
+		$this->options['st_pagination_disabled_opacity'] = array(
+			'type'         => 'slider',
+			'title'        => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
+			'segment'      => 'style_pagination',
+			'units'        => array( '%' ),
+			'default_unit' => '%',
+			'default'      => 50,
+			'options'      => array(
+				'min'  => 0,
+				'max'  => 100,
+				'step' => 1,
+			),
+			'selectors'    => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev .disabled',
+			'attribute'    => 'opacity',
+		);
+
+		$this->options['st_pagination_disabled_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_pagination',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev .disabled' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev .disabled svg' => 'fill: {{VALUE}};',
+				),
+			),
+		);
+
+		$this->options['st_pagination_disabled_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
+			'segment'   => 'style_pagination',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev .disabled',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+		);
+
+		$this->options['st_pagination_disabled_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_pagination',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev .disabled',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_pagination_disabled_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_pagination',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev .disabled',
+		);
+
+		$this->options['st_pagination_disabled_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_pagination',
+			'selectors' => '.jeg-elementor-kit.jkit-postlist .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev .disabled',
+		);
+
+		$this->options['st_pagination_disabled_tab_end'] = array(
 			'type'    => 'control_tab_end',
 			'segment' => 'style_pagination',
 		);

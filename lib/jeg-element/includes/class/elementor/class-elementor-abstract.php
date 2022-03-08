@@ -91,7 +91,7 @@ abstract class Elementor_Abstract extends Widget_Base {
      *
      * @access protected
      */
-    protected function _register_controls() {
+    protected function register_controls() {
         $instance = $this->get_option_instance();
         $this->build_option( $instance->get_segments(), $instance->get_options() );
     }
