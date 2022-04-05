@@ -2,9 +2,9 @@
 Contributors: Jegstudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 5.9.1
+Tested up to: 5.9.2
 Requires PHP: 7.0
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -86,6 +86,19 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+= 2.4.1 - 05-04-2022 =
+* Improvement: Add vertical display for Nav Menu widget
+* Improvement: Separate content Padding in Banner widget 
+* Fix: Transform element issue
+* Fix: Position of social icons on dashboard
+* Fix: Nav Menu widget conflict with Glass Blur Effect options
+* Fix: Off-Canvas widget back to top after clicked when use sticky elements
+* Fix: Cannot read properties of undefined issue
+* Fix: Some pagination options not showing
+* Fix: Custom Post Type filter not working
+* Fix: Icon Position option from Banner widget not working
+* Tweak: Icon size at Navigator Elementor Editor
 
 = 2.4.0 - 07-03-2022 =
 * Add New Widget: Product Grid, Product Carousel, Product Categories, and Banner

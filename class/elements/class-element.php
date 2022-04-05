@@ -55,7 +55,7 @@ class Element {
 		add_action( 'elementor/element/common/_section_style/after_section_end', array( $this, 'add_widget_options' ), 10 );
 		add_action( 'elementor/element/column/section_advanced/after_section_end', array( $this, 'add_column_options' ), 10, 2 );
 		add_action( 'elementor/element/section/section_advanced/after_section_end', array( $this, 'add_section_options' ), 10, 2 );
-		add_action( 'elementor/element/after_section_end', array( $this, 'enqueue_scripts' ), 10, 2 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 99 );
 	}
 
 	/**
@@ -165,26 +165,34 @@ class Element {
 		$element->start_controls_section(
 			'jkit_transform_section',
 			array(
-				'label' => '<i class="jkit-option-additional"></i> ' . esc_html__( 'Transform', 'jeg-elementor-kit' ),
-				'tab'   => Controls_Manager::TAB_ADVANCED,
+				'label'     => '<i class="jkit-option-additional"></i> ' . esc_html__( 'Transform', 'jeg-elementor-kit' ),
+				'tab'       => Controls_Manager::TAB_ADVANCED,
+				'condition' => array(
+					'_transform_rotate_popover!' => 'transform',
+				),
 			)
 		);
 
 		$element->add_responsive_control(
 			'jkit_transform_rotate',
 			array(
-				'label'     => esc_html__( 'Rotate', 'jeg-elementor-kit' ),
-				'type'      => Controls_Manager::SLIDER,
-				'range'     => array(
+				'label'       => esc_html__( 'Rotate', 'jeg-elementor-kit' ),
+				'type'        => Controls_Manager::SLIDER,
+				'range'       => array(
 					'px' => array(
 						'min'  => 0,
 						'max'  => 360,
 						'step' => 1,
 					),
 				),
-				'selectors' => array(
-					'{{WRAPPER}} > .elementor-widget-container' => ( ( defined( 'ELEMENTOR_VERSION' ) && version_compare( ELEMENTOR_VERSION, '3.5.0', '<' ) ) ? '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);' : '--e-transform-rotateZ: {{SIZE}}deg;' ),
+				'selectors'   => array(
+					'{{WRAPPER}}:not(.e-transform) > .elementor-widget-container' => '-moz-transform: rotate({{SIZE}}deg); -webkit-transform: rotate({{SIZE}}deg); -o-transform: rotate({{SIZE}}deg); -ms-transform: rotate({{SIZE}}deg); transform: rotate({{SIZE}}deg);',
+					'{{WRAPPER}}.e-transform > .elementor-widget-container' => '--e-transform-rotateZ: {{SIZE}}deg;',
 				),
+				'condition'   => array(
+					'_transform_rotate_popover!' => 'transform',
+				),
+				'description' => esc_html__( 'Since Elementor version 3.5.0, it has its own Transform settings. When you use Transform Rotate from Elementor, this setting will be hidden.', 'jeg-elementor-kit' ),
 			)
 		);
 
@@ -212,7 +220,8 @@ class Element {
 				),
 				'description' => esc_html__( 'The blur effect will be set on the widget container. Make sure to set background to transparent to see the blur effect.', 'jeg-elementor-kit' ),
 				'selectors'   => array(
-					'{{WRAPPER}} .elementor-widget-container' => '-webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
+					'{{WRAPPER}} .elementor-widget-container::before' => 'content: ""; width: 100%; height: 100%; position: absolute; left: 0; top: 0; -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
+					'{{WRAPPER}} .elementor-widget-container > *' => 'position: relative;',
 				),
 			)
 		);
@@ -248,7 +257,7 @@ class Element {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} > .elementor-element-populated' => '-webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
+					'{{WRAPPER}} > .elementor-element-populated::before' => 'content: ""; width: 100%; height: 100%; position: absolute; left: 0; top: 0; -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
 				),
 			)
 		);
@@ -407,7 +416,7 @@ class Element {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}}' => '-webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
+					'{{WRAPPER}}::before' => 'content: ""; width: 100%; height: 100%; position: absolute; left: 0; top: 0; -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
 				),
 			)
 		);
@@ -612,9 +621,7 @@ class Element {
 	 * @param \Elementor\Controls_Stack $class The edited element.
 	 * @param string                    $section_id The ID of Section.
 	 */
-	public function enqueue_scripts( $class, $section_id ) {
-		if ( 'jkit_sticky_element_section' === $section_id ) {
-			wp_enqueue_script( 'jkit-sticky-element' );
-		}
+	public function enqueue_scripts() {
+		wp_enqueue_script( 'jkit-sticky-element' );
 	}
 }

@@ -138,6 +138,30 @@ class Nav_Menu_Option extends Option_Abstract {
 			'options'     => jkit_get_menu_option(),
 		);
 
+		$this->options['sg_menu_direction'] = array(
+			'type'         => 'radio',
+			'title'        => esc_html__( 'Display Direction', 'jeg-elementor-kit' ),
+			'description'  => esc_html__( 'Menu Direction .', 'jeg-elementor-kit' ),
+			'segment'      => 'segment_menu',
+			'options'      => array(
+				'flex'  => array(
+					'title' => esc_html__( 'Horizontal', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-arrows-alt-h',
+				),
+				'block' => array(
+					'title' => esc_html__( 'Vertical', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-arrows-alt-v',
+				),
+			),
+			'default'      => 'flex',
+			'prefix_class' => 'jkit-menu-direction-',
+			'selectors'    => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper:not(.active) .jkit-menu, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper:not(.active) .jkit-menu > li > a' => 'display: {{VALUE}};',
+				),
+			),
+		);
+
 		$this->options['sg_menu_alignment'] = array(
 			'type'        => 'radio',
 			'title'       => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
@@ -165,6 +189,80 @@ class Nav_Menu_Option extends Option_Abstract {
 			'default'     => 'flex-start',
 			'selectors'   => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu',
 			'attribute'   => 'justify-content',
+			'dependency'  => array(
+				array(
+					'field'    => 'sg_menu_direction',
+					'operator' => '==',
+					'value'    => 'flex',
+				),
+			),
+		);
+
+		$this->options['sg_menu_alignment_initial'] = array(
+			'type'        => 'radio',
+			'title'       => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Set menu alignment.', 'jeg-elementor-kit' ),
+			'segment'     => 'segment_menu',
+			'options'     => array(
+				'left'    => array(
+					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-left',
+				),
+				'center'  => array(
+					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-center',
+				),
+				'right'   => array(
+					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-right',
+				),
+				'justify' => array(
+					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-justify',
+				),
+			),
+			'responsive'  => true,
+			'default'     => 'left',
+			'selectors'   => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu',
+			'attribute'   => 'text-align',
+			'dependency'  => array(
+				array(
+					'field'    => 'sg_menu_direction',
+					'operator' => '==',
+					'value'    => 'block',
+				),
+			),
+		);
+
+		$this->options['sg_menu_sub_position'] = array(
+			'type'        => 'radio',
+			'title'       => esc_html__( 'Sub Menu Position', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Set sub menu position.', 'jeg-elementor-kit' ),
+			'segment'     => 'segment_menu',
+			'options'     => array(
+				'right'  => array(
+					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-left',
+				),
+				'bottom' => array(
+					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-top',
+				),
+				'left'   => array(
+					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-right',
+				),
+				'top'    => array(
+					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-bottom',
+				),
+			),
+			'default'     => 'top',
+			'selectors'   => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .menu-item .sub-menu' => '{{VALUE}}: 100%;',
+				),
+			),
 		);
 
 		$this->options['sg_menu_breakpoint'] = array(
@@ -246,6 +344,28 @@ class Nav_Menu_Option extends Option_Abstract {
 	 * Add Additional Style.
 	 */
 	public function additional_style() {
+		$this->options['st_menu_wrapper_width'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Menu Width', 'jeg-elementor-kit' ),
+			'segment'    => 'style_menu_wrapper',
+			'units'      => array( 'px' ),
+			'options'    => array(
+				'min'  => 30,
+				'max'  => 500,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper:not(.active)',
+			'attribute'  => 'width',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_menu_direction',
+					'operator' => '==',
+					'value'    => 'block',
+				),
+			),
+		);
+
 		$this->options['st_menu_wrapper_height'] = array(
 			'type'       => 'slider',
 			'title'      => esc_html__( 'Menu Height', 'jeg-elementor-kit' ),
@@ -260,6 +380,13 @@ class Nav_Menu_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper',
 			'attribute'  => 'height',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_menu_direction',
+					'operator' => '==',
+					'value'    => 'flex',
+				),
+			),
 		);
 
 		$this->options['st_menu_wrapper_background'] = array(
@@ -1174,23 +1301,23 @@ class Nav_Menu_Option extends Option_Abstract {
 		);
 
 		$this->options['st_mobile_menu_max_width'] = array(
-			'type'       => 'slider',
-			'title'      => esc_html__( 'Max Width', 'jeg-elementor-kit' ),
-			'segment'    => 'style_mobile_menu',
-			'options'    => array(
+			'type'           => 'slider',
+			'title'          => esc_html__( 'Max Width', 'jeg-elementor-kit' ),
+			'segment'        => 'style_mobile_menu',
+			'options'        => array(
 				'min'  => 0,
 				'max'  => 360,
 				'step' => 1,
 			),
 			'tablet_default' => array(
-				'size' =>  260,
+				'size' => 260,
 			),
 			'mobile_default' => array(
 				'size' => 240,
 			),
-			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-nav-site-title .jkit-nav-logo img',
-			'attribute'  => 'max-width',
+			'responsive'     => true,
+			'selectors'      => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel .jkit-nav-site-title .jkit-nav-logo img',
+			'attribute'      => 'max-width',
 		);
 
 		$this->options['st_mobile_menu_width'] = array(

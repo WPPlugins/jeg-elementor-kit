@@ -1157,14 +1157,27 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 					'relation' => 'or',
 					'terms'    => array(
 						array(
-							'name'     => 'pagination_button_display',
-							'operator' => 'in',
-							'value'    => array( 'loadmore', 'scrollload', 'nextprev' ),
+							'terms' => array(
+								array(
+									'name'     => 'pagination_mode',
+									'operator' => '==',
+									'value'    => 'nextprev',
+								),
+								array(
+									'name'     => 'pagination_button_display',
+									'operator' => '!==',
+									'value'    => 'icon',
+								),
+							),
 						),
 						array(
-							'name'     => 'pagination_button_display',
-							'operator' => '!==',
-							'value'    => 'icon',
+							'terms' => array(
+								array(
+									'name'     => 'pagination_mode',
+									'operator' => 'in',
+									'value'    => array( 'loadmore', 'scrollload' ),
+								),
+							),
 						),
 					),
 				),
@@ -1243,14 +1256,27 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 					'relation' => 'or',
 					'terms'    => array(
 						array(
-							'name'     => 'pagination_button_display',
-							'operator' => 'in',
-							'value'    => array( 'loadmore', 'scrollload', 'nextprev' ),
+							'terms' => array(
+								array(
+									'name'     => 'pagination_mode',
+									'operator' => '==',
+									'value'    => 'nextprev',
+								),
+								array(
+									'name'     => 'pagination_button_display',
+									'operator' => '==',
+									'value'    => 'icon',
+								),
+							),
 						),
 						array(
-							'name'     => 'pagination_button_display',
-							'operator' => '!==',
-							'value'    => 'text',
+							'terms' => array(
+								array(
+									'name'     => 'pagination_mode',
+									'operator' => 'in',
+									'value'    => array( 'loadmore', 'scrollload' ),
+								),
+							),
 						),
 					),
 				),
@@ -1284,14 +1310,27 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 					'relation' => 'or',
 					'terms'    => array(
 						array(
-							'name'     => 'pagination_button_display',
-							'operator' => 'in',
-							'value'    => array( 'loadmore', 'scrollload', 'nextprev' ),
+							'terms' => array(
+								array(
+									'name'     => 'pagination_mode',
+									'operator' => '==',
+									'value'    => 'nextprev',
+								),
+								array(
+									'name'     => 'pagination_style',
+									'operator' => '!==',
+									'value'    => 'edge',
+								),
+							),
 						),
 						array(
-							'name'     => 'pagination_style',
-							'operator' => '!==',
-							'value'    => 'edge',
+							'terms' => array(
+								array(
+									'name'     => 'pagination_mode',
+									'operator' => 'in',
+									'value'    => array( 'loadmore', 'scrollload' ),
+								),
+							),
 						),
 					),
 				),
@@ -1433,7 +1472,7 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 
 		$this->options['st_pagination_disabled_opacity'] = array(
 			'type'         => 'slider',
-			'title'        => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
+			'title'        => esc_html__( 'Opacity', 'jeg-elementor-kit' ),
 			'segment'      => 'style_pagination',
 			'units'        => array( '%' ),
 			'default_unit' => '%',

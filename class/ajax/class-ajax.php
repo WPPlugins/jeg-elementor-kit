@@ -227,7 +227,7 @@ class Ajax {
 	public function save_user_data( $data ) {
 		$save = array(
 			'mailchimp' => array(
-				'api_key' => isset( $data['mailchimp_api'] ) ? $data['mailchimp_api'] : '',
+				'api_key' => isset( $data['mailchimp_api_key'] ) ? $data['mailchimp_api_key'] : '',
 			),
 		);
 

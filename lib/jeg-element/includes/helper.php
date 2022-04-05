@@ -34,7 +34,6 @@ if ( ! function_exists( 'jeg_accept_query_attr_custom_term' ) ) {
 		$taxonomies = get_object_taxonomies( $attr['post_type'] );
 
 		if ( $taxonomies ) {
-			$taxonomies = array_keys( $taxonomies );
 			$accepted   = array_merge( $taxonomies, $accepted );
 		}
 

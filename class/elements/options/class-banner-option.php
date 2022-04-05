@@ -433,9 +433,17 @@ class Banner_Option extends Option_Abstract {
 			'selectors' => '.jeg-elementor-kit.jkit-banner .jkit-banner-content-inner',
 		);
 
+		$this->options['st_content_padding_wrapper'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Padding Wrapper', 'jeg-elementor-kit' ),
+			'segment'   => 'style_content',
+			'selectors' => '.jeg-elementor-kit.jkit-banner .jkit-banner-content',
+			'attribute' => 'padding',
+		);
+
 		$this->options['st_content_padding'] = array(
 			'type'      => 'dimension',
-			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+			'title'     => esc_html__( 'Padding Inner', 'jeg-elementor-kit' ),
 			'segment'   => 'style_content',
 			'selectors' => '.jeg-elementor-kit.jkit-banner .jkit-banner-content-inner',
 			'attribute' => 'padding',

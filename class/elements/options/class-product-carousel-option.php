@@ -23,9 +23,9 @@ class Product_Carousel_Option extends Option_WooCommerce_Abstract {
 	protected $number_post_ajax = 4;
 
 	/**
-	 * Default number of post ajax
+	 * Default widget selector
 	 *
-	 * @var int
+	 * @var string
 	 */
 	protected $widget_selector = 'jkit-product-carousel';
 

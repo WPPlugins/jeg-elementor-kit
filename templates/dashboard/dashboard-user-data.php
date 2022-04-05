@@ -7,8 +7,8 @@
  * @package jeg-element
  */
 
-$user_data     = get_option( 'jkit_user_data' );
-$mailchimp_api = is_array( $user_data ) && isset( $user_data['mailchimp']['api_key'] ) ? $user_data['mailchimp']['api_key'] : '';
+$user_data         = get_option( 'jkit_user_data' );
+$mailchimp_api_key = is_array( $user_data ) && isset( $user_data['mailchimp']['api_key'] ) ? $user_data['mailchimp']['api_key'] : '';
 ?>
 
 <div class="jkit-dashboard-body-wrap">
@@ -22,8 +22,8 @@ $mailchimp_api = is_array( $user_data ) && isset( $user_data['mailchimp']['api_k
 				</div>
 				<div class="jkit-form-tab-content">
 					<div class="jkit-form-input-group mailchimp-api-key">
-						<label for="data[mailchimp][api_key]"><?php echo esc_html__( 'API Key', 'jeg-elementor-kit' ); ?></label>
-						<input type="text" id="data[mailchimp][api_key]" name="data[mailchimp][api_key]" value="<?php echo esc_html( $mailchimp_api ); ?>">
+						<label for="data[mailchimp_api_key]"><?php echo esc_html__( 'API Key', 'jeg-elementor-kit' ); ?></label>
+						<input type="text" id="data[mailchimp_api_key]" name="data[mailchimp_api_key]" value="<?php echo esc_html( $mailchimp_api_key ); ?>">
 						<p><?php echo wp_kses( sprintf( __( 'Insert your Mailchimp API key. For more info, you can check out this <a href="%s" target="_blank">article</a>.', 'jeg-elementor-kit' ), 'https://mailchimp.com/help/about-api-keys/#Find_or_generate_your_API_key' ), wp_kses_allowed_html() ); ?></p>
 					</div>
 				</div>

@@ -947,6 +947,10 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							}
 						}
 
+						if ( isset( $option['prefix_class'] ) ) {
+							$args['prefix_class'] = $option['prefix_class'];
+						}
+
 						if ( isset( $option['render_type'] ) ) {
 							$args['render_type'] = $option['render_type'];
 						}

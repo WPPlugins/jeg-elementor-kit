@@ -38,12 +38,19 @@ class Banner_View extends View_Abstract {
 		$box_sale_unit        = '<span class="jkit-banner-box-sale-unit">' . esc_attr( $this->attribute['sg_box_sale_unit'] ) . '</span>';
 		$box_sale_text        = '<div class="jkit-banner-box-sale-text">' . esc_attr( $this->attribute['sg_box_sale_text'] ) . $box_sale_unit . '</div>';
 
-		if ( 'icon' === $this->attribute['sg_button_icon_type'] ) {
-			$icon = $this->render_icon_element( $this->attribute['sg_button_icon'] );
+		$button_link = '';
+		if ( $this->attribute['sg_button_text'] ) {
+			$button_text = $this->attribute['sg_button_text'];
+			if ( 'icon' === $this->attribute['sg_button_icon_type'] ) {
+				$icon = $this->render_icon_element( $this->attribute['sg_button_icon'] );
+				if ( 'before' === $this->attribute['sg_button_icon_position'] ) {
+					$button_text = sprintf( '%s%s', $icon, $this->attribute['sg_button_text'] );
+				} else {
+					$button_text = sprintf( '%s%s', $this->attribute['sg_button_text'], $icon );
+				}
+			}
+			$button_link = $this->render_url_element( $this->attribute['sg_button_link'], null, 'jkit-banner-button-link', $button_text );
 		}
-
-		$button_text = $this->attribute['sg_button_text'] ? sprintf( '%s%s', $this->attribute['sg_button_text'], $icon ) : '';
-		$button_link = $this->render_url_element( $this->attribute['sg_button_link'], null, 'jkit-banner-button-link', $button_text );
 
 		$box_sale_class = sprintf(
 			'jkit-box-sale-position-%s jkit-box-sale-position-%s',

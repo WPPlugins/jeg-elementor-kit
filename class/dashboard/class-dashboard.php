@@ -117,6 +117,7 @@ class Dashboard {
 	private function setup_hook() {
 		add_action( 'init', array( $this, 'post_type' ), 9 );
 		add_action( 'admin_init', array( $this, 'init_dashboard' ) );
+		add_action( 'in_admin_header', array( $this, 'render_header_dashboard' ) );
 
 		add_action( 'admin_menu', array( $this, 'parent_menu' ) );
 		add_action( 'admin_menu', array( $this, 'child_menu' ) );
@@ -554,5 +555,24 @@ class Dashboard {
 			</div>
 		</script>
 		<?php
+	}
+
+	/**
+	 * Header Dashboard Template
+	 */
+	public function render_header_dashboard() {
+		if ( is_admin() && isset( $_REQUEST['page'] ) && strpos( $_REQUEST['page'], 'jkit' ) !== false ) {
+			?>
+			<div class="jkit-dashboard-topbar-wrap">
+				<img src="<?php echo JEG_ELEMENTOR_KIT_URL . '/assets/img/admin/icon-dashboard.svg'; ?>" alt="<?php echo JEG_ELEMENTOR_KIT_NAME; ?>">
+				<h2><?php echo JEG_ELEMENTOR_KIT_NAME; ?></h2>
+				<ul>
+					<li><a href="https://jegtheme.com/" target="_blank"><i class="fa fa-globe"></i></a></li>
+					<li><a href="https://wordpress.org/support/plugin/jeg-elementor-kit/" target="_blank"><i class="fa fa-support"></i></a></li>
+					<li><a href="https://www.instagram.com/jegtheme/" target="_blank"><i class="fa fa-instagram"></i></a></li>
+				</ul>
+			</div>
+			<?php
+		}
 	}
 }
