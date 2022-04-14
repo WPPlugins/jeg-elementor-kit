@@ -56,13 +56,6 @@ class Dashboard {
 	public static $jkit_footer = 'jkit-footer';
 
 	/**
-	 * Slug for accessing JKit Single Product
-	 *
-	 * @var string
-	 */
-	public static $jkit_single_product = 'jkit-single-product';
-
-	/**
 	 * JKit Template Post Type
 	 *
 	 * @var string

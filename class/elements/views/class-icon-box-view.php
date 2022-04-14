@@ -22,7 +22,7 @@ class Icon_Box_View extends View_Abstract {
 		$hover_direction           = esc_attr( $this->attribute['st_background_hover_direction'] );
 		$container_hover_animation = esc_attr( $this->attribute['st_container_hover_animation'] );
 		$icon_hover_animation      = esc_attr( $this->attribute['st_icon_hover_animation'] );
-		$icon_description          = esc_attr( $this->attribute['sg_icon_description'] );
+		$icon_description          = nl2br( $this->attribute['sg_icon_description'] );
 		$icon_position             = esc_attr( $this->attribute['sg_setting_icon_position'] );
 		$icon_color_style          = esc_attr( $this->attribute['sg_icon_color_style'] );
 

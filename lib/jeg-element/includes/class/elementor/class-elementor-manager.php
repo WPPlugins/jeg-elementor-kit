@@ -30,8 +30,8 @@ class Elementor_Manager {
 	 */
 	public function setup_hook() {
 		add_action( 'elementor/init', array( $this, 'register_group' ) );
-		add_action( 'elementor/widgets/widgets_registered', array( $this, 'register_module' ) );
-		add_action( 'elementor/controls/controls_registered', array( $this, 'register_control' ) );
+		add_action( 'elementor/widgets/register', array( $this, 'register_module' ) );
+		add_action( 'elementor/controls/register', array( $this, 'register_control' ) );
 		add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'editor_style' ) );
 		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'editor_script' ) );
 	}
@@ -63,7 +63,7 @@ class Elementor_Manager {
 		);
 
 		foreach ( $controls as $type => $classname ) {
-			\Elementor\Plugin::instance()->controls_manager->register_control( $type, new $classname() );
+			\Elementor\Plugin::instance()->controls_manager->register( new $classname(), $type );
 		}
 	}
 
@@ -98,7 +98,7 @@ class Elementor_Manager {
 			if ( isset( $element['elementor'] ) ) {
 				$class = $element['elementor'];
 				if ( class_exists( $class ) ) {
-					$widgets_manager->register_widget_type( new $class() );
+					$widgets_manager->register( new $class() );
 				}
 			}
 		}

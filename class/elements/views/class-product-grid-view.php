@@ -105,9 +105,13 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 			'pagination_icon',
 			'pagination_icon_position',
 			'sg_content_column',
+			'sg_content_show_element',
+			'sg_content_sorting',
+			'sg_content_image_heading',
 			'sg_content_image_size',
 			'sg_content_image_size_imagesize_size',
-			'sg_content_sorting',
+			'sg_content_sale',
+			'sg_content_percentage',
 		);
 	}
 
@@ -161,7 +165,9 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 			$this->product = wc_get_product( $this->post );
 
 			$template_product .= '<li class="' . implode( ' ', wc_get_product_class( '', $this->product ) ) . ' jkit-product-block">';
+			$template_product .= '<a href="' . esc_url( get_permalink( $this->post ) ) . '" class="jkit-product">';
 			$template_product .= $this->render_content_with_order();
+			$template_product .= '</a>';
 			$template_product .= $this->render_button();
 			$template_product .= '</li>';
 		}
@@ -187,16 +193,14 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 	 * Render Product Category
 	 */
 	public function render_category() {
-		return '<div class="product-categories">' . wc_get_product_category_list( $this->product->get_id(), '<span>,</span>' ) . '</div>';
+		return '<div class="product-categories"><object>' . wc_get_product_category_list( $this->product->get_id(), ', ', '<span>', '</span>' ) . '</object></div>';
 	}
 
 	/**
 	 * Render Product Title
 	 */
 	public function render_title() {
-		return '<h2 class="product-title">
-				<a href="' . esc_url( get_permalink( $this->post ) ) . '">' . get_the_title( $this->post ) . '</a>
-			</h2>';
+		return '<h2 class="product-title">' . get_the_title( $this->post ) . '</h2>';
 	}
 
 	/**
@@ -205,7 +209,7 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 	public function render_image() {
 		$sale    = $this->render_onsale();
 		$image   = $this->product->get_image( $this->attribute['sg_content_image_size_imagesize_size'], array( 'class' => 'wp-post-image product-image' ) );
-		$content = '<a href="' . esc_url( get_permalink( $this->post ) ) . '" class="product-link">' . $sale . $image . '</a>';
+		$content = '<div class="product-link">' . $sale . $image . '</div>';
 
 		return $content;
 	}

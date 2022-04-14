@@ -139,11 +139,11 @@ class Nav_Menu_Option extends Option_Abstract {
 		);
 
 		$this->options['sg_menu_direction'] = array(
-			'type'         => 'radio',
-			'title'        => esc_html__( 'Display Direction', 'jeg-elementor-kit' ),
-			'description'  => esc_html__( 'Menu Direction .', 'jeg-elementor-kit' ),
-			'segment'      => 'segment_menu',
-			'options'      => array(
+			'type'        => 'radio',
+			'title'       => esc_html__( 'Display Direction', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Menu Direction .', 'jeg-elementor-kit' ),
+			'segment'     => 'segment_menu',
+			'options'     => array(
 				'flex'  => array(
 					'title' => esc_html__( 'Horizontal', 'jeg-elementor-kit' ),
 					'icon'  => 'fas fa-arrows-alt-h',
@@ -153,9 +153,8 @@ class Nav_Menu_Option extends Option_Abstract {
 					'icon'  => 'fas fa-arrows-alt-v',
 				),
 			),
-			'default'      => 'flex',
-			'prefix_class' => 'jkit-menu-direction-',
-			'selectors'    => array(
+			'default'     => 'flex',
+			'selectors'   => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper:not(.active) .jkit-menu, {{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper:not(.active) .jkit-menu > li > a' => 'display: {{VALUE}};',
 				),
@@ -260,7 +259,7 @@ class Nav_Menu_Option extends Option_Abstract {
 			'default'     => 'top',
 			'selectors'   => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .menu-item .sub-menu' => '{{VALUE}}: 100%;',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .menu-item .sub-menu' => 'left: unset; top: unset; right: unset; bottom: unset; {{VALUE}}: 100%;',
 				),
 			),
 		);

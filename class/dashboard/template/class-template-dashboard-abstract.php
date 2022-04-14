@@ -124,7 +124,7 @@ abstract class Template_Dashboard_Abstract {
 			'title'       => esc_html__( 'Location', 'jeg-elementor-kit' ),
 			'description' => esc_html__( 'Set where should this template will be shown.', 'jeg-elementor-kit' ),
 			'options'     => array(
-				''         => esc_html__( 'All Site', 'jeg-elementor-kit' ),
+				'all_site' => esc_html__( 'All Site', 'jeg-elementor-kit' ),
 				'singular' => esc_html__( 'Singular Page', 'jeg-elementor-kit' ),
 				'archives' => esc_html__( 'Archive Page', 'jeg-elementor-kit' ),
 			),
@@ -143,100 +143,11 @@ abstract class Template_Dashboard_Abstract {
 				array(
 					'field'    => 'location',
 					'operator' => '!=',
-					'value'    => '',
+					'value'    => 'all_site',
 				),
 			),
 			'default'     => 'include',
 		);
-
-		/**
-		 * WooCommerce
-		 */
-		if ( $page && Dashboard::$jkit_single_product === $page ) {
-			$fields['location']['title']                     = esc_html__( 'Filter By', 'jeg-elementor-kit' );
-			$fields['location']['options']['']               = esc_html__( 'All Products', 'jeg-elementor-kit' );
-			$fields['location']['options']['product_single'] = esc_html__( 'Single Product', 'jeg-elementor-kit' );
-			$fields['location']['options']['product_cat']    = esc_html__( 'Product Categories', 'jeg-elementor-kit' );
-			$fields['location']['options']['product_tag']    = esc_html__( 'Product Tags', 'jeg-elementor-kit' );
-
-			unset( $fields['location']['options']['archives'] );
-			unset( $fields['location']['options']['singular'] );
-
-			$fields['product_cat'] = array(
-				'type'        => 'select',
-				'multiple'    => 100,
-				'title'       => esc_html__( 'Product Categories', 'jeg-elementor-kit' ),
-				'description' => esc_html__( 'Write product category name to search.', 'jeg-elementor-kit' ),
-				'ajax'        => 'jkit_find_taxonomy',
-				'slug'        => 'product_cat',
-				'nonce'       => jkit_create_global_nonce(),
-				'options'     => call_user_func(
-					function () use ( $value ) {
-						if ( isset( $value['product_cat'] ) && $value['product_cat'] ) {
-							return static::get_taxonomy_options( $value['product_cat'], false );
-						}
-					}
-				),
-				'dependency'  => array(
-					array(
-						'field'    => 'location',
-						'operator' => '===',
-						'value'    => 'product_cat',
-					),
-				),
-				'default'     => '',
-			);
-
-			$fields['product_tag'] = array(
-				'type'        => 'select',
-				'multiple'    => 100,
-				'title'       => esc_html__( 'Product Tags', 'jeg-elementor-kit' ),
-				'description' => esc_html__( 'Write product tag name to search.', 'jeg-elementor-kit' ),
-				'ajax'        => 'jkit_find_taxonomy',
-				'slug'        => 'product_tag',
-				'nonce'       => jkit_create_global_nonce(),
-				'options'     => call_user_func(
-					function () use ( $value ) {
-						if ( isset( $value['product_tag'] ) && $value['product_tag'] ) {
-							return static::get_taxonomy_options( $value['product_tag'], false );
-						}
-					}
-				),
-				'dependency'  => array(
-					array(
-						'field'    => 'location',
-						'operator' => '===',
-						'value'    => 'product_tag',
-					),
-				),
-				'default'     => '',
-			);
-
-			$fields['product'] = array(
-				'type'        => 'select',
-				'multiple'    => 100,
-				'title'       => esc_html__( 'Insert Products', 'jeg-elementor-kit' ),
-				'description' => esc_html__( 'Write product title to search.', 'jeg-elementor-kit' ),
-				'ajax'        => 'jkit_find_posts_object',
-				'slug'        => 'product',
-				'nonce'       => jkit_create_global_nonce(),
-				'options'     => call_user_func(
-					function () use ( $value ) {
-						if ( isset( $value['product'] ) && $value['product'] ) {
-							return static::get_post_options( $value['product'] );
-						}
-					}
-				),
-				'dependency'  => array(
-					array(
-						'field'    => 'location',
-						'operator' => '===',
-						'value'    => 'product_single',
-					),
-				),
-				'default'     => '',
-			);
-		}
 
 		/**
 		 * Archive
@@ -444,7 +355,152 @@ abstract class Template_Dashboard_Abstract {
 			'default'     => '',
 		);
 
-		return $fields;
+		if ( $page && 'jkit-archive-template' === $page ) {
+			$fields['location']['title'] = esc_html__( 'Filter By', 'magnitude-essential' );
+
+			unset( $fields['location']['options']['all_site'] );
+			unset( $fields['location']['options']['singular'] );
+
+			$fields['location']['options']['product_cat'] = esc_html__( 'Product Categories', 'magnitude-essential' );
+			$fields['location']['options']['product_tag'] = esc_html__( 'Product Tags', 'magnitude-essential' );
+			$fields['product_cat']                        = array(
+				'type'        => 'select',
+				'multiple'    => 100,
+				'title'       => esc_html__( 'Product Categories', 'magnitude-essential' ),
+				'description' => esc_html__( 'Write product category name to search.', 'magnitude-essential' ),
+				'ajax'        => 'jkit_find_taxonomy',
+				'slug'        => 'product_cat',
+				'nonce'       => jkit_create_global_nonce(),
+				'options'     => call_user_func(
+					function () use ( $value ) {
+						if ( isset( $value['product_cat'] ) && $value['product_cat'] ) {
+							return self::get_taxonomy_options( $value['product_cat'], false );
+						}
+					}
+				),
+				'dependency'  => array(
+					array(
+						'field'    => 'location',
+						'operator' => '===',
+						'value'    => 'product_cat',
+					),
+				),
+				'default'     => '',
+			);
+
+			$fields['product_tag'] = array(
+				'type'        => 'select',
+				'multiple'    => 100,
+				'title'       => esc_html__( 'Product Tags', 'magnitude-essential' ),
+				'description' => esc_html__( 'Write product tag name to search.', 'magnitude-essential' ),
+				'ajax'        => 'jkit_find_taxonomy',
+				'slug'        => 'product_tag',
+				'nonce'       => jkit_create_global_nonce(),
+				'options'     => call_user_func(
+					function () use ( $value ) {
+						if ( isset( $value['product_tag'] ) && $value['product_tag'] ) {
+							return self::get_taxonomy_options( $value['product_tag'], false );
+						}
+					}
+				),
+				'dependency'  => array(
+					array(
+						'field'    => 'location',
+						'operator' => '===',
+						'value'    => 'product_tag',
+					),
+				),
+				'default'     => '',
+			);
+		}
+
+		if ( $page && 'jkit-single-product' === $page ) {
+			$fields['location']['title']                     = esc_html__( 'Filter By', 'magnitude-essential' );
+			$fields['location']['options']['']               = esc_html__( 'All Products', 'magnitude-essential' );
+			$fields['location']['options']['product_single'] = esc_html__( 'Single Product', 'magnitude-essential' );
+			$fields['location']['options']['product_cat']    = esc_html__( 'Product Categories', 'magnitude-essential' );
+			$fields['location']['options']['product_tag']    = esc_html__( 'Product Tags', 'magnitude-essential' );
+
+			unset( $fields['location']['options']['archives'] );
+			unset( $fields['location']['options']['singular'] );
+
+			$fields['product_cat'] = array(
+				'type'        => 'select',
+				'multiple'    => 100,
+				'title'       => esc_html__( 'Product Categories', 'magnitude-essential' ),
+				'description' => esc_html__( 'Write product category name to search.', 'magnitude-essential' ),
+				'ajax'        => 'jkit_find_taxonomy',
+				'slug'        => 'product_cat',
+				'nonce'       => jkit_create_global_nonce(),
+				'options'     => call_user_func(
+					function () use ( $value ) {
+						if ( isset( $value['product_cat'] ) && $value['product_cat'] ) {
+							return self::get_taxonomy_options( $value['product_cat'], false );
+						}
+					}
+				),
+				'dependency'  => array(
+					array(
+						'field'    => 'location',
+						'operator' => '===',
+						'value'    => 'product_cat',
+					),
+				),
+				'default'     => '',
+			);
+
+			$fields['product_tag'] = array(
+				'type'        => 'select',
+				'multiple'    => 100,
+				'title'       => esc_html__( 'Product Tags', 'magnitude-essential' ),
+				'description' => esc_html__( 'Write product tag name to search.', 'magnitude-essential' ),
+				'ajax'        => 'jkit_find_taxonomy',
+				'slug'        => 'product_tag',
+				'nonce'       => jkit_create_global_nonce(),
+				'options'     => call_user_func(
+					function () use ( $value ) {
+						if ( isset( $value['product_tag'] ) && $value['product_tag'] ) {
+							return self::get_taxonomy_options( $value['product_tag'], false );
+						}
+					}
+				),
+				'dependency'  => array(
+					array(
+						'field'    => 'location',
+						'operator' => '===',
+						'value'    => 'product_tag',
+					),
+				),
+				'default'     => '',
+			);
+
+			$fields['product'] = array(
+				'type'        => 'select',
+				'multiple'    => 100,
+				'title'       => esc_html__( 'Insert Products', 'magnitude-essential' ),
+				'description' => esc_html__( 'Write product title to search.', 'magnitude-essential' ),
+				'ajax'        => 'jkit_find_posts_object',
+				'slug'        => 'product',
+				'nonce'       => jkit_create_global_nonce(),
+				'options'     => call_user_func(
+					function () use ( $value ) {
+						if ( isset( $value['product'] ) && $value['product'] ) {
+							return self::get_post_options( $value['product'] );
+						}
+					}
+				),
+				'dependency'  => array(
+					array(
+						'field'    => 'location',
+						'operator' => '===',
+						'value'    => 'product_single',
+					),
+				),
+				'default'     => '',
+			);
+		}
+
+		return apply_filters( 'jkit_template_condition_fileds', $fields );
 	}
 
 	/**

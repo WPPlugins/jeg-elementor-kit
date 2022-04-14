@@ -205,7 +205,7 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 			'responsive'     => true,
 			'selectors'      => array(
 				'custom' => array(
-					'.jkit-product-grid' => '--product-grid-column: {{SIZE}}',
+					'{{WRAPPER}} .jkit-product-grid' => '--product-grid-column: {{SIZE}}',
 				),
 			),
 		);
@@ -351,7 +351,7 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 
 		$this->options['st_product_block_background'] = array(
 			'type'      => 'background',
-			'title'     => esc_html__( 'background', 'jeg-elementor-kit' ),
+			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
 			'segment'   => 'style_product_block',
 			'options'   => array(
 				'classic',
@@ -476,6 +476,29 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 			'attribute' => 'padding',
 		);
 
+		$this->options['st_image_tabs_start'] = array(
+			'type'    => 'control_tabs_start',
+			'segment' => 'style_image',
+		);
+
+		$this->options['st_image_normal_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
+			'segment' => 'style_image',
+		);
+
+		$this->options['st_image_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_image',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-image',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'exclude'   => array( 'image' ),
+		);
+
 		$this->options['st_image_border_radius'] = array(
 			'type'      => 'dimension',
 			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
@@ -497,6 +520,62 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_image',
 			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-image',
+		);
+
+		$this->options['st_image_normal_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_image',
+		);
+
+		$this->options['st_image_hover_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+			'segment' => 'style_image',
+		);
+
+		$this->options['st_image_hover_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_image',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-link:hover .product-image',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'exclude'   => array( 'image' ),
+		);
+
+		$this->options['st_image_hover_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_image',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-link:hover .product-image',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_image_hover_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_image',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-link:hover .product-image',
+		);
+
+		$this->options['st_image_hover_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_image',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-link:hover .product-image',
+		);
+
+		$this->options['st_image_hover_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_image',
+		);
+
+		$this->options['st_image_tabs_end'] = array(
+			'type'    => 'control_tabs_end',
+			'segment' => 'style_image',
 		);
 
 		$this->options['st_title_typography'] = array(
@@ -927,14 +1006,14 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 			'type'      => 'color',
 			'title'     => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'   => 'style_rating',
-			'selectors' => '.jeg-elementor-kit.jkit-product-grid .star-rating:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .jkit-product:hover .star-rating',
 		);
 
 		$this->options['st_rating_hover_border_color'] = array(
 			'type'      => 'color',
 			'title'     => esc_html__( 'Border Color', 'jeg-elementor-kit' ),
 			'segment'   => 'style_rating',
-			'selectors' => '.jeg-elementor-kit.jkit-product-grid .star-rating:hover:before',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .jkit-product:hover .star-rating:before',
 		);
 
 		$this->options['st_rating_hover_tab_end'] = array(
@@ -947,11 +1026,40 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 			'segment' => 'style_rating',
 		);
 
+		$this->options['st_button_margin'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button',
+			'attribute' => 'margin',
+		);
+
+		$this->options['st_button_padding'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button',
+			'attribute' => 'padding',
+		);
+
 		$this->options['st_button_typography'] = array(
 			'type'      => 'typography',
 			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_button',
 			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button',
+		);
+
+		$this->options['st_button_tabs_start'] = array(
+			'type'    => 'control_tabs_start',
+			'segment' => 'style_button',
+		);
+
+		$this->options['st_button_normal_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
+			'segment' => 'style_button',
 		);
 
 		$this->options['st_button_color'] = array(
@@ -971,24 +1079,6 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 				'gradient',
 			),
 			'exclude'   => array( 'image' ),
-		);
-
-		$this->options['st_button_margin'] = array(
-			'type'      => 'dimension',
-			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
-			'segment'   => 'style_button',
-			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button',
-			'attribute' => 'margin',
-		);
-
-		$this->options['st_button_padding'] = array(
-			'type'      => 'dimension',
-			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
-			'segment'   => 'style_button',
-			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button',
-			'attribute' => 'padding',
 		);
 
 		$this->options['st_button_border_radius'] = array(
@@ -1019,6 +1109,76 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 			'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_button',
 			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button',
+		);
+
+		$this->options['st_button_normal_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_button',
+		);
+
+		$this->options['st_button_hover_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+			'segment' => 'style_button',
+		);
+
+		$this->options['st_button_hover_color'] = array(
+			'type'      => 'color',
+			'title'     => esc_html__( 'Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button:hover',
+		);
+
+		$this->options['st_button_hover_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button:hover',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'exclude'   => array( 'image' ),
+		);
+
+		$this->options['st_button_hover_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button:hover',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_button_hover_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button:hover',
+		);
+
+		$this->options['st_button_hover_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button:hover',
+		);
+
+		$this->options['st_button_hover_textshadow'] = array(
+			'type'      => 'textshadow',
+			'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product .button:hover',
+		);
+
+		$this->options['st_button_hover_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_button',
+		);
+
+		$this->options['st_button_tabs_end'] = array(
+			'type'    => 'control_tabs_end',
+			'segment' => 'style_button',
 		);
 
 		$this->options['st_sorting_margin'] = array(

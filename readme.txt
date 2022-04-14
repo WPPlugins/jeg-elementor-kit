@@ -2,9 +2,9 @@
 Contributors: Jegstudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 5.9.2
+Tested up to: 5.9.3
 Requires PHP: 7.0
-Stable tag: 2.4.1
+Stable tag: 2.4.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -86,6 +86,17 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+= 2.4.2 - 14-04-2022 =
+* Improvement: Add Line Break feature for Description on Icon Box widget
+* Improvment: Add hover option for button on product block
+* Improvment: Add background and hover option for image on product block
+* Fix: Link URL cannot clicked on Accordion widget
+* Fix: Some Typography option on Product Categories widget not working
+* Fix: Product Grid widget Column issue
+* Fix: Product Grid widget Ajax Pagination issue
+* Fix: Badge onsale width cannot set to 0
+* Fix: Nav Menu Widget direction and position issue
 
 = 2.4.1 - 05-04-2022 =
 * Improvement: Add vertical display for Nav Menu widget

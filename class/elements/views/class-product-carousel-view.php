@@ -88,14 +88,14 @@ class Product_Carousel_View extends View_WooCommerce_Abstract {
 	 * Render Product Title
 	 */
 	public function render_title() {
-		return '<h2 class="product-title"><a href="' . esc_url( $this->product->get_permalink() ) . '">' . get_the_title( $this->post ) . '</a></h2>';
+		return '<h2 class="product-title">' . get_the_title( $this->post ) . '</h2>';
 	}
 
 	/**
 	 * Render Product Category
 	 */
 	public function render_category() {
-		return '<div class="jkit-product-categories">' . wc_get_product_category_list( $this->product->get_id(), '<span>, </span>', ) . '</div>';
+		return '<div class="jkit-product-categories"><object>' . wc_get_product_category_list( $this->product->get_id(), '<span>, </span>', ) . '</object></div>';
 	}
 
 	/**

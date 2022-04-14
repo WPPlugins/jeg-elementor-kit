@@ -19,7 +19,9 @@ class Nav_Menu_View extends View_Abstract {
 	 * Build block content
 	 */
 	public function build_content() {
+		$menu_direction         = esc_attr( $this->attribute['sg_menu_direction'] );
 		$menu_breakpoint        = esc_attr( $this->attribute['sg_menu_breakpoint'] );
+		$submenu_position       = esc_attr( $this->attribute['sg_menu_sub_position'] );
 		$mobile_logo_size       = esc_attr( $this->attribute['sg_mobile_menu_logo_size_imagesize_size'] );
 		$mobile_logo_image      = $this->render_image_element( $this->attribute['sg_mobile_menu_logo'], $mobile_logo_size );
 		$submenu_click_on_title = 'yes' === $this->attribute['sg_mobile_menu_submenu_click'] ? 'submenu-click-title' : 'submenu-click-icon';
@@ -31,7 +33,7 @@ class Nav_Menu_View extends View_Abstract {
 		$menu = wp_nav_menu(
 			array(
 				'menu'            => esc_attr( $this->attribute['sg_menu_choose'] ),
-				'menu_class'      => 'jkit-menu',
+				'menu_class'      => 'jkit-menu jkit-menu-direction-' . $menu_direction . ' jkit-submenu-position-' . $submenu_position,
 				'container_class' => 'jkit-menu-container',
 				'echo'            => false,
 			)

@@ -506,7 +506,7 @@ class Product_Categories_Option extends Option_WooCommerce_Abstract {
 			'type'      => 'typography',
 			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_text',
-			'selectors' => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category > a',
+			'selectors' => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category > a .jkit-product-category-content',
 		);
 
 		$this->options['st_text_count_heading'] = array(
@@ -619,6 +619,19 @@ class Product_Categories_Option extends Option_WooCommerce_Abstract {
 			'responsive' => true,
 		);
 
+		$this->options['st_thumbnail_wrapper_overflow'] = array(
+			'type'      => 'select',
+			'title'     => esc_html__( 'Overflow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_thumbnail',
+			'default'   => 'hidden',
+			'options'   => array(
+				'initial' => esc_html__( 'Initial', 'jeg-elementor-kit' ),
+				'hidden'  => esc_html__( 'Hidden', 'jeg-elementor-kit' ),
+			),
+			'selectors' => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category .jkit-category-thumbnail',
+			'attribute' => 'overflow',
+		);
+
 		$this->options['st_thumbnail_margin'] = array(
 			'type'      => 'dimension',
 			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
@@ -626,6 +639,29 @@ class Product_Categories_Option extends Option_WooCommerce_Abstract {
 			'units'     => array( 'px', '%', 'em' ),
 			'selectors' => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category .jkit-category-thumbnail img',
 			'attribute' => 'margin',
+		);
+
+		$this->options['st_thumbnail_tabs_start'] = array(
+			'type'    => 'control_tabs_start',
+			'segment' => 'style_thumbnail',
+		);
+
+		$this->options['st_thumbnail_normal_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
+			'segment' => 'style_thumbnail',
+		);
+
+		$this->options['st_thumbnail_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_thumbnail',
+			'selectors' => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category .jkit-category-thumbnail img',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'exclude'   => array( 'image' ),
 		);
 
 		$this->options['st_thumbnail_border_radius'] = array(
@@ -643,6 +679,70 @@ class Product_Categories_Option extends Option_WooCommerce_Abstract {
 			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_thumbnail',
 			'selectors' => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category .jkit-category-thumbnail img',
+		);
+
+		$this->options['st_thumbnail_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_thumbnail',
+			'selectors' => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category .jkit-category-thumbnail img',
+		);
+
+		$this->options['st_thumbnail_normal_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_thumbnail',
+		);
+
+		$this->options['st_thumbnail_hover_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+			'segment' => 'style_thumbnail',
+		);
+
+		$this->options['st_thumbnail_hover_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_thumbnail',
+			'selectors' => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category .jkit-category-thumbnail:hover img',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'exclude'   => array( 'image' ),
+		);
+
+		$this->options['st_thumbnail_hover_border_radius'] = array(
+			'type'       => 'dimension',
+			'title'      => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'    => 'style_thumbnail',
+			'units'      => array( 'px', '%', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category .jkit-category-thumbnail:hover img',
+			'attribute'  => 'border-radius',
+			'responsive' => true,
+		);
+
+		$this->options['st_thumbnail_hover_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_thumbnail',
+			'selectors' => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category .jkit-category-thumbnail:hover img',
+		);
+
+		$this->options['st_thumbnail_hover_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_thumbnail',
+			'selectors' => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category .jkit-category-thumbnail:hover img',
+		);
+
+		$this->options['st_thumbnail_hover_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_thumbnail',
+		);
+
+		$this->options['st_thumbnail_tabs_end'] = array(
+			'type'    => 'control_tabs_end',
+			'segment' => 'style_thumbnail',
 		);
 
 		parent::additional_style();
