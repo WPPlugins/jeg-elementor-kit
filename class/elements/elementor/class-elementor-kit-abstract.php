@@ -193,6 +193,10 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							$args['render_type'] = $option['render_type'];
 						}
 
+						if ( isset( $option['global'] ) ) {
+							$args['global'] = $option['global'];
+						}
+
 						if ( $repeater_options ) {
 							if ( isset( $option['responsive'] ) && $option['responsive'] ) {
 								$repeater->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
@@ -725,11 +729,12 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 
 					case 'background':
 						$args = array(
-							'name'     => $id . '_background',
-							'label'    => $option['title'],
-							'types'    => isset( $option['options'] ) ? $option['options'] : array(),
-							'exclude'  => isset( $option['exclude'] ) ? $option['exclude'] : '',
-							'selector' => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+							'name'           => $id . '_background',
+							'label'          => $option['title'],
+							'types'          => isset( $option['options'] ) ? $option['options'] : array(),
+							'exclude'        => isset( $option['exclude'] ) ? $option['exclude'] : '',
+							'selector'       => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+							'fields_options' => isset( $option['fields_options'] ) ? $option['fields_options'] : array(),
 						);
 
 						if ( isset( $option['dependency'] ) ) {
@@ -752,6 +757,7 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							);
 							$repeater->add_group_control( Group_Control_Background::get_type(), $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 						} else {
+
 							$this->add_control(
 								$id,
 								array(
@@ -761,6 +767,7 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 									'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
 								)
 							);
+
 							$this->add_group_control( Group_Control_Background::get_type(), $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 						}
 
@@ -826,6 +833,7 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							'label'     => $option['title'],
 							'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
 							'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
+							'exclude'   => isset( $option['exclude'] ) ? $option['exclude'] : '',
 						);
 
 						if ( isset( $option['dependency'] ) ) {

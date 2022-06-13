@@ -382,7 +382,7 @@ class Gallery_Option extends Option_Abstract {
 			'type'        => 'text',
 			'title'       => esc_html__( 'Custom Attributes', 'jeg-elementor-kit' ),
 			'segment'     => 'segment_setting',
-			'description' => esc_html__( 'Set custom attributes for the link element. Separate attribute keys from values using the | (pipe) character. Separate key-value pairs with a comma.', 'jeg-element-kit' ),
+			'description' => esc_html__( 'Set custom attributes for the link element. Separate attribute keys from values using the | (pipe) character. Separate key-value pairs with a comma.', 'jeg-elementor-kit' ),
 			'dependency'  => array(
 				array(
 					'field'    => 'sg_setting_link_to',

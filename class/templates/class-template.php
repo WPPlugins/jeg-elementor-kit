@@ -234,11 +234,19 @@ class Template {
 	public function check_conditions( $post_id, $header_id ) {
 		$flag       = true;
 		$conditions = get_post_meta( $header_id, Dashboard::$jkit_condition, true );
+
 		if ( $conditions ) {
 			foreach ( $conditions as $condition ) {
 				switch ( $condition['location'] ) {
 					case 'singular':
 						$flag = $flag && $this->condition_singular( $post_id, $condition );
+						break;
+					case 'post_single':
+						$flag = $flag && $this->condition_singular( $post_id, $condition );
+						break;
+					case 'category':
+					case 'post_tag':
+						$flag = $flag && $this->condition_post_terms( $post_id, $condition, $condition['location'] );
 						break;
 					case 'archives':
 						$flag = $flag && $this->condition_archive( $condition );
@@ -267,6 +275,35 @@ class Template {
 
 		if ( 'include' === $condition['enclose'] ) {
 			if ( ! $flag ) {
+				return false;
+			}
+		} else {
+			if ( $flag ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Check post taxonomy condition
+	 */
+	public function condition_post_terms( $post_id, $condition, $taxonomy ) {
+		$post_terms_ids    = array();
+		$post_terms_now    = get_the_terms( $post_id, $taxonomy );
+		$post_terms_filter = explode( ',', $condition[ $taxonomy ] );
+
+		if ( $post_terms_now && is_array( $post_terms_now ) ) {
+			foreach ( $post_terms_now as $item ) {
+				$post_terms_ids[] = $item->term_id;
+			}
+		}
+
+		$flag = array_intersect( $post_terms_ids, $post_terms_filter );
+
+		if ( 'include' === $condition['enclose'] ) {
+			if ( empty( $flag ) ) {
 				return false;
 			}
 		} else {

@@ -2,9 +2,9 @@
 Contributors: Jegstudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 5.9.3
+Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.4.2
+Stable tag: 2.4.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -86,6 +86,28 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+= 2.4.3 - 13-06-2022 =
+* Improvement: Add Product Category option on Product Grid widget
+* Improvement: Add Extra Sub Menu Position option and Margin style option on Nav Menu widget
+* Improvement: Add Border style option for normal, hover, and active section in Nav Menu widget
+* Improvement: Add Icon/Image Position option for Image Box widget and Fun Fact widget
+* Improvement: Add Padding Thumbnail option on Product Categories widget
+* Fix: Product Title Color option not working on Product Grid widget
+* Fix: Product Category option not working on Product Carousel widget
+* Fix: Row Gap option in Product Grid widget cannot be set to 0
+* Fix: Glass Blur Effect options not working
+* Fix: Width menu issue in mobile if have margin set
+* Fix: Text domain for translation
+* Fix: Pagination for Product Grid widget
+* Fix: Price element word spacing
+* Tweak: Add class selector for Jeg Elementor Kit menu
+* Tweak: Update Element Icons
+* Tweak: Add shortcode renderer for post content
+* Tweak: Set default value for Banner widget
+* Tweak: Add Forum menu in Jeg Elementor Kit menu
+* Tweak: Add Gutenverse Banner in Jeg Elementor Kit Dashboard
+* Tweak: Add custom plugin notice update
 
 = 2.4.2 - 14-04-2022 =
 * Improvement: Add Line Break feature for Description on Icon Box widget

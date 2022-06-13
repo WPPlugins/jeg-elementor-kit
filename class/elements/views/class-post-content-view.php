@@ -33,6 +33,6 @@ class Post_Content_View extends View_Abstract {
 		} else {
 			$post = get_post();
 		}
-		return $this->render_wrapper( 'post-content', $post->post_content );
+		return $this->render_wrapper( 'post-content', do_shortcode( $post->post_content ) );
 	}
 }

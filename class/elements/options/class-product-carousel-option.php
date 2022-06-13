@@ -115,12 +115,6 @@ class Product_Carousel_Option extends Option_WooCommerce_Abstract {
 			'kit_style' => true,
 		);
 
-		$this->segments['style_product_block'] = array(
-			'name'      => esc_html__( 'Product Block', 'jeg-elementor-kit' ),
-			'priority'  => 11,
-			'kit_style' => true,
-		);
-
 		$this->segments['style_carousel_arrow'] = array(
 			'name'      => esc_html__( 'Carousel Arrow', 'jeg-elementor-kit' ),
 			'priority'  => 20,

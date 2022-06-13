@@ -545,3 +545,30 @@ if ( ! function_exists( 'jkit_remove_form_control' ) ) {
 		return apply_filters( 'jkit_remove_form_control_conditions', $conditions );
 	}
 }
+
+if ( ! function_exists( 'jkit_render_guteverse_banner' ) ) {
+	/**
+	 * Render Gutenverse Banner
+	 */
+	function jkit_render_guteverse_banner() {
+		$banner_assets = JEG_ELEMENTOR_KIT_URL . '/assets/banner/gutenverse/';
+		?>
+		<div class="gutenverse-banner">
+			<link rel="stylesheet" href="<?php echo $banner_assets; ?>style.css">
+			<div class="banner-content">
+				<div class="logo-wrapper"><img class="logo" src="<?php echo $banner_assets; ?>gutenverse-logo.svg" alt="Logo" /></div>
+				<div class="main-content">
+					Advanced Addons for Gutenberg Or Fullsite Editing (FSE)
+				</div>
+				<div class="buttons">
+					<div class="plugin-link">
+						<a href="<?php echo network_admin_url( 'plugin-install.php?s=gutenverse&tab=search&type=term' ); ?>" target="_blank" rel="noreferrer">
+							Try Gutenverse
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+}

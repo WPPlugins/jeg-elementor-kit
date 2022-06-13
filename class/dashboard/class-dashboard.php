@@ -21,6 +21,20 @@ use Jeg\Elementor_Kit\Dashboard\Template\Footer_Dashboard_Template;
  */
 class Dashboard {
 	/**
+	 * Slug Default JKit Dashboard
+	 *
+	 * @var string
+	 */
+	public static $slug_default;
+
+	/**
+	 * Slug for accessing JKit Dashboard
+	 *
+	 * @var string
+	 */
+	public static $dashboard = 'jkit-dashboard';
+
+	/**
 	 * Slug for accessing JKit Settings
 	 *
 	 * @var string
@@ -39,7 +53,7 @@ class Dashboard {
 	 *
 	 * @var string
 	 */
-	public static $slug = 'jkit-dashboard';
+	public static $user_data = 'jkit-user-data';
 
 	/**
 	 * Slug for accessing JKit Header Post Type
@@ -102,6 +116,7 @@ class Dashboard {
 	 * Setup Classes
 	 */
 	private function setup_init() {
+		self::$slug_default = self::$settings;
 	}
 
 	/**
@@ -140,11 +155,16 @@ class Dashboard {
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_style' ) );
 		}
 
-		if ( isset( $_REQUEST['page'] ) && in_array( $_REQUEST['page'], array( self::$slug, 'jkit-settings', 'jkit-user-data', 'jkit-elements', 'jkit-404' ), true ) ) {
+		if ( isset( $_REQUEST['page'] ) && in_array( $_REQUEST['page'], array( self::$dashboard, 'jkit-settings', 'jkit-user-data', 'jkit-elements', 'jkit-404' ), true ) ) {
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_asset' ) );
 		}
 
 		global $pagenow;
+
+		if ( $pagenow == 'admin.php' && isset( $_GET['page'] ) && self::$dashboard === $_GET['page'] ) {
+			wp_safe_redirect( menu_page_url( self::$settings, false ) );
+			exit;
+		}
 
 		if ( $pagenow == 'admin.php' && isset( $_GET['page'] ) && self::$templates === $_GET['page'] ) {
 			wp_safe_redirect( menu_page_url( self::$jkit_header, false ) );
@@ -163,13 +183,14 @@ class Dashboard {
 	 * Load scripts
 	 */
 	public function load_asset() {
-		wp_register_script( 'jkit-dashboard', JEG_ELEMENTOR_KIT_URL . '/assets/js/dashboard/dashboard.js', array( 'underscore', 'jquery', 'jquery-ui-draggable', 'jquery-ui-sortable' ), JEG_ELEMENTOR_KIT_VERSION, true );
+		wp_enqueue_style( 'notiflix', JEG_ELEMENTOR_KIT_URL . '/assets/js/notiflix/notiflix.min.css', null, '2.7.0' );
+		wp_enqueue_script( 'notiflix', JEG_ELEMENTOR_KIT_URL . '/assets/js/notiflix/notiflix.min.js', array(), '2.7.0', true );
+
+		wp_register_script( 'jkit-dashboard', JEG_ELEMENTOR_KIT_URL . '/assets/js/dashboard/dashboard.js', array( 'underscore', 'jquery', 'jquery-ui-draggable', 'jquery-ui-sortable', 'notiflix' ), JEG_ELEMENTOR_KIT_VERSION, true );
 		wp_add_inline_script( 'jkit-dashboard', $this->ajax_url() );
 		wp_localize_script( 'jkit-dashboard', 'jkit_dashboard_localize', $this->localize_array() );
 		wp_enqueue_script( 'jkit-dashboard' );
 
-		wp_enqueue_style( 'notiflix', JEG_ELEMENTOR_KIT_URL . '/assets/js/notiflix/notiflix.min.css', null, '2.7.0' );
-		wp_enqueue_script( 'notiflix', JEG_ELEMENTOR_KIT_URL . '/assets/js/notiflix/notiflix.min.js', array(), '2.7.0', true );
 	}
 
 	/**
@@ -226,7 +247,7 @@ class Dashboard {
 		$menu[] = array(
 			'title'    => esc_html__( 'User Data', 'jeg-elementor-kit' ),
 			'menu'     => esc_html__( 'User Data', 'jeg-elementor-kit' ),
-			'slug'     => self::$slug,
+			'slug'     => self::$user_data,
 			'action'   => array( &$this, 'user_data' ),
 			'priority' => 57,
 			'icon'     => 'fa-user-circle-o',
@@ -248,6 +269,7 @@ class Dashboard {
 			'action'   => array( &$this, 'manage_template' ),
 			'priority' => 59,
 			'icon'     => 'fa-file-text-o',
+			'class'    => 'have-jkit-child-menu',
 		);
 
 		$menu[] = array(
@@ -257,6 +279,7 @@ class Dashboard {
 			'action'   => array( $this, 'header_template' ),
 			'parent'   => self::$templates,
 			'priority' => 60,
+			'class'    => 'jkit-child-menu first',
 		);
 
 		$menu[] = array(
@@ -266,6 +289,7 @@ class Dashboard {
 			'action'   => array( $this, 'footer_template' ),
 			'parent'   => self::$templates,
 			'priority' => 61,
+			'class'    => 'jkit-child-menu',
 		);
 
 		$menu[] = array(
@@ -275,6 +299,17 @@ class Dashboard {
 			'action'   => array( $this, 'not_found_template' ),
 			'parent'   => self::$templates,
 			'priority' => 62,
+			'class'    => 'jkit-child-menu last',
+		);
+
+		$menu[] = array(
+			'title'         => esc_html__( 'Need Help?', 'jeg-elementor-kit' ),
+			'menu'          => esc_html__( 'Need Help?', 'jeg-elementor-kit' ),
+			'slug'          => 'support-forum',
+			'priority'      => 63,
+			'icon'          => 'fa-support',
+			'external_link' => 'https://wordpress.org/support/plugin/jeg-elementor-kit/#new-topic-0',
+			'class'         => 'jkit-support-menu',
 		);
 
 		return apply_filters( 'jkit_admin_menu', $menu );
@@ -290,7 +325,7 @@ class Dashboard {
 			'page_title' => esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' ),
 			'menu_title' => esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' ),
 			'capability' => 'edit_theme_options',
-			'menu_slug'  => self::$settings,
+			'menu_slug'  => self::$slug_default,
 			'function'   => null,
 			'icon_url'   => JEG_ELEMENTOR_KIT_URL . '/assets/img/admin/icon.svg',
 			'position'   => 76,
@@ -311,18 +346,43 @@ class Dashboard {
 		$position = array_column( $menus, 'priority' );
 		array_multisort( $position, SORT_ASC, $menus );
 
-		foreach ( $menus as $menu ) {
+		foreach ( $menus as $key => $menu ) {
 			add_submenu_page(
-				self::$settings,
+				self::$slug_default,
 				$menu['title'],
 				$menu['menu'],
 				'edit_theme_options',
 				$menu['slug'],
 				function () use ( $self, $menu ) {
 					$self->render_header();
-					call_user_func( $menu['action'] );
+					if ( isset( $menu['action'] ) ) {
+						call_user_func( $menu['action'] );
+					}
+					$self->render_sidebar();
 				}
 			);
+			$this->add_child_menu_class( $key, $menu );
+		}
+	}
+
+	/**
+	 * Add Class Selector to Child Menu
+	 *
+	 * @param int   $key Menu offset.
+	 * @param array $menu List of menu.
+	 */
+	private function add_child_menu_class( $key, $menu ) {
+		global $submenu;
+
+		if ( isset( $menu['class'] ) ) {
+			// @codingStandardsIgnoreStart
+			$submenu[ self::$slug_default ][ $key ][4] = $menu['class'];
+			// @codingStandardsIgnoreEnd
+		}
+
+		if ( isset( $menu['external_link'] ) ) {
+			// replace the slug with external url
+			$submenu[ self::$slug_default ][ $key ][2] = $menu['external_link'];
 		}
 	}
 
@@ -334,7 +394,19 @@ class Dashboard {
 	}
 
 	/**
+	 * Footer Dashboard
+	 */
+	public function render_sidebar() {
+		jkit_get_template_part( $this->template_slug, 'sidebar' );
+	}
+
+	/**
 	 * Dashboard
+	 */
+	public function dashboard() {}
+
+	/**
+	 * Dashboard Content
 	 */
 	public function dashboard_content() {
 		jkit_get_template_part( $this->template_slug, 'content' );

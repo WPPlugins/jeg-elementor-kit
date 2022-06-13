@@ -138,12 +138,14 @@ class Banner_Option extends Option_Abstract {
 			'type'    => 'text',
 			'title'   => esc_html__( 'Title', 'jeg-elementor-kit' ),
 			'segment' => 'segment_banner',
+			'default' => 'Title',
 		);
 
 		$this->options['sg_banner_subtitle'] = array(
 			'type'    => 'text',
 			'title'   => esc_html__( 'Subtitle', 'jeg-elementor-kit' ),
 			'segment' => 'segment_banner',
+			'default' => 'Subtitle',
 		);
 
 		$this->options['sg_banner_description'] = array(
@@ -151,12 +153,14 @@ class Banner_Option extends Option_Abstract {
 			'title'   => esc_html__( 'Description', 'jeg-elementor-kit' ),
 			'default' => '',
 			'segment' => 'segment_banner',
+			'default' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur blandit sapien lectus, a mollis ante dapibus sit amet. Quisque eget vulputate massa. Orci varius natoque.',
 		);
 
 		$this->options['sg_button_text'] = array(
 			'type'    => 'text',
 			'title'   => esc_html__( 'Button Text', 'jeg-elementor-kit' ),
 			'segment' => 'segment_button',
+			'default' => 'Button',
 		);
 
 		$this->options['sg_button_link'] = array(

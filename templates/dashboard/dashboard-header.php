@@ -23,7 +23,8 @@ $dashboard = new Dashboard();
 
 			foreach ( $allmenu as $menu ) {
 				$tabactive = isset( $_GET['page'] ) && ( $_GET['page'] === $menu['slug'] ) ? 'tab-active' : '';
-				$pageurl   = menu_page_url( $menu['slug'], false );
+				$pageurl   = isset( $menu['external_link'] ) ? $menu['external_link'] : menu_page_url( $menu['slug'], false );
+				$target    = isset( $menu['external_link'] ) ? '_blank' : '_self';
 
 				if ( isset( $menu['parent'] ) && $menu['parent'] ) {
 					$menuitem =
@@ -44,7 +45,7 @@ $dashboard = new Dashboard();
 					}
 				} else {
 					$tempmenu[ $menu['slug'] ]['parent'] =
-						'<a href="' . esc_url( $pageurl ) . '" class="' . esc_attr( $tabactive ) . '">
+						'<a href="' . esc_url( $pageurl ) . '" class="' . esc_attr( $tabactive ) . '" target="' . esc_attr( $target ) . '">
 							<i class="fa ' . $menu['icon'] . '"></i>
 							' . esc_html( $menu['title'] ) . '
 						</a>';

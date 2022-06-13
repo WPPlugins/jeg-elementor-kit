@@ -282,7 +282,7 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 		// $count = $this->product->get_rating_counts();
 		if ( 0 < $rating ) {
 			/* translators: %s: rating */
-			$label = sprintf( __( 'Rated %s out of 5', 'jkit-rating-label' ), $rating );
+			$label = sprintf( __( 'Rated %s out of 5', 'jeg-elementor-kit' ), $rating );
 			$star  = '<span style="width:' . ( ( $rating / 5 ) * 100 ) . '%">';
 			$html  = '<div class="star-rating" role="img" aria-label="' . esc_attr( $label ) . '">' . $star . '</div>';
 			return $html;

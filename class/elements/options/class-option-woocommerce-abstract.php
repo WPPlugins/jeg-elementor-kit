@@ -194,6 +194,12 @@ class Option_WooCommerce_Abstract extends Option_Abstract {
 	 * Set WooCommerce product block style segment
 	 */
 	public function set_product_block_style_segment() {
+		$this->segments['style_product_block'] = array(
+			'name'      => esc_html__( 'Product Block', 'jeg-elementor-kit' ),
+			'priority'  => 11,
+			'kit_style' => true,
+		);
+
 		$this->segments['style_product_image'] = array(
 			'name'      => esc_html__( 'Product Image', 'jeg-elementor-kit' ),
 			'priority'  => 12,
@@ -456,7 +462,7 @@ class Option_WooCommerce_Abstract extends Option_Abstract {
 			'default'   => '',
 			'selectors' => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.' . $widget_name . ' .jkit-product-category' => '-webkit-box-decoration-break: clone; box-decoration-break: clone; display: inline;',
+					'{{WRAPPER}} .jeg-elementor-kit.' . $widget_name . ' .jkit-product-categories' => '-webkit-box-decoration-break: clone; box-decoration-break: clone; display: inline;',
 				),
 			),
 		);
@@ -465,21 +471,21 @@ class Option_WooCommerce_Abstract extends Option_Abstract {
 			'type'      => 'typography',
 			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_product_category',
-			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-category',
+			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-categories',
 		);
 
 		$this->options['st_product_category_color'] = array(
 			'type'      => 'color',
 			'title'     => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'   => 'style_product_category',
-			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-category',
+			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-categories',
 		);
 
 		$this->options['st_product_category_background'] = array(
 			'type'      => 'background',
 			'title'     => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
 			'segment'   => 'style_product_category',
-			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-category',
+			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-categories',
 			'options'   => array(
 				'classic',
 				'gradient',
@@ -492,7 +498,7 @@ class Option_WooCommerce_Abstract extends Option_Abstract {
 			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
 			'segment'   => 'style_product_category',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-category',
+			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-categories',
 			'attribute' => 'margin',
 		);
 
@@ -501,7 +507,7 @@ class Option_WooCommerce_Abstract extends Option_Abstract {
 			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
 			'segment'   => 'style_product_category',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-category',
+			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-categories',
 			'attribute' => 'padding',
 		);
 
@@ -510,7 +516,7 @@ class Option_WooCommerce_Abstract extends Option_Abstract {
 			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_product_category',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-category',
+			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-categories',
 			'attribute' => 'border-radius',
 		);
 
@@ -518,21 +524,21 @@ class Option_WooCommerce_Abstract extends Option_Abstract {
 			'type'      => 'border',
 			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_product_category',
-			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-category',
+			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-categories',
 		);
 
 		$this->options['st_product_category_boxshadow'] = array(
 			'type'      => 'boxshadow',
 			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_product_category',
-			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-category',
+			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-categories',
 		);
 
 		$this->options['st_product_category_textshadow'] = array(
 			'type'      => 'textshadow',
 			'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_product_category',
-			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-category',
+			'selectors' => '.jeg-elementor-kit.' . $widget_name . ' .jkit-product-categories',
 		);
 
 		$this->options['st_product_amount_inline_background'] = array(

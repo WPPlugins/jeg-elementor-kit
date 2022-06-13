@@ -641,6 +641,15 @@ class Product_Categories_Option extends Option_WooCommerce_Abstract {
 			'attribute' => 'margin',
 		);
 
+		$this->options['st_thumbnail_padding'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+			'segment'   => 'style_thumbnail',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-product-categories .jkit-product-category .jkit-category-thumbnail img',
+			'attribute' => 'padding',
+		);
+
 		$this->options['st_thumbnail_tabs_start'] = array(
 			'type'    => 'control_tabs_start',
 			'segment' => 'style_thumbnail',

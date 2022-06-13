@@ -128,27 +128,33 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 			'kit_style' => true,
 		);
 
+		$this->segments['style_category'] = array(
+			'name'      => esc_html__( 'Category', 'jeg-elementor-kit' ),
+			'priority'  => 14,
+			'kit_style' => true,
+		);
+
 		$this->segments['style_amount'] = array(
 			'name'      => esc_html__( 'Price', 'jeg-elementor-kit' ),
-			'priority'  => 14,
+			'priority'  => 15,
 			'kit_style' => true,
 		);
 
 		$this->segments['style_rating'] = array(
 			'name'      => esc_html__( 'Rating', 'jeg-elementor-kit' ),
-			'priority'  => 15,
+			'priority'  => 16,
 			'kit_style' => true,
 		);
 
 		$this->segments['style_button'] = array(
 			'name'      => esc_html__( 'Button', 'jeg-elementor-kit' ),
-			'priority'  => 16,
+			'priority'  => 17,
 			'kit_style' => true,
 		);
 
 		$this->segments['style_sorting'] = array(
 			'name'       => esc_html__( 'Sorting', 'jeg-elementor-kit' ),
-			'priority'   => 17,
+			'priority'   => 18,
 			'kit_style'  => true,
 			'dependency' => array(
 				array(
@@ -589,7 +595,7 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 			'type'      => 'color',
 			'title'     => esc_html__( 'Color', 'jeg-elementor-kit' ),
 			'segment'   => 'style_title',
-			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-title a',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-title',
 		);
 
 		$this->options['st_title_background'] = array(
@@ -650,6 +656,92 @@ class Product_Grid_Option extends Option_WooCommerce_Abstract {
 			'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_title',
 			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-title',
+		);
+
+		$this->options['st_category_inline_background'] = array(
+			'type'      => 'checkbox',
+			'title'     => esc_html__( 'Inline Background', 'jeg-elementor-kit' ),
+			'segment'   => 'style_category',
+			'default'   => '',
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-product-grid .product-categories' => '-webkit-box-decoration-break: clone; box-decoration-break: clone; display: inline;',
+				),
+			),
+		);
+
+		$this->options['st_category_typography'] = array(
+			'type'      => 'typography',
+			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
+			'segment'   => 'style_category',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-categories a',
+		);
+
+		$this->options['st_category_color'] = array(
+			'type'      => 'color',
+			'title'     => esc_html__( 'Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_category',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-categories a',
+		);
+
+		$this->options['st_category_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_category',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-categories',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'exclude'   => array( 'image' ),
+		);
+
+		$this->options['st_category_margin'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+			'segment'   => 'style_category',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-categories',
+			'attribute' => 'margin',
+		);
+
+		$this->options['st_category_padding'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+			'segment'   => 'style_category',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-categories',
+			'attribute' => 'padding',
+		);
+
+		$this->options['st_category_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_category',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-categories',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_category_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_category',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-categories',
+		);
+
+		$this->options['st_category_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_category',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-categories',
+		);
+
+		$this->options['st_category_textshadow'] = array(
+			'type'      => 'textshadow',
+			'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_category',
+			'selectors' => '.jeg-elementor-kit.jkit-product-grid .product-categories',
 		);
 
 		$this->options['st_amount_typography'] = array(

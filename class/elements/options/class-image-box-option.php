@@ -192,6 +192,35 @@ class Image_Box_Option extends Option_Abstract {
 			),
 		);
 
+		$this->options['sg_image_position'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Image Position', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_image',
+			'options'    => array(
+				'row'            => array(
+					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-left',
+				),
+				'column'         => array(
+					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-top',
+				),
+				'row-reverse'    => array(
+					'title' => esc_html__( 'right', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-right',
+				),
+				'column-reverse' => array(
+					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-bottom',
+				),
+			),
+			'default'    => 'column',
+			'toggle'     => false,
+			'selectors'  => '.jeg-elementor-kit.jkit-image-box',
+			'attribute'  => 'flex-direction',
+			'responsive' => true,
+		);
+
 		$this->options['sg_image_link_enable'] = array(
 			'type'    => 'checkbox',
 			'title'   => esc_html__( 'Enable Link', 'jeg-elementor-kit' ),
@@ -410,6 +439,21 @@ class Image_Box_Option extends Option_Abstract {
 			'units'     => array( 'px', '%', 'em' ),
 			'selectors' => '.jeg-elementor-kit.jkit-image-box .image-box-header img',
 			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_image_width'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Width', 'jeg-elementor-kit' ),
+			'segment'    => 'style_image',
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 1000,
+				'step' => 1,
+			),
+			'units'      => array( 'px', 'em', '%' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-image-box .image-box-header',
+			'attribute'  => 'width',
+			'responsive' => true,
 		);
 
 		$this->options['st_image_height'] = array(

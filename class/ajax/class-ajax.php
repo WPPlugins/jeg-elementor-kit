@@ -459,10 +459,12 @@ class Ajax {
 					'_wp_page_template'        => 'elementor_canvas',
 				),
 			);
+			$meta      = null;
 
 			if ( isset( $_POST['type'] ) && 'jkit-template' === $_POST['type'] ) {
 				$post_args['meta_input']['_wp_page_template']  = 'elementor_header_footer';
 				$post_args['meta_input']['jkit-template-type'] = $_POST['page'];
+				$meta = $_POST['page'];
 			}
 
 			$post_id = wp_insert_post( $post_args );
@@ -471,7 +473,7 @@ class Ajax {
 			array_unshift( $keys, $post_id );
 			$this->update_post_sequence( $keys );
 
-			$element = jkit_get_element_data( $_POST['type'] );
+			$element = jkit_get_element_data( $_POST['type'], $meta );
 			wp_send_json_success( $element );
 		}
 		wp_send_json_error();

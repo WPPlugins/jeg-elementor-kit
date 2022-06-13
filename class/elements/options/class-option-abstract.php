@@ -17,6 +17,8 @@ use Jeg\Element\Elements\Elements_Option_Abstract;
  * @package Jeg\Elementor_Kit\Elements\Options
  */
 class Option_Abstract extends Elements_Option_Abstract {
+	public $global_style_options = array();
+	
 	/**
 	 * Dependency
 	 *
@@ -201,7 +203,6 @@ class Option_Abstract extends Elements_Option_Abstract {
 				),
 			),
 		);
-		
 
 		$this->options['pagination_position'] = array(
 			'type'       => 'radio',
@@ -209,7 +210,7 @@ class Option_Abstract extends Elements_Option_Abstract {
 			'default'    => 'bottom',
 			'segment'    => 'segment_pagination',
 			'options'    => array(
-				'top' => array(
+				'top'    => array(
 					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
 					'icon'  => 'jki jki-arrow-alt-circle-up-solid',
 				),
@@ -850,5 +851,22 @@ class Option_Abstract extends Elements_Option_Abstract {
 				),
 			);
 		}
+	}
+
+	public function global_styles(){
+		$global_settings = get_post_meta( get_option( 'elementor_active_kit' ), '_elementor_page_settings' );
+		if ( ! empty( $global_settings ) ) {
+			foreach ( $global_settings as $settings ) {
+				$this->global_style_options = isset( $settings['__globals__'] ) ? $settings['__globals__'] : array();
+			
+			}
+		}
+		return $this->global_style_options;
+	
+	}
+
+	public function get_global_style_option( $args ){
+		$global_styles =  empty( $this->global_style_options ) ? $this->global_styles() : $this->global_style_options;
+		return isset( $global_styles[$args] ) ? $global_styles[$args] : '';
 	}
 }

@@ -221,7 +221,6 @@ class Element {
 				'description' => esc_html__( 'The blur effect will be set on the widget container. Make sure to set background to transparent to see the blur effect.', 'jeg-elementor-kit' ),
 				'selectors'   => array(
 					'{{WRAPPER}} .elementor-widget-container::before' => 'content: ""; width: 100%; height: 100%; position: absolute; left: 0; top: 0; -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
-					'{{WRAPPER}} .elementor-widget-container > *' => 'position: relative;',
 				),
 			)
 		);

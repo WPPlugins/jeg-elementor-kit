@@ -133,7 +133,7 @@ class Fun_Fact_Option extends Option_Abstract {
 	public function set_element_options() {
 		$this->options['sg_setting_alignment'] = array(
 			'type'       => 'radio',
-			'title'      => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
+			'title'      => esc_html__( 'Text Alignment', 'jeg-elementor-kit' ),
 			'segment'    => 'segment_setting',
 			'options'    => array(
 				'left'   => array(
@@ -153,6 +153,41 @@ class Fun_Fact_Option extends Option_Abstract {
 			'selectors'  => '.jeg-elementor-kit.jkit-fun-fact',
 			'attribute'  => 'text-align',
 			'default'    => 'center',
+		);
+
+		$this->options['sg_setting_justify_content'] = array(
+			'type'      => 'select',
+			'title'     => esc_html__( 'Justify Content', 'jeg-elementor-kit' ),
+			'default'   => 'center',
+			'segment'   => 'segment_setting',
+			'options'   => array(
+				'normal'        => 'Normal',
+				'center'        => 'Center',
+				'flex-start'    => 'Flex Start',
+				'flex-end'      => 'Flex End',
+				'space-between' => 'Space Between',
+				'space-arroung' => 'Space Arround',
+				'space-evenly'  => 'Space Evenly',
+			),
+			'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner',
+			'attribute' => 'justify-content',
+		);
+
+		$this->options['sg_setting_align_items'] = array(
+			'type'      => 'select',
+			'title'     => esc_html__( 'Align Items', 'jeg-elementor-kit' ),
+			'default'   => 'center',
+			'segment'   => 'segment_setting',
+			'options'   => array(
+				'normal'     => 'Normal',
+				'center'     => 'Center',
+				'flex-start' => 'Flex Start',
+				'flex-end'   => 'Flex End',
+				'stretch'    => 'Stretch',
+				'baseline'   => 'Baseline',
+			),
+			'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner',
+			'attribute' => 'align-items',
 		);
 
 		$this->options['sg_setting_html_tag'] = array(
@@ -277,6 +312,35 @@ class Fun_Fact_Option extends Option_Abstract {
 					'value'    => 'image',
 				),
 			),
+		);
+
+		$this->options['sg_icon_image_position'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Icon/Image Position', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_icon',
+			'options'    => array(
+				'row'            => array(
+					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-left',
+				),
+				'column'         => array(
+					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-top',
+				),
+				'row-reverse'    => array(
+					'title' => esc_html__( 'right', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-right',
+				),
+				'column-reverse' => array(
+					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-bottom',
+				),
+			),
+			'default'    => 'column',
+			'toggle'     => false,
+			'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner',
+			'attribute'  => 'flex-direction',
+			'responsive' => true,
 		);
 
 		$this->options['sg_content_number_prefix'] = array(

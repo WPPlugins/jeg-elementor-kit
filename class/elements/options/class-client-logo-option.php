@@ -504,7 +504,7 @@ class Client_Logo_Option extends Option_Abstract {
 
 		$this->options['st_logo_normal_opacity'] = array(
 			'type'         => 'slider',
-			'title'        => esc_html__( 'Normal Opacity', 'jeg-elementor-kit .image-list' ),
+			'title'        => esc_html__( 'Normal Opacity', 'jeg-elementor-kit' ),
 			'segment'      => 'style_logo',
 			'default'      => 100,
 			'default_unit' => '%',
