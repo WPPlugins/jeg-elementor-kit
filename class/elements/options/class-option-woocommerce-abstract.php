@@ -1046,6 +1046,22 @@ class Option_WooCommerce_Abstract extends Option_Abstract {
 			'segment' => 'style_product_button',
 		);
 
+		$this->options['st_product_button_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_product_button',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.' . $widget_name . ' .product .button' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
 		$this->options['st_product_button_hover_color'] = array(
 			'type'      => 'color',
 			'title'     => esc_html__( 'Color', 'jeg-elementor-kit' ),

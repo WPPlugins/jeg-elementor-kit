@@ -1959,6 +1959,42 @@ class Post_Block_Option extends Option_Abstract {
 			),
 		);
 
+		$this->options['st_pagination_button_gap'] = array(
+			'type'         => 'slider',
+			'title'        => esc_html__( 'Gap', 'jeg-elementor-kit' ),
+			'segment'      => 'style_pagination',
+			'units'        => array( 'px', 'em' ),
+			'default_unit' => 'px',
+			'options'      => array(
+				'min'  => 0,
+				'max'  => 1000,
+				'step' => 1,
+			),
+			'responsive'   => true,
+			'selectors'    => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-nextprev-normal' => 'display: inline-flex; gap: {{SIZE}}{{UNIT}}',
+				),
+			),
+			'dependency'   => array(
+				'custom' => array(
+					'relation' => 'and',
+					'terms'    => array(
+						array(
+							'name'     => 'pagination_mode',
+							'operator' => '==',
+							'value'    => 'nextprev',
+						),
+						array(
+							'name'     => 'pagination_style',
+							'operator' => '!==',
+							'value'    => 'edge',
+						),
+					),
+				),
+			),
+		);
+
 		$this->options['st_pagination_tabs_start'] = array(
 			'type'    => 'control_tabs_start',
 			'segment' => 'style_pagination',
@@ -2034,7 +2070,7 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev) a, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev) a, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover:not(.disabled)' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev) svg'                                                                                                => 'fill: {{VALUE}};',
 				),
 			),
@@ -2044,7 +2080,7 @@ class Post_Block_Option extends Option_Abstract {
 			'type'      => 'background',
 			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover:not(.disabled)',
 			'options'   => array(
 				'classic',
 				'gradient',
@@ -2056,7 +2092,7 @@ class Post_Block_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover:not(.disabled)',
 			'attribute' => 'border-radius',
 		);
 
@@ -2064,14 +2100,14 @@ class Post_Block_Option extends Option_Abstract {
 			'type'      => 'border',
 			'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover:not(.disabled)',
 		);
 
 		$this->options['st_pagination_hover_boxshadow'] = array(
 			'type'      => 'boxshadow',
 			'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover:not(.disabled)',
 		);
 
 		$this->options['st_pagination_hover_tab_end'] = array(

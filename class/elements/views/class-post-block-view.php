@@ -83,7 +83,7 @@ class Post_Block_View extends View_Abstract {
 		$this->set_attribute( $attr['attr'] );
 
 		if ( ! empty( $results['result'] ) ) {
-			if ( 1 === intval( $attr['current_page'] ) ) {
+			if ( 1 === intval( $attr['current_page'] ) && 'nextprev' !== $attr['attr']['pagination_mode'] ) {
 				$content = $this->render_column( $results['result'] );
 			} else {
 				$content = $this->render_column_alt( $results['result'] );

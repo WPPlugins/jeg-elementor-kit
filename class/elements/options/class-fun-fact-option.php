@@ -158,7 +158,7 @@ class Fun_Fact_Option extends Option_Abstract {
 		$this->options['sg_setting_justify_content'] = array(
 			'type'      => 'select',
 			'title'     => esc_html__( 'Justify Content', 'jeg-elementor-kit' ),
-			'default'   => 'center',
+			'default'   => 'normal',
 			'segment'   => 'segment_setting',
 			'options'   => array(
 				'normal'        => 'Normal',
@@ -176,7 +176,7 @@ class Fun_Fact_Option extends Option_Abstract {
 		$this->options['sg_setting_align_items'] = array(
 			'type'      => 'select',
 			'title'     => esc_html__( 'Align Items', 'jeg-elementor-kit' ),
-			'default'   => 'center',
+			'default'   => 'normal',
 			'segment'   => 'segment_setting',
 			'options'   => array(
 				'normal'     => 'Normal',

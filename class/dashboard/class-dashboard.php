@@ -214,13 +214,14 @@ class Dashboard {
 			register_post_type(
 				$list,
 				array(
-					'public'          => true,
-					'show_ui'         => false,
-					'capability_type' => 'post',
-					'hierarchical'    => false,
-					'supports'        => array( 'title', 'revisions', 'page-attributes', 'elementor' ),
-					'map_meta_cap'    => true,
-					'rewrite'         => array(
+					'public'            => true,
+					'show_ui'           => false,
+					'capability_type'   => 'post',
+					'hierarchical'      => false,
+					'show_in_nav_menus' => false,
+					'supports'          => array( 'title', 'revisions', 'page-attributes', 'elementor' ),
+					'map_meta_cap'      => true,
+					'rewrite'           => array(
 						'slug'       => $list,
 						'with_front' => false,
 					),

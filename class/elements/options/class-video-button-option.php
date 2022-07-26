@@ -225,16 +225,38 @@ class Video_Button_Option extends Option_Abstract {
 			'default' => 'youtube',
 			'segment' => 'segment_video',
 			'options' => array(
-				'youtube' => esc_html__( 'Youtube', 'jeg-elementor-kit' ),
-				'vimeo'   => esc_html__( 'Vimeo', 'jeg-elementor-kit' ),
+				'self_hosted' => esc_html__( 'Self Hosted', 'jeg-elementor-kit' ),
+				'youtube'     => esc_html__( 'Youtube', 'jeg-elementor-kit' ),
+				'vimeo'       => esc_html__( 'Vimeo', 'jeg-elementor-kit' ),
 			),
 		);
 
 		$this->options['sg_video_url'] = array(
-			'type'    => 'text',
-			'title'   => esc_html__( 'Video URL', 'jeg-elementor-kit' ),
-			'default' => 'https://www.youtube.com/watch?v=MLpWrANjFbI',
-			'segment' => 'segment_video',
+			'type'       => 'text',
+			'title'      => esc_html__( 'Video URL', 'jeg-elementor-kit' ),
+			'default'    => 'https://www.youtube.com/watch?v=MLpWrANjFbI',
+			'segment'    => 'segment_video',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_video_type!',
+					'operator' => '!==',
+					'value'    => 'self_hosted',
+				),
+			),
+		);
+
+		$this->options['sg_video_hosted'] = array(
+			'type'        => 'attach_media',
+			'title'       => esc_html__( 'Video Hosted', 'jeg-elementor-kit' ),
+			'segment'     => 'segment_video',
+			'media_types' => array( 'video' ),
+			'dependency'  => array(
+				array(
+					'field'    => 'sg_video_type',
+					'operator' => '==',
+					'value'    => 'self_hosted',
+				),
+			),
 		);
 
 		$this->options['sg_video_start_time'] = array(
@@ -278,6 +300,11 @@ class Video_Button_Option extends Option_Abstract {
 					'field'    => 'sg_video_type',
 					'operator' => '==',
 					'value'    => 'vimeo',
+				),
+				array(
+					'field'    => 'sg_video_type',
+					'operator' => '==',
+					'value'    => 'self_hosted',
 				),
 			),
 		);
@@ -329,6 +356,19 @@ class Video_Button_Option extends Option_Abstract {
 					'field'    => 'sg_video_type',
 					'operator' => '==',
 					'value'    => 'vimeo',
+				),
+			),
+		);
+
+		$this->options['sg_video_hosted_poster'] = array(
+			'type'       => 'attach_image',
+			'title'      => esc_html__( 'Poster', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_video',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_video_type',
+					'operator' => '==',
+					'value'    => 'self_hosted',
 				),
 			),
 		);

@@ -19,8 +19,9 @@ class Video_Button_View extends View_Abstract {
 	 * Build block content
 	 */
 	public function build_content() {
-		$url   = esc_url( $this->attribute['sg_video_url'] );
-		$class = 'jkit-video-popup-btn';
+		$is_self_hosted = ( 'self_hosted' === $this->attribute['sg_video_type'] );
+		$url            = $is_self_hosted ? esc_url( '#jkit_video_button_' . $this->unique_id ) : esc_url( $this->attribute['sg_video_url'] );
+		$class          = 'jkit-video-popup-btn';
 
 		if ( 'yes' === $this->attribute['sg_video_glow_enable'] ) {
 			$class .= ' glow-enable';
@@ -38,7 +39,38 @@ class Video_Button_View extends View_Abstract {
 			$this->render_content()
 		);
 
-		return $this->render_wrapper( 'video-button', $content, array(), $this->render_data() );
+		$data_attr = $this->render_data();
+
+		if ( $is_self_hosted ) {
+			$content .= $this->render_self_hosted_video( $data_attr );
+		}
+
+		return $this->render_wrapper( 'video-button', $content, array(), $data_attr );
+	}
+
+	/**
+	 * Render self hosted video
+	 *
+	 * @return mixed
+	 */
+	private function render_self_hosted_video( $data_attr ) {
+		$video_metadata = wp_get_attachment_metadata( $this->attribute['sg_video_hosted']['id'] );
+		$video_attr     = sprintf(
+			'%s %s %s %s %s %s %s %s',
+			$data_attr['autoplay'] ? 'autoplay' : '',
+			$data_attr['controls'] ? 'controls' : '',
+			$data_attr['loop'] ? 'loop' : '',
+			$data_attr['mute'] ? 'muted' : '',
+			isset( $video_metadata['height'] ) ? 'height=' . esc_attr( $video_metadata['height'] ) : '',
+			isset( $video_metadata['width'] ) ? 'width=' . esc_attr( $video_metadata['width'] ) : '',
+			( isset( $this->attribute['sg_video_hosted']['url'] ) && ! empty( $this->attribute['sg_video_hosted']['url'] ) ) ? 'src=' . esc_url( $this->attribute['sg_video_hosted']['url'] ) : '',
+			( isset( $this->attribute['sg_video_hosted_poster']['url'] ) && ! empty( $this->attribute['sg_video_hosted_poster']['url'] ) ) ? 'poster=' . esc_attr( $this->attribute['sg_video_hosted_poster']['url'] ) : '',
+		);
+
+		$video   = '<video ' . esc_attr( $video_attr ) . '></video>';
+		$content = '<div id="jkit_video_button_' . $this->unique_id . '" class="jkit-video-self-hosted mfp-hide">' . $video . '</div>';
+
+		return $content;
 	}
 
 	/**
@@ -92,10 +124,11 @@ class Video_Button_View extends View_Abstract {
 			$data['start'] = esc_attr( $this->attribute['sg_video_start_time'] ) ? '1' : '0';
 			$data['end']   = esc_attr( $this->attribute['sg_video_end_time'] ) ? '1' : '0';
 		} else {
-			$data['mute']     = 'yes' === $this->attribute['sg_video_mute'] ? '1' : '0';
-			$data['title']    = 'yes' === $this->attribute['sg_video_intro_title'] ? '1' : '0';
-			$data['portrait'] = 'yes' === $this->attribute['sg_video_intro_portrait'] ? '1' : '0';
-			$data['byline']   = 'yes' === $this->attribute['sg_video_intro_byline'] ? '1' : '0';
+			$data['mute']      = 'yes' === $this->attribute['sg_video_mute'] ? '1' : '0';
+			$data['title']     = 'yes' === $this->attribute['sg_video_intro_title'] ? '1' : '0';
+			$data['portrait']  = 'yes' === $this->attribute['sg_video_intro_portrait'] ? '1' : '0';
+			$data['byline']    = 'yes' === $this->attribute['sg_video_intro_byline'] ? '1' : '0';
+			$data['unique-id'] = 'jkit_video_button_' . esc_attr( $this->unique_id );
 		}
 
 		return $data;

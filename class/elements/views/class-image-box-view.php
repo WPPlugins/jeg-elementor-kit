@@ -69,7 +69,7 @@ class Image_Box_View extends View_Abstract {
 		$body =
 		'<div class="image-box-body">
             <div class="body-inner">' . $title . '
-                <p class="body-description">' . $description . '</p>
+                <div class="body-description">' . $description . '</div>
                 <div class="body-button">' . $button . '</div>
                 ' . $border_bottom . '
             </div>

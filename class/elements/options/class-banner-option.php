@@ -148,12 +148,26 @@ class Banner_Option extends Option_Abstract {
 			'default' => 'Subtitle',
 		);
 
-		$this->options['sg_banner_description'] = array(
-			'type'    => 'textarea',
-			'title'   => esc_html__( 'Description', 'jeg-elementor-kit' ),
+		$this->options['sg_banner_show_description'] = array(
+			'type'    => 'checkbox',
+			'title'   => esc_html__( 'Show Description', 'jeg-elementor-kit' ),
 			'default' => '',
 			'segment' => 'segment_banner',
-			'default' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur blandit sapien lectus, a mollis ante dapibus sit amet. Quisque eget vulputate massa. Orci varius natoque.',
+		);
+
+		$this->options['sg_banner_description'] = array(
+			'type'       => 'wysiwyg',
+			'title'      => esc_html__( 'Description', 'jeg-elementor-kit' ),
+			'default'    => '',
+			'segment'    => 'segment_banner',
+			'default'    => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur blandit sapien lectus, a mollis ante dapibus sit amet. Quisque eget vulputate massa. Orci varius natoque.',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_banner_show_description',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
 		);
 
 		$this->options['sg_button_text'] = array(

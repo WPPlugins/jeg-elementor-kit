@@ -250,6 +250,7 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 
 					case 'image':
 					case 'attach_image':
+					case 'attach_media':
 						$multiple = isset( $option['multiple'] ) ? $option['multiple'] : 1;
 
 						if ( 1 === $multiple ) {
@@ -262,6 +263,7 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 								'label_block' => true,
 								'description' => isset( $option['description'] ) ? $option['description'] : '',
 								'separator'   => isset( $option['separator'] ) ? $option['separator'] : '',
+								'media_types' => isset( $option['media_types'] ) ? $option['media_types'] : array( 'image' ),
 							);
 						} else {
 							$args = array(
@@ -716,15 +718,19 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 							}
 						}
 
-						$default_value = isset( $option['default'] ) ? $option['default'] : array();
+						if ( $repeater_options ) {
+							$repeater->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
+						} else {
+							$default_value = isset( $option['default'] ) ? $option['default'] : array();
 
-						$args['desktop_default'] = $default_value;
+							$args['desktop_default'] = $default_value;
 
-						foreach ( jkit_get_responsive_breakpoints() as $breakpoint ) {
-							$args[ $breakpoint['key'] . '_default' ] = isset( $option[ $breakpoint['key'] . '_default' ] ) ? $option[ $breakpoint['key'] . '_default' ] : $default_value;
+							foreach ( jkit_get_responsive_breakpoints() as $breakpoint ) {
+								$args[ $breakpoint['key'] . '_default' ] = isset( $option[ $breakpoint['key'] . '_default' ] ) ? $option[ $breakpoint['key'] . '_default' ] : $default_value;
+							}
+
+							$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 						}
-
-						$this->add_responsive_control( $id . '_responsive', $args, array( 'position' => isset( $option['position'] ) ? $option['position'] : null ) );
 						break;
 
 					case 'background':
@@ -829,11 +835,12 @@ class Elementor_Kit_Abstract extends Elementor_Abstract {
 
 					case 'typography':
 						$args = array(
-							'name'      => $id . '_content_typography',
-							'label'     => $option['title'],
-							'selector'  => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
-							'separator' => isset( $option['separator'] ) ? $option['separator'] : '',
-							'exclude'   => isset( $option['exclude'] ) ? $option['exclude'] : '',
+							'name'           => $id . '_content_typography',
+							'label'          => $option['title'],
+							'selector'       => isset( $option['selectors']['custom'] ) ? $option['selectors']['custom'] : '{{WRAPPER}} ' . $option['selectors'],
+							'separator'      => isset( $option['separator'] ) ? $option['separator'] : '',
+							'exclude'        => isset( $option['exclude'] ) ? $option['exclude'] : '',
+							'fields_options' => isset( $option['fields_options'] ) ? $option['fields_options'] : array(),
 						);
 
 						if ( isset( $option['dependency'] ) ) {

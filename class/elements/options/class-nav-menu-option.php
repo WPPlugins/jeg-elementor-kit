@@ -853,11 +853,35 @@ class Nav_Menu_Option extends Option_Abstract {
 			'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:first-child a',
 		);
 
+		$this->options['st_submenu_item_border_radius_first'] = array(
+			'type'               => 'dimension',
+			'title'              => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'            => 'style_submenu_item',
+			'allowed_dimensions' => array( 'top', 'right' ),
+			'selectors'          => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:first-child a' => 'border-top-left-radius: {{TOP}}{{UNIT}}; border-top-right-radius: {{RIGHT}}{{UNIT}}',
+				),
+			),
+		);
+
 		$this->options['st_submenu_item_border_last'] = array(
 			'type'      => 'border',
 			'title'     => esc_html__( 'Last Child Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_submenu_item',
 			'selectors' => '.jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:last-child a',
+		);
+
+		$this->options['st_submenu_item_border_radius_last'] = array(
+			'type'               => 'dimension',
+			'title'              => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'            => 'style_submenu_item',
+			'allowed_dimensions' => array( 'bottom', 'left' ),
+			'selectors'          => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu .sub-menu li:last-child a' => 'border-bottom-left-radius: {{LEFT}}{{UNIT}}; border-bottom-right-radius: {{BOTTOM}}{{UNIT}}',
+				),
+			),
 		);
 
 		$this->options['st_submenu_item_text_normal_tab_end'] = array(

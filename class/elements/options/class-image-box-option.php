@@ -319,6 +319,28 @@ class Image_Box_Option extends Option_Abstract {
 			'segment' => 'segment_body',
 		);
 
+		$this->options['st_body_height_border_bottom'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Height Border Bottom', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_body',
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 1000,
+				'step' => 1,
+			),
+			'units'      => array( 'px', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-image-box .border-bottom',
+			'attribute'  => 'height',
+			'responsive' => true,
+			'dependency' => array(
+				array(
+					'field'    => 'sg_body_enable_hover_border_bottom',
+					'operator' => '==',
+					'value'    => true,
+				),
+			),
+		);
+
 		$this->options['sg_body_hover_border_bottom_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Hover Border Bottom Color', 'jeg-elementor-kit' ),

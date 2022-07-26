@@ -410,6 +410,21 @@ class Countdown_Option extends Option_Abstract {
 			),
 		);
 
+		$this->options['st_content_row_gap'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Row Gap', 'jeg-elementor-kit' ),
+			'segment'    => 'style_content',
+			'units'      => array( 'px', '%', 'em' ),
+			'responsive' => true,
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 100,
+				'step' => 1,
+			),
+			'selectors'  => '.jeg-elementor-kit.jkit-countdown',
+			'attribute'  => 'row-gap',
+		);
+
 		$this->options['st_content_vertical_alignment'] = array(
 			'type'       => 'radio',
 			'title'      => esc_html__( 'Vertical Alignment', 'jeg-elementor-kit' ),

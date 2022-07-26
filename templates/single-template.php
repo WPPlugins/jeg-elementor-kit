@@ -10,7 +10,7 @@
 
 <body <?php body_class(); ?>>
 <?php do_action( 'wp_body_open' ); ?>
-<div id="page" class="jkit-template site">
+<div id="page" class="jkit-template <?php echo get_jkit_template_classes( 'single' ); ?> find-single site">
 
 <?php get_the_content(); ?>
 

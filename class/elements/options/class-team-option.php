@@ -981,6 +981,21 @@ class Team_Option extends Option_Abstract {
 			),
 		);
 
+		$this->options['st_image_css_filters'] = array(
+			'type'       => 'css_filter',
+			'title'      => esc_html__( 'CSS Filters', 'jeg-elementor-kit' ),
+			'segment'    => 'style_image',
+			'default'    => '',
+			'selectors'  => '.jeg-elementor-kit.jkit-team .profile-box .profile-card .profile-header img',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_member_style',
+					'operator' => 'in',
+					'value'    => array( 'default', 'hover-social' ),
+				),
+			),
+		);
+
 		$this->options['st_image_margin_bottom'] = array(
 			'type'       => 'slider',
 			'title'      => esc_html__( 'Margin Bottom', 'jeg-elementor-kit' ),

@@ -49,6 +49,8 @@ class Template {
 	private function setup_hook() {
 		add_action( 'wp', array( $this, 'header_footer_template' ) );
 		add_filter( 'template_include', array( $this, 'custom_template' ), 11 );
+
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 	}
 
 	/**
@@ -62,6 +64,13 @@ class Template {
 		}
 
 		return static::$instance;
+	}
+
+	/**
+	 * Enqueue Styles
+	 */
+	public function enqueue_styles() {
+		\Elementor\Plugin::$instance->frontend->enqueue_styles();
 	}
 
 	/**
@@ -251,6 +260,9 @@ class Template {
 					case 'archives':
 						$flag = $flag && $this->condition_archive( $condition );
 						break;
+					case 'shop_page':
+						$flag = $flag && $this->condition_shop_page( $condition );
+						break;
 					case 'product_cat':
 					case 'product_tag':
 						$flag = $flag && $this->condition_product_terms( $post_id, $condition, $condition['location'] );
@@ -265,6 +277,25 @@ class Template {
 		}
 
 		return $flag;
+	}
+
+	/**
+	 * Check shop page condition
+	 */
+	public function condition_shop_page( $condition ) {
+		$flag = ( function_exists( 'is_shop' ) && is_shop() );
+
+		if ( 'include' === $condition['enclose'] ) {
+			if ( ! $flag ) {
+				return false;
+			}
+		} else {
+			if ( $flag ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**

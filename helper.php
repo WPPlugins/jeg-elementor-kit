@@ -30,6 +30,7 @@ if ( ! function_exists( 'jkit_get_menu_option' ) ) {
 	}
 }
 
+
 if ( ! function_exists( 'jkit_edit_post' ) ) {
 	/**
 	 * Get post edit link
@@ -363,6 +364,35 @@ if ( ! function_exists( 'jkit_get_element' ) ) {
 		wp_reset_postdata();
 
 		return $result;
+	}
+}
+if ( ! function_exists( 'get_jkit_template_classes' ) ) {
+	/**
+	 * Get JKit additional temlpate classes
+	 *
+	 * @param $template
+	 *
+	 * @return string
+	 */
+	function get_jkit_template_classes( $template = 'header' ) {
+		$html_classes = '';
+		$classes      = array();
+
+		if ( 'header' === $template ) {
+			$classes = apply_filters( 'jkit_header_template_classes', array() );
+		} elseif ( '404' === $template ) {
+			$classes = apply_filters( 'jkit_404_template_classes', array() );
+		} elseif ( 'single' === $template ) {
+			$classes = apply_filters( 'jkit_single_template_classes', array() );
+		}
+
+		if ( $classes && ! empty( $classes ) ) {
+			foreach ( $classes as $class ) {
+				$html_classes .= $class . ' ';
+			}
+		}
+
+		return $html_classes;
 	}
 }
 

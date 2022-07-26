@@ -558,7 +558,7 @@ class View_Abstract extends Elements_View_Abstract {
 	 * Build block content separately
 	 */
 	protected function build_content_separately( $name ) {
-		if ( $this->is_on_editor() ) {
+		if ( $this->is_on_editor() || is_preview() ) {
 			return $this->build_content_backend( $name );
 		} else {
 			return $this->build_content_frontend( $name );

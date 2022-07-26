@@ -32,7 +32,7 @@ class Banner_View extends View_Abstract {
 
 		$subtitle    = '<h5 class="jkit-banner-subtitle">' . esc_attr( $this->attribute['sg_banner_subtitle'] ) . '</h5>';
 		$title       = '<h4 class="jkit-banner-title">' . esc_attr( $this->attribute['sg_banner_title'] ) . '</h4>';
-		$description = '<div class="jkit-banner-description">' . esc_attr( $this->attribute['sg_banner_description'] ) . '</div>';
+		$description = $this->attribute['sg_banner_show_description'] === 'yes' ? '<div class="jkit-banner-description">' . $this->attribute['sg_banner_description'] . '</div>' : '';
 
 		$before_box_sale_text = '<div class="jkit-banner-box-sale-before-text">' . esc_attr( $this->attribute['sg_box_sale_before_text'] ) . '</div>';
 		$box_sale_unit        = '<span class="jkit-banner-box-sale-unit">' . esc_attr( $this->attribute['sg_box_sale_unit'] ) . '</span>';

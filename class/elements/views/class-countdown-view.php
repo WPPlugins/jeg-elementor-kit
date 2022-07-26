@@ -23,7 +23,7 @@ class Countdown_View extends View_Abstract {
 	public function build_content() {
 		$date           = esc_attr( $this->attribute['sg_content_date'] );
 		$label_position = esc_attr( $this->attribute['st_content_label_position'] );
-		$due_date       = gmdate( 'Y-m-d H:i:s', strtotime( $date ) );
+		$due_date       = gmdate( 'Y-m-d\TH:i:s', strtotime( $date ) );
 		$data           = array_merge( array( 'due-date' => $due_date ), $this->expired_data() );
 		$separator      = 'yes' === $this->attribute['sg_content_separator_enable'] ? 'separator-enable' : '';
 		$timer          = '';

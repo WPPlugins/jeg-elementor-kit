@@ -10,6 +10,6 @@
 
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<div id="page" class="jkit-template site">
+<div id="page" class="jkit-template <?php echo get_jkit_template_classes( 'header' ) ?> site">
 
 <?php do_action( 'jkit_header' ); ?>

@@ -16,7 +16,7 @@ if ( 'elementor_canvas' === $page_template ) {
 		</head>
 		<body <?php body_class(); ?>>
 			<?php wp_body_open(); ?>
-			<div id="page" class="jkit-template site">
+			<div id="page" class="jkit-template <?php echo get_jkit_template_classes( '404' ); ?> find-404 site">
 				<?php echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $notfound_template, true ); ?>
 			</div>
 			<?php wp_footer(); ?>

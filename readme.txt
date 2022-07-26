@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.4.3
+Stable tag: 2.4.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -86,6 +86,29 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+= 2.4.4 - 26-07-2022 =
+- Improvement: Add a self-hosted video option for the Video Button widget
+* Improvement: Add Gap option for next-previous button pagination
+* Improvement: Add show description option for Banner widget
+* Improvement: Add transition duration option for Product Carousel widget
+* Improvement: Add CSS filter option for Image in Team widget
+* Improvement: Add Row Gap option in Countdown widget
+* Improvement: Add Button and Form Fields style option in Post Comment widget
+* Improvement: Add Border Radius option for First and Last Sub Menu Item in Nav Menu widget
+* Improvement: Add Height option for border bottom in Image Box widget
+* Fix: Countdown widget not working in Safari browser
+* Fix: Default style in Fun Fact widget, Image Box widget, and Nav Menu widget
+* Fix: Description color option not working in Image Box widget
+* Fix: Pagination in Post Block widget
+* Fix: Gallery widget issue
+* Fix: Description default style issue in Image Box widget
+* Fix: Elementor Frontend CSS Enqueue issue in template
+* Fix: Disabled Next Prev style issue
+* Tweak: Render Content Backend on Preview
+* Tweak: Change justify content and align items default options in Fun Fact widget
+* Tweak: Change Gutenverse banner position in dashboard template
+* Tweak: Add new condition for template
 
 = 2.4.3 - 13-06-2022 =
 * Improvement: Add Product Category option on Product Grid widget
