@@ -34,22 +34,22 @@ class Upload extends Field_Abstract {
 			</div>
 			<div class="widget-right">
 				<div class="upload-wrapper">
-					<figure class="jeg-file-attachment" data-placeholder="<?php echo esc_attr__( 'No File Selected', 'jeg' ); ?>" >
+					<figure class="jeg-file-attachment" data-placeholder="<?php echo esc_attr__( 'No File Selected', 'jeg-elementor-kit' ); ?>" >
 						<# if ( data.value ) { #>
 							<# var defaultFilename = ( data.filename ) ? data.filename : data.default; #>
 							<span class="file"><span class="dashicons dashicons-media-default"></span> {{ defaultFilename }}</span>
 						<# } else { #>
-							<?php echo esc_attr__( 'No File Selected', 'jeg' ); ?>
+							<?php echo esc_attr__( 'No File Selected', 'jeg-elementor-kit' ); ?>
 						<# } #>
 					</figure>
 
 					<div class="actions">
-						<button type="button" class="button remove-button<# if ( ! data.value ) { #> hidden<# } #>"><?php echo esc_attr__( 'Remove', 'jeg' ); ?></button>
-						<button type="button" class="button upload-button" data-label="<?php echo esc_attr__( 'Add File', 'jeg' ); ?>" data-alt-label="<?php echo esc_attr__( 'Change File', 'jeg' ); ?>" >
+						<button type="button" class="button remove-button<# if ( ! data.value ) { #> hidden<# } #>"><?php echo esc_attr__( 'Remove', 'jeg-elementor-kit' ); ?></button>
+						<button type="button" class="button upload-button" data-label="<?php echo esc_attr__( 'Add File', 'jeg-elementor-kit' ); ?>" data-alt-label="<?php echo esc_attr__( 'Change File', 'jeg-elementor-kit' ); ?>" >
 							<# if ( data.value ) { #>
-								<?php echo esc_attr__( 'Change File', 'jeg' ); ?>
+								<?php echo esc_attr__( 'Change File', 'jeg-elementor-kit' ); ?>
 							<# } else { #>
-								<?php echo esc_attr__( 'Add File', 'jeg' ); ?>
+								<?php echo esc_attr__( 'Add File', 'jeg-elementor-kit' ); ?>
 							<# } #>
 						</button>
 						<# if ( data.value && data.value.id ) { #>

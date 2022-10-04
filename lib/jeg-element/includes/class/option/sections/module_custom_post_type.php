@@ -15,8 +15,8 @@ if ( ! empty( $post_types ) && is_array( $post_types ) ) {
 			'transport'   => 'postMessage',
 			'default'     => true,
 			'type'        => 'jeg-toggle',
-			'label'       => sprintf( esc_html__( 'Enable %s Post Type', 'jeg-element' ), $label ),
-			'description' => sprintf( esc_html__( 'Enable %s post type and their custom taxonomy as content filter.', 'jeg-element' ), strtolower( $label ) ),
+			'label'       => sprintf( esc_html__( 'Enable %s Post Type', 'jeg-elementor-kit' ), $label ),
+			'description' => sprintf( esc_html__( 'Enable %s post type and their custom taxonomy as content filter.', 'jeg-elementor-kit' ), strtolower( $label ) ),
 		);
 	}
 } else {
@@ -24,8 +24,8 @@ if ( ! empty( $post_types ) && is_array( $post_types ) ) {
 		'id'          => 'jeg[enable_post_type_alert]',
 		'type'        => 'jeg-alert',
 		'default'     => 'info',
-		'label'       => esc_html__( 'Notice', 'jeg-element' ),
-		'description' => esc_html__( 'There\'s no custom post type found.', 'jeg-element' ),
+		'label'       => esc_html__( 'Notice', 'jeg-elementor-kit' ),
+		'description' => esc_html__( 'There\'s no custom post type found.', 'jeg-elementor-kit' ),
 	);
 }
 

@@ -178,7 +178,7 @@ class Repeater extends Field_Abstract {
 									<# if ( field.description ) { #>
 										<span class="description customize-control-description">{{{ field.description }}}</span>
 									<# } #>
-									<input class="color-picker-hex" type="text" maxlength="7" placeholder="<?php echo esc_attr__( 'Hex Value', 'jeg' ); ?>"  value="{{{ field.default }}}" data-field="{{{ fieldID }}}" {{ defaultValue }} />
+									<input class="color-picker-hex" type="text" maxlength="7" placeholder="<?php echo esc_attr__( 'Hex Value', 'jeg-elementor-kit' ); ?>"  value="{{{ field.default }}}" data-field="{{{ fieldID }}}" {{ defaultValue }} />
 
 								</label>
 
@@ -203,22 +203,22 @@ class Repeater extends Field_Abstract {
 									<# } #>
 								</label>
 
-								<figure class="jeg-image-attachment" data-placeholder="<?php echo esc_attr__( 'No Image Selected', 'jeg' ); ?>" >
+								<figure class="jeg-image-attachment" data-placeholder="<?php echo esc_attr__( 'No Image Selected', 'jeg-elementor-kit' ); ?>" >
 									<# if ( field.default ) { #>
 										<# var defaultImageURL = ( field.default.url ) ? field.default.url : field.default; #>
 										<img src="{{{ defaultImageURL }}}">
 									<# } else { #>
-										<?php echo esc_attr__( 'No Image Selected', 'jeg' ); ?>
+										<?php echo esc_attr__( 'No Image Selected', 'jeg-elementor-kit' ); ?>
 									<# } #>
 								</figure>
 
 								<div class="actions">
-									<button type="button" class="button remove-button<# if ( ! field.default ) { #> hidden<# } #>"><?php echo esc_attr__( 'Remove', 'jeg' ); ?></button>
-									<button type="button" class="button upload-button" data-label=" <?php echo esc_attr__( 'Add Image', 'jeg' ); ?>" data-alt-label="<?php echo esc_attr__( 'Change Image', 'jeg' ); ?>" >
+									<button type="button" class="button remove-button<# if ( ! field.default ) { #> hidden<# } #>"><?php echo esc_attr__( 'Remove', 'jeg-elementor-kit' ); ?></button>
+									<button type="button" class="button upload-button" data-label=" <?php echo esc_attr__( 'Add Image', 'jeg-elementor-kit' ); ?>" data-alt-label="<?php echo esc_attr__( 'Change Image', 'jeg-elementor-kit' ); ?>" >
 										<# if ( field.default ) { #>
-											<?php echo esc_attr__( 'Change Image', 'jeg' ); ?>
+											<?php echo esc_attr__( 'Change Image', 'jeg-elementor-kit' ); ?>
 										<# } else { #>
-											<?php echo esc_attr__( 'Add Image', 'jeg' ); ?>
+											<?php echo esc_attr__( 'Add Image', 'jeg-elementor-kit' ); ?>
 										<# } #>
 									</button>
 									<# if ( field.default.id ) { #>
@@ -239,22 +239,22 @@ class Repeater extends Field_Abstract {
 									<# } #>
 								</label>
 
-								<figure class="jeg-file-attachment" data-placeholder="<?php echo esc_attr__( 'No File Selected', 'jeg' ); ?>" >
+								<figure class="jeg-file-attachment" data-placeholder="<?php echo esc_attr__( 'No File Selected', 'jeg-elementor-kit' ); ?>" >
 									<# if ( field.default ) { #>
 										<# var defaultFilename = ( field.default.filename ) ? field.default.filename : field.default; #>
 										<span class="file"><span class="dashicons dashicons-media-default"></span> {{ defaultFilename }}</span>
 									<# } else { #>
-										<?php echo esc_attr__( 'No File Selected', 'jeg' ); ?>
+										<?php echo esc_attr__( 'No File Selected', 'jeg-elementor-kit' ); ?>
 									<# } #>
 								</figure>
 
 								<div class="actions">
-									<button type="button" class="button remove-button<# if ( ! field.default ) { #> hidden<# } #>"><?php echo esc_attr__( 'Remove', 'jeg' ); ?></button>
-									<button type="button" class="button upload-button" data-label="<?php echo esc_attr__( 'Add File', 'jeg' ); ?>" data-alt-label="<?php echo esc_attr__( 'Change File', 'jeg' ); ?>" >
+									<button type="button" class="button remove-button<# if ( ! field.default ) { #> hidden<# } #>"><?php echo esc_attr__( 'Remove', 'jeg-elementor-kit' ); ?></button>
+									<button type="button" class="button upload-button" data-label="<?php echo esc_attr__( 'Add File', 'jeg-elementor-kit' ); ?>" data-alt-label="<?php echo esc_attr__( 'Change File', 'jeg-elementor-kit' ); ?>" >
 										<# if ( field.default ) { #>
-											<?php echo esc_attr__( 'Change File', 'jeg' ); ?>
+											<?php echo esc_attr__( 'Change File', 'jeg-elementor-kit' ); ?>
 										<# } else { #>
-											<?php echo esc_attr__( 'Add File', 'jeg' ); ?>
+											<?php echo esc_attr__( 'Add File', 'jeg-elementor-kit' ); ?>
 										<# } #>
 									</button>
 									<# if ( field.default && field.default.id ) { #>
@@ -281,7 +281,7 @@ class Repeater extends Field_Abstract {
 
 						</div>
 					<# }); #>
-					<button type="button" class="button-link repeater-row-remove"><?php echo esc_attr__( 'delete', 'jeg' ); ?></button>
+					<button type="button" class="button-link repeater-row-remove"><?php echo esc_attr__( 'delete', 'jeg-elementor-kit' ); ?></button>
 				</div>
 			</li>
 		<?php

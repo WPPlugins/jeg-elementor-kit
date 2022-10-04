@@ -7,12 +7,12 @@ $options[] = array(
 	'option_type' => 'option',
 	'type'        => 'jeg-alert',
 	'default'     => 'info',
-	'label'       => esc_html__( 'Notice', 'jeg-element' ),
+	'label'       => esc_html__( 'Notice', 'jeg-elementor-kit' ),
 	'description' => wp_kses( __(
 		'<ul>
             <li>Every element will behave differently when option changed depend on default meta on each element</li>
         </ul>',
-		'jeg-element' ), wp_kses_allowed_html() ),
+		'jeg-elementor-kit' ), wp_kses_allowed_html() ),
 );
 
 $options[] = array(
@@ -21,8 +21,8 @@ $options[] = array(
 	'transport'   => 'refresh',
 	'default'     => true,
 	'type'        => 'jeg-toggle',
-	'label'       => esc_html__( 'Show Block Meta', 'jeg-element' ),
-	'description' => esc_html__( 'Show meta for block', 'jeg-element' ),
+	'label'       => esc_html__( 'Show Block Meta', 'jeg-elementor-kit' ),
+	'description' => esc_html__( 'Show meta for block', 'jeg-elementor-kit' ),
 );
 
 $options[] = array(
@@ -31,8 +31,8 @@ $options[] = array(
 	'transport'       => 'refresh',
 	'default'         => true,
 	'type'            => 'jeg-toggle',
-	'label'           => esc_html__( 'Show Block Meta - Author', 'jeg-element' ),
-	'description'     => esc_html__( 'Show author on meta block', 'jeg-element' ),
+	'label'           => esc_html__( 'Show Block Meta - Author', 'jeg-elementor-kit' ),
+	'description'     => esc_html__( 'Show author on meta block', 'jeg-elementor-kit' ),
 	'active_callback' => array(
 		array(
 			'setting'  => 'jeg[show_block_meta]',
@@ -48,8 +48,8 @@ $options[] = array(
 	'transport'       => 'refresh',
 	'default'         => true,
 	'type'            => 'jeg-toggle',
-	'label'           => esc_html__( 'Show Block Meta - Date', 'jeg-element' ),
-	'description'     => esc_html__( 'Show date on meta block', 'jeg-element' ),
+	'label'           => esc_html__( 'Show Block Meta - Date', 'jeg-elementor-kit' ),
+	'description'     => esc_html__( 'Show date on meta block', 'jeg-elementor-kit' ),
 	'active_callback' => array(
 		array(
 			'setting'  => 'jeg[show_block_meta]',
@@ -65,11 +65,11 @@ $options[] = array(
 	'transport'       => 'refresh',
 	'default'         => 'modified',
 	'type'            => 'jeg-select',
-	'label'           => esc_html__( 'Post Date Meta', 'jeg-element' ),
-	'description'     => esc_html__( 'Choose which post date type that you want to show for global post date meta.', 'jeg-element' ),
+	'label'           => esc_html__( 'Post Date Meta', 'jeg-elementor-kit' ),
+	'description'     => esc_html__( 'Choose which post date type that you want to show for global post date meta.', 'jeg-elementor-kit' ),
 	'choices'         => array(
-		'publish'  => esc_attr__( 'Publish Date', 'jeg-element' ),
-		'modified' => esc_attr__( 'Modified Date', 'jeg-element' ),
+		'publish'  => esc_attr__( 'Publish Date', 'jeg-elementor-kit' ),
+		'modified' => esc_attr__( 'Modified Date', 'jeg-elementor-kit' ),
 	),
 	'active_callback' => array(
 		array(
@@ -91,8 +91,8 @@ $options[] = array(
 	'transport'       => 'refresh',
 	'default'         => true,
 	'type'            => 'jeg-toggle',
-	'label'           => esc_html__( 'Show Block Meta - Comment', 'jeg-element' ),
-	'description'     => esc_html__( 'Show comment icon on meta block', 'jeg-element' ),
+	'label'           => esc_html__( 'Show Block Meta - Comment', 'jeg-elementor-kit' ),
+	'description'     => esc_html__( 'Show comment icon on meta block', 'jeg-elementor-kit' ),
 	'active_callback' => array(
 		array(
 			'setting'  => 'jeg[show_block_meta]',

@@ -386,9 +386,11 @@ if ( ! function_exists( 'get_jkit_template_classes' ) ) {
 			$classes = apply_filters( 'jkit_single_template_classes', array() );
 		}
 
+		$classes = apply_filters( 'jkit_custom_template_classes', $classes, $template );
+
 		if ( $classes && ! empty( $classes ) ) {
 			foreach ( $classes as $class ) {
-				$html_classes .= $class . ' ';
+				$html_classes .= sanitize_html_class( $class ) . ' ';
 			}
 		}
 
@@ -448,8 +450,7 @@ if ( ! function_exists( 'jkit_get_elementor_saved_template_option' ) ) {
 			'posts_per_page' => -1,
 		);
 
-		$args = array_replace( $default_args, $args );
-
+		$args           = array_replace( $default_args, $args );
 		$page_templates = get_posts( $args );
 
 		if ( ! empty( $page_templates ) && ! is_wp_error( $page_templates ) ) {
@@ -560,12 +561,13 @@ if ( ! function_exists( 'jkit_remove_form_control' ) ) {
 	 */
 	function jkit_remove_form_control() {
 		$conditions = false;
+		$page       = isset( $_GET['page'] ) ? sanitize_text_field( $_GET['page'] ) : '';
 
-		if ( isset( $_GET['page'] ) ) {
+		if ( $page ) {
 			$lists = array( 'gf_', 'formidable', 'bookly-' );
 
 			foreach ( $lists as $list ) {
-				if ( strpos( $_GET['page'], $list ) !== false ) {
+				if ( strpos( $page, $list ) !== false ) {
 					$conditions = true;
 					break;
 				}
@@ -581,23 +583,36 @@ if ( ! function_exists( 'jkit_render_guteverse_banner' ) ) {
 	 * Render Gutenverse Banner
 	 */
 	function jkit_render_guteverse_banner() {
+		$fetch = wp_remote_post( 'https://gutenverse.com/wp-json/gutenverse-banner/v1/bannerdata' );
+		if ( $fetch ) {
+			$data = wp_remote_retrieve_body( $fetch );
+			$data = json_decode( $data );
+		}
+
 		$banner_assets = JEG_ELEMENTOR_KIT_URL . '/assets/banner/gutenverse/';
+
+		wp_enqueue_style( 'gutenverse-banner', $banner_assets . 'style.css', array(), JEG_ELEMENTOR_KIT_VERSION );
 		?>
-		<div class="gutenverse-banner">
-			<link rel="stylesheet" href="<?php echo $banner_assets; ?>style.css">
+		<div class="gutenverse-banner <?php echo ( isset( $data->url ) && isset( $data->banner ) ) ? 'fetch' : ''; ?>">
+			<?php if ( isset( $data->url ) && isset( $data->banner ) ) : ?>	
+				<a href="<?php echo esc_url( $data->url ); ?>" target="_blank">
+					<img src="<?php echo esc_url( $data->banner ); ?>" width="300px" height="300px" loading="lazy" alt="Logo"/>
+				</a>
+			<?php else : ?>
 			<div class="banner-content">
-				<div class="logo-wrapper"><img class="logo" src="<?php echo $banner_assets; ?>gutenverse-logo.svg" alt="Logo" /></div>
+				<div class="logo-wrapper"><img class="logo" src="<?php echo esc_url( $banner_assets ); ?>gutenverse-logo.svg" loading="lazy" alt="Logo" /></div>
 				<div class="main-content">
 					Advanced Addons for Gutenberg Or Fullsite Editing (FSE)
 				</div>
 				<div class="buttons">
 					<div class="plugin-link">
-						<a href="<?php echo network_admin_url( 'plugin-install.php?s=gutenverse&tab=search&type=term' ); ?>" target="_blank" rel="noreferrer">
+						<a href="<?php echo esc_url( network_admin_url( 'plugin-install.php?s=gutenverse&tab=search&type=term' ) ); ?>" target="_blank" rel="noreferrer">
 							Try Gutenverse
 						</a>
 					</div>
 				</div>
 			</div>
+			<?php endif; ?>
 		</div>
 		<?php
 	}

@@ -388,7 +388,7 @@ class Ajax {
 			array_unshift( $keys, $post_id );
 			$this->update_post_sequence( $keys );
 
-			$element = jkit_get_element_data( $_POST['type'] );
+			$element = apply_filters( 'jkit_element_data_clone', jkit_get_element_data( $_POST['type'] ), $_POST['type'], $_POST['page'] );
 			wp_send_json_success( $element );
 		}
 	}
@@ -444,13 +444,14 @@ class Ajax {
 	 */
 	public function create_element() {
 		if ( $this->is_nonce_valid() ) {
-			$published = jkit_get_element_data( $_POST['type'] )['publish'];
+			$post_type = sanitize_key($_POST['type']);
+			$published = jkit_get_element_data( $post_type )['publish'];
 			$keys      = jkit_extract_ids( $published );
 			$data      = jeg_sanitize_input_field( $_POST ['data'] );
 			$condition = isset( $data['condition'] ) ? $data['condition'] : '';
 			$post_args = array(
 				'post_title'  => $data['option']['title'],
-				'post_type'   => $_POST['type'],
+				'post_type'   => $post_type,
 				'post_status' => 'publish',
 				'meta_input'  => array(
 					'_elementor_edit_mode'     => 'builder',
@@ -461,19 +462,20 @@ class Ajax {
 			);
 			$meta      = null;
 
-			if ( isset( $_POST['type'] ) && 'jkit-template' === $_POST['type'] ) {
+			if ( isset( $post_type ) && 'jkit-template' === $post_type ) {
+				$page = sanitize_key($_POST['page']);
 				$post_args['meta_input']['_wp_page_template']  = 'elementor_header_footer';
-				$post_args['meta_input']['jkit-template-type'] = $_POST['page'];
-				$meta = $_POST['page'];
-			}
+				$post_args['meta_input']['jkit-template-type'] = $page;
+				$meta = $page;
+			};
 
 			$post_id = wp_insert_post( $post_args );
 
-			update_post_meta( $post_id, Dashboard::$jkit_condition, $condition );
+			update_post_meta( $post_id, sanitize_key(Dashboard::$jkit_condition), $condition );
 			array_unshift( $keys, $post_id );
 			$this->update_post_sequence( $keys );
 
-			$element = jkit_get_element_data( $_POST['type'], $meta );
+			$element = jkit_get_element_data( $post_type, $meta );
 			wp_send_json_success( $element );
 		}
 		wp_send_json_error();
@@ -551,17 +553,17 @@ class Ajax {
 	 */
 	public function update_element() {
 		if ( $this->is_nonce_valid() ) {
-			$data      = jeg_sanitize_input_field( $_POST )['data'];
-			$condition = isset( $data['condition'] ) ? $data['condition'] : '';
-
+			$data		= jeg_sanitize_input_field( $_POST )['data'];
+			$condition	= isset( $data['condition'] ) ? $data['condition'] : '';
+			$post_id	= sanitize_post_field('post_id', $_POST['id'], $_POST['id']);
 			wp_update_post(
 				array(
-					'ID'         => $_POST['id'],
+					'ID'         => $post_id,
 					'post_title' => $data['option']['title'],
 				)
 			);
 
-			update_post_meta( $_POST['id'], Dashboard::$jkit_condition, $condition );
+			update_post_meta( $post_id, sanitize_key(Dashboard::$jkit_condition), $condition );
 			wp_send_json_success( $condition );
 		}
 		wp_send_json_error();

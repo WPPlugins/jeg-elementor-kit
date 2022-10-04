@@ -111,9 +111,9 @@ class Shortcode_Generator {
 		wp_localize_script( 'jeg-shortcode-generator', 'jelement', array(
 			'nonce'    => wp_create_nonce( 'jeg_element' ),
 			'elements' => $this->get_registered_element(),
-			'title'    => esc_html__( 'Shortcode Generator', 'jeg_element' ),
-			'close'    => esc_html__( 'Close', 'jeg_element' ),
-			'generate' => esc_html__( 'Generate', 'jeg_element' ),
+			'title'    => esc_html__( 'Shortcode Generator', 'jeg-elementor-kit' ),
+			'close'    => esc_html__( 'Close', 'jeg-elementor-kit' ),
+			'generate' => esc_html__( 'Generate', 'jeg-elementor-kit' ),
 		) );
 	}
 

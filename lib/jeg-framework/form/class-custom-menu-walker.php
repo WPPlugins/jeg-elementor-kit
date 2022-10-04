@@ -83,7 +83,7 @@ class Custom_Menu_Walker extends \Walker_Nav_Menu_Edit {
 		<div class='jeg-clearfix'></div>
 		<div class='jeg-form-wrapper'>
 			<div class='jeg-form-loader'>
-				<?php esc_html_e( 'Loading Option', 'jeg' ); ?>
+				<?php esc_html_e( 'Loading Option', 'jeg-elementor-kit' ); ?>
 			</div>
 		</div>
 		<?php

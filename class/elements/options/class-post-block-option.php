@@ -303,17 +303,23 @@ class Post_Block_Option extends Option_Abstract {
 		);
 
 		$this->options['sg_content_column'] = array(
-			'type'       => 'slider',
-			'title'      => esc_html__( 'Column', 'jeg-elementor-kit' ),
-			'segment'    => 'segment_content',
-			'default'    => 1,
-			'options'    => array(
+			'type'           => 'slider',
+			'title'          => esc_html__( 'Column', 'jeg-elementor-kit' ),
+			'segment'        => 'segment_content',
+			'default'        => 1,
+			'tablet_default' => array(
+				'size' => 1,
+			),
+			'mobile_detault' => array(
+				'size' => 1,
+			),
+			'options'        => array(
 				'min'  => 1,
 				'max'  => 3,
 				'step' => 1,
 			),
-			'responsive' => true,
-			'selectors'  => array(
+			'responsive'     => true,
+			'selectors'      => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-posts' => 'grid-template-columns: repeat({{SIZE}}, minmax(0, 1fr));',
 				),

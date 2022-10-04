@@ -23,7 +23,7 @@ class Icon_Box_View extends View_Abstract {
 		$container_hover_animation = esc_attr( $this->attribute['st_container_hover_animation'] );
 		$icon_hover_animation      = esc_attr( $this->attribute['st_icon_hover_animation'] );
 		$icon_description          = nl2br( $this->attribute['sg_icon_description'] );
-		$icon_position             = esc_attr( $this->attribute['sg_setting_icon_position'] );
+		$icon_position             = ( 'top' !== $this->attribute['sg_setting_icon_position'] && empty( $this->attribute['sg_setting_icon_position_responsive'] ) ) ? esc_attr( $this->attribute['sg_setting_icon_position'] ) : esc_attr( $this->attribute['sg_setting_icon_position_responsive'] );
 		$icon_color_style          = esc_attr( $this->attribute['sg_icon_color_style'] );
 
 		$header      = 'none' !== $this->attribute['sg_icon_type'] ? '<div class="icon-box icon-box-header elementor-animation-' . $icon_hover_animation . '"><div class="icon style-' . $icon_color_style . '">' . $this->render_icon() . '</div></div>' : '';

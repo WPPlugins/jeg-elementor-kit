@@ -73,7 +73,7 @@ class Spacing extends Control_Abstract {
 							<h5>{{ choiceKey }}</h5>
 							<div class="{{ choiceKey }} input-wrapper">
 								<input type="text" value="{{ data.value[ choiceKey ] }}"/>
-								<span class="invalid-value"><?php echo esc_attr__( 'Value Invalid', 'jeg' ); ?></span>
+								<span class="invalid-value"><?php echo esc_attr__( 'Value Invalid', 'jeg-elementor-kit' ); ?></span>
 							</div>
 						</div>
 					<# } #>

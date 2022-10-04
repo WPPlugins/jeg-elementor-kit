@@ -47,13 +47,15 @@ abstract class Template_Dashboard_Abstract {
 	protected function config() {
 		/** Option */
 		$option = array();
+
 		foreach ( static::main_fields() as $key => $field ) {
 			$option[ $key ] = jeg_prepare_field( $key, $field );
 		}
 
 		/** Option */
 		$condition = array();
-		$page      = isset( $_GET['page'] ) ? $_GET['page'] : '';
+		$page      = isset( $_GET['page'] ) ? sanitize_key( $_GET['page'] ) : '';
+
 		foreach ( static::condition_fields( null, $page ) as $key => $field ) {
 			$condition[ $key ] = jeg_prepare_field( $key, $field );
 		}
@@ -75,7 +77,7 @@ abstract class Template_Dashboard_Abstract {
 			),
 			'nonce'   => wp_create_nonce( jkit_get_nonce_identifier() ),
 			'ajax'    => admin_url( 'admin-ajax.php' ),
-			'page'    => isset( $_GET['page'] ) ? $_GET['page'] : '',
+			'page'    => $page,
 			'lang'    => $this->language(),
 			'success' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
 		);
@@ -489,7 +491,7 @@ abstract class Template_Dashboard_Abstract {
 			'create'          => esc_html__( 'Create', 'jeg-elementor-kit' ),
 			'createcondition' => esc_html__( 'Create filter condition', 'jeg-elementor-kit' ),
 			'addcondition'    => esc_html__( 'Add Condition', 'jeg-elementor-kit' ),
-			'elementname'     => esc_html__( 'Element Name', 'jeg-elementor-kit' ),
+			'elementname'     => esc_html__( 'Template Name', 'jeg-elementor-kit' ),
 			'priority'        => esc_html__( 'Priority', 'jeg-elementor-kit' ),
 			'edit'            => esc_html__( 'Edit', 'jeg-elementor-kit' ),
 			'clone'           => esc_html__( 'Clone', 'jeg-elementor-kit' ),

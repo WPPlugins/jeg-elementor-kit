@@ -102,8 +102,8 @@ abstract class Divi_Builder_Abstract extends \ET_Builder_Module {
 					'description' => isset( $option['description'] ) ? $option['description'] : '',
 					'default'     => isset( $option['default'] ) ? $option['default'] : '',
 					'options'     => array(
-						'on'  => esc_html__( 'Yes', 'jeg-element' ),
-						'off' => esc_html__( 'No', 'jeg-element' ),
+						'on'  => esc_html__( 'Yes', 'jeg-elementor-kit' ),
+						'off' => esc_html__( 'No', 'jeg-elementor-kit' ),
 					),
 				);
 				break;

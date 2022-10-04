@@ -86,7 +86,7 @@ class Image {
 	public function custom_size( $sizes ) {
 		$image_sizes = $this->get_image_sizes();
 		foreach ( $image_sizes as $key => $size ) {
-			$sizes[ $key ] = esc_html__( 'Custom Size', 'jeg-element' );
+			$sizes[ $key ] = esc_html__( 'Custom Size', 'jeg-elementor-kit' );
 		}
 
 		return $sizes;

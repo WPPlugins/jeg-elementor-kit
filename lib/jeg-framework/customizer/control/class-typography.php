@@ -75,7 +75,7 @@ class Typography extends Control_Abstract {
 				<# if ( data.choices['fonts'] ) { data.fonts = data.choices['fonts']; } #>
 				<div class="font-family">
 					<h5>Font Family</h5>
-					<select id="jeg-typography-font-family-{{{ data.id }}}" placeholder="<?php echo esc_attr__('Select Font Family', 'jeg'); ?>"></select>
+					<select id="jeg-typography-font-family-{{{ data.id }}}" placeholder="<?php echo esc_attr__('Select Font Family', 'jeg-elementor-kit'); ?>"></select>
 				</div>
 				<# if ( true === data.show_variants || false !== data.default.variant ) { #>
 					<div class="variant hide-on-standard-fonts jeg-variant-wrapper">

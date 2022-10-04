@@ -132,6 +132,7 @@ class Dashboard {
 
 		add_action( 'admin_footer', array( $this, 'admin_footer' ) );
 		add_action( 'admin_footer', array( $this, 'print_script_template' ) );
+		add_filter( 'admin_footer_text', array( $this, 'thankyou_text' ) );
 	}
 
 	/**
@@ -160,13 +161,14 @@ class Dashboard {
 		}
 
 		global $pagenow;
+		$page = isset( $_GET['page'] ) ? sanitize_text_field( $_GET['page'] ) : '';
 
-		if ( $pagenow == 'admin.php' && isset( $_GET['page'] ) && self::$dashboard === $_GET['page'] ) {
+		if ( $pagenow == 'admin.php' && $page && self::$dashboard === $page ) {
 			wp_safe_redirect( menu_page_url( self::$settings, false ) );
 			exit;
 		}
 
-		if ( $pagenow == 'admin.php' && isset( $_GET['page'] ) && self::$templates === $_GET['page'] ) {
+		if ( $pagenow == 'admin.php' && $page && self::$templates === $page ) {
 			wp_safe_redirect( menu_page_url( self::$jkit_header, false ) );
 			exit;
 		}
@@ -362,7 +364,10 @@ class Dashboard {
 					$self->render_sidebar();
 				}
 			);
-			$this->add_child_menu_class( $key, $menu );
+
+			if ( current_user_can( 'edit_theme_options' ) ) {
+				$this->add_child_menu_class( $key, $menu );
+			}
 		}
 	}
 
@@ -383,7 +388,9 @@ class Dashboard {
 
 		if ( isset( $menu['external_link'] ) ) {
 			// replace the slug with external url
+			// @codingStandardsIgnoreStart
 			$submenu[ self::$slug_default ][ $key ][2] = $menu['external_link'];
+			// @codingStandardsIgnoreEnd
 		}
 	}
 
@@ -599,7 +606,7 @@ class Dashboard {
 		<script id="tmpl-jkit-element-container" type="text/html">
 			<div class="jkit-element-container" data-id="{{ data.id }}">
 				<div class="jkit-container-header">
-					<h3 title="<?php esc_html_e( 'Setup Condition', 'jeg-elementor-kit' ); ?>"><i class="fa fa-cog"></i> <span>{{{ data.title }}}</span></h3>
+					<h3 title="<?php esc_html_e( 'Setup Condition', 'jeg-elementor-kit' ); ?>"><i class="fa fa-arrows"></i> <span>{{{ data.title }}}</span></h3>
 					<div class="jkit-header-action">
 						<div class="tab-delete" title="<?php esc_html_e( 'Delete', 'jeg-elementor-kit' ); ?>">
 							<i class="fa fa-trash-o"></i>
@@ -624,13 +631,41 @@ class Dashboard {
 	}
 
 	/**
+	 * Thank You for using Jeg Elementor Kit
+	 *
+	 * @param string $text Thank You say.
+	 *
+	 * @return string $text
+	 */
+	public function thankyou_text( $text ) {
+		$page = isset( $_GET['page'] ) ? sanitize_text_field( $_GET['page'] ) : '';
+
+		if ( $page && strpos( $page, 'jkit-' ) !== false ) {
+			$text = sprintf(
+				/**
+				 * translators:
+				 * %1$s: User Display Name
+				 * %2$s: https://wordpress.org/plugins/jeg-elementor-kit/
+				 * %3$s: https://wordpress.org/support/plugin/jeg-elementor-kit/reviews/#new-post
+				*/
+				__( 'Hello <b>%1$s!</b> Thank you for using <a href="%2$s" target="_blank">Jeg ELementor Kit</a>. We hope you can leave us a <a href="%3$s" target="_blank">★★★★★</a> rating. We really appreciate any support from you! 😄', 'jeg-elementor-kit' ),
+				wp_get_current_user()->display_name,
+				'https://wordpress.org/plugins/jeg-elementor-kit/',
+				'https://wordpress.org/support/plugin/jeg-elementor-kit/reviews/#new-post'
+			);
+		}
+
+		return $text;
+	}
+
+	/**
 	 * Header Dashboard Template
 	 */
 	public function render_header_dashboard() {
 		if ( is_admin() && isset( $_REQUEST['page'] ) && strpos( $_REQUEST['page'], 'jkit' ) !== false ) {
 			?>
 			<div class="jkit-dashboard-topbar-wrap">
-				<img src="<?php echo JEG_ELEMENTOR_KIT_URL . '/assets/img/admin/icon-dashboard.svg'; ?>" alt="<?php echo JEG_ELEMENTOR_KIT_NAME; ?>">
+				<img src="<?php echo esc_url( JEG_ELEMENTOR_KIT_URL . '/assets/img/admin/icon-dashboard.svg' ); ?>" alt="<?php echo JEG_ELEMENTOR_KIT_NAME; ?>">
 				<h2><?php echo JEG_ELEMENTOR_KIT_NAME; ?></h2>
 				<ul>
 					<li><a href="https://jegtheme.com/" target="_blank"><i class="fa fa-globe"></i></a></li>

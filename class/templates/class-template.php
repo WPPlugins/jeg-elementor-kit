@@ -48,7 +48,9 @@ class Template {
 	 */
 	private function setup_hook() {
 		add_action( 'wp', array( $this, 'header_footer_template' ) );
-		add_filter( 'template_include', array( $this, 'custom_template' ), 11 );
+		if ( class_exists( '\Elementor\Plugin' ) ) {
+			add_filter( 'template_include', array( $this, 'custom_template' ), 11 );
+		}
 
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 	}
@@ -70,7 +72,9 @@ class Template {
 	 * Enqueue Styles
 	 */
 	public function enqueue_styles() {
-		\Elementor\Plugin::$instance->frontend->enqueue_styles();
+		if ( class_exists( '\Elementor\Plugin' ) ) {
+			\Elementor\Plugin::$instance->frontend->enqueue_styles();
+		}
 	}
 
 	/**
@@ -189,9 +193,13 @@ class Template {
 		}
 
 		if ( $footer_id ) {
+			global $allowedposttags;
+
+			$allowed_html_tags          = $allowedposttags;
+			$allowed_html_tags['style'] = array();
 			?>
 				<footer itemscope="itemscope" itemtype="https://schema.org/WPFooter">
-					<?php echo $this->get_footer_content( $footer_id ); ?>
+					<?php echo wp_kses( $this->get_footer_content( $footer_id ), $allowed_html_tags ); ?>
 				</footer>
 			<?php
 		}
@@ -215,9 +223,13 @@ class Template {
 		}
 
 		if ( $header_id ) {
+			global $allowedposttags;
+
+			$allowed_html_tags          = $allowedposttags;
+			$allowed_html_tags['style'] = array();
 			?>
 				<header id="masthead" itemscope="itemscope" itemtype="https://schema.org/WPHeader">
-					<?php echo $this->get_header_content( $header_id ); ?>
+					<?php echo wp_kses( $this->get_header_content( $header_id ), $allowed_html_tags ); ?>
 				</header>
 			<?php
 		}
@@ -248,8 +260,6 @@ class Template {
 			foreach ( $conditions as $condition ) {
 				switch ( $condition['location'] ) {
 					case 'singular':
-						$flag = $flag && $this->condition_singular( $post_id, $condition );
-						break;
 					case 'post_single':
 						$flag = $flag && $this->condition_singular( $post_id, $condition );
 						break;
@@ -276,7 +286,7 @@ class Template {
 			$flag = false;
 		}
 
-		return $flag;
+		return apply_filters( 'jkit_check_template_conditions', $flag, $post_id, $header_id, $conditions );
 	}
 
 	/**
@@ -350,17 +360,19 @@ class Template {
 	 * Check product taxonomy condition
 	 */
 	public function condition_product_terms( $post_id, $condition, $taxonomy ) {
-		$product_terms_now    = wc_get_product_term_ids( $post_id, $taxonomy );
-		$product_terms_filter = explode( ',', $condition[ $taxonomy ] );
-		$flag                 = array_intersect( $product_terms_now, $product_terms_filter );
+		if ( $condition[ $taxonomy ] ) {
+			$product_terms_now    = wc_get_product_term_ids( $post_id, $taxonomy );
+			$product_terms_filter = explode( ',', $condition[ $taxonomy ] );
+			$flag                 = array_intersect( $product_terms_now, $product_terms_filter );
 
-		if ( 'include' === $condition['enclose'] ) {
-			if ( empty( $flag ) ) {
-				return false;
-			}
-		} else {
-			if ( $flag ) {
-				return false;
+			if ( 'include' === $condition['enclose'] ) {
+				if ( empty( $flag ) ) {
+					return false;
+				}
+			} else {
+				if ( $flag ) {
+					return false;
+				}
 			}
 		}
 
@@ -439,7 +451,7 @@ class Template {
 
 		if ( in_array( $condition['archives'], $taxonomies ) && $object ) {
 
-			if ( $object->taxonomy === $condition['archives'] ) {
+			if ( isset( $object->taxonomy ) && $object->taxonomy === $condition['archives'] ) {
 				if ( $condition['archive_taxonomy'] && ! in_array( $object->term_id, explode( ',', $condition['archive_taxonomy'] ) ) ) {
 					$flag = false;
 				}

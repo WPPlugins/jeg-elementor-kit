@@ -8,12 +8,12 @@ $options[] = array(
 	'transport'   => 'postMessage',
 	'default'     => 'dot',
 	'type'        => 'jeg-select',
-	'label'       => esc_html__( 'Module Loader Style', 'jeg-element' ),
-	'description' => esc_html__( 'Choose loader style for general module element.', 'jeg-element' ),
+	'label'       => esc_html__( 'Module Loader Style', 'jeg-elementor-kit' ),
+	'description' => esc_html__( 'Choose loader style for general module element.', 'jeg-elementor-kit' ),
 	'choices'     => array(
-		'dot'    => esc_html__( 'Dot', 'jeg-element' ),
-		'circle' => esc_html__( 'Circle', 'jeg-element' ),
-		'square' => esc_html__( 'Square', 'jeg-element' ),
+		'dot'    => esc_html__( 'Dot', 'jeg-elementor-kit' ),
+		'circle' => esc_html__( 'Circle', 'jeg-elementor-kit' ),
+		'square' => esc_html__( 'Square', 'jeg-elementor-kit' ),
 	),
 	'output'      => array(
 		array(

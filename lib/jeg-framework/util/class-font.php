@@ -87,15 +87,15 @@ final class Font {
 	public static function get_standard_fonts() {
 		$standard_fonts = array(
 			'serif'      => array(
-				'label' => _x( 'Serif', 'font style', 'jeg' ),
+				'label' => _x( 'Serif', 'font style', 'jeg-elementor-kit' ),
 				'stack' => 'Georgia,Times,Times New Roman,serif',
 			),
 			'sans-serif' => array(
-				'label' => _x( 'Sans Serif', 'font style', 'jeg' ),
+				'label' => _x( 'Sans Serif', 'font style', 'jeg-elementor-kit' ),
 				'stack' => 'Helvetica Neue, Helvetica, Roboto, Arial, sans-serif',
 			),
 			'monospace'  => array(
-				'label' => _x( 'Monospace', 'font style', 'jeg' ),
+				'label' => _x( 'Monospace', 'font style', 'jeg-elementor-kit' ),
 				'stack' => 'Monaco, Lucida Sans Typewriter,Lucida Typewriter,Courier New,Courier,monospace',
 			),
 		);
@@ -171,21 +171,21 @@ final class Font {
 	 */
 	public static function get_google_font_subsets() {
 		return array(
-			'cyrillic'     => esc_attr__( 'Cyrillic', 'jeg' ),
-			'cyrillic-ext' => esc_attr__( 'Cyrillic Extended', 'jeg' ),
-			'devanagari'   => esc_attr__( 'Devanagari', 'jeg' ),
-			'greek'        => esc_attr__( 'Greek', 'jeg' ),
-			'greek-ext'    => esc_attr__( 'Greek Extended', 'jeg' ),
-			'khmer'        => esc_attr__( 'Khmer', 'jeg' ),
-			'latin-ext'    => esc_attr__( 'Latin Extended', 'jeg' ),
-			'vietnamese'   => esc_attr__( 'Vietnamese', 'jeg' ),
-			'hebrew'       => esc_attr__( 'Hebrew', 'jeg' ),
-			'arabic'       => esc_attr__( 'Arabic', 'jeg' ),
-			'bengali'      => esc_attr__( 'Bengali', 'jeg' ),
-			'gujarati'     => esc_attr__( 'Gujarati', 'jeg' ),
-			'tamil'        => esc_attr__( 'Tamil', 'jeg' ),
-			'telugu'       => esc_attr__( 'Telugu', 'jeg' ),
-			'thai'         => esc_attr__( 'Thai', 'jeg' ),
+			'cyrillic'     => esc_attr__( 'Cyrillic', 'jeg-elementor-kit' ),
+			'cyrillic-ext' => esc_attr__( 'Cyrillic Extended', 'jeg-elementor-kit' ),
+			'devanagari'   => esc_attr__( 'Devanagari', 'jeg-elementor-kit' ),
+			'greek'        => esc_attr__( 'Greek', 'jeg-elementor-kit' ),
+			'greek-ext'    => esc_attr__( 'Greek Extended', 'jeg-elementor-kit' ),
+			'khmer'        => esc_attr__( 'Khmer', 'jeg-elementor-kit' ),
+			'latin-ext'    => esc_attr__( 'Latin Extended', 'jeg-elementor-kit' ),
+			'vietnamese'   => esc_attr__( 'Vietnamese', 'jeg-elementor-kit' ),
+			'hebrew'       => esc_attr__( 'Hebrew', 'jeg-elementor-kit' ),
+			'arabic'       => esc_attr__( 'Arabic', 'jeg-elementor-kit' ),
+			'bengali'      => esc_attr__( 'Bengali', 'jeg-elementor-kit' ),
+			'gujarati'     => esc_attr__( 'Gujarati', 'jeg-elementor-kit' ),
+			'tamil'        => esc_attr__( 'Tamil', 'jeg-elementor-kit' ),
+			'telugu'       => esc_attr__( 'Telugu', 'jeg-elementor-kit' ),
+			'thai'         => esc_attr__( 'Thai', 'jeg-elementor-kit' ),
 		);
 	}
 
@@ -198,24 +198,24 @@ final class Font {
 	 */
 	public static function get_all_variants() {
 		return array(
-			'100'       => esc_attr__( 'Ultra-Light 100', 'jeg' ),
-			'100italic' => esc_attr__( 'Ultra-Light 100 Italic', 'jeg' ),
-			'200'       => esc_attr__( 'Light 200', 'jeg' ),
-			'200italic' => esc_attr__( 'Light 200 Italic', 'jeg' ),
-			'300'       => esc_attr__( 'Book 300', 'jeg' ),
-			'300italic' => esc_attr__( 'Book 300 Italic', 'jeg' ),
-			'regular'   => esc_attr__( 'Normal 400', 'jeg' ),
-			'italic'    => esc_attr__( 'Normal 400 Italic', 'jeg' ),
-			'500'       => esc_attr__( 'Medium 500', 'jeg' ),
-			'500italic' => esc_attr__( 'Medium 500 Italic', 'jeg' ),
-			'600'       => esc_attr__( 'Semi-Bold 600', 'jeg' ),
-			'600italic' => esc_attr__( 'Semi-Bold 600 Italic', 'jeg' ),
-			'700'       => esc_attr__( 'Bold 700', 'jeg' ),
-			'700italic' => esc_attr__( 'Bold 700 Italic', 'jeg' ),
-			'800'       => esc_attr__( 'Extra-Bold 800', 'jeg' ),
-			'800italic' => esc_attr__( 'Extra-Bold 800 Italic', 'jeg' ),
-			'900'       => esc_attr__( 'Ultra-Bold 900', 'jeg' ),
-			'900italic' => esc_attr__( 'Ultra-Bold 900 Italic', 'jeg' ),
+			'100'       => esc_attr__( 'Ultra-Light 100', 'jeg-elementor-kit' ),
+			'100italic' => esc_attr__( 'Ultra-Light 100 Italic', 'jeg-elementor-kit' ),
+			'200'       => esc_attr__( 'Light 200', 'jeg-elementor-kit' ),
+			'200italic' => esc_attr__( 'Light 200 Italic', 'jeg-elementor-kit' ),
+			'300'       => esc_attr__( 'Book 300', 'jeg-elementor-kit' ),
+			'300italic' => esc_attr__( 'Book 300 Italic', 'jeg-elementor-kit' ),
+			'regular'   => esc_attr__( 'Normal 400', 'jeg-elementor-kit' ),
+			'italic'    => esc_attr__( 'Normal 400 Italic', 'jeg-elementor-kit' ),
+			'500'       => esc_attr__( 'Medium 500', 'jeg-elementor-kit' ),
+			'500italic' => esc_attr__( 'Medium 500 Italic', 'jeg-elementor-kit' ),
+			'600'       => esc_attr__( 'Semi-Bold 600', 'jeg-elementor-kit' ),
+			'600italic' => esc_attr__( 'Semi-Bold 600 Italic', 'jeg-elementor-kit' ),
+			'700'       => esc_attr__( 'Bold 700', 'jeg-elementor-kit' ),
+			'700italic' => esc_attr__( 'Bold 700 Italic', 'jeg-elementor-kit' ),
+			'800'       => esc_attr__( 'Extra-Bold 800', 'jeg-elementor-kit' ),
+			'800italic' => esc_attr__( 'Extra-Bold 800 Italic', 'jeg-elementor-kit' ),
+			'900'       => esc_attr__( 'Ultra-Bold 900', 'jeg-elementor-kit' ),
+			'900italic' => esc_attr__( 'Ultra-Bold 900 Italic', 'jeg-elementor-kit' ),
 		);
 	}
 

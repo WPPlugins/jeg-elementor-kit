@@ -182,15 +182,25 @@ class Icon_Box_Option extends Option_Abstract {
 		);
 
 		$this->options['sg_setting_icon_position'] = array(
-			'type'    => 'select',
-			'title'   => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
-			'default' => 'top',
-			'segment' => 'segment_setting',
-			'options' => array(
-				'top'   => esc_html__( 'Top', 'jeg-elementor-kit' ),
-				'left'  => esc_html__( 'Left', 'jeg-elementor-kit' ),
-				'right' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+			'type'        => 'radio',
+			'title'       => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
+			'segment'     => 'segment_setting',
+			'options'     => array(
+				'left'  => array(
+					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-left',
+				),
+				'top'   => array(
+					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-top',
+				),
+				'right' => array(
+					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-right',
+				),
 			),
+			'responsive'  => true,
+			'description' => esc_html__( 'Since version 2.4.5, this option has responsive options. If you don\'t choose any, the default value is `Top` or your old value.', 'jeg-elementor-kit' ),
 		);
 
 		$this->options['sg_setting_content_alignment'] = array(

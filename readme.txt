@@ -2,9 +2,9 @@
 Contributors: Jegstudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 6.0
+Tested up to: 6.0.2
 Requires PHP: 7.0
-Stable tag: 2.4.4
+Stable tag: 2.5.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -66,6 +66,10 @@ We include widgets that you can customize to your as you want.
 - **Header and Footer Template**. Create Header or Footer template for the entire site or with specific conditions.
 - **404 Template**. Choose your 404 Template for your site.
 
+== EXPLORE OUR OTHER AMAZING PRODUCT ==
+
+- **[Gutenverse – Gutenberg Blocks Page Builder for FSE/Full Site Editor](https://wordpress.org/plugins/gutenverse/)** - Mix-and-Match your website with 45+ easy-to-use blocks and pre-build templates library, Build your dream website with ease.
+
 == Frequently Asked Questions ==
 
 **Is this plugin require any plugin to be installed?**
@@ -87,8 +91,30 @@ https://elementor.com/help/requirements/ Also you can disable some widgets that 
 
 == Changelog ==
 
+= 2.5.0 - 04-10-2022 =
+* Improvement: Add a Icon Position option for the Icon Box widget
+* Improvement: Update popup label text
+* Improvement: Add Responsive option in Sticky elements
+* Improvement: Add Mute option for youtube videos in Video Button widget
+* Improvement: Add a Description, Button Link, Animation and Transition option in Tabs widget
+* Improvement: Add a more option for Accordion widget
+* Improvement: Add Column Default value for Tablet and Mobile in Post Block widget
+* Improvement: Add Wrap option for Horizontal Layout in Tabs widget
+* Fix: Clone template issue
+* Fix: Top position of off-canvas if have Admin Bar in Nav Menu widget and Off-Canvas widget
+* Fix: Jeg Elementor Kit menu issue
+* Fix: Cannot change color of SVG in Tabs widget
+* Fix: Custom CSS issue in Product Carousel widget
+* Fix: Tab Text Alignment not working in Tabs widget
+* Fix: Issue if Elementor not actived
+* Fix: Text Domain issue
+* Fix: Data Sanitize, Escape and Validate issue
+* Fix: Enqueue issue
+* Tweak: Update Gutenverse banner
+* Tweak: Upgrade Chart.js library
+
 = 2.4.4 - 26-07-2022 =
-- Improvement: Add a self-hosted video option for the Video Button widget
+* Improvement: Add a self-hosted video option for the Video Button widget
 * Improvement: Add Gap option for next-previous button pagination
 * Improvement: Add show description option for Banner widget
 * Improvement: Add transition duration option for Product Carousel widget

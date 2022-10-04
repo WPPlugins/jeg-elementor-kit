@@ -359,7 +359,7 @@ class Wpbakery_Integration {
 		return "<div class='input-uploadfile'>
                 <input name='" . $settings['param_name'] . "' class='wpb_vc_param_value wpb-input" . $settings['param_name'] . ' ' . $settings['type'] . "_field' type='text' value='$value' />
                 <div class='buttons'>
-                    <input type='button' value='" . esc_html__( 'Select File', 'jeg-element' ) . "' class='selectfileimage btn'/>
+                    <input type='button' value='" . esc_html__( 'Select File', 'jeg-elementor-kit' ) . "' class='selectfileimage btn'/>
                 </div>
             </div>";
 	}

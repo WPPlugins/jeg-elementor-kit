@@ -108,12 +108,12 @@ abstract class Elementor_Abstract extends Widget_Base {
         foreach ( $segments as $segment ) {
             if ( 'design' === $segment['id'] ) {
                 $section = [
-                    'label' => esc_html__( 'Style', 'jeg-element' ),
+                    'label' => esc_html__( 'Style', 'jeg-elementor-kit' ),
                     'tab'   => Controls_Manager::TAB_STYLE,
                 ];
             } elseif ( 'content-filter' === $segment['id'] ) {
                 $section = [
-                    'label' => esc_html__( 'Setting', 'jeg-element' ),
+                    'label' => esc_html__( 'Setting', 'jeg-elementor-kit' ),
                     'tab'   => Controls_Manager::TAB_CONTENT,
                 ];
             } else {

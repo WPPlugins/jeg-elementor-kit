@@ -55,9 +55,9 @@ class Image extends Field_Abstract {
 					</div>
 
 					<# var addButtonClass = ( '' === data.value || 1 < data.multiple ) ? '' : 'hide-button'; #>
-					<input type="button" class="button-image-text add-button button {{ addButtonClass }}" value="<?php esc_attr_e( 'Add Image', 'jeg' ); ?>">
+					<input type="button" class="button-image-text add-button button {{ addButtonClass }}" value="<?php esc_attr_e( 'Add Image', 'jeg-elementor-kit' ); ?>">
 					<# var removeButtonClass = ( '' === data.value || 1 < data.multiple ) ? 'hide-button' : ''; #>
-					<input type="button" class="button-image-text remove-button button {{ removeButtonClass }}" value="<?php esc_attr_e( 'Remove Image', 'jeg' ); ?>">
+					<input type="button" class="button-image-text remove-button button {{ removeButtonClass }}" value="<?php esc_attr_e( 'Remove Image', 'jeg-elementor-kit' ); ?>">
 				</div>
 				<i>{{{ data.description }}}</i>
 			</div>

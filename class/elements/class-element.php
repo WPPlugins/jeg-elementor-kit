@@ -284,6 +284,28 @@ class Element {
 			)
 		);
 
+		$breakpoint_option = array( 'desktop' => 'Desktop' );
+
+		foreach ( jkit_get_responsive_breakpoints() as $list ) {
+			$breakpoint_option[ $list['key'] ] = ucwords( $list['key'] );
+		}
+
+		$column->add_control(
+			'jkit_sticky_device',
+			array(
+				'label'              => esc_html__( 'Device', 'jeg-elementor-kit' ),
+				'type'               => Controls_Manager::SELECT2,
+				'options'            => $breakpoint_option,
+				'multiple'           => true,
+				'default'            => 'desktop',
+				'frontend_available' => true,
+				'condition'          => array(
+					'jkit_sticky_section' => 'enabled',
+				),
+				'label_block'        => true,
+			)
+		);
+
 		$column->add_control(
 			'jkit_sticky_trigger',
 			array(
@@ -437,6 +459,28 @@ class Element {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'enabled',
 				'prefix_class' => 'jkit-sticky-element--',
+			)
+		);
+
+		$breakpoint_option = array( 'desktop' => 'Desktop' );
+
+		foreach ( jkit_get_responsive_breakpoints() as $list ) {
+			$breakpoint_option[ $list['key'] ] = ucwords( $list['key'] );
+		}
+
+		$section->add_control(
+			'jkit_sticky_device',
+			array(
+				'label'              => esc_html__( 'Device', 'jeg-elementor-kit' ),
+				'type'               => Controls_Manager::SELECT2,
+				'options'            => $breakpoint_option,
+				'multiple'           => true,
+				'default'            => 'desktop',
+				'frontend_available' => true,
+				'condition'          => array(
+					'jkit_sticky_section' => 'enabled',
+				),
+				'label_block'        => true,
 			)
 		);
 

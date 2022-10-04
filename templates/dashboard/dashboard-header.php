@@ -22,7 +22,8 @@ $dashboard = new Dashboard();
 			array_multisort( $position, SORT_ASC, $allmenu );
 
 			foreach ( $allmenu as $menu ) {
-				$tabactive = isset( $_GET['page'] ) && ( $_GET['page'] === $menu['slug'] ) ? 'tab-active' : '';
+				$page      = isset( $_GET['page'] ) ? sanitize_text_field( $_GET['page'] ) : '';
+				$tabactive = $page && ( $page === $menu['slug'] ) ? 'tab-active' : '';
 				$pageurl   = isset( $menu['external_link'] ) ? $menu['external_link'] : menu_page_url( $menu['slug'], false );
 				$target    = isset( $menu['external_link'] ) ? '_blank' : '_self';
 
@@ -61,11 +62,13 @@ $dashboard = new Dashboard();
 				}
 
 				if ( isset( $menu['class'] ) && $menu['class'] ) {
-					$classmenu = 'class="' . $menu['class'] . '"';
+					$classmenu = 'class="' . esc_attr( $menu['class'] ) . '"';
 				}
 
 				?>
-				<li <?php echo $classmenu; ?>><?php echo $menuitem; ?></li>
+				<li <?php echo $classmenu; // phpcs:ignore ?>>
+					<?php echo $menuitem; // phpcs:ignore ?>
+				</li>
 				<?php
 			}
 			?>

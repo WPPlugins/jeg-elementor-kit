@@ -117,9 +117,11 @@ class View_Abstract extends Elements_View_Abstract {
 		$id         = ! empty( $additional_id ) ? ' id="' . $additional_id . '"' : '';
 		$class      = ! empty( $additional_class ) ? ' class="' . $additional_class . '"' : '';
 		$alt        = ! empty( $additional_alt ) ? ' alt="' . $additional_alt . '"' : '';
+		$width      = ! empty( $attr['width'] ) ? ' width="' . $attr['width'] . '"' : '';
+		$height     = ! empty( $attr['height'] ) ? ' height="' . $attr['height'] . '"' : '';
 		$attachment = ! empty( $attr['id'] ) ? wp_get_attachment_image_src( $attr['id'], $image_size ) : '';
-		$image      = ! empty( $attachment[0] ) ? '<img src="' . esc_url( $attachment[0] ) . '" ' . $id . $class . $alt . '>' : '';
-		$image      = ! empty( $attr['url'] ) && empty( $image ) ? '<img src="' . esc_url( $attr['url'] ) . '" ' . $id . $class . $alt . '>' : $image;
+		$image      = ! empty( $attachment[0] ) ? '<img src="' . esc_url( $attachment[0] ) . '" ' . $id . $class . $alt . $width . $height . '>' : '';
+		$image      = ! empty( $attr['url'] ) && empty( $image ) ? '<img src="' . esc_url( $attr['url'] ) . '" ' . $id . $class . $alt . $width . $height . '>' : $image;
 
 		return $image;
 	}

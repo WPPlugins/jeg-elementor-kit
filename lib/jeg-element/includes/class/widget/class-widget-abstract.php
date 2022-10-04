@@ -62,7 +62,7 @@ abstract class Widget_Abstract extends \WP_Widget {
 		<div class="alert-element alert-info" style='margin-top: 15px;'>
 			<strong>Compatible
 				Column: <?php echo esc_html( implode( ', ', $this->get_option_instance()->compatible_column() ) ); ?></strong>
-			<div class="alert-description"><?php esc_html_e( 'Please check style / design tab to change Module / Block width and make it fit with your current column width', 'jeg-element' ); ?></div>
+			<div class="alert-description"><?php esc_html_e( 'Please check style / design tab to change Module / Block width and make it fit with your current column width', 'jeg-elementor-kit' ); ?></div>
 		</div>
 		<?php
 	}

@@ -37,13 +37,25 @@ class Tabs_View extends View_Abstract {
 		$nav           = '';
 		$caret         = 'yes' === $this->attribute['st_caret_enable'] ? 'caret-on' : '';
 		$icon_enable   = 'yes' === $this->attribute['sg_general_icon_enable'];
+		$toggle_tab    = 'yes' === $this->attribute['sg_general_toggle_tab_enable'] ? 'toggle-tab' : '';
 		$icon_position = $icon_enable ? 'icon-position-' . esc_attr( $this->attribute['sg_general_icon_position'] ) : '';
 
 		foreach ( $lists as $list ) {
-			$active    = 'yes' === $list['sg_content_set_default'] ? 'active' : '';
-			$title     = '<span class="tab-title">' . esc_attr( $list['sg_content_list_title'] ) . '</span>';
-			$tab_id    = 'tab-' . esc_attr( $list['_id'] );
-			$icon_type = $list['sg_content_icon_type'];
+			$active      = 'yes' === $list['sg_content_set_default'] ? 'active' : '';
+			$title       = '<span class="tab-title">' . esc_attr( $list['sg_content_list_title'] ) . '</span>';
+			$description = '<div class="tab-description">' . $list['sg_content_list_description'] . '</div>';
+			$tab_id      = 'tab-' . esc_attr( $list['_id'] );
+			$icon_type   = $list['sg_content_icon_type'];
+			$button      = '';
+
+			if ( 'yes' === $list['sg_content_list_button'] ) {
+				$url            = $list['sg_content_list_button_link'];
+				$class          = 'tab-button';
+				$content_button = '<span>' . $list['sg_content_list_button_text'] . '</span>' . $this->render_icon_element( $list['sg_content_list_button_icon'] );
+				$button         = $this->render_url_element( $url, null, $class, $content_button );
+			}
+
+			$content = '<div class="tab-content">' . $description . $button . '</div>';
 
 			if ( $icon_enable ) {
 				if ( 'icon' === $icon_type ) {
@@ -61,10 +73,10 @@ class Tabs_View extends View_Abstract {
 				}
 			}
 
-			$nav .= '<li class="tab-nav ' . $active . '" data-tab="' . $tab_id . '">' . $title . '</li>';
+			$nav .= '<li class="tab-nav ' . $active . ' ' . $toggle_tab . '" data-tab="' . $tab_id . '">' . $title . $content . '</li>';
 		}
 
-		$nav = '<div class="tab-navigation"><ul class="tab-nav-list ' . $icon_position . ' ' . $caret . '">' . $nav . '</ul></div>';
+		$nav = '<div class="tab-navigation"><ul class="tab-nav-list ' . $icon_position . ' ' . $caret . '" data-toggle="' . $this->attribute['sg_general_toggle_tab_enable'] . '">' . $nav . '</ul></div>';
 
 		return $nav;
 	}

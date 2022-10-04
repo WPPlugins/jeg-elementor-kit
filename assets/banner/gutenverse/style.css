@@ -1,4 +1,4 @@
-.gutenverse-banner {
+.gutenverse-banner:not(.fetch) {
 	background: url('gutenverse-background.svg');
 	display: inline-block;
 	width: 300px;
@@ -44,4 +44,8 @@
 	display: inline-block;
 	font-weight: 500;
 	color: #0051DD;
+}
+
+.gutenverse-banner.fetch a img {
+	border-radius: 5px;
 }

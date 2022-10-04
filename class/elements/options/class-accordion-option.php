@@ -88,27 +88,33 @@ class Accordion_Option extends Option_Abstract {
 	 * Style segments
 	 */
 	public function set_style_segment() {
+		$this->segments['style_wrapper'] = array(
+			'name'      => esc_html__( 'Wrapper', 'jeg-elementor-kit' ),
+			'priority'  => 11,
+			'kit_style' => true,
+		);
+
 		$this->segments['style_title'] = array(
 			'name'      => esc_html__( 'Title', 'jeg-elementor-kit' ),
-			'priority'  => 11,
+			'priority'  => 12,
 			'kit_style' => true,
 		);
 
 		$this->segments['style_description'] = array(
 			'name'      => esc_html__( 'Description', 'jeg-elementor-kit' ),
-			'priority'  => 12,
+			'priority'  => 13,
 			'kit_style' => true,
 		);
 
 		$this->segments['style_border'] = array(
 			'name'      => esc_html__( 'Border', 'jeg-elementor-kit' ),
-			'priority'  => 13,
+			'priority'  => 14,
 			'kit_style' => true,
 		);
 
 		$this->segments['style_icon'] = array(
 			'name'      => esc_html__( 'Icon', 'jeg-elementor-kit' ),
-			'priority'  => 14,
+			'priority'  => 15,
 			'kit_style' => true,
 		);
 
@@ -276,6 +282,124 @@ class Accordion_Option extends Option_Abstract {
 	 * Add Additional Style.
 	 */
 	public function additional_style() {
+		$this->options['st_wrapper_margin'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'units'     => array( 'px', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper',
+			'attribute' => 'margin',
+		);
+
+		$this->options['st_wrapper_padding'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'units'     => array( 'px', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper',
+			'attribute' => 'padding',
+		);
+
+		$this->options['st_wrapper_tabs_start'] = array(
+			'type'    => 'control_tabs_start',
+			'segment' => 'style_wrapper',
+		);
+
+		$this->options['st_wrapper_open_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Open', 'jeg-elementor-kit' ),
+			'segment' => 'style_wrapper',
+		);
+
+		$this->options['st_wrapper_open_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Open Background', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+		);
+
+		$this->options['st_wrapper_open_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand',
+		);
+
+		$this->options['st_wrapper_open_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_wrapper_open_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand',
+		);
+
+		$this->options['st_wrapper_open_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_wrapper',
+		);
+
+		$this->options['st_wrapper_close_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Close', 'jeg-elementor-kit' ),
+			'segment' => 'style_wrapper',
+		);
+
+		$this->options['st_wrapper_close_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Open Background', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+		);
+
+		$this->options['st_wrapper_close_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper',
+		);
+
+		$this->options['st_wrapper_close_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_wrapper_close_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper',
+		);
+
+		$this->options['st_wrapper_close_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_wrapper',
+		);
+
+		$this->options['st_wrapper_tabs_end'] = array(
+			'type'    => 'control_tabs_end',
+			'segment' => 'style_wrapper',
+		);
+
 		$this->options['st_title_typography'] = array(
 			'type'      => 'typography',
 			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
@@ -336,6 +460,15 @@ class Accordion_Option extends Option_Abstract {
 			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-header .card-header-button',
 		);
 
+		$this->options['st_title_open_margin'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-header .card-header-button',
+			'attribute' => 'margin',
+		);
+
 		$this->options['st_title_open_tab_end'] = array(
 			'type'    => 'control_tab_end',
 			'segment' => 'style_title',
@@ -388,6 +521,15 @@ class Accordion_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Close Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_title',
 			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.expand) .card-header .card-header-button',
+		);
+
+		$this->options['st_title_close_margin'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.expand) .card-header .card-header-button',
+			'attribute' => 'margin',
 		);
 
 		$this->options['st_title_close_tab_end'] = array(
@@ -466,6 +608,56 @@ class Accordion_Option extends Option_Abstract {
 			'units'     => array( 'px', 'em' ),
 			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-expand .card-body',
 			'attribute' => 'padding',
+		);
+
+		$this->options['st_description_tabs_start'] = array(
+			'type'    => 'control_tabs_start',
+			'segment' => 'style_description',
+		);
+
+		$this->options['st_description_open_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Open', 'jeg-elementor-kit' ),
+			'segment' => 'style_description',
+		);
+
+		$this->options['st_description_open_margin'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+			'segment'   => 'style_description',
+			'units'     => array( 'px', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-expand .card-body',
+			'attribute' => 'margin',
+		);
+
+		$this->options['st_description_open_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_description',
+		);
+
+		$this->options['st_description_close_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Close', 'jeg-elementor-kit' ),
+			'segment' => 'style_description',
+		);
+
+		$this->options['st_description_close_margin'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+			'segment'   => 'style_description',
+			'units'     => array( 'px', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-expand .card-body',
+			'attribute' => 'margin',
+		);
+
+		$this->options['st_description_close_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_description',
+		);
+
+		$this->options['st_description_tabs_end'] = array(
+			'type'    => 'control_tabs_end',
+			'segment' => 'style_description',
 		);
 
 		$this->options['st_border_border'] = array(

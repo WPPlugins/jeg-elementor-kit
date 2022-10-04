@@ -101,10 +101,10 @@ class Form_Builder {
 		wp_enqueue_script( 'wp-color-picker', admin_url( 'js/color-picker.min.js' ), array( 'iris' ), jeg_get_version(), 1 );
 
 		$colorpicker_l10n = array(
-			'clear'         => esc_html__( 'Clear', 'jeg' ),
-			'defaultString' => esc_html__( 'Default', 'jeg' ),
-			'pick'          => esc_html__( 'Select Color', 'jeg' ),
-			'current'       => esc_html__( 'Current Color', 'jeg' ),
+			'clear'         => esc_html__( 'Clear', 'jeg-elementor-kit' ),
+			'defaultString' => esc_html__( 'Default', 'jeg-elementor-kit' ),
+			'pick'          => esc_html__( 'Select Color', 'jeg-elementor-kit' ),
+			'current'       => esc_html__( 'Current Color', 'jeg-elementor-kit' ),
 		);
 
 		wp_localize_script(

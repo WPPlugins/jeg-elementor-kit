@@ -292,21 +292,9 @@ class Video_Button_Option extends Option_Abstract {
 		);
 
 		$this->options['sg_video_mute'] = array(
-			'type'       => 'checkbox',
-			'title'      => esc_html__( 'Mute', 'jeg-elementor-kit' ),
-			'segment'    => 'segment_video',
-			'dependency' => array(
-				array(
-					'field'    => 'sg_video_type',
-					'operator' => '==',
-					'value'    => 'vimeo',
-				),
-				array(
-					'field'    => 'sg_video_type',
-					'operator' => '==',
-					'value'    => 'self_hosted',
-				),
-			),
+			'type'    => 'checkbox',
+			'title'   => esc_html__( 'Mute', 'jeg-elementor-kit' ),
+			'segment' => 'segment_video',
 		);
 
 		$this->options['sg_video_loop'] = array(

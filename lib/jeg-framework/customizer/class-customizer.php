@@ -367,7 +367,7 @@ class Customizer {
 				$ob_render     = ob_get_clean();
 
 				if ( null !== $return_render && '' !== $ob_render ) {
-					_doing_it_wrong( __FUNCTION__, esc_html__( 'Partial render must echo the content or return the content string (or array), but not both.', 'jeg' ), '4.5.0' );
+					_doing_it_wrong( __FUNCTION__, esc_html__( 'Partial render must echo the content or return the content string (or array), but not both.', 'jeg-elementor-kit' ), '4.5.0' );
 				}
 
 				$rendered = null !== $return_render ? $return_render : $ob_render;
@@ -856,7 +856,7 @@ class Customizer {
 		$control['default']       = isset( $field['default'] ) ? $field['default'] : 0;
 		$control['choices']       = isset( $field['choices'] ) ? $field['choices'] : array();
 		$control['fields']        = isset( $field['fields'] ) ? $field['fields'] : array();
-		$control['row_label']     = isset( $field['row_label'] ) ? $field['row_label'] : esc_html__( 'Row', 'jeg' );
+		$control['row_label']     = isset( $field['row_label'] ) ? $field['row_label'] : esc_html__( 'Row', 'jeg-elementor-kit' );
 		$control['wrapper_class'] = isset( $field['wrapper_class'] ) ? $field['wrapper_class'] : array();
 		$control['ajax_action']   = isset( $field['ajax_action'] ) ? $field['ajax_action'] : '';
 
@@ -1317,12 +1317,12 @@ class Customizer {
 			'wp-color-picker-alpha',
 			'wpColorPickerL10n',
 			array(
-				'clear'            => esc_html__( 'Clear', 'jeg' ),
-				'clearAriaLabel'   => esc_html__( 'Clear color', 'jeg' ),
-				'defaultString'    => esc_html__( 'Default', 'jeg' ),
-				'defaultAriaLabel' => esc_html__( 'Select default color', 'jeg' ),
-				'pick'             => esc_html__( 'Select color', 'jeg' ),
-				'defaultLabel'     => esc_html__( 'Color value', 'jeg' ),
+				'clear'            => esc_html__( 'Clear', 'jeg-elementor-kit' ),
+				'clearAriaLabel'   => esc_html__( 'Clear color', 'jeg-elementor-kit' ),
+				'defaultString'    => esc_html__( 'Default', 'jeg-elementor-kit' ),
+				'defaultAriaLabel' => esc_html__( 'Select default color', 'jeg-elementor-kit' ),
+				'pick'             => esc_html__( 'Select color', 'jeg-elementor-kit' ),
+				'defaultLabel'     => esc_html__( 'Color value', 'jeg-elementor-kit' ),
 			)
 		);
 
@@ -1628,10 +1628,10 @@ class Customizer {
 		) );
 
 		wp_localize_script( 'jeg-extend-widget', 'widgetLang', array(
-			'title' => esc_html__( 'Notice', 'jeg' ),
+			'title' => esc_html__( 'Notice', 'jeg-elementor-kit' ),
 			'words' => array(
-				esc_html__( 'To improve customizer load speed, we disable widget option on customizer for element.', 'jeg' ),
-				esc_html__( 'You can still modify widget content from Widget Panel on Admin Page', 'jeg' ),
+				esc_html__( 'To improve customizer load speed, we disable widget option on customizer for element.', 'jeg-elementor-kit' ),
+				esc_html__( 'You can still modify widget content from Widget Panel on Admin Page', 'jeg-elementor-kit' ),
 			),
 		) );
 	}
@@ -1714,8 +1714,8 @@ class Customizer {
 			'inlinePrefix'    => Style_Generator::$inline_prefix,
 			'redirectTag'     => $this->redirect_tag(),
 			'redirectSetting' => [
-				'changeNotice' => wp_kses( __( "Change you made not showing on this page.<br/> Do you want to be redirected to the appropriate page to see change you just made?", 'jeg' ), wp_kses_allowed_html() ),
-				'yes'          => esc_html__( 'Yes', 'jeg' ),
+				'changeNotice' => wp_kses( __( "Change you made not showing on this page.<br/> Do you want to be redirected to the appropriate page to see change you just made?", 'jeg-elementor-kit' ), wp_kses_allowed_html() ),
+				'yes'          => esc_html__( 'Yes', 'jeg-elementor-kit' ),
 			]
 		] );
 

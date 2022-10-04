@@ -57,14 +57,14 @@ class Option_Manager {
 		if ( apply_filters( 'jeg_show_default_module_customizer', true ) ) {
 			$customizer->add_panel( array(
 				'id'          => 'jeg_module_panel',
-				'title'       => apply_filters( 'jeg_module_element_option_label', esc_html__( 'JEG : Module Element Option', 'jeg-element' ) ),
-				'description' => esc_html__( 'Jeg ', 'jeg-element' ),
+				'title'       => apply_filters( 'jeg_module_element_option_label', esc_html__( 'JEG : Module Element Option', 'jeg-elementor-kit' ) ),
+				'description' => esc_html__( 'Jeg ', 'jeg-elementor-kit' ),
 				'priority'    => 171,
 			) );
 
 			$customizer->add_section( array(
 				'id'         => 'jeg_module_image_section',
-				'title'      => esc_html__( 'Module Image Setting', 'jeg-element' ),
+				'title'      => esc_html__( 'Module Image Setting', 'jeg-elementor-kit' ),
 				'panel'      => 'jeg_module_panel',
 				'priority'   => 171,
 				'type'       => 'jeg-lazy-section',
@@ -73,7 +73,7 @@ class Option_Manager {
 
 			$customizer->add_section( array(
 				'id'         => 'jeg_module_loader_section',
-				'title'      => esc_html__( 'Module Loader', 'jeg-element' ),
+				'title'      => esc_html__( 'Module Loader', 'jeg-elementor-kit' ),
 				'panel'      => 'jeg_module_panel',
 				'priority'   => 171,
 				'type'       => 'jeg-lazy-section',
@@ -82,7 +82,7 @@ class Option_Manager {
 
 			$customizer->add_section( array(
 				'id'         => 'jeg_module_meta_section',
-				'title'      => esc_html__( 'Module Meta Option', 'jeg-element' ),
+				'title'      => esc_html__( 'Module Meta Option', 'jeg-elementor-kit' ),
 				'panel'      => 'jeg_module_panel',
 				'priority'   => 171,
 				'type'       => 'jeg-lazy-section',
@@ -91,7 +91,7 @@ class Option_Manager {
 
 			$customizer->add_section( array(
 				'id'         => 'jeg_module_custom_post_type_section',
-				'title'      => esc_html__( 'Module Custom Post Type', 'jeg-element' ),
+				'title'      => esc_html__( 'Module Custom Post Type', 'jeg-elementor-kit' ),
 				'panel'      => 'jeg_module_panel',
 				'priority'   => 171,
 				'type'       => 'jeg-lazy-section',
@@ -100,7 +100,7 @@ class Option_Manager {
 
 			$customizer->add_section( array(
 				'id'         => 'jeg_module_font_section',
-				'title'      => esc_html__( 'Module Global Font', 'jeg-element' ),
+				'title'      => esc_html__( 'Module Global Font', 'jeg-elementor-kit' ),
 				'panel'      => 'jeg_module_panel',
 				'priority'   => 171,
 				'type'       => 'jeg-lazy-section',

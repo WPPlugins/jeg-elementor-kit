@@ -167,8 +167,8 @@ abstract class Elements_Option_Abstract {
 	public function set_compatible_column_option() {
 		$this->options['compatible_column_notice'] = array(
 			'type'        => 'alert',
-			'title'       => esc_html__( 'Compatible Column: ', 'jeg-element' ) . implode( ', ', $this->compatible_column() ),
-			'description' => apply_filters( 'jeg_element_compatible_column_notice', esc_html__( 'Please check style / design tab to change Module / Block width and make it fit with your current column width', 'jeg-element' ) ),
+			'title'       => esc_html__( 'Compatible Column: ', 'jeg-elementor-kit' ) . implode( ', ', $this->compatible_column() ),
+			'description' => apply_filters( 'jeg_element_compatible_column_notice', esc_html__( 'Please check style / design tab to change Module / Block width and make it fit with your current column width', 'jeg-elementor-kit' ) ),
 			'segment'     => $this->get_first_segment_id(),
 			'default'     => 'info',
 		);
@@ -192,7 +192,7 @@ abstract class Elements_Option_Abstract {
 	 */
 	public function set_content_filter_segment() {
 		$this->segments['content-filter'] = array(
-			'name'     => esc_html__( 'Content Filter', 'jeg-element' ),
+			'name'     => esc_html__( 'Content Filter', 'jeg-elementor-kit' ),
 			'priority' => 10,
 		);
 	}
@@ -232,8 +232,8 @@ abstract class Elements_Option_Abstract {
 
 		$this->options['post_type'] = array(
 			'type'        => 'select',
-			'title'       => esc_html__( 'Include Post Type', 'jeg-element' ),
-			'description' => esc_html__( 'Choose post type for this content.', 'jeg-element' ),
+			'title'       => esc_html__( 'Include Post Type', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Choose post type for this content.', 'jeg-elementor-kit' ),
 			'segment'     => 'content-filter',
 			'default'     => 'post',
 			'options'     => 'jeg_get_enable_post_type',
@@ -245,8 +245,8 @@ abstract class Elements_Option_Abstract {
 		if ( ! $hide_number_post ) {
 			$this->options['number_post'] = array(
 				'type'        => 'slider',
-				'title'       => esc_html__( 'Number of Post', 'jeg-element' ),
-				'description' => esc_html__( 'Show number of post on this module.', 'jeg-element' ),
+				'title'       => esc_html__( 'Number of Post', 'jeg-elementor-kit' ),
+				'description' => esc_html__( 'Show number of post on this module.', 'jeg-elementor-kit' ),
 				'segment'     => 'content-filter',
 				'options'     => array(
 					'min'  => 1,
@@ -260,9 +260,9 @@ abstract class Elements_Option_Abstract {
 		if ( $hide_number_post && $number > 0 ) {
 			$this->options['content_filter_number_alert'] = array(
 				'type'        => 'alert',
-				'title'       => esc_html__( 'Number of post', 'jeg-element' ),
+				'title'       => esc_html__( 'Number of post', 'jeg-elementor-kit' ),
 				/* translators: 1: Number of element */
-				'description' => sprintf( esc_html__( 'This module will require you to choose %s number of post.', 'jeg-element' ), $number ),
+				'description' => sprintf( esc_html__( 'This module will require you to choose %s number of post.', 'jeg-elementor-kit' ), $number ),
 				'segment'     => 'content-filter',
 				'default'     => 'info',
 			);
@@ -270,8 +270,8 @@ abstract class Elements_Option_Abstract {
 
 		$this->options['post_offset'] = array(
 			'type'        => 'number',
-			'title'       => esc_html__( 'Post Offset', 'jeg-element' ),
-			'description' => esc_html__( 'Number of post offset (start of content).', 'jeg-element' ),
+			'title'       => esc_html__( 'Post Offset', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Number of post offset (start of content).', 'jeg-elementor-kit' ),
 			'segment'     => 'content-filter',
 			'options'     => array(
 				'min'  => 0,
@@ -286,17 +286,17 @@ abstract class Elements_Option_Abstract {
 
 		$this->options['unique_content'] = array(
 			'type'        => 'select',
-			'title'       => esc_html__( 'Include into Unique Content Group', 'jeg-element' ),
-			'description' => esc_html__( 'Choose unique content option, and this module will be included into unique content group. It won\'t duplicate content across the group. Ajax loaded content won\'t affect this unique content feature.', 'jeg-element' ),
+			'title'       => esc_html__( 'Include into Unique Content Group', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Choose unique content option, and this module will be included into unique content group. It won\'t duplicate content across the group. Ajax loaded content won\'t affect this unique content feature.', 'jeg-elementor-kit' ),
 			'segment'     => 'content-filter',
 			'default'     => 'disable',
 			'options'     => array(
-				'disable' => esc_html__( 'Disable', 'jeg-element' ),
-				'unique1' => esc_html__( 'Unique Content - Group 1', 'jeg-element' ),
-				'unique2' => esc_html__( 'Unique Content - Group 2', 'jeg-element' ),
-				'unique3' => esc_html__( 'Unique Content - Group 3', 'jeg-element' ),
-				'unique4' => esc_html__( 'Unique Content - Group 4', 'jeg-element' ),
-				'unique5' => esc_html__( 'Unique Content - Group 5', 'jeg-element' ),
+				'disable' => esc_html__( 'Disable', 'jeg-elementor-kit' ),
+				'unique1' => esc_html__( 'Unique Content - Group 1', 'jeg-elementor-kit' ),
+				'unique2' => esc_html__( 'Unique Content - Group 2', 'jeg-elementor-kit' ),
+				'unique3' => esc_html__( 'Unique Content - Group 3', 'jeg-elementor-kit' ),
+				'unique4' => esc_html__( 'Unique Content - Group 4', 'jeg-elementor-kit' ),
+				'unique5' => esc_html__( 'Unique Content - Group 5', 'jeg-elementor-kit' ),
 			),
 			'dependency'  => array(
 				$dependency,
@@ -309,8 +309,8 @@ abstract class Elements_Option_Abstract {
 			'ajax'        => 'jeg_find_post',
 			'options'     => 'jeg_get_post_option',
 			'nonce'       => wp_create_nonce( 'jeg_find_post' ),
-			'title'       => esc_html__( 'Include Post ID', 'jeg-element' ),
-			'description' => wp_kses( __( 'Tips :<br/> - You can search post id by inputing title, clicking search title, and you will have your post id.<br/>- You can also directly insert your post id, and click enter to add it on the list.', 'jeg-element' ), wp_kses_allowed_html() ),
+			'title'       => esc_html__( 'Include Post ID', 'jeg-elementor-kit' ),
+			'description' => wp_kses( __( 'Tips :<br/> - You can search post id by inputing title, clicking search title, and you will have your post id.<br/>- You can also directly insert your post id, and click enter to add it on the list.', 'jeg-elementor-kit' ), wp_kses_allowed_html() ),
 			'segment'     => 'content-filter',
 			'default'     => '',
 			'dependency'  => array(
@@ -324,8 +324,8 @@ abstract class Elements_Option_Abstract {
 			'ajax'        => 'jeg_find_post',
 			'options'     => 'jeg_get_post_option',
 			'nonce'       => wp_create_nonce( 'jeg_find_post' ),
-			'title'       => esc_html__( 'Exclude Post ID', 'jeg-element' ),
-			'description' => wp_kses( __( 'Tips :<br/> - You can search post id by inputing title, clicking search title, and you will have your post id.<br/>- You can also directly insert your post id, and click enter to add it on the list.', 'jeg-element' ), wp_kses_allowed_html() ),
+			'title'       => esc_html__( 'Exclude Post ID', 'jeg-elementor-kit' ),
+			'description' => wp_kses( __( 'Tips :<br/> - You can search post id by inputing title, clicking search title, and you will have your post id.<br/>- You can also directly insert your post id, and click enter to add it on the list.', 'jeg-elementor-kit' ), wp_kses_allowed_html() ),
 			'segment'     => 'content-filter',
 			'default'     => '',
 			'dependency'  => array(
@@ -339,8 +339,8 @@ abstract class Elements_Option_Abstract {
 			'ajax'        => 'jeg_find_category',
 			'options'     => 'jeg_get_category_option',
 			'nonce'       => wp_create_nonce( 'jeg_find_category' ),
-			'title'       => esc_html__( 'Include Category', 'jeg-element' ),
-			'description' => esc_html__( 'Choose which category you want to show on this module.', 'jeg-element' ),
+			'title'       => esc_html__( 'Include Category', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Choose which category you want to show on this module.', 'jeg-elementor-kit' ),
 			'segment'     => 'content-filter',
 			'default'     => '',
 			'dependency'  => array(
@@ -358,8 +358,8 @@ abstract class Elements_Option_Abstract {
 			'ajax'        => 'jeg_find_category',
 			'options'     => 'jeg_get_category_option',
 			'nonce'       => wp_create_nonce( 'jeg_find_category' ),
-			'title'       => esc_html__( 'Exclude Category', 'jeg-element' ),
-			'description' => esc_html__( 'Choose excluded category for this module.', 'jeg-element' ),
+			'title'       => esc_html__( 'Exclude Category', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Choose excluded category for this module.', 'jeg-elementor-kit' ),
 			'segment'     => 'content-filter',
 			'default'     => '',
 			'dependency'  => array(
@@ -377,8 +377,8 @@ abstract class Elements_Option_Abstract {
 			'ajax'        => 'jeg_find_author',
 			'options'     => 'jeg_get_author_option',
 			'nonce'       => wp_create_nonce( 'jeg_find_author' ),
-			'title'       => esc_html__( 'Author', 'jeg-element' ),
-			'description' => esc_html__( 'Write to search post author.', 'jeg-element' ),
+			'title'       => esc_html__( 'Author', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Write to search post author.', 'jeg-elementor-kit' ),
 			'segment'     => 'content-filter',
 			'default'     => '',
 			'dependency'  => array(
@@ -392,8 +392,8 @@ abstract class Elements_Option_Abstract {
 			'ajax'        => 'jeg_find_tag',
 			'options'     => 'jeg_get_tag_option',
 			'nonce'       => wp_create_nonce( 'jeg_find_tag' ),
-			'title'       => esc_html__( 'Include Tags', 'jeg-element' ),
-			'description' => esc_html__( 'Write to search post tag.', 'jeg-element' ),
+			'title'       => esc_html__( 'Include Tags', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Write to search post tag.', 'jeg-elementor-kit' ),
 			'segment'     => 'content-filter',
 			'default'     => '',
 			'dependency'  => array(
@@ -411,8 +411,8 @@ abstract class Elements_Option_Abstract {
 			'ajax'        => 'jeg_find_tag',
 			'options'     => 'jeg_get_tag_option',
 			'nonce'       => wp_create_nonce( 'jeg_find_tag' ),
-			'title'       => esc_html__( 'Exclude Tags', 'jeg-element' ),
-			'description' => esc_html__( 'Write to search post tag.', 'jeg-element' ),
+			'title'       => esc_html__( 'Exclude Tags', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Write to search post tag.', 'jeg-elementor-kit' ),
 			'segment'     => 'content-filter',
 			'default'     => '',
 			'dependency'  => array(
@@ -428,23 +428,23 @@ abstract class Elements_Option_Abstract {
 
 		$this->options['sort_by'] = array(
 			'type'        => 'select',
-			'title'       => esc_html__( 'Sort by', 'jeg-element' ),
-			'description' => wp_kses( __( 'Sort post by this option<br/>* <strong>Jetpack :</strong> Need <strong>Jetpack</strong> plugin & Stat module enabled.<br/>', 'jeg-element' ), wp_kses_allowed_html() ),
+			'title'       => esc_html__( 'Sort by', 'jeg-elementor-kit' ),
+			'description' => wp_kses( __( 'Sort post by this option<br/>* <strong>Jetpack :</strong> Need <strong>Jetpack</strong> plugin & Stat module enabled.<br/>', 'jeg-elementor-kit' ), wp_kses_allowed_html() ),
 			'segment'     => 'content-filter',
 			'default'     => 'latest',
 			'options'     => array(
-				'latest'                     => esc_html__( 'Latest Post', 'jeg-element' ),
-				'oldest'                     => esc_html__( 'Oldest Post', 'jeg-element' ),
-				'alphabet_asc'               => esc_html__( 'Alphabet Asc', 'jeg-element' ),
-				'alphabet_desc'              => esc_html__( 'Alphabet Desc', 'jeg-element' ),
-				'random'                     => esc_html__( 'Random Post', 'jeg-element' ),
-				'random_week'                => esc_html__( 'Random Post (7 Days)', 'jeg-element' ),
-				'random_month'               => esc_html__( 'Random Post (30 Days)', 'jeg-element' ),
-				'most_comment'               => esc_html__( 'Most Comment', 'jeg-element' ),
-				'popular_post_jetpack_day'   => esc_html__( 'Popular Post (1 Day - Jetpack)', 'jeg-element' ),
-				'popular_post_jetpack_week'  => esc_html__( 'Popular Post (7 Days - Jetpack)', 'jeg-element' ),
-				'popular_post_jetpack_month' => esc_html__( 'Popular Post (30 Days - Jetpack)', 'jeg-element' ),
-				'popular_post_jetpack_all'   => esc_html__( 'Popular Post (All Time - Jetpack)', 'jeg-element' ),
+				'latest'                     => esc_html__( 'Latest Post', 'jeg-elementor-kit' ),
+				'oldest'                     => esc_html__( 'Oldest Post', 'jeg-elementor-kit' ),
+				'alphabet_asc'               => esc_html__( 'Alphabet Asc', 'jeg-elementor-kit' ),
+				'alphabet_desc'              => esc_html__( 'Alphabet Desc', 'jeg-elementor-kit' ),
+				'random'                     => esc_html__( 'Random Post', 'jeg-elementor-kit' ),
+				'random_week'                => esc_html__( 'Random Post (7 Days)', 'jeg-elementor-kit' ),
+				'random_month'               => esc_html__( 'Random Post (30 Days)', 'jeg-elementor-kit' ),
+				'most_comment'               => esc_html__( 'Most Comment', 'jeg-elementor-kit' ),
+				'popular_post_jetpack_day'   => esc_html__( 'Popular Post (1 Day - Jetpack)', 'jeg-elementor-kit' ),
+				'popular_post_jetpack_week'  => esc_html__( 'Popular Post (7 Days - Jetpack)', 'jeg-elementor-kit' ),
+				'popular_post_jetpack_month' => esc_html__( 'Popular Post (30 Days - Jetpack)', 'jeg-elementor-kit' ),
+				'popular_post_jetpack_all'   => esc_html__( 'Popular Post (All Time - Jetpack)', 'jeg-elementor-kit' ),
 			),
 		);
 	}
@@ -460,7 +460,7 @@ abstract class Elements_Option_Abstract {
 				'type'        => 'select',
 				'multiple'    => PHP_INT_MAX,
 				'title'       => $value['name'],
-				'description' => sprintf( esc_html__( 'Write to search the %s that you want to include as filter.', 'jeg-element' ), strtolower( $value['name'] ) ),
+				'description' => sprintf( esc_html__( 'Write to search the %s that you want to include as filter.', 'jeg-elementor-kit' ), strtolower( $value['name'] ) ),
 				'ajax'        => 'jeg_find_custom_term',
 				'nonce'       => wp_create_nonce( 'jeg_find_custom_term' ),
 				'options'     => 'jeg_get_custom_term_option',
@@ -483,7 +483,7 @@ abstract class Elements_Option_Abstract {
 	 */
 	public function set_style_segment() {
 		$this->segments['design'] = array(
-			'name'     => esc_html__( 'Design', 'jeg-element' ),
+			'name'     => esc_html__( 'Design', 'jeg-elementor-kit' ),
 			'priority' => 30,
 		);
 	}
@@ -493,60 +493,60 @@ abstract class Elements_Option_Abstract {
 	 */
 	public function set_style_option() {
 		$width = array(
-			'auto' => esc_html__( 'Auto', 'jeg_element' ),
+			'auto' => esc_html__( 'Auto', 'jeg-elementor-kit' ),
 		);
 
 		if ( in_array( 4, $this->compatible_column(), true ) ) {
 			$width = array_merge( $width, array(
-				4 => esc_html__( '4 Column Design ( 1 Block )', 'jeg_element' ),
+				4 => esc_html__( '4 Column Design ( 1 Block )', 'jeg-elementor-kit' ),
 			) );
 		}
 
 		if ( in_array( 8, $this->compatible_column(), true ) ) {
 			$width = array_merge( $width, array(
-				8 => esc_html__( '8 Column Design ( 2 Block )', 'jeg_element' ),
+				8 => esc_html__( '8 Column Design ( 2 Block )', 'jeg-elementor-kit' ),
 			) );
 		}
 
 		if ( in_array( 12, $this->compatible_column(), true ) ) {
 			$width = array_merge( $width, array(
-				12 => esc_html__( '12 Column Design ( 3 Block )', 'jeg_element' ),
+				12 => esc_html__( '12 Column Design ( 3 Block )', 'jeg-elementor-kit' ),
 			) );
 		}
 
 		$this->options['el_id'] = array(
 			'type'        => 'text',
-			'title'       => esc_html__( 'Element ID', 'jeg_element' ),
+			'title'       => esc_html__( 'Element ID', 'jeg-elementor-kit' ),
 			/* translators: 1: URL of direction */
-			'description' => wp_kses( sprintf( __( 'Enter element ID (Note: make sure it is unique and valid according to <a href="%s">w3c specification</a>).', 'jeg_element' ), 'http://www.w3schools.com/tags/att_global_id.asp' ), wp_kses_allowed_html() ),
+			'description' => wp_kses( sprintf( __( 'Enter element ID (Note: make sure it is unique and valid according to <a href="%s">w3c specification</a>).', 'jeg-elementor-kit' ), 'http://www.w3schools.com/tags/att_global_id.asp' ), wp_kses_allowed_html() ),
 			'segment'     => 'design',
 		);
 
 		$this->options['el_class'] = array(
 			'type'        => 'text',
-			'title'       => esc_html__( 'Extra class name', 'jeg_element' ),
-			'description' => esc_html__( 'Style particular content element differently - add a class name and refer to it in custom CSS.', 'jeg_element' ),
+			'title'       => esc_html__( 'Extra class name', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Style particular content element differently - add a class name and refer to it in custom CSS.', 'jeg-elementor-kit' ),
 			'segment'     => 'design',
 		);
 
 		if ( $this->show_color_scheme() ) {
 			$this->options['scheme'] = array(
 				'type'        => 'select',
-				'title'       => esc_html__( 'Element Color Scheme', 'jeg_element' ),
-				'description' => esc_html__( 'Choose element color scheme for your element.', 'jeg_element' ),
+				'title'       => esc_html__( 'Element Color Scheme', 'jeg-elementor-kit' ),
+				'description' => esc_html__( 'Choose element color scheme for your element.', 'jeg-elementor-kit' ),
 				'segment'     => 'design',
 				'default'     => 'normal',
 				'options'     => array(
-					'normal' => esc_html__( 'Light', 'jeg_element' ),
-					'alt'    => esc_html__( 'Dark', 'jeg_element' ),
+					'normal' => esc_html__( 'Light', 'jeg-elementor-kit' ),
+					'alt'    => esc_html__( 'Dark', 'jeg-elementor-kit' ),
 				),
 			);
 		}
 
 		$this->options['column_width'] = array(
 			'type'        => 'select',
-			'title'       => esc_html__( 'Block / Column Width', 'jeg_element' ),
-			'description' => esc_html__( 'Please choose width of column you want to use on this block. 1 Block represents 4 columns.', 'jeg_element' ),
+			'title'       => esc_html__( 'Block / Column Width', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Please choose width of column you want to use on this block. 1 Block represents 4 columns.', 'jeg-elementor-kit' ),
 			'segment'     => 'design',
 			'default'     => 'auto',
 			'options'     => $width,
@@ -556,7 +556,7 @@ abstract class Elements_Option_Abstract {
 
 		$this->options['css'] = array(
 			'type'    => 'css_editor',
-			'title'   => esc_html__( 'CSS Box', 'jeg_element' ),
+			'title'   => esc_html__( 'CSS Box', 'jeg-elementor-kit' ),
 			'segment' => 'design',
 		);
 	}
@@ -583,7 +583,7 @@ abstract class Elements_Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'JEG - Element', 'jeg-element' );
+		return esc_html__( 'JEG - Element', 'jeg-elementor-kit' );
 	}
 
 	/**

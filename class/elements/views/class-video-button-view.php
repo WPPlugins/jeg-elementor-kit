@@ -118,13 +118,13 @@ class Video_Button_View extends View_Abstract {
 			'loop'     => 'yes' === $this->attribute['sg_video_loop'] ? '1' : '0',
 			'controls' => 'yes' === $this->attribute['sg_video_player_control'] ? '1' : '0',
 			'type'     => $type,
+			'mute'     => 'yes' === $this->attribute['sg_video_mute'] ? '1' : '0',
 		);
 
 		if ( 'youtube' === $type ) {
 			$data['start'] = esc_attr( $this->attribute['sg_video_start_time'] ) ? '1' : '0';
 			$data['end']   = esc_attr( $this->attribute['sg_video_end_time'] ) ? '1' : '0';
 		} else {
-			$data['mute']      = 'yes' === $this->attribute['sg_video_mute'] ? '1' : '0';
 			$data['title']     = 'yes' === $this->attribute['sg_video_intro_title'] ? '1' : '0';
 			$data['portrait']  = 'yes' === $this->attribute['sg_video_intro_portrait'] ? '1' : '0';
 			$data['byline']    = 'yes' === $this->attribute['sg_video_intro_byline'] ? '1' : '0';
