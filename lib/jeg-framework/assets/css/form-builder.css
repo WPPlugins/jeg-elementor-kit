@@ -827,3 +827,7 @@
     max-width: 250px;
     max-height: 500px;
 }
+
+.selectize-dropdown [data-selectable], .selectize-dropdown .optgroup-header {
+    padding: 5px 8px;
+}

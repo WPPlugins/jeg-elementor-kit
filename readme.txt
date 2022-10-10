@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 6.0.2
 Requires PHP: 7.0
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -90,6 +90,14 @@ Please make sure the WP Memory Limit on your site has set to 128 MB or greater. 
 https://elementor.com/help/requirements/ Also you can disable some widgets that you don't need from Jeg Elementor Kit > Elements dashboard to reduce memory usage.
 
 == Changelog ==
+
+
+= 2.5.1 - 09-10-2022 =
+* Improvement: Update notiflix version
+* Improvement: Update chart js version
+* Fix: Header and Footer Template issue
+* Fix: Data Sanitize, Escape and Validate issue
+* Tweak: Upgrade Bootstrap and Selectize library
 
 = 2.5.0 - 04-10-2022 =
 * Improvement: Add a Icon Position option for the Icon Box widget

@@ -133,12 +133,12 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 			$template .=
 			'<div class="product-order">
 				<select class="orderby">
-					<option value="default">Default sorting</option>
-					<option value="popularity">Sort by popularity</option>
-					<option value="rating">Sort by average rating</option>
-					<option value="latest">Sort by latest</option>
-					<option value="price_high">Sort by price: low to high</option>
-					<option value="price_low">Sort by price: high to low</option>
+					<option value="default">' . esc_html__( 'Default sorting', 'jeg-elementor-kit' ) . '</option>
+					<option value="popularity">' . esc_html__( 'Sort by popularity', 'jeg-elementor-kit' ) . '</option>
+					<option value="rating">' . esc_html__( 'Sort by average rating', 'jeg-elementor-kit' ) . '</option>
+					<option value="latest">' . esc_html__( 'Sort by latest', 'jeg-elementor-kit' ) . '</option>
+					<option value="price_high">' . esc_html__( 'Sort by price: low to high', 'jeg-elementor-kit' ) . '</option>
+					<option value="price_low">' . esc_html__( 'Sort by price: high to low', 'jeg-elementor-kit' ) . '</option>
 				</select>
 			</div>';
 		}

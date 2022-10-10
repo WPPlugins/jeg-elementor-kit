@@ -617,3 +617,165 @@ if ( ! function_exists( 'jkit_render_guteverse_banner' ) ) {
 		<?php
 	}
 }
+
+if ( ! function_exists( 'jkit_allowed_style_attr' ) ) {
+
+	add_filter( 'safe_style_css', 'jkit_allowed_style_attr' );
+
+	/**
+	 * Allowed style attribute
+	 *
+	 * @param array $styles
+	 *
+	 * @return array
+	 */
+	function jkit_allowed_style_attr( $styles ) {
+		$styles[] = 'display';
+
+		return $styles;
+	}
+}
+
+if ( ! function_exists( 'jkit_allowed_html' ) ) {
+
+	add_filter( 'wp_kses_allowed_html', 'jkit_allowed_html', 99 );
+
+	/**
+	 * Allowed HTML List by Jeg Elementor Kit
+	 */
+	function jkit_allowed_html( $allowedtags = array() ) {
+		$allowedtags['img'] = array_merge(
+			isset( $allowedtags['img'] ) ? $allowedtags['img'] : array(),
+			array(
+				'loading' => true,
+				'id'      => true,
+			)
+		);
+
+		$allowedtags['a'] = array_merge(
+			isset( $allowedtags['a'] ) ? $allowedtags['a'] : array(),
+			array(
+				'rel'           => true,
+				'data-*'        => true,
+				'aria-expanded' => true,
+				'aria-controls' => true,
+			)
+		);
+
+		$allowedtags['i'] = array_merge(
+			isset( $allowedtags['i'] ) ? $allowedtags['i'] : array(),
+			array(
+				'aria-hidden' => true,
+				'class'       => true,
+			)
+		);
+
+		$allowedtags['link'] = array_merge(
+			isset( $allowedtags['link'] ) ? $allowedtags['link'] : array(),
+			array(
+				'rel'  => true,
+				'href' => true,
+			)
+		);
+
+		$allowedtags['form'] = array_merge(
+			isset( $allowedtags['form'] ) ? $allowedtags['form'] : array(),
+			array(
+				'method'       => true,
+				'id'           => true,
+				'class'        => true,
+				'role'         => true,
+				'action'       => true,
+				'data-*'       => true,
+				'autocomplete' => true,
+			)
+		);
+
+		$allowedtags['input'] = array_merge(
+			isset( $allowedtags['input'] ) ? $allowedtags['input'] : array(),
+			array(
+				'type'        => true,
+				'name'        => true,
+				'id'          => true,
+				'class'       => true,
+				'placeholder' => true,
+				'required'    => true,
+			)
+		);
+
+		$allowedtags['canvas'] = array_merge(
+			isset( $allowedtags['canvas'] ) ? $allowedtags['canvas'] : array(),
+			array(
+				'height' => true,
+				'width'  => true,
+				'class'  => true,
+			)
+		);
+
+		$allowedtags['div'] = array_merge(
+			isset( $allowedtags['div'] ) ? $allowedtags['div'] : array(),
+			array(
+				'style'    => true,
+				'data-*'   => true,
+				'tabindex' => true,
+			)
+		);
+
+		$allowedtags['linearGradient'] = array_merge(
+			isset( $allowedtags['linearGradient'] ) ? $allowedtags['linearGradient'] : array(),
+			array(
+				'x1' => true,
+				'y1' => true,
+				'x2' => true,
+				'y2' => true,
+				'id' => true,
+			)
+		);
+
+		$allowedtags['stop'] = array_merge(
+			isset( $allowedtags['stop'] ) ? $allowedtags['stop'] : array(),
+			array(
+				'offset' => true,
+			)
+		);
+
+		$allowedtags['svg'] = array_merge(
+			isset( $allowedtags['svg'] ) ? $allowedtags['svg'] : array(),
+			array(
+				'id'                  => true,
+				'xmlns'               => true,
+				'viewbox'             => true,
+				'preserveaspectratio' => true,
+			)
+		);
+
+		$allowedtags['path'] = array_merge(
+			isset( $allowedtags['path'] ) ? $allowedtags['path'] : array(),
+			array(
+				'stroke'    => true,
+				'class'     => true,
+				'd'         => true,
+				'transform' => true,
+			)
+		);
+
+		$allowedtags['select'] = array_merge(
+			isset( $allowedtags['select'] ) ? $allowedtags['select'] : array(),
+			array(
+				'class' => true,
+			)
+		);
+
+		$allowedtags['option'] = array_merge(
+			isset( $allowedtags['option'] ) ? $allowedtags['option'] : array(),
+			array(
+				'option' => true,
+			)
+		);
+
+		$allowedtags['style'] = array_merge( isset( $allowedtags['style'] ) ? $allowedtags['style'] : array(), array() );
+		$allowedtags['bdi']   = array_merge( isset( $allowedtags['bdi'] ) ? $allowedtags['bdi'] : array(), array() );
+
+		return $allowedtags;
+	}
+}

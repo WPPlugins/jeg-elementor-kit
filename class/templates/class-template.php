@@ -193,13 +193,11 @@ class Template {
 		}
 
 		if ( $footer_id ) {
-			global $allowedposttags;
-
-			$allowed_html_tags          = $allowedposttags;
-			$allowed_html_tags['style'] = array();
 			?>
 				<footer itemscope="itemscope" itemtype="https://schema.org/WPFooter">
-					<?php echo wp_kses( $this->get_footer_content( $footer_id ), $allowed_html_tags ); ?>
+					<?php
+					echo wp_kses( $this->get_footer_content( $footer_id ), wp_kses_allowed_html( 'post' ) );
+					?>
 				</footer>
 			<?php
 		}
@@ -223,13 +221,11 @@ class Template {
 		}
 
 		if ( $header_id ) {
-			global $allowedposttags;
-
-			$allowed_html_tags          = $allowedposttags;
-			$allowed_html_tags['style'] = array();
 			?>
 				<header id="masthead" itemscope="itemscope" itemtype="https://schema.org/WPHeader">
-					<?php echo wp_kses( $this->get_header_content( $header_id ), $allowed_html_tags ); ?>
+					<?php
+					echo wp_kses( $this->get_header_content( $header_id ), wp_kses_allowed_html( 'post' ) );
+					?>
 				</header>
 			<?php
 		}

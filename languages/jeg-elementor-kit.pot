@@ -4821,6 +4821,30 @@ msgstr ""
 msgid "Rated %s out of 5"
 msgstr ""
 
+#: jeg-elementor-kit/class/elements/views/class-product-grid-view.php:136
+msgid "Default sorting"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/views/class-product-grid-view.php:137
+msgid "Sort by popularity"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/views/class-product-grid-view.php:138
+msgid "Sort by average rating"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/views/class-product-grid-view.php:139
+msgid "Sort by latest"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/views/class-product-grid-view.php:140
+msgid "Sort by price: low to high"
+msgstr ""
+
+#: jeg-elementor-kit/class/elements/views/class-product-grid-view.php:141
+msgid "Sort by price: high to low"
+msgstr ""
+
 #: jeg-elementor-kit/class/elements/views/class-view-abstract.php:306
 msgid "Previous"
 msgstr ""

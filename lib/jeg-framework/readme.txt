@@ -1,3 +1,6 @@
+=== 1.2.9 ==
+- [BUG] Fix font variance and subset issue
+
 === 1.2.8 ==
 - [BUG] Fix customizer style
 

@@ -874,6 +874,14 @@ class Customizer {
 			} : '__return_true';
 		}
 
+		// Code Editor
+		if ( isset( $field['input_attrs'] ) ) {
+			$control['input_attrs'] = $field['input_attrs'];
+		}
+		if ( isset( $field['code_type'] ) ) {
+			$control['code_type'] = $field['code_type'];
+		}
+
 		return $control;
 	}
 
@@ -979,6 +987,7 @@ class Customizer {
 			'jeg-text'            => 'Jeg\Customizer\Control\Text',
 			'jeg-password'        => 'Jeg\Customizer\Control\Password',
 			'jeg-textarea'        => 'Jeg\Customizer\Control\Textarea',
+			'jeg-code-editor'     => 'Jeg\Customizer\Control\Code_Editor',
 			'jeg-radio'           => 'Jeg\Customizer\Control\Radio',
 			'jeg-image'           => 'Jeg\Customizer\Control\Image',
 			'jeg-upload'          => 'Jeg\Customizer\Control\Upload',
@@ -1476,6 +1485,12 @@ class Customizer {
 		$in_footer = 1;
 		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
 
+		$handle    = 'jeg-code-editor-control';
+		$src       = JEG_URL . '/assets/js/customizer-control/control-code-editor.js';
+		$deps      = array( 'jeg-default-control' );
+		$in_footer = 1;
+		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
+
 		$handle    = 'jeg-radio-control';
 		$src       = JEG_URL . '/assets/js/customizer-control/control-radio.js';
 		$deps      = array( 'jeg-default-control' );
@@ -1558,6 +1573,7 @@ class Customizer {
 			'jeg-preset-image-control',
 			'jeg-text-control',
 			'jeg-textarea-control',
+			'jeg-code-editor-control',
 			'jeg-radio-control',
 			'jeg-image-control',
 			'jeg-upload-control',
@@ -1584,13 +1600,13 @@ class Customizer {
 	 * Load css on Customizer Panel
 	 */
 	public function customizer_styles() {
-		wp_enqueue_style( 'selectize', JEG_URL . '/assets/css/selectize.default.css', null, $this->version );
+		wp_enqueue_style( 'selectize', JEG_URL . '/assets/css/selectize.default.css', null, '0.12.2' );
 		wp_enqueue_style( 'jeg-customizer-css', JEG_URL . '/assets/css/customizer.css', array( 'wp-color-picker' ), $this->version );
 		wp_enqueue_style( 'codemirror', JEG_URL . '/assets/js/vendor/codemirror/lib/codemirror.css', null, $this->version );
-		wp_enqueue_style( 'font-awesome', JEG_URL . '/assets/font/font-awesome/font-awesome.css', null, $this->version );
+		wp_enqueue_style( 'font-awesome', JEG_URL . '/assets/font/font-awesome/font-awesome.css', null, '4.7.0' );
 
-		wp_enqueue_style( 'ion-range-slider', JEG_URL . '/assets/css/ion.rangeSlider.css', null, $this->version );
-		wp_enqueue_style( 'ion-range-slider-skin', JEG_URL . '/assets/css/ion.rangeSlider.skinFlat.css', null, $this->version );
+		wp_enqueue_style( 'ion-range-slider', JEG_URL . '/assets/css/ion.rangeSlider.css', null, '2.0.3' );
+		wp_enqueue_style( 'ion-range-slider-skin', JEG_URL . '/assets/css/ion.rangeSlider.skinFlat.css', null, '2.0.3' );
 
 		if ( is_rtl() ) {
 			wp_enqueue_style( 'jeg-customizer-css-rtl', JEG_URL . '/assets/css/customizer-rtl.css', null, $this->version );

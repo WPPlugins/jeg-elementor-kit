@@ -62,14 +62,10 @@ $dashboard = new Dashboard();
 				}
 
 				if ( isset( $menu['class'] ) && $menu['class'] ) {
-					$classmenu = 'class="' . esc_attr( $menu['class'] ) . '"';
+					$classmenu = 'class="' . $menu['class'] . '"';
 				}
 
-				?>
-				<li <?php echo $classmenu; // phpcs:ignore ?>>
-					<?php echo $menuitem; // phpcs:ignore ?>
-				</li>
-				<?php
+				echo wp_kses( "<li {$classmenu}>{$menuitem}</li>", 'post' );
 			}
 			?>
 		</ul>

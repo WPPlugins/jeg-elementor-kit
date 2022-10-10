@@ -142,15 +142,15 @@ abstract class Widget_Abstract extends \WP_Widget {
 	public function widget( $args, $instance ) {
 		$title = apply_filters( 'widget_title', isset( $instance['title'] ) ? $instance['title'] : '' );
 
-		echo jeg_sanitize( $args['before_widget'] );
+		echo wp_kses( $args['before_widget'], wp_kses_allowed_html( 'post' ) );
 
 		if ( ! empty( $title ) ) {
-			echo jeg_sanitize( $args['before_title'] ) . esc_html( $title ) . $args['after_title'];
+			echo wp_kses( $args['before_title'], wp_kses_allowed_html( 'post' ) ) . esc_html( $title ) . $args['after_title'];
 		}
 
-		echo jeg_sanitize( $this->get_view_instance()->render_widget( $instance ) );
+		echo wp_kses( $this->get_view_instance()->render_widget( $instance ), wp_kses_allowed_html( 'post' ) );
 
-		echo jeg_sanitize( $args['after_widget'] );
+		echo wp_kses( $args['after_widget'], wp_kses_allowed_html( 'post' ) );
 	}
 
 	/**

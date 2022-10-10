@@ -119,17 +119,17 @@ class Form_Builder {
 	 */
 	public function form_control_script() {
 		// Style.
-		wp_enqueue_style( 'selectize', JEG_URL . '/assets/css/selectize.default.css', null, jeg_get_version() );
-		wp_enqueue_style( 'font-awesome', JEG_URL . '/assets/font/font-awesome/font-awesome.css', null, jeg_get_version() );
+		wp_enqueue_style( 'selectize', JEG_URL . '/assets/css/selectize.default.css', null, '0.14.0' );
+		wp_enqueue_style( 'font-awesome', JEG_URL . '/assets/font/font-awesome/font-awesome.css', null, '4.7.0' );
 		wp_enqueue_style( 'jeg-form-builder', JEG_URL . '/assets/css/form-builder.css', array( 'wp-color-picker' ), jeg_get_version() );
 
 		// Script.
 		wp_enqueue_script( 'microplugin', JEG_URL . '/assets/js/vendor/microplugin.js', null, jeg_get_version(), true );
 		wp_enqueue_script( 'sifter', JEG_URL . '/assets/js/vendor/sifter.min.js', null, jeg_get_version(), true );
-		wp_enqueue_script( 'selectize', JEG_URL . '/assets/js/vendor/selectize.min.js', null, jeg_get_version(), true );
-		wp_enqueue_script( 'bootstrap', JEG_URL . '/assets/js/vendor/bootstrap.min.js', null, jeg_get_version(), true );
-		wp_enqueue_script( 'bootstrap-iconpicker-iconset', JEG_URL . '/assets/js/vendor/bootstrap-iconpicker-iconset-all.min.js', null, jeg_get_version(), true );
-		wp_enqueue_script( 'bootstrap-iconpicker', JEG_URL . '/assets/js/vendor/bootstrap-iconpicker.min.js', null, jeg_get_version(), true );
+		wp_enqueue_script( 'selectize', JEG_URL . '/assets/js/vendor/selectize.min.js', null, '0.14.0', true );
+		wp_enqueue_script( 'bootstrap', JEG_URL . '/assets/js/vendor/bootstrap.min.js', null, '5.2.2', true );
+		wp_enqueue_script( 'bootstrap-iconpicker-iconset', JEG_URL . '/assets/js/vendor/bootstrap-iconpicker-iconset-all.min.js', null, '1.10.0', true );
+		wp_enqueue_script( 'bootstrap-iconpicker', JEG_URL . '/assets/js/vendor/bootstrap-iconpicker.min.js', null, '1.10.0', true );
 		wp_enqueue_script(
 			'jeg-form-builder-script',
 			JEG_URL . '/assets/js/form/form-builder.js',
@@ -141,6 +141,7 @@ class Form_Builder {
 				'customize-base',
 				'wp-color-picker',
 				'jquery-ui-spinner',
+				'selectize',
 			),
 			jeg_get_version(),
 			true

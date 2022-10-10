@@ -36,22 +36,17 @@ class Form_Archive {
 	 * @param array  $fields List of Fields available on widget.
 	 */
 	public static function render_form( $id, $segments, $fields ) {
-		$data = array(
-			'segments' => $segments,
-			'fields'   => $fields,
-		);
+		wp_localize_script( 'jeg-form-archive-script', 'jegWidgetData', array(
+			wp_json_encode(array(
+				'id' => $id,
+				'data' => array(
+					'segments' => $segments,
+					'fields' => $fields,
+				),
+			)) 
+		));
 		?>
 		<div id="<?php echo esc_html( $id ); ?>" data-id="<?php echo esc_html( $id ); ?>" class="archive-form-holder"></div>
-		<script type="text/javascript">
-		(function ($) {
-			$(document).on('ready', function() {
-				window.widgetData = <?php echo wp_json_encode( $data ); ?>;
-				if ( 'undefined' !== typeof jeg && undefined !== jeg.archive) {
-					jeg.archive.build('<?php echo esc_html( $id ); ?>', widgetData);
-				}
-			})
-		})(jQuery);
-		</script>
 		<?php
 	}
 }

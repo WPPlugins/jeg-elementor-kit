@@ -133,9 +133,9 @@ class Wpbakery_Integration {
 	 */
 	public function admin_script() {
 		wp_enqueue_style( 'global-admin', JEG_ELEMENT_URL . '/assets/css/vc-admin.css', null, JEG_ELEMENT_VERSION );
-		wp_enqueue_style( 'selectize', JEG_ELEMENT_URL . '/assets/css/selectize.default.css', null, JEG_ELEMENT_VERSION );
+		wp_enqueue_style( 'selectize', JEG_ELEMENT_URL . '/assets/css/selectize.default.css', null, '0.14.0' );
 		wp_enqueue_script( 'jquery-ui-spinner' );
-		wp_enqueue_script( 'selectize', JEG_ELEMENT_URL . '/assets/js/selectize.js', null, JEG_ELEMENT_VERSION, true );
+		wp_enqueue_script( 'selectize', JEG_ELEMENT_URL . '/assets/js/selectize.min.js', null, '0.14.0', true );
 	}
 
 	/**

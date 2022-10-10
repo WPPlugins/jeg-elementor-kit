@@ -133,41 +133,62 @@ if ( ! function_exists( 'jeg_allowed_html' ) ) {
 	 * @return array
 	 */
 	function jeg_allowed_html( $allowedtags ) {
-        $allowedtags['br']   = array_merge( isset( $allowedtags['br'] ) ? $allowedtags['br'] : [], [] );
-        $allowedtags['ul']   = array_merge( isset( $allowedtags['ul'] ) ? $allowedtags['ul'] : [], [
-            'class' => true,
-            'style' => true
-        ] );
-        $allowedtags['ol']   = array_merge( isset( $allowedtags['ol'] ) ? $allowedtags['ol'] : [], [] );
-        $allowedtags['li']   = array_merge( isset( $allowedtags['li'] ) ? $allowedtags['li'] : [], [] );
-        $allowedtags['a']    = array_merge( isset( $allowedtags['a'] ) ? $allowedtags['a'] : [], [
-            'href'   => true,
-            'title'  => true,
-            'target' => true,
-            'class'  => true,
-            'style'  => true
-        ] );
-        $allowedtags['span'] = array_merge( isset( $allowedtags['span'] ) ? $allowedtags['span'] : [], [
-            'class' => true,
-            'style' => true
-        ] );
-        $allowedtags['i']    = array_merge( isset( $allowedtags['i'] ) ? $allowedtags['i'] : [], [
-            'class' => true
-        ] );
-        $allowedtags['div']  = array_merge( isset( $allowedtags['div'] ) ? $allowedtags['div'] : [], [
-            'id'         => true,
-            'class'      => true,
-            'data-id'    => true,
-            'data-video' => true
-        ] );
-        $allowedtags['img']  = array_merge( isset( $allowedtags['img'] ) ? $allowedtags['img'] : [], [
-            'class'  => true,
-            'src'    => true,
-            'alt'    => true,
-            'srcset' => true,
-            'width'  => true,
-            'height' => true
-        ] );
+		$allowedtags['br']   = array_merge( isset( $allowedtags['br'] ) ? $allowedtags['br'] : array(), array() );
+		$allowedtags['ul']   = array_merge(
+			isset( $allowedtags['ul'] ) ? $allowedtags['ul'] : array(),
+			array(
+				'class' => true,
+				'style' => true,
+			)
+		);
+		$allowedtags['ol']   = array_merge( isset( $allowedtags['ol'] ) ? $allowedtags['ol'] : array(), array() );
+		$allowedtags['li']   = array_merge( isset( $allowedtags['li'] ) ? $allowedtags['li'] : array(), array() );
+		$allowedtags['a']    = array_merge(
+			isset( $allowedtags['a'] ) ? $allowedtags['a'] : array(),
+			array(
+				'href'   => true,
+				'title'  => true,
+				'target' => true,
+				'class'  => true,
+				'style'  => true,
+			)
+		);
+		$allowedtags['span'] = array_merge(
+			isset( $allowedtags['span'] ) ? $allowedtags['span'] : array(),
+			array(
+				'class'       => true,
+				'style'       => true,
+				'data-*'      => true,
+				'aria-hidden' => true,
+			)
+		);
+		$allowedtags['i']    = array_merge(
+			isset( $allowedtags['i'] ) ? $allowedtags['i'] : array(),
+			array(
+				'class' => true,
+			)
+		);
+		$allowedtags['div']  = array_merge(
+			isset( $allowedtags['div'] ) ? $allowedtags['div'] : array(),
+			array(
+				'id'         => true,
+				'class'      => true,
+				'data-id'    => true,
+				'data-video' => true,
+				'style'      => true,
+			)
+		);
+		$allowedtags['img']  = array_merge(
+			isset( $allowedtags['img'] ) ? $allowedtags['img'] : array(),
+			array(
+				'class'  => true,
+				'src'    => true,
+				'alt'    => true,
+				'srcset' => true,
+				'width'  => true,
+				'height' => true,
+			)
+		);
 
 		return $allowedtags;
 	}

@@ -145,18 +145,18 @@ class Gallery_View extends View_Abstract {
 
 						$thumbnail = $image .
 							'<div class="video-wrap">' . $video_link . '</div>
-                        <div class="caption-wrap search-hover-bg style-overlay">
-                            <div class="caption-head">' . $price_rating . '</div>
-                            <div class="caption-category">' . $category . '</div>
-                        </div>';
+							<div class="caption-wrap search-hover-bg style-overlay">
+								<div class="caption-head">' . $price_rating . '</div>
+								<div class="caption-category">' . $category . '</div>
+							</div>';
 					} else {
 						$buttons   = $this->render_button( $list );
 						$thumbnail = $image .
 							'<div class="caption-wrap search-hover-bg style-overlay">
-                            <div class="caption-head">' . $price_rating . '</div>
-                            <div class="caption-button">' . $buttons . '</div>
-                            <div class="caption-category">' . $category . '</div>
-                        </div>';
+								<div class="caption-head">' . $price_rating . '</div>
+								<div class="caption-button">' . $buttons . '</div>
+								<div class="caption-category">' . $category . '</div>
+							</div>';
 					}
 				} else {
 					$thumbnail = $image;

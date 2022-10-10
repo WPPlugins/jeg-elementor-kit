@@ -30,47 +30,33 @@ class Form_Widget {
 		wp_enqueue_script( 'jeg-form-widget-script', JEG_URL . '/assets/js/form/widget-container.js', array( 'jeg-form-builder-script' ), jeg_get_version(), true );
 	}
 
-	/**
-	 * Render Widget Form
-	 *
-	 * @param string $id Field Identifier.
-	 * @param array  $segments List of Segment available on widget.
-	 * @param array  $fields List of Fields available on widget.
-	 */
 	public static function render_form( $id, $segments, $fields ) {
 		$data = array(
 			'segments' => $segments,
 			'fields'   => $fields,
 		);
+
 		?>
 		<div id="<?php echo esc_html( $id ); ?>" data-id="<?php echo esc_html( $id ); ?>" class="widget-form-holder"></div>
-		<script type="text/html" class="widget-form-data" data-id="<?php echo esc_html( $id ); ?>">
-			<?php echo wp_json_encode( $data ); ?>
-		</script>
-		<script type="text/javascript">
-			// temporary fix
-			if (undefined !== window.elementor) {
-				if (undefined !== jeg.widget) {
-					jeg.widget.build('<?php echo esc_html( $id ); ?>');
-				}
-			} else {
-				(function ($) {
-					$(document).on('ready', function() {
-						if (undefined !== jeg.widget) {
-							jeg.widget.build('<?php echo esc_html( $id ); ?>');
-						}
-					})
-
-                    try {
-                        if (undefined !== jeg.widget) {
-                            jeg.widget.build('<?php echo esc_html( $id ); ?>');
-                        }
-                    } catch (e) {
-                        //	skip the error.
-                    }
-				})(jQuery);
-			}
-		</script>
+		<input type="hidden" class="widget-form-data" data-id="<?php echo esc_html( $id ); ?>" value="<?php echo esc_textarea( wp_json_encode( $data ) ); ?>">
+		<?php
+			add_action('wp_enqueue_scripts', wp_add_inline_script(
+				'jeg-form-widget-script','
+				if (undefined !== window.elementor) {
+					if (undefined !== jeg.widget) {
+						jeg.widget.build("' . $id  .  '");
+					}
+				} else {
+					(function ($) {
+						$(document).on("ready", function() {
+							if (undefined !== jeg.widget) {
+								jeg.widget.build("' .  $id .  '");
+							}
+						})
+					})(jQuery);
+				}'
+			));
+		?>
 		<?php
 	}
 }

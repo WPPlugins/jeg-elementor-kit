@@ -420,22 +420,18 @@ class Form_Meta_Box {
 	 * Render meta_box script
 	 */
 	public function meta_box_script() {
-		$data = array(
-			'segments' => $this->segments,
-			'fields'   => $this->fields,
-		);
+		wp_localize_script( 'jeg-form-meta-box-script', 'jegMetaboxData', array(
+			wp_json_encode(array(
+				'id' => $this->meta_box_id,
+				'type' => $this->type,
+				'data' => array(
+					'segments' =>  $this->segments,
+					'fields' => $this->fields,
+				),
+			)) 
+		));
 		?>
 		<input type="hidden" name="<?php echo esc_html( $this->meta_box_id . '[nonce]' ); ?>" value="<?php echo esc_attr( wp_create_nonce( $this->meta_box_id ) ); ?>">
-		<script type="text/javascript">
-		(function($){
-			$(document).on('ready', function() {
-				var metaboxData = <?php echo wp_json_encode( $data ); ?>;
-				if (undefined !== jeg.metabox) {
-					jeg.metabox.build('<?php echo esc_html( $this->meta_box_id ); ?>', '<?php echo esc_html( $this->type ); ?>', metaboxData);
-				}
-			})
-		})(jQuery)
-		</script>
 		<?php
 	}
 }

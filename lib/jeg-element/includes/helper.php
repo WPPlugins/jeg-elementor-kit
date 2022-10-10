@@ -828,7 +828,7 @@ if ( ! function_exists( 'jeg_sanitize' ) ) {
 	 * @return mixed
 	 */
 	function jeg_sanitize( $value ) {
-		return $value;
+		return wp_kses( $value, wp_kses_allowed_html( 'post' ) );
 	}
 }
 

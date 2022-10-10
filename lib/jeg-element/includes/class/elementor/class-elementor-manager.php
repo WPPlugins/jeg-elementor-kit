@@ -46,7 +46,7 @@ class Elementor_Manager {
 	 * Editor Style
 	 */
 	public function editor_style() {
-		wp_enqueue_style( 'selectize', JEG_ELEMENT_URL . '/assets/css/selectize.default.css', null, JEG_ELEMENT_VERSION );
+		wp_enqueue_style( 'selectize', JEG_ELEMENT_URL . '/assets/css/selectize.default.css', null, '0.14.0' );
 		wp_enqueue_style( 'jeg-elementor', JEG_ELEMENT_URL . '/assets/css/elementor-backend.css', null, JEG_ELEMENT_VERSION );
 	}
 
@@ -55,7 +55,7 @@ class Elementor_Manager {
 	 */
 	public function editor_script() {
 		wp_enqueue_script( 'jquery-ui-spinner' );
-		wp_enqueue_script( 'selectize', JEG_ELEMENT_URL . '/assets/js/selectize.js', null, JEG_ELEMENT_VERSION, true );
+		wp_enqueue_script( 'selectize', JEG_ELEMENT_URL . '/assets/js/selectize.min.js', null, '0.14.0', true );
 		wp_enqueue_script( 'jeg-elementor-select', JEG_ELEMENT_URL . ( '/assets/js/elementor/elementor-control-select.js' ), null, JEG_ELEMENT_VERSION, true );
 	}
 
