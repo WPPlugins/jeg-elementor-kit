@@ -1336,10 +1336,9 @@ class Customizer {
 		);
 
 		$handle    = 'codemirror';
-		$src       = JEG_URL . '/assets/js/vendor/codemirror/lib/codemirror.js';
 		$deps      = array( 'jquery', 'jquery-ui-core', 'jquery-ui-button' );
 		$in_footer = 1;
-		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
+		$wp_scripts->add( $handle, 'wp-codemirror', $deps, $this->version, $in_footer );
 
 		$handle    = 'jeg-validate-css';
 		$src       = JEG_URL . '/assets/js/customizer/validate-css-value.js';
@@ -1602,7 +1601,7 @@ class Customizer {
 	public function customizer_styles() {
 		wp_enqueue_style( 'selectize', JEG_URL . '/assets/css/selectize.default.css', null, '0.12.2' );
 		wp_enqueue_style( 'jeg-customizer-css', JEG_URL . '/assets/css/customizer.css', array( 'wp-color-picker' ), $this->version );
-		wp_enqueue_style( 'codemirror', JEG_URL . '/assets/js/vendor/codemirror/lib/codemirror.css', null, $this->version );
+		wp_enqueue_code_editor( array( 'type' => 'text/css' ) );
 		wp_enqueue_style( 'font-awesome', JEG_URL . '/assets/font/font-awesome/font-awesome.css', null, '4.7.0' );
 
 		wp_enqueue_style( 'ion-range-slider', JEG_URL . '/assets/css/ion.rangeSlider.css', null, '2.0.3' );

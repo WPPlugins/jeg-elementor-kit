@@ -240,10 +240,10 @@ class Style_Generator {
 			$endlocation   = $gradient['endlocation'];
 
 			return "background: -moz-linear-gradient({$degree}deg, {$begincolor} {$beginlocation}%, {$endcolor} {$endlocation}%);" .
-			       "background: -webkit-linear-gradient({$degree}deg, {$begincolor} {$beginlocation}%, {$endcolor} {$endlocation}%);" .
-			       "background: -o-linear-gradient({$degree}deg, {$begincolor} {$beginlocation}%, {$endcolor} {$endlocation}%);" .
-			       "background: -ms-linear-gradient({$degree}deg, {$begincolor} {$beginlocation}%, {$endcolor} {$endlocation}%);" .
-			       "background: linear-gradient({$degree}deg, {$begincolor} {$beginlocation}%, {$endcolor} {$endlocation}%);";
+				   "background: -webkit-linear-gradient({$degree}deg, {$begincolor} {$beginlocation}%, {$endcolor} {$endlocation}%);" .
+				   "background: -o-linear-gradient({$degree}deg, {$begincolor} {$beginlocation}%, {$endcolor} {$endlocation}%);" .
+				   "background: -ms-linear-gradient({$degree}deg, {$begincolor} {$beginlocation}%, {$endcolor} {$endlocation}%);" .
+				   "background: linear-gradient({$degree}deg, {$begincolor} {$beginlocation}%, {$endcolor} {$endlocation}%);";
 		}
 
 		return null;
@@ -292,7 +292,7 @@ class Style_Generator {
 	 * Remove dynamic file
 	 */
 	public function remove_css_option() {
-        update_option('jeg-dynamic-css', null);
+		update_option( 'jeg-dynamic-css', null );
 	}
 
 	/**
@@ -358,7 +358,7 @@ class Style_Generator {
 
 		$file_path = $this->get_file_path();
 
-        $styles = get_option('jeg-dynamic-css');
+		$styles = get_option( 'jeg-dynamic-css' );
 
 		if ( $this->check_folder() ) {
 			if ( $wp_filesystem->put_contents( $file_path, $styles, 0777 ) ) {
@@ -379,8 +379,9 @@ class Style_Generator {
 	public function inline_dynamic_css() {
 		do_action( 'jeg_before_inline_dynamic_css' );
 
+		wp_enqueue_style( 'jeg-dynamic-style', JEG_URL . '/assets/css/jeg-dynamic-styles.css', null, JEG_VERSION );
+
 		if ( is_customize_preview() ) {
-			wp_enqueue_style( 'jeg-dynamic-style', JEG_URL . '/assets/css/jeg-dynamic-styles.css', null, JEG_VERSION );
 			wp_add_inline_style( 'jeg-dynamic-style', apply_filters( 'jeg_generate_inline_style', '' ) );
 
 			$fields = Customizer::get_instance()->get_all_fields();
@@ -389,15 +390,15 @@ class Style_Generator {
 				$this->build_preview_style( $setting, $field );
 			}
 		} else {
-            $styles = get_option('jeg-dynamic-css');
+			$styles = get_option( 'jeg-dynamic-css' );
 
-            if ($styles==null) {
-                $styles = apply_filters( 'jeg_generate_inline_style', $this->build_inline_style() );
+			if ( null === $styles ) {
+				$styles = apply_filters( 'jeg_generate_inline_style', $this->build_inline_style() );
 
-                update_option('jeg-dynamic-css', $styles);
-            }
+				update_option( 'jeg-dynamic-css', $styles );
+			}
 
-            echo '<style id="jeg_dynamic_css" type="text/css" data-type="jeg_custom-css">' . $styles . '</style>';
+			wp_add_inline_style( 'jeg-dynamic-style', $styles );
 		}
 
 		do_action( 'jeg_after_inline_dynamic_css' );
@@ -612,7 +613,6 @@ class Style_Generator {
 			}
 			$font_array[] = $font . ':' . implode( ',', $variant );
 		}
-
 
 		if ( ! empty( $font_array ) ) {
 			$font_detail           = array();

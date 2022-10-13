@@ -39,15 +39,15 @@ class Dynamic_Select_Elementor extends Base_Data_Control {
 			<div class="elementor-control-input-wrapper type-select">
 				<# if ( 1 < data.multiple || 'no' === data.multiple ) { #>
 				<input id="<?php echo esc_attr( $control_uid ); ?>" type="text" class="tooltip-target input-sortable"
-					   title="{{ data.title }}"
-					   placeholder="{{ data.placeholder }}"
-					   data-retriever="{{ data.retriever }}"
-					   data-setting="{{ data.name }}"
-					   data-tooltip="{{ data.title }}"
-					   data-ajax="{{ data.ajax }}"
-                       data-slug="{{ data.slug }}"
-					   data-multiple="{{ ('no' === data.multiple) ? 1 : data.multiple }}"
-					   data-nonce="{{ data.nonce }}"/>
+					title="{{ data.title }}"
+					placeholder="{{ data.placeholder }}"
+					data-retriever="{{ data.retriever }}"
+					data-setting="{{ data.name }}"
+					data-tooltip="{{ data.title }}"
+					data-ajax="{{ data.ajax }}"
+					data-slug="{{ data.slug }}"
+					data-multiple="{{ ('no' === data.multiple) ? 1 : data.multiple }}"
+					data-nonce="{{ data.nonce }}"/>
 				<div class="data-option" style="display: none;">{{ data.options }}</div>
 				<# } else { #>
 					<select id="<?php echo esc_attr( $control_uid ); ?>" class="widefat" data-setting="{{ data.name }}" data-ajax="{{ data.ajax }}" data-nonce="{{ data.nonce }}">
@@ -61,11 +61,11 @@ class Dynamic_Select_Elementor extends Base_Data_Control {
 		<# if ( data.description ) { #>
 		<div class="elementor-control-field-description">{{{ data.description }}}</div>
 		<# } #>
-		<script type="text/javascript">
-            (function ($) {
-                window.open_control($('#<?php echo esc_attr( $control_uid ); ?>'));
-            })(jQuery);
-		</script>
+		<#
+			(function ($) {
+				window.open_control($('#<?php echo esc_attr( str_replace( '{{{ data._cid }}}', '', $control_uid ) ); ?>' + data._cid));
+			})(jQuery);
+		#>
 		<?php
 	}
 }

@@ -4,7 +4,7 @@ Tags: elementor, element, addon, widget, extension, blog, post, elementor addon,
 Requires at least: 5.0
 Tested up to: 6.0.2
 Requires PHP: 7.0
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,6 +91,10 @@ https://elementor.com/help/requirements/ Also you can disable some widgets that 
 
 == Changelog ==
 
+= 2.5.2 - 13-10-2022 =
+* Improvement: Disable click for body content in Accordion widget
+* Improvement: Remove unused file
+* Improvement: Prevent adding script without enqueue wp functions
 
 = 2.5.1 - 09-10-2022 =
 * Improvement: Update notiflix version

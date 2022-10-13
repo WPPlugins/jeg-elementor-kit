@@ -37,8 +37,7 @@ class Wpbakery_Integration {
 	 * @return bool
 	 */
 	public function flag_load_element_option( $flag ) {
-		if ( ( isset( $_GET['vc_editable'] ) && $_GET['vc_editable'] ) ||
-		     ( isset( $_GET['vc_action'] ) && $_GET['vc_action'] === 'vc_inline' ) ) {
+		if ( ( isset( $_GET['vc_editable'] ) && $_GET['vc_editable'] ) || ( isset( $_GET['vc_action'] ) && $_GET['vc_action'] === 'vc_inline' ) ) {
 			return true;
 		}
 
@@ -49,7 +48,7 @@ class Wpbakery_Integration {
 	 * Reset shortcode width
 	 *
 	 * @param boolean $flag Flag if we will reset the width.
-	 * @param string $tag Shortcode name.
+	 * @param string  $tag Shortcode name.
 	 *
 	 * @return boolean
 	 */
@@ -64,8 +63,8 @@ class Wpbakery_Integration {
 	/**
 	 * Calculate width for every shortcode.
 	 *
-	 * @param int $width Current width for shortcode.
-	 * @param string $tag Shortcode name.
+	 * @param int          $width Current width for shortcode.
+	 * @param string       $tag Shortcode name.
 	 * @param array|string $attr Shortcode attributes array or empty string.
 	 *
 	 * @return integer
@@ -108,10 +107,10 @@ class Wpbakery_Integration {
 	/**
 	 * Additional class for each element
 	 *
-	 * @param array $classes Collection of classes for element.
-	 * @param string $id ID / Shortcode Element.
+	 * @param array   $classes Collection of classes for element.
+	 * @param string  $id ID / Shortcode Element.
 	 * @param integer $post_id Post ID of current Page.
-	 * @param array $attribute Attribute.
+	 * @param array   $attribute Attribute.
 	 *
 	 * @return array
 	 */
@@ -162,7 +161,7 @@ class Wpbakery_Integration {
 				array(
 					'attach_file',
 					array( $this, 'vc_attach_file' ),
-					JEG_ELEMENT_URL . '/assets/js/vc/vc.script.js'
+					JEG_ELEMENT_URL . '/assets/js/vc/vc.script.js',
 				),
 			);
 
@@ -215,35 +214,35 @@ class Wpbakery_Integration {
 		}
 
 		?>
-        <div class="vc-select-wrapper" data-ajax="<?php echo esc_attr( $settings['ajax'] ); ?>"
-             data-multiple="<?php echo esc_attr( $settings['multiple'] ); ?>"
-             data-slug="<?php echo esc_attr( $slug ); ?>"
-             data-nonce="<?php echo esc_attr( $settings['nonce'] ); ?>">
+		<div class="vc-select-wrapper" data-ajax="<?php echo esc_attr( $settings['ajax'] ); ?>"
+			data-multiple="<?php echo esc_attr( $settings['multiple'] ); ?>"
+			data-slug="<?php echo esc_attr( $slug ); ?>"
+			data-nonce="<?php echo esc_attr( $settings['nonce'] ); ?>">
 			<?php if ( $settings['multiple'] > 1 ) { ?>
-            <input
-                    class='wpb_vc_param_value wpb-input input-sortable multiselect_field <?php echo esc_html( $settings['param_name'] ); ?> <?php echo esc_html( $settings['type'] ); ?>_field'
-                    type="text" name="<?php echo esc_attr( $settings['param_name'] ); ?>"
-                    value="<?php echo esc_attr( $value ); ?>"/>
-                <script class="data-option" type="text/html">
-					<?php echo wp_json_encode( $options ); ?>
-                </script>
+			<input
+				class='wpb_vc_param_value wpb-input input-sortable multiselect_field <?php echo esc_html( $settings['param_name'] ); ?> <?php echo esc_html( $settings['type'] ); ?>_field'
+				type="text" name="<?php echo esc_attr( $settings['param_name'] ); ?>"
+				value="<?php echo esc_attr( $value ); ?>"/>
+			<div class="data-option" style="display: none;">
+				<?php echo wp_json_encode( $options ); ?>
+			</div>
 			<?php } else { ?>
-                <select
-                        class='wpb_vc_param_value wpb-input input-sortable <?php echo esc_html( $settings['param_name'] ); ?> <?php echo esc_html( $settings['type'] ); ?>_field'
-                        name="<?php echo esc_attr( $settings['param_name'] ); ?>">
-                    <option value=''></option>
+				<select
+						class='wpb_vc_param_value wpb-input input-sortable <?php echo esc_html( $settings['param_name'] ); ?> <?php echo esc_html( $settings['type'] ); ?>_field'
+						name="<?php echo esc_attr( $settings['param_name'] ); ?>">
+					<option value=''></option>
 					<?php
 					foreach ( $options as $option ) {
 						$select = ( $option['value'] === $value ) ? 'selected' : '';
 						?>
-                        <option
-                                value='<?php echo esc_attr( $option['value'] ); ?>' <?php echo esc_attr( $select ); ?>><?php echo esc_html( $option['text'] ); ?></option>
+						<option
+								value='<?php echo esc_attr( $option['value'] ); ?>' <?php echo esc_attr( $select ); ?>><?php echo esc_html( $option['text'] ); ?></option>
 						<?php
 					}
 					?>
-                </select>
+				</select>
 			<?php } ?>
-        </div>
+		</div>
 		<?php
 		return ob_get_clean();
 	}
@@ -283,7 +282,7 @@ class Wpbakery_Integration {
 		$option .= "<input name='" . $settings['param_name'] . "' class='wpb_vc_param_value wpb-input " . $settings['param_name'] . ' ' . $settings['type'] . "_field' type='hidden' value='" . $value . "' />";
 		foreach ( $settings['value'] as $key => $val ) {
 			$checked = in_array( $val, $valuearr, true ) ? 'checked="checked"' : '';
-			$option  .= '<label><input ' . $checked . ' class="checkblock" value="' . $val . '" type="checkbox">' . $key . '</label>';
+			$option .= '<label><input ' . $checked . ' class="checkblock" value="' . $val . '" type="checkbox">' . $key . '</label>';
 		}
 
 		return '<div class="wp-tab-panel vc_checkblock">
@@ -304,7 +303,7 @@ class Wpbakery_Integration {
 		$radio_input  = "<input type='hidden' name='{$settings['param_name']}' value='{$value}' class='wpb_vc_param_value wpb-input{$settings['param_name']}'/>";
 
 		foreach ( $settings['value'] as $key => $val ) {
-			$checked      = ( $value === $val ) ? 'checked' : '';
+			$checked       = ( $value === $val ) ? 'checked' : '';
 			$radio_option .=
 				"<label>
                 <input {$checked} type='radio' name='{$settings['param_name']}_field' value='{$val}' class='{$settings['type']}_field'/>
