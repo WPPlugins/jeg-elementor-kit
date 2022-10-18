@@ -297,7 +297,7 @@ class Element {
 				'type'               => Controls_Manager::SELECT2,
 				'options'            => $breakpoint_option,
 				'multiple'           => true,
-				'default'            => 'desktop',
+				'default'            => array( 'desktop' ),
 				'frontend_available' => true,
 				'condition'          => array(
 					'jkit_sticky_section' => 'enabled',

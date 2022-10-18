@@ -2,9 +2,9 @@
 Contributors: Jegstudio
 Tags: elementor, element, addon, widget, extension, blog, post, elementor addon, elementor widget, elementor extension, elementor element, blog post, landing page, template, template kit
 Requires at least: 5.0
-Tested up to: 6.0.2
+Tested up to: 6.0.3
 Requires PHP: 7.0
-Stable tag: 2.5.2
+Stable tag: 2.5.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -91,17 +91,27 @@ https://elementor.com/help/requirements/ Also you can disable some widgets that 
 
 == Changelog ==
 
+= 2.5.3 - 18-10-2022 =
+* Improvement: Update Font Awesome library to v6.2.0
+* Improvement: Update wp-color-picker-alpha library to v3.0.2
+* Improvement: Update vex library to v4.1.0
+* Improvement: Update Search, Team, and Video Button widgets due to library update
+* Fix: Sticky Elements not working on first config
+* Tweak: Add Template Tag to Allowed Tag HTML
+* Tweak: Remove Microplugin and Sifter library
+* Tweak: Remove Microplugin and Sifter library
+
 = 2.5.2 - 13-10-2022 =
 * Improvement: Disable click for body content in Accordion widget
 * Improvement: Remove unused file
 * Improvement: Prevent adding script without enqueue wp functions
 
 = 2.5.1 - 09-10-2022 =
-* Improvement: Update notiflix version
-* Improvement: Update chart js version
+* Improvement: Update Notiflix library to v3.2.5
+* Improvement: Update Bootstrap library to v5.2.2
+* Improvement: Update Selectize library to v0.14.0
 * Fix: Header and Footer Template issue
 * Fix: Data Sanitize, Escape and Validate issue
-* Tweak: Upgrade Bootstrap and Selectize library
 
 = 2.5.0 - 04-10-2022 =
 * Improvement: Add a Icon Position option for the Icon Box widget
@@ -112,6 +122,7 @@ https://elementor.com/help/requirements/ Also you can disable some widgets that 
 * Improvement: Add a more option for Accordion widget
 * Improvement: Add Column Default value for Tablet and Mobile in Post Block widget
 * Improvement: Add Wrap option for Horizontal Layout in Tabs widget
+* Improvement: Update Chart.js library to v3.9.1
 * Fix: Clone template issue
 * Fix: Top position of off-canvas if have Admin Bar in Nav Menu widget and Off-Canvas widget
 * Fix: Jeg Elementor Kit menu issue
@@ -123,7 +134,6 @@ https://elementor.com/help/requirements/ Also you can disable some widgets that 
 * Fix: Data Sanitize, Escape and Validate issue
 * Fix: Enqueue issue
 * Tweak: Update Gutenverse banner
-* Tweak: Upgrade Chart.js library
 
 = 2.4.4 - 26-07-2022 =
 * Improvement: Add a self-hosted video option for the Video Button widget

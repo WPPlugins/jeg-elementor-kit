@@ -773,6 +773,14 @@ if ( ! function_exists( 'jkit_allowed_html' ) ) {
 			)
 		);
 
+		$allowedtags['template'] = array_merge(
+			isset( $allowedtags['template'] ) ? $allowedtags['template'] : array(),
+			array(
+				'id'    => true,
+				'class' => true,
+			)
+		);
+
 		$allowedtags['style'] = array_merge( isset( $allowedtags['style'] ) ? $allowedtags['style'] : array(), array() );
 		$allowedtags['bdi']   = array_merge( isset( $allowedtags['bdi'] ) ? $allowedtags['bdi'] : array(), array() );
 

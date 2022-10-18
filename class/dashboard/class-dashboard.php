@@ -253,7 +253,7 @@ class Dashboard {
 			'slug'     => self::$user_data,
 			'action'   => array( &$this, 'user_data' ),
 			'priority' => 57,
-			'icon'     => 'fa-user-circle-o',
+			'icon'     => 'fa-regular fa-circle-user',
 		);
 
 		$menu[] = array(
@@ -262,7 +262,7 @@ class Dashboard {
 			'slug'     => 'jkit-elements',
 			'action'   => array( &$this, 'elements' ),
 			'priority' => 58,
-			'icon'     => 'fa-tasks',
+			'icon'     => 'fa-solid fa-bars-progress',
 		);
 
 		$menu[] = array(
@@ -271,7 +271,7 @@ class Dashboard {
 			'slug'     => self::$templates,
 			'action'   => array( &$this, 'manage_template' ),
 			'priority' => 59,
-			'icon'     => 'fa-file-text-o',
+			'icon'     => 'fa-regular fa-file-lines',
 			'class'    => 'have-jkit-child-menu',
 		);
 
@@ -310,7 +310,7 @@ class Dashboard {
 			'menu'          => esc_html__( 'Need Help?', 'jeg-elementor-kit' ),
 			'slug'          => 'support-forum',
 			'priority'      => 63,
-			'icon'          => 'fa-support',
+			'icon'          => 'fa-solid fa-life-ring',
 			'external_link' => 'https://wordpress.org/support/plugin/jeg-elementor-kit/#new-topic-0',
 			'class'         => 'jkit-support-menu',
 		);
@@ -609,10 +609,10 @@ class Dashboard {
 					<h3 title="<?php esc_html_e( 'Setup Condition', 'jeg-elementor-kit' ); ?>"><i class="fa fa-arrows"></i> <span>{{{ data.title }}}</span></h3>
 					<div class="jkit-header-action">
 						<div class="tab-delete" title="<?php esc_html_e( 'Delete', 'jeg-elementor-kit' ); ?>">
-							<i class="fa fa-trash-o"></i>
+							<i class="fa-regular fa-trash-can"></i>
 						</div>
 						<div class="tab-clone" title="<?php esc_html_e( 'Clone', 'jeg-elementor-kit' ); ?>">
-							<i class="fa fa-clone"></i>
+							<i class="fa-regular fa-clone"></i>
 						</div>
 						<div class="tab-edit" title="<?php esc_html_e( 'Modify', 'jeg-elementor-kit' ); ?>">
 							<a href="{{ data.url }}" target="_blank">
@@ -668,9 +668,9 @@ class Dashboard {
 				<img src="<?php echo esc_url( JEG_ELEMENTOR_KIT_URL . '/assets/img/admin/icon-dashboard.svg' ); ?>" alt="<?php echo JEG_ELEMENTOR_KIT_NAME; ?>">
 				<h2><?php echo JEG_ELEMENTOR_KIT_NAME; ?></h2>
 				<ul>
-					<li><a href="https://jegtheme.com/" target="_blank"><i class="fa fa-globe"></i></a></li>
-					<li><a href="https://wordpress.org/support/plugin/jeg-elementor-kit/" target="_blank"><i class="fa fa-support"></i></a></li>
-					<li><a href="https://www.instagram.com/jegtheme/" target="_blank"><i class="fa fa-instagram"></i></a></li>
+					<li><a href="https://jegtheme.com/" target="_blank"><i class="fa fa-earth-asia"></i></a></li>
+					<li><a href="https://wordpress.org/support/plugin/jeg-elementor-kit/" target="_blank"><i class="fa-solid fa-life-ring"></i></a></li>
+					<li><a href="https://www.instagram.com/jegtheme/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
 				</ul>
 			</div>
 			<?php

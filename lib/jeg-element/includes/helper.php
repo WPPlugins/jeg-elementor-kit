@@ -16,7 +16,7 @@ if ( ! function_exists( 'jeg_prepare_field_custom_term' ) ) {
 
 	function jeg_prepare_field_custom_term( $setting, $field ) {
 		if ( isset( $field['options'] ) && 'jeg_get_custom_term_option' === $field['options'] ) {
-			$setting['options'] = call_user_func_array( $field['options'], [ $setting['value'], $field['slug'] ] );
+			$setting['options'] = call_user_func_array( $field['options'], array( $setting['value'], $field['slug'] ) );
 		}
 
 		return $setting;
@@ -34,7 +34,7 @@ if ( ! function_exists( 'jeg_accept_query_attr_custom_term' ) ) {
 		$taxonomies = get_object_taxonomies( $attr['post_type'] );
 
 		if ( $taxonomies ) {
-			$accepted   = array_merge( $taxonomies, $accepted );
+			$accepted = array_merge( $taxonomies, $accepted );
 		}
 
 		return $accepted;
@@ -62,8 +62,8 @@ if ( ! function_exists( 'jeg_default_query_custom_term' ) ) {
 						'taxonomy' => $taxonomy,
 						'field'    => 'term_id',
 						'terms'    => explode( ',', $attr[ $taxonomy ] ),
-						'operator' => 'IN'
-					)
+						'operator' => 'IN',
+					),
 				);
 			}
 		}
@@ -81,17 +81,22 @@ if ( ! function_exists( 'jeg_default_query_custom_term' ) ) {
 if ( ! function_exists( 'jeg_exclude_post_type' ) ) {
 	function jeg_exclude_post_type() {
 		$result     = array();
-		$post_types = get_post_types( array(
-			'public'  => true,
-			'show_ui' => true,
-		) );
+		$post_types = get_post_types(
+			array(
+				'public'  => true,
+				'show_ui' => true,
+			)
+		);
 
-		$exclude_post_type = apply_filters( 'jeg_excluded_post_type', array(
-			'attachment',
-			'custom-post-template',
-			'archive-template',
-			'elementor_library',
-		) );
+		$exclude_post_type = apply_filters(
+			'jeg_excluded_post_type',
+			array(
+				'attachment',
+				'custom-post-template',
+				'archive-template',
+				'elementor_library',
+			)
+		);
 
 		foreach ( $post_types as $type ) {
 			if ( ! in_array( $type, $exclude_post_type, true ) ) {
@@ -267,11 +272,13 @@ if ( ! function_exists( 'jeg_get_category_option' ) ) {
 			$selected = $value;
 
 			if ( ! empty( $selected ) ) {
-				$terms = get_categories( array(
-					'hide_empty'   => false,
-					'hierarchical' => true,
-					'include'      => $selected,
-				) );
+				$terms = get_categories(
+					array(
+						'hide_empty'   => false,
+						'hierarchical' => true,
+						'include'      => $selected,
+					)
+				);
 
 				foreach ( $terms as $term ) {
 					$result[] = array(
@@ -346,11 +353,13 @@ if ( ! function_exists( 'jeg_get_tag_option' ) ) {
 			$selected = $value;
 
 			if ( ! empty( $selected ) ) {
-				$terms = get_tags( array(
-					'hide_empty'   => false,
-					'hierarchical' => true,
-					'include'      => $selected,
-				) );
+				$terms = get_tags(
+					array(
+						'hide_empty'   => false,
+						'hierarchical' => true,
+						'include'      => $selected,
+					)
+				);
 
 				foreach ( $terms as $term ) {
 					$result[] = array(
@@ -381,32 +390,36 @@ if ( ! function_exists( 'jeg_get_custom_term_option' ) ) {
 			$count  = wp_count_terms( $slug );
 
 			if ( (int) $count <= jeg_load_resource_limit() ) {
-				$terms = get_terms( [
-					'taxonomy'   => $slug,
-					'hide_empty' => 0
-				] );
+				$terms = get_terms(
+					array(
+						'taxonomy'   => $slug,
+						'hide_empty' => 0,
+					)
+				);
 				foreach ( $terms as $term ) {
-					$result[] = [
+					$result[] = array(
 						'value' => $term->term_id,
-						'text'  => $term->name
-					];
+						'text'  => $term->name,
+					);
 				}
 			} else {
 				$selected = $value;
 
 				if ( ! empty( $selected ) ) {
-					$terms = get_terms( [
-						'taxonomy'     => $slug,
-						'hide_empty'   => false,
-						'hierarchical' => true,
-						'include'      => $selected
-					] );
+					$terms = get_terms(
+						array(
+							'taxonomy'     => $slug,
+							'hide_empty'   => false,
+							'hierarchical' => true,
+							'include'      => $selected,
+						)
+					);
 
 					foreach ( $terms as $term ) {
-						$result[] = [
+						$result[] = array(
 							'value' => $term->term_id,
-							'text'  => $term->name
-						];
+							'text'  => $term->name,
+						);
 					}
 				}
 			}
@@ -555,7 +568,7 @@ if ( ! function_exists( 'jeg_vc_convert_type' ) ) {
 			}
 		}
 
-		if  ( 'repeater' === $type ) {
+		if ( 'repeater' === $type ) {
 			return 'param_group';
 		}
 
@@ -795,9 +808,12 @@ if ( ! function_exists( 'jeg_sort_segment' ) ) {
 			$groups[]      = $segment;
 		}
 
-		usort( $groups, function ( $a, $b ) {
-			return $a['priority'] - $b['priority'];
-		} );
+		usort(
+			$groups,
+			function ( $a, $b ) {
+				return $a['priority'] - $b['priority'];
+			}
+		);
 
 		return $groups;
 	}

@@ -33,8 +33,8 @@ class Color extends Field_Abstract {
 				<label for="{{ data.fieldID }}">{{{ data.title }}}</label>
 			</div>
 			<div class="widget-right">
-				<input {{{ data.link }}} class="jeg-color-picker" type="text" id="{{ data.fieldID }}" name="{{ data.fieldName }}" data-alpha="true" data-default-color="{{ data.default }}" value="{{ data.value }}"/>
-				<input class="jeg-color-picker-clone" type="text" data-alpha="true" data-default-color="{{ data.default }}" value="{{ data.value }}"/>
+				<input {{{ data.link }}} class="jeg-color-picker" type="text" id="{{ data.fieldID }}" name="{{ data.fieldName }}" data-alphaenabled="true" data-default-color="{{ data.default }}" value="{{ data.value }}"/>
+				<input class="jeg-color-picker-clone" type="text" data-alphaenabled="true" data-default-color="{{ data.default }}" value="{{ data.value }}"/>
 				<i>{{{ data.description }}}</i>
 			</div>
 		</div>

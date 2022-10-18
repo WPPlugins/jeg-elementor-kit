@@ -63,7 +63,7 @@ class Color extends Control_Abstract {
 				<span class="description customize-control-description">{{{ data.description }}}</span>
 			<# } #>
 			<div>
-				<input type="text" data-palette="{{ data.palette }}" data-default-color="{{ data.default }}" data-alpha="{{ data.choices['alpha'] }}" value="{{ data.value }}" class="jeg-color-control" {{{ data.link }}} />
+				<input type="text" data-palette="{{ data.palette }}" data-default-color="{{ data.default }}" data-alphaenabled="{{ data.choices['alpha'] }}" value="{{ data.value }}" class="jeg-color-control" {{{ data.link }}} />
 			</div>
 		</label>
 		<?php

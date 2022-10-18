@@ -92,11 +92,17 @@ class Form_Builder {
 	public function frontend_color_picker() {
 		wp_enqueue_style( 'wp-color-picker' );
 
-		wp_enqueue_script( 'iris', admin_url( 'js/iris.min.js' ), array(
-			'jquery-ui-draggable',
-			'jquery-ui-slider',
-			'jquery-touch-punch',
-		), jeg_get_version(), 1 );
+		wp_enqueue_script(
+			'iris',
+			admin_url( 'js/iris.min.js' ),
+			array(
+				'jquery-ui-draggable',
+				'jquery-ui-slider',
+				'jquery-touch-punch',
+			),
+			jeg_get_version(),
+			1
+		);
 
 		wp_enqueue_script( 'wp-color-picker', admin_url( 'js/color-picker.min.js' ), array( 'iris' ), jeg_get_version(), 1 );
 
@@ -120,12 +126,15 @@ class Form_Builder {
 	public function form_control_script() {
 		// Style.
 		wp_enqueue_style( 'selectize', JEG_URL . '/assets/css/selectize.default.css', null, '0.14.0' );
-		wp_enqueue_style( 'font-awesome', JEG_URL . '/assets/font/font-awesome/font-awesome.css', null, '4.7.0' );
 		wp_enqueue_style( 'jeg-form-builder', JEG_URL . '/assets/css/form-builder.css', array( 'wp-color-picker' ), jeg_get_version() );
+		// fontawesome 6
+		wp_enqueue_style( 'font-awesome', JEG_URL . '/assets/font/font-awesome/css/fontawesome.min.css', null, '6.2.0' );
+		wp_enqueue_style( 'font-awesome-solid', JEG_URL . '/assets/font/font-awesome/css/solid.min.css', null, '6.2.0' );
+		wp_enqueue_style( 'font-awesome-brands', JEG_URL . '/assets/font/font-awesome/css/brands.min.css', null, '6.2.0' );
+		wp_enqueue_style( 'font-awesome-regular', JEG_URL . '/assets/font/font-awesome/css/regular.min.css', null, '6.2.0' );
+		wp_enqueue_style( 'font-awesome-v4-font-face', JEG_URL . '/assets/font/font-awesome/css/v4-font-face.min.css', null, '6.2.0' );
 
 		// Script.
-		wp_enqueue_script( 'microplugin', JEG_URL . '/assets/js/vendor/microplugin.js', null, jeg_get_version(), true );
-		wp_enqueue_script( 'sifter', JEG_URL . '/assets/js/vendor/sifter.min.js', null, jeg_get_version(), true );
 		wp_enqueue_script( 'selectize', JEG_URL . '/assets/js/vendor/selectize.min.js', null, '0.14.0', true );
 		wp_enqueue_script( 'bootstrap', JEG_URL . '/assets/js/vendor/bootstrap.min.js', null, '5.2.2', true );
 		wp_enqueue_script( 'bootstrap-iconpicker-iconset', JEG_URL . '/assets/js/vendor/bootstrap-iconpicker-iconset-all.min.js', null, '1.10.0', true );

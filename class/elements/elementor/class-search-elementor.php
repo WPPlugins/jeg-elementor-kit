@@ -30,7 +30,7 @@ class Search_Elementor extends Elementor_Kit_Abstract {
 	 * @return array
 	 */
 	public function get_script_depends() {
-		return array( 'jkit-element-search', 'magnific-popup' );
+		return array( 'jkit-element-search', 'sweetalert2' );
 	}
 
 	/**
@@ -39,6 +39,6 @@ class Search_Elementor extends Elementor_Kit_Abstract {
 	 * @return array
 	 */
 	public function get_style_depends() {
-		return array( 'magnific-popup' );
+		return array( 'sweetalert2' );
 	}
 }

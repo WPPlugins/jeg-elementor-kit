@@ -209,10 +209,16 @@ class Customizer {
 		foreach ( $fields as $key => $field ) {
 			$field['title']       = isset( $field['title'] ) ? $field['title'] : '';
 			$field['description'] = isset( $field['description'] ) ? $field['description'] : '';
-			$match                = $this->match_search( $search, implode( ' ', array(
-				$field['title'],
-				$field['description'],
-			) ) );
+			$match                = $this->match_search(
+				$search,
+				implode(
+					' ',
+					array(
+						$field['title'],
+						$field['description'],
+					)
+				)
+			);
 
 			if ( $match > 0 ) {
 				$results[ $key ] = array(
@@ -248,7 +254,7 @@ class Customizer {
 	/**
 	 * Find lazy setting
 	 *
-	 * @param array $options Array of lazy option.
+	 * @param array  $options Array of lazy option.
 	 * @param string $name Name of setting to be searched for.
 	 *
 	 * @return mixed
@@ -266,7 +272,7 @@ class Customizer {
 	/**
 	 * Find partial setting
 	 *
-	 * @param array $options Array of partial setting option.
+	 * @param array  $options Array of partial setting option.
 	 * @param string $name Name of setting to be searched for.
 	 *
 	 * @return mixed
@@ -276,10 +282,10 @@ class Customizer {
 			if ( isset( $option['partial_refresh'] ) ) {
 				$partials = $option['partial_refresh'];
 				if ( array_key_exists( $name, $partials ) ) {
-					return [
+					return array(
 						'setting' => $option['id'],
 						'partial' => $partials[ $name ],
-					];
+					);
 				}
 			}
 		}
@@ -306,17 +312,21 @@ class Customizer {
 	/**
 	 * Find setting class for option
 	 *
-	 * @param string $class Class name for setting.
+	 * @param string                       $class Class name for setting.
 	 * @param \WP_Customize_Setting|string $id Customize Setting object, or ID.
 	 *
 	 * @return string
 	 */
 	public function filter_dynamic_setting_class( $class, $id ) {
 		if ( preg_match( Default_Setting::$lazy_pattern, $id, $matches ) ) {
-			$option = $this->get_lazy_field( $matches['section'], $matches['id'], array(
-				$this,
-				'filter_lazy_setting',
-			) );
+			$option = $this->get_lazy_field(
+				$matches['section'],
+				$matches['id'],
+				array(
+					$this,
+					'filter_lazy_setting',
+				)
+			);
 			$class  = $this->get_setting_class( $option['type'] );
 		}
 
@@ -326,17 +336,21 @@ class Customizer {
 	/**
 	 * Find setting arguemnt for option
 	 *
-	 * @param array $setting_args Array of properties for the new WP_Customize_Setting. Default empty array.
+	 * @param array                        $setting_args Array of properties for the new WP_Customize_Setting. Default empty array.
 	 * @param \WP_Customize_Setting|string $setting_id Customize Setting object, or ID.
 	 *
 	 * @return mixed
 	 */
 	public function filter_dynamic_setting_args( $setting_args, $setting_id ) {
 		if ( preg_match( Default_Setting::$lazy_pattern, $setting_id, $matches ) ) {
-			$option       = $this->get_lazy_field( $matches['section'], $matches['id'], array(
-				$this,
-				'filter_lazy_setting',
-			) );
+			$option       = $this->get_lazy_field(
+				$matches['section'],
+				$matches['id'],
+				array(
+					$this,
+					'filter_lazy_setting',
+				)
+			);
 			$field        = $this->filter_field( $option, true );
 			$setting_args = $field['setting'];
 		}
@@ -347,19 +361,23 @@ class Customizer {
 	/**
 	 * Partial render
 	 *
-	 * @param string|array|false $rendered The partial value. Default false.
+	 * @param string|array|false    $rendered The partial value. Default false.
 	 * @param \WP_Customize_Partial $partial WP_Customize_Setting instance.
-	 * @param array $container_context Optional array of context data associated with
-	 *                                                 the target container.
+	 * @param array                 $container_context Optional array of context data associated with
+	 *                                                                 the target container.
 	 *
 	 * @return mixed|string
 	 */
 	public function partial_render( $rendered, \WP_Customize_Partial $partial, $container_context ) {
 		if ( preg_match( Lazy_Partial::$pattern, $partial->id, $matches ) ) {
-			$option = $this->get_lazy_field( $matches['section'], $matches['id'], array(
-				$this,
-				'filter_lazy_partial_setting',
-			) );
+			$option = $this->get_lazy_field(
+				$matches['section'],
+				$matches['id'],
+				array(
+					$this,
+					'filter_lazy_partial_setting',
+				)
+			);
 
 			if ( $option ) {
 				ob_start();
@@ -381,16 +399,20 @@ class Customizer {
 	 * Filters a dynamic partial's constructor arguments.
 	 *
 	 * @param false|array $args The arguments to the WP_Customize_Partial constructor.
-	 * @param string $id ID for dynamic partial.
+	 * @param string      $id ID for dynamic partial.
 	 *
 	 * @return array
 	 */
 	public function filter_dynamic_partial_args( $args, $id ) {
 		if ( preg_match( Lazy_Partial::$pattern, $id, $matches ) ) {
-			$option = $this->get_lazy_field( $matches['section'], $matches['id'], array(
-				$this,
-				'filter_lazy_partial_setting',
-			) );
+			$option = $this->get_lazy_field(
+				$matches['section'],
+				$matches['id'],
+				array(
+					$this,
+					'filter_lazy_partial_setting',
+				)
+			);
 			$args   = array(
 				'selector'            => $option['partial']['selector'],
 				'settings'            => array( Default_Setting::create_lazy_setting( $matches['section'], $option['setting'] ) ),
@@ -444,8 +466,8 @@ class Customizer {
 	/**
 	 * Get filtered lazy field
 	 *
-	 * @param string $section Section of lazy field.
-	 * @param string $name name of setting or option.
+	 * @param string   $section Section of lazy field.
+	 * @param string   $name name of setting or option.
 	 * @param callable $callback filtered callback.
 	 *
 	 * @return mixed
@@ -467,7 +489,7 @@ class Customizer {
 	/**
 	 * Preparing lazy fields
 	 *
-	 * @param array $section Array of section.
+	 * @param array  $section Array of section.
 	 * @param string $section_id Name of section.
 	 *
 	 * @return array
@@ -490,7 +512,7 @@ class Customizer {
 	/**
 	 * Prepare lazy option to fit with customizer setting
 	 *
-	 * @param array $option Raw option.
+	 * @param array  $option Raw option.
 	 * @param string $section_id Name of section.
 	 *
 	 * @return array
@@ -572,17 +594,20 @@ class Customizer {
 	 * @return array
 	 */
 	public function allow_mime( $mimes ) {
-		return array_merge( $mimes, array(
-			'webm' => 'video/webm',
-			'ico'  => 'image/vnd.microsoft.icon',
-			'ttf'  => 'application/octet-stream',
-			'otf'  => 'application/octet-stream',
-			'woff' => 'application/x-font-woff',
-			'svg'  => 'image/svg+xml',
-			'eot'  => 'application/vnd.ms-fontobject',
-			'ogg'  => 'audio/ogg',
-			'ogv'  => 'video/ogg',
-		) );
+		return array_merge(
+			$mimes,
+			array(
+				'webm' => 'video/webm',
+				'ico'  => 'image/vnd.microsoft.icon',
+				'ttf'  => 'application/octet-stream',
+				'otf'  => 'application/octet-stream',
+				'woff' => 'application/x-font-woff',
+				'svg'  => 'image/svg+xml',
+				'eot'  => 'application/vnd.ms-fontobject',
+				'ogg'  => 'audio/ogg',
+				'ogv'  => 'video/ogg',
+			)
+		);
 	}
 
 	/**
@@ -723,14 +748,20 @@ class Customizer {
 					break;
 			}
 
-			$wp_customize->add_panel( new $panel_class( $wp_customize, $panel['id'], array(
-				'title'           => $panel['title'],
-				'description'     => $panel['description'],
-				'priority'        => $panel['priority'],
-				'active_callback' => isset( $panel['active_callback'] ) ? function () use ( $panel, $active_callback_class ) {
-					return $active_callback_class->evaluate( $panel['active_callback'] );
-				} : '__return_true',
-			) ) );
+			$wp_customize->add_panel(
+				new $panel_class(
+					$wp_customize,
+					$panel['id'],
+					array(
+						'title'           => $panel['title'],
+						'description'     => $panel['description'],
+						'priority'        => $panel['priority'],
+						'active_callback' => isset( $panel['active_callback'] ) ? function () use ( $panel, $active_callback_class ) {
+							return $active_callback_class->evaluate( $panel['active_callback'] );
+						} : '__return_true',
+					)
+				)
+			);
 		}
 	}
 
@@ -759,17 +790,23 @@ class Customizer {
 					break;
 			}
 
-			$wp_customize->add_section( new $section_class( $wp_customize, $section['id'], array(
-				'title'           => $section['title'],
-				'panel'           => isset( $section['panel'] ) ? $section['panel'] : '',
-				'priority'        => $section['priority'],
-				'dependency'      => isset( $section['dependency'] ) ? $section['dependency'] : [],
-				'url'             => isset( $section['url'] ) ? $section['url'] : '',
-				'label'           => isset( $section['label'] ) ? $section['label'] : '',
-				'active_callback' => isset( $section['active_callback'] ) ? function () use ( $section, $active_callback_class ) {
-					return $active_callback_class->evaluate( $section['active_callback'] );
-				} : '__return_true',
-			) ) );
+			$wp_customize->add_section(
+				new $section_class(
+					$wp_customize,
+					$section['id'],
+					array(
+						'title'           => $section['title'],
+						'panel'           => isset( $section['panel'] ) ? $section['panel'] : '',
+						'priority'        => $section['priority'],
+						'dependency'      => isset( $section['dependency'] ) ? $section['dependency'] : array(),
+						'url'             => isset( $section['url'] ) ? $section['url'] : '',
+						'label'           => isset( $section['label'] ) ? $section['label'] : '',
+						'active_callback' => isset( $section['active_callback'] ) ? function () use ( $section, $active_callback_class ) {
+							return $active_callback_class->evaluate( $section['active_callback'] );
+						} : '__return_true',
+					)
+				)
+			);
 		}
 	}
 
@@ -802,13 +839,16 @@ class Customizer {
 				foreach ( $args['partial_refresh'] as $partial_refresh => $partial_refresh_args ) {
 					// If we have all we need, create the selective refresh call.
 					if ( isset( $partial_refresh_args['render_callback'] ) && isset( $partial_refresh_args['selector'] ) ) {
-						$wp_customize->selective_refresh->add_partial( $partial_refresh, array(
-							'selector'            => $partial_refresh_args['selector'],
-							'settings'            => array( $args['id'] ),
-							'render_callback'     => $partial_refresh_args['render_callback'],
-							'container_inclusive' => isset( $partial_refresh_args['container_inclusive'] ) ? $partial_refresh_args['container_inclusive'] : false,
-							'fallback_refresh'    => false,
-						) );
+						$wp_customize->selective_refresh->add_partial(
+							$partial_refresh,
+							array(
+								'selector'            => $partial_refresh_args['selector'],
+								'settings'            => array( $args['id'] ),
+								'render_callback'     => $partial_refresh_args['render_callback'],
+								'container_inclusive' => isset( $partial_refresh_args['container_inclusive'] ) ? $partial_refresh_args['container_inclusive'] : false,
+								'fallback_refresh'    => false,
+							)
+						);
 					}
 				}
 			}
@@ -838,7 +878,7 @@ class Customizer {
 	/**
 	 * Prepare single control
 	 *
-	 * @param array $field Unfiltered control.
+	 * @param array   $field Unfiltered control.
 	 * @param boolean $dynamic flag for dynamic control.
 	 *
 	 * @return array
@@ -864,7 +904,7 @@ class Customizer {
 		$control['partial_refresh'] = isset( $field['partial_refresh'] ) ? $field['partial_refresh'] : null;
 		$control['active_rule']     = isset( $field['active_callback'] ) ? $field['active_callback'] : null;
 		$control['output']          = isset( $field['output'] ) ? $field['output'] : null;
-		$control['postvar']         = isset( $field['postvar'] ) ? $field['postvar'] : [];
+		$control['postvar']         = isset( $field['postvar'] ) ? $field['postvar'] : array();
 		$control['dynamic']         = isset( $field['dynamic'] ) ? $field['dynamic'] : false;
 
 		// only load active callback on normal field.
@@ -888,7 +928,7 @@ class Customizer {
 	/**
 	 * Create Customizer setting, control, and partial refresh
 	 *
-	 * @param array $field Unfiltered control.
+	 * @param array   $field Unfiltered control.
 	 * @param boolean $dynamic flag for dynamic control.
 	 *
 	 * @return array
@@ -903,10 +943,10 @@ class Customizer {
 			$setting['transport'] = 'postMessage';
 		}
 
-		return [
+		return array(
 			'setting' => $setting,
 			'control' => $control,
-		];
+		);
 	}
 
 	/**
@@ -1021,7 +1061,7 @@ class Customizer {
 	/**
 	 * Add control to wp customize instance
 	 *
-	 * @param array $field Array of field.
+	 * @param array                 $field Array of field.
 	 * @param \WP_Customize_Setting $setting instance of Setting.
 	 *
 	 * @return mixed
@@ -1105,7 +1145,7 @@ class Customizer {
 	/**
 	 * Add Setting to wp customize instance base on what kind of class instance used
 	 *
-	 * @param array $setting Array of setting.
+	 * @param array  $setting Array of setting.
 	 * @param string $setting_id Name of setting ID.
 	 *
 	 * @return \WP_Customize_Setting
@@ -1292,18 +1332,6 @@ class Customizer {
 		$in_footer = 1;
 		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
 
-		$handle    = 'microplugin';
-		$src       = JEG_URL . '/assets/js/vendor/microplugin.js';
-		$deps      = array( 'jquery' );
-		$in_footer = 1;
-		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
-
-		$handle    = 'sifter';
-		$src       = JEG_URL . '/assets/js/vendor/sifter.min.js';
-		$deps      = array( 'jquery' );
-		$in_footer = 1;
-		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
-
 		$handle    = 'selectize';
 		$src       = JEG_URL . '/assets/js/vendor/selectize.min.js';
 		$deps      = array( 'jquery' );
@@ -1333,6 +1361,11 @@ class Customizer {
 				'pick'             => esc_html__( 'Select color', 'jeg-elementor-kit' ),
 				'defaultLabel'     => esc_html__( 'Color value', 'jeg-elementor-kit' ),
 			)
+		);
+
+		wp_add_inline_script(
+			'wp-color-picker-alpha',
+			'console.log("find.that");jQuery( function() { jQuery( ".color-picker" ).wpColorPicker(); } );'
 		);
 
 		$handle    = 'codemirror';
@@ -1602,7 +1635,12 @@ class Customizer {
 		wp_enqueue_style( 'selectize', JEG_URL . '/assets/css/selectize.default.css', null, '0.12.2' );
 		wp_enqueue_style( 'jeg-customizer-css', JEG_URL . '/assets/css/customizer.css', array( 'wp-color-picker' ), $this->version );
 		wp_enqueue_code_editor( array( 'type' => 'text/css' ) );
-		wp_enqueue_style( 'font-awesome', JEG_URL . '/assets/font/font-awesome/font-awesome.css', null, '4.7.0' );
+		// fontawesome 6
+		wp_enqueue_style( 'font-awesome', JEG_URL . '/assets/font/font-awesome/css/fontawesome.min.css', null, '6.2.0' );
+		wp_enqueue_style( 'font-awesome-solid', JEG_URL . '/assets/font/font-awesome/css/solid.min.css', null, '6.2.0' );
+		wp_enqueue_style( 'font-awesome-brands', JEG_URL . '/assets/font/font-awesome/css/brands.min.css', null, '6.2.0' );
+		wp_enqueue_style( 'font-awesome-regular', JEG_URL . '/assets/font/font-awesome/css/regular.min.css', null, '6.2.0' );
+		wp_enqueue_style( 'font-awesome-v4-font-face', JEG_URL . '/assets/font/font-awesome/css/v4-font-face.min.css', null, '6.2.0' );
 
 		wp_enqueue_style( 'ion-range-slider', JEG_URL . '/assets/css/ion.rangeSlider.css', null, '2.0.3' );
 		wp_enqueue_style( 'ion-range-slider-skin', JEG_URL . '/assets/css/ion.rangeSlider.skinFlat.css', null, '2.0.3' );
@@ -1624,31 +1662,49 @@ class Customizer {
 		wp_enqueue_script( 'jeg-search-customizer' );
 		wp_enqueue_script( 'jeg-extend-widget' );
 
-		wp_localize_script( 'jeg-typography-control', 'jegAllFonts',
+		wp_localize_script(
+			'jeg-typography-control',
+			'jegAllFonts',
 			$this->load_all_font()
 		);
 
-		wp_localize_script( 'jeg-lazy-section', 'lazySetting', array(
-			'ajaxUrl' => add_query_arg( array( $this->endpoint => 'jeg' ), esc_url( home_url( '/', 'relative' ) ) ),
-			'nonce'   => wp_create_nonce( $this->endpoint ),
-		) );
+		wp_localize_script(
+			'jeg-lazy-section',
+			'lazySetting',
+			array(
+				'ajaxUrl' => add_query_arg( array( $this->endpoint => 'jeg' ), esc_url( home_url( '/', 'relative' ) ) ),
+				'nonce'   => wp_create_nonce( $this->endpoint ),
+			)
+		);
 
-		wp_localize_script( 'jeg-search-customizer', 'searchSetting', array(
-			'ajaxUrl' => add_query_arg( array( $this->endpoint => 'jeg' ), esc_url( home_url( '/', 'relative' ) ) ),
-			'nonce'   => wp_create_nonce( $this->endpoint ),
-		) );
+		wp_localize_script(
+			'jeg-search-customizer',
+			'searchSetting',
+			array(
+				'ajaxUrl' => add_query_arg( array( $this->endpoint => 'jeg' ), esc_url( home_url( '/', 'relative' ) ) ),
+				'nonce'   => wp_create_nonce( $this->endpoint ),
+			)
+		);
 
-		wp_localize_script( 'jeg-previewer-sync', 'partialSetting', array(
-			'patternTemplate' => Lazy_Partial::js_pattern_template(),
-		) );
+		wp_localize_script(
+			'jeg-previewer-sync',
+			'partialSetting',
+			array(
+				'patternTemplate' => Lazy_Partial::js_pattern_template(),
+			)
+		);
 
-		wp_localize_script( 'jeg-extend-widget', 'widgetLang', array(
-			'title' => esc_html__( 'Notice', 'jeg-elementor-kit' ),
-			'words' => array(
-				esc_html__( 'To improve customizer load speed, we disable widget option on customizer for element.', 'jeg-elementor-kit' ),
-				esc_html__( 'You can still modify widget content from Widget Panel on Admin Page', 'jeg-elementor-kit' ),
-			),
-		) );
+		wp_localize_script(
+			'jeg-extend-widget',
+			'widgetLang',
+			array(
+				'title' => esc_html__( 'Notice', 'jeg-elementor-kit' ),
+				'words' => array(
+					esc_html__( 'To improve customizer load speed, we disable widget option on customizer for element.', 'jeg-elementor-kit' ),
+					esc_html__( 'You can still modify widget content from Widget Panel on Admin Page', 'jeg-elementor-kit' ),
+				),
+			)
+		);
 	}
 
 	/**
@@ -1704,7 +1760,6 @@ class Customizer {
 		$in_footer = 1;
 		$wp_scripts->add( $handle, $src, $deps, $this->version, $in_footer );
 
-
 		$handle    = 'jeg-customizer-redirect-tag-preview';
 		$src       = JEG_URL . '/assets/js/customizer/redirect-tag-preview.js';
 		$deps      = array(
@@ -1722,17 +1777,20 @@ class Customizer {
 		wp_enqueue_script( 'jeg-customizer-partial-preview' );
 		wp_enqueue_script( 'jeg-customizer-redirect-tag-preview' );
 
-
-		wp_localize_script( 'jeg-customizer-output-preview', 'outputSetting', [
-			'excludeFont'     => $this->get_excluded_font(),
-			'settingPattern'  => Default_Setting::$lazy_js_pattern,
-			'inlinePrefix'    => Style_Generator::$inline_prefix,
-			'redirectTag'     => $this->redirect_tag(),
-			'redirectSetting' => [
-				'changeNotice' => wp_kses( __( "Change you made not showing on this page.<br/> Do you want to be redirected to the appropriate page to see change you just made?", 'jeg-elementor-kit' ), wp_kses_allowed_html() ),
-				'yes'          => esc_html__( 'Yes', 'jeg-elementor-kit' ),
-			]
-		] );
+		wp_localize_script(
+			'jeg-customizer-output-preview',
+			'outputSetting',
+			array(
+				'excludeFont'     => $this->get_excluded_font(),
+				'settingPattern'  => Default_Setting::$lazy_js_pattern,
+				'inlinePrefix'    => Style_Generator::$inline_prefix,
+				'redirectTag'     => $this->redirect_tag(),
+				'redirectSetting' => array(
+					'changeNotice' => wp_kses( __( 'Change you made not showing on this page.<br/> Do you want to be redirected to the appropriate page to see change you just made?', 'jeg-elementor-kit' ), wp_kses_allowed_html() ),
+					'yes'          => esc_html__( 'Yes', 'jeg-elementor-kit' ),
+				),
+			)
+		);
 
 		// ... Load style
 		wp_enqueue_style( 'vex', JEG_URL . '/assets/css/vex.css', null, $this->version );
@@ -1745,6 +1803,6 @@ class Customizer {
 	 * @return array
 	 */
 	public function redirect_tag() {
-		return apply_filters( 'jeg_redirect_tag', [] );
+		return apply_filters( 'jeg_redirect_tag', array() );
 	}
 }

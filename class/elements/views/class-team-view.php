@@ -125,7 +125,7 @@ class Team_View extends View_Abstract {
 			$social_list = $this->render_social();
 
 			$popup =
-			'<div class="jkit-modal-popup mfp-hide" id="jkit-team-modal-' . $this->unique_id . '" tabindex="-1" role="dialog" aria-hidden="true">
+			'<div class="jkit-modal-popup content mfp-hide" id="jkit-team-modal-' . $this->unique_id . '" tabindex="-1" role="dialog" aria-hidden="true">
                 <div class="jkit-modal-dialog">
                     <div class="team-modal-content">
                         <button type="button" class="team-modal-close">' . $close_icon . '</button>
@@ -144,7 +144,8 @@ class Team_View extends View_Abstract {
                         </div>
                     </div>
                 </div>
-            </div>';
+            </div>
+			<div id="jkit-team-swal-modal-' . $this->unique_id . '" class="jkit-team-swal-modal"></div>';
 		}
 
 		return $popup;

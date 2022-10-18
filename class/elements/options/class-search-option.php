@@ -487,7 +487,7 @@ class Search_Option extends Option_Abstract {
 			'type'      => 'background',
 			'title'     => esc_html__( 'Container Background', 'jeg-elementor-kit' ),
 			'segment'   => 'style_container',
-			'selectors' => '.jeg-elementor-kit.jkit-search .mfp-bg',
+			'selectors' => '.jeg-elementor-kit.jkit-search .swal2-container:before',
 			'options'   => array(
 				'classic',
 				'gradient',
@@ -615,7 +615,7 @@ class Search_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-search .mfp-close' => 'color: {{VALUE}}; border-color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-search .swal2-close' => 'color: {{VALUE}}; border-color: {{VALUE}};',
 				),
 			),
 			'dependency' => array(

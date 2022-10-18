@@ -68,7 +68,7 @@ class Video_Button_View extends View_Abstract {
 		);
 
 		$video   = '<video ' . esc_attr( $video_attr ) . '></video>';
-		$content = '<div id="jkit_video_button_' . $this->unique_id . '" class="jkit-video-self-hosted mfp-hide">' . $video . '</div>';
+		$content = '<template id="jkit_video_button_' . $this->unique_id . '" class="jkit-video-self-hosted mfp-hide">' . $video . '</template>';
 
 		return $content;
 	}
