@@ -2,8 +2,8 @@
 /**
  * Elements Option Abstract Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.1.0
  */
 
@@ -17,8 +17,13 @@ use Jeg\Element\Elements\Elements_Option_Abstract;
  * @package Jeg\Elementor_Kit\Elements\Options
  */
 class Option_Abstract extends Elements_Option_Abstract {
+	/**
+	 * Global Style Options
+	 *
+	 * @var array
+	 */
 	public $global_style_options = array();
-	
+
 	/**
 	 * Dependency
 	 *
@@ -75,7 +80,7 @@ class Option_Abstract extends Elements_Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Elements', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Elements', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -84,7 +89,7 @@ class Option_Abstract extends Elements_Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -141,6 +146,143 @@ class Option_Abstract extends Elements_Option_Abstract {
 			'type'    => 'css_editor',
 			'title'   => esc_html__( 'Custom CSS', 'jeg-elementor-kit' ),
 			'segment' => 'style_css',
+		);
+	}
+
+	/**
+	 * Register shared image attribute controls.
+	 *
+	 * @param string $prefix Control prefix.
+	 * @param string $segment Segment id.
+	 * @param array  $dependency Control dependency.
+	 */
+	protected function add_image_attribute_options( $prefix, $segment, $dependency = array() ) {
+		$this->options = array_merge(
+			$this->options,
+			$this->get_image_attribute_fields( $prefix, $segment, $dependency )
+		);
+	}
+
+	/**
+	 * Build repeater image field set with shared image attributes.
+	 *
+	 * @param string $prefix Control prefix.
+	 * @param string $segment Segment id.
+	 * @param string $title Image control title.
+	 * @param array  $image_args Additional image field args.
+	 * @param array  $dependency Control dependency.
+	 * @param array  $labels Custom labels and descriptions.
+	 *
+	 * @return array
+	 */
+	protected function get_repeater_image_fields( $prefix, $segment, $title, $image_args = array(), $dependency = array(), $labels = array() ) {
+		$image_field = array_merge(
+			array(
+				'type'    => 'image',
+				'segment' => $segment,
+				'title'   => $title,
+				'dependency' => $dependency,
+			),
+			$image_args
+		);
+
+		return array_merge(
+			array(
+				$prefix => $image_field,
+			),
+			$this->get_image_attribute_fields( $prefix, $segment, $dependency, $labels )
+		);
+	}
+
+	/**
+	 * Build shared image attribute fields.
+	 *
+	 * @param string $prefix Control prefix.
+	 * @param string $segment Segment id.
+	 * @param array  $dependency Control dependency.
+	 * @param array  $labels Custom labels and descriptions.
+	 *
+	 * @return array
+	 */
+	protected function get_image_attribute_fields( $prefix, $segment, $dependency = array(), $labels = array() ) {
+		$labels = array_merge(
+			array(
+				'loading_title'            => esc_html__( 'Image Loading', 'jeg-elementor-kit' ),
+				'fetchpriority_title'      => esc_html__( 'Fetch Priority', 'jeg-elementor-kit' ),
+				'alt_source_title'         => esc_html__( 'Alt Source', 'jeg-elementor-kit' ),
+				'alt_title'                => esc_html__( 'Alt Text', 'jeg-elementor-kit' ),
+				'alt_description'          => esc_html__( 'Custom alternative text for this image.', 'jeg-elementor-kit' ),
+				'media_label'              => esc_html__( 'Media Library', 'jeg-elementor-kit' ),
+				'custom_label'             => esc_html__( 'Custom', 'jeg-elementor-kit' ),
+				'decorative_label'         => esc_html__( 'Decorative', 'jeg-elementor-kit' ),
+				'normal_load_label'        => esc_html__( 'Normal Load', 'jeg-elementor-kit' ),
+				'lazy_load_label'          => esc_html__( 'Lazy Load', 'jeg-elementor-kit' ),
+				'auto_fetchpriority_label' => esc_html__( 'Auto', 'jeg-elementor-kit' ),
+				'high_fetchpriority_label' => esc_html__( 'High', 'jeg-elementor-kit' ),
+			),
+			$labels
+		);
+
+		return array(
+			$prefix . '_loading'       => array(
+				'type'       => 'select',
+				'title'      => $labels['loading_title'],
+				'segment'    => $segment,
+				'default'    => 'lazy',
+				'options'    => array(
+					'normal' => $labels['normal_load_label'],
+					'lazy'   => $labels['lazy_load_label'],
+				),
+				'dependency' => $dependency,
+			),
+			$prefix . '_fetchpriority' => array(
+				'type'       => 'select',
+				'title'      => $labels['fetchpriority_title'],
+				'segment'    => $segment,
+				'default'    => 'auto',
+				'options'    => array(
+					'auto' => $labels['auto_fetchpriority_label'],
+					'high' => $labels['high_fetchpriority_label'],
+				),
+				'dependency' => array_merge(
+					$dependency,
+					array(
+						array(
+							'field'    => $prefix . '_loading',
+							'operator' => '==',
+							'value'    => 'normal',
+						),
+					)
+				),
+			),
+			$prefix . '_alt_source'    => array(
+				'type'       => 'select',
+				'title'      => $labels['alt_source_title'],
+				'segment'    => $segment,
+				'default'    => 'media',
+				'options'    => array(
+					'media'      => $labels['media_label'],
+					'custom'     => $labels['custom_label'],
+					'decorative' => $labels['decorative_label'],
+				),
+				'dependency' => $dependency,
+			),
+			$prefix . '_alt'           => array(
+				'type'        => 'text',
+				'title'       => $labels['alt_title'],
+				'segment'     => $segment,
+				'description' => $labels['alt_description'],
+				'dependency'  => array_merge(
+					$dependency,
+					array(
+						array(
+							'field'    => $prefix . '_alt_source',
+							'operator' => '==',
+							'value'    => 'custom',
+						),
+					)
+				),
+			),
 		);
 	}
 
@@ -853,20 +995,31 @@ class Option_Abstract extends Elements_Option_Abstract {
 		}
 	}
 
-	public function global_styles(){
+	/**
+	 * Set Global Style Options
+	 *
+	 * @return array
+	 */
+	public function global_styles() {
 		$global_settings = get_post_meta( get_option( 'elementor_active_kit' ), '_elementor_page_settings' );
 		if ( ! empty( $global_settings ) ) {
 			foreach ( $global_settings as $settings ) {
 				$this->global_style_options = isset( $settings['__globals__'] ) ? $settings['__globals__'] : array();
-			
+
 			}
 		}
 		return $this->global_style_options;
-	
 	}
 
-	public function get_global_style_option( $args ){
-		$global_styles =  empty( $this->global_style_options ) ? $this->global_styles() : $this->global_style_options;
-		return isset( $global_styles[$args] ) ? $global_styles[$args] : '';
+	/**
+	 * Get Global Style Options
+	 *
+	 * @param array $args Argument.
+	 *
+	 * @return mixed
+	 */
+	public function get_global_style_option( $args ) {
+		$global_styles = empty( $this->global_style_options ) ? $this->global_styles() : $this->global_style_options;
+		return isset( $global_styles[ $args ] ) ? $global_styles[ $args ] : '';
 	}
 }

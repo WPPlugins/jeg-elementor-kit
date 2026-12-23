@@ -2,8 +2,8 @@
 /**
  * Product Carousel View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 2.4.0
  */
 
@@ -15,6 +15,20 @@ namespace Jeg\Elementor_Kit\Elements\Views;
  * @package Jeg\Elementor_Kit\Elements\Views
  */
 class Product_Carousel_View extends View_WooCommerce_Abstract {
+	/**
+	 * Post Loop
+	 *
+	 * @var $post
+	 */
+	protected $post = null;
+
+	/**
+	 * Product Class
+	 *
+	 * @var $product
+	 */
+	protected $product = null;
+
 	/**
 	 * Render Module
 	 *
@@ -47,15 +61,18 @@ class Product_Carousel_View extends View_WooCommerce_Abstract {
 	 */
 	public function render_column( $results ) {
 		$content = $this->build_column( $results );
-		$wrapper = '<div class="products jkit-products">' . $content . '</div>';
+		$track          = '<div class="products jkit-products">' . $content . '</div>';
+		$controls       = $this->render_navigation();
+		$controls_first = 'top-left' === $this->attribute['sg_carousel_arrow_position'] || 'top-right' === $this->attribute['sg_carousel_arrow_position'];
+		$wrapper        = $controls_first ? $controls . $track : $track . $controls;
 		$wrapper = '<div class="woocommerce">' . $wrapper . '</div>';
 
 		return $wrapper;
-
 	}
 
 	public function build_column( $results ) {
 		$block = '';
+		$this->reset_widget_loop_image_priority();
 		foreach ( $results as $post ) {
 			$this->post    = get_post( $post );
 			$this->product = wc_get_product( $this->post );
@@ -88,7 +105,8 @@ class Product_Carousel_View extends View_WooCommerce_Abstract {
 	 * Render Product Title
 	 */
 	public function render_title() {
-		return '<h2 class="product-title">' . get_the_title( $this->post ) . '</h2>';
+		$tag = \Elementor\Utils::validate_html_tag( $this->attribute['sg_content_title_html_tag'] );
+		return '<' . $tag . ' class="product-title">' . get_the_title( $this->post ) . '</' . $tag . '>';
 	}
 
 	/**
@@ -103,7 +121,13 @@ class Product_Carousel_View extends View_WooCommerce_Abstract {
 	 */
 	public function render_image() {
 		$sale    = $this->render_onsale();
-		$image   = $this->product->get_image( $this->attribute['sg_content_image_size_imagesize_size'], array( 'class' => 'wp-post-image product-image jkit-product-image' ) );
+		$attr    = array_merge(
+			array(
+				'class' => 'wp-post-image product-image jkit-product-image',
+			),
+			$this->get_widget_loop_image_attributes( $this->attribute, 'sg_content_image' )
+		);
+		$image   = $this->product->get_image( $this->attribute['sg_content_image_size_imagesize_size'], $attr );
 		$content = '<div class="jkit-product-image-block">' . $sale . $image . '</div>';
 
 		return $content;
@@ -198,6 +222,10 @@ class Product_Carousel_View extends View_WooCommerce_Abstract {
 	 * Render Button
 	 */
 	public function render_button() {
+		if ( isset( $this->attribute['sg_content_show_button'] ) && 'yes' !== $this->attribute['sg_content_show_button'] ) {
+			return '';
+		}
+
 		$class = implode(
 			' ',
 			array(
@@ -215,15 +243,29 @@ class Product_Carousel_View extends View_WooCommerce_Abstract {
 			'rel'              => 'nofollow',
 		);
 
+		$cart_icon = function_exists( 'jkit_render_icon_markup' ) ? jkit_render_icon_markup( 'fas fa-shopping-cart' ) : '';
+		$cart_icon = '' !== $cart_icon ? $cart_icon : '<i class="fas fa-shopping-cart" aria-hidden="true"></i>';
+
 		$html = sprintf(
-			'<a href="%s" data-quantity="1" class="%s" %s><i class="fas fa-shopping-cart"></i> %s</a>',
+			'<a href="%s" data-quantity="1" class="%s" %s>%s %s</a>',
 			esc_url( $this->product->add_to_cart_url() ),
 			$class,
 			wc_implode_html_attributes( $attributes ),
+			$cart_icon,
 			esc_html( $this->product->add_to_cart_text() )
 		);
 
 		return $html;
+	}
+
+	/**
+	 * Render carousel navigation.
+	 */
+	private function render_navigation() {
+		$nav_left  = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_carousel_arrow_left'] ) );
+		$nav_right = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_carousel_arrow_right'] ) );
+
+		return '<div class="tns-controls"><button type="button">' . $nav_left . '</button><button type="button">' . $nav_right . '</button></div>';
 	}
 
 	/**
@@ -260,8 +302,6 @@ class Product_Carousel_View extends View_WooCommerce_Abstract {
 				'margin' => 10,
 			),
 		);
-		$nav_left  = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_carousel_arrow_left'] ) );
-		$nav_right = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_carousel_arrow_right'] ) );
 		$items     = ! empty( $this->attribute['sg_carousel_slide_show_responsive']['size'] ) ? $this->attribute['sg_carousel_slide_show_responsive']['size'] : $default['dekstop']['items'];
 		$margin    = ! empty( $this->attribute['sg_carousel_margin_responsive']['size'] ) ? $this->attribute['sg_carousel_margin_responsive']['size'] : $default['dekstop']['margin'];
 
@@ -296,8 +336,6 @@ class Product_Carousel_View extends View_WooCommerce_Abstract {
 			'autoplay_speed'       => ! empty( $this->attribute['sg_carousel_autoplay_speed']['size'] ) ? intval( $this->attribute['sg_carousel_autoplay_speed']['size'] ) : '',
 			'autoplay_hover_pause' => 'yes' === $this->attribute['sg_carousel_autoplay_pause'],
 			'show_navigation'      => 'yes' === $this->attribute['sg_carousel_arrow'],
-			'navigation_left'      => $nav_left,
-			'navigation_right'     => $nav_right,
 			'show_dots'            => 'yes' === $this->attribute['sg_carousel_dots'],
 			'arrow_position'       => 'top-left' === $this->attribute['sg_carousel_arrow_position'] || 'top-right' === $this->attribute['sg_carousel_arrow_position'] ? 'top' : 'bottom',
 			'responsive'           => $responsive,

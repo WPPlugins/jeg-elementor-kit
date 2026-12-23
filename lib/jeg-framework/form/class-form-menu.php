@@ -50,7 +50,7 @@ class Form_Menu {
 	 * Retrieve Segment & Field Menu
 	 */
 	public function get_lazy_menu() {
-		if ( isset( $_POST['menu'], $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['nonce'] ), $this->nonce ) ) {
+		if ( current_user_can( 'edit_theme_options' ) && isset( $_POST['menu'], $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['nonce'] ), $this->nonce ) ) {
 			$menu = sanitize_text_field( wp_unslash( $_POST['menu'] ) );
 
 			$segments = apply_filters( 'jeg_custom_menu_segment', array() );
@@ -60,11 +60,12 @@ class Form_Menu {
 			$fields = apply_filters( 'jeg_custom_menu_field', array(), $value );
 			$fields = $this->prepare_fields( $fields );
 
-
-			wp_send_json_success( array(
-				'segments' => $segments,
-				'fields'   => $fields,
-			) );
+			wp_send_json_success(
+				array(
+					'segments' => $segments,
+					'fields'   => $fields,
+				)
+			);
 		}
 	}
 
@@ -84,8 +85,8 @@ class Form_Menu {
 	 * @param int $menu_item_db_id Menu Item ID.
 	 */
 	public function custom_nav_update( $menu_id, $menu_item_db_id ) {
-		if ( isset( $_POST[ self::$input_name ] ) && isset( $_POST[ self::$input_name ][ $menu_item_db_id ] ) ) {
-			$array_input = jeg_sanitize_input_field( wp_unslash( $_POST[ self::$input_name ] ) );
+		if ( current_user_can( 'edit_theme_options' ) && isset( $_POST[ self::$input_name ] ) && isset( $_POST[ self::$input_name ][ $menu_item_db_id ] ) ) {
+			$array_input = jeg_sanitize_array( wp_unslash( $_POST[ self::$input_name ] ) );
 			update_post_meta( $menu_item_db_id, $this->get_meta_name(), $array_input[ $menu_item_db_id ] );
 		}
 	}
@@ -125,6 +126,7 @@ class Form_Menu {
 			$setting[ $key ]['value']       = isset( $field['value'] ) ? $field['value'] : null;
 			$setting[ $key ]['ajax']        = isset( $field['ajax'] ) ? $field['ajax'] : '';
 			$setting[ $key ]['nonce']       = isset( $field['nonce'] ) ? $field['nonce'] : '';
+			$setting[ $key ]['raw_data']    = isset( $field['raw_data'] ) ? $field['raw_data'] : false;
 		}
 
 		return $setting;
@@ -158,11 +160,15 @@ class Form_Menu {
 	 */
 	public function menu_setting() {
 		wp_enqueue_script( 'jeg-form-menu-script', JEG_URL . '/assets/js/form/menu-container.js', array( 'jeg-form-builder-script' ), jeg_get_version(), true );
-		wp_localize_script( 'jeg-form-menu-script', 'jegMenuOptions', array(
-			'fieldIDPattern'   => '{0}-{1}-{2}',
-			'fieldNamePattern' => '{0}[{1}][{2}]',
-			'inputName'        => self::$input_name,
-			'nonce'            => wp_create_nonce( $this->nonce ),
-		) );
+		wp_localize_script(
+			'jeg-form-menu-script',
+			'jegMenuOptions',
+			array(
+				'fieldIDPattern'   => '{0}-{1}-{2}',
+				'fieldNamePattern' => '{0}[{1}][{2}]',
+				'inputName'        => self::$input_name,
+				'nonce'            => wp_create_nonce( $this->nonce ),
+			)
+		);
 	}
 }

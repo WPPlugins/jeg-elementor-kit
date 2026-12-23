@@ -26,18 +26,25 @@ class Query {
 	 * Retrieve Query from defined Attribute
 	 *
 	 * @param array $attr Attribute.
+	 * @param array $callbacks Optional per-call query and result boundaries. The
+	 *                         query callback receives final arguments and returns
+	 *                         a WP_Query; results receives the result envelope.
 	 *
 	 * @return array
 	 */
-	public static function get( $attr ) {
+	public static function get( $attr, $callbacks = array() ) {
 		$attr = self::filter_attribute( $attr );
 
 		if ( self::is_jetpack_query( $attr ) ) {
 			$result = self::jetpack_query( $attr );
 		} else {
-			$result = self::default_query( $attr );
+			$result = self::default_query( $attr, $callbacks );
 		}
 
+		// Run before thumbnail caching, including the Jetpack path.
+		if ( isset( $callbacks['results'] ) ) {
+			$result = call_user_func( $callbacks['results'], $result );
+		}
 		self::optimize_query( $result );
 
 		return $result;
@@ -61,7 +68,7 @@ class Query {
 	 *
 	 * @return array
 	 */
-	private static function default_query( $attr ) {
+	private static function default_query( $attr, $callbacks ) {
 		$include_category = array();
 		$exclude_category = array();
 		$result           = array();
@@ -182,12 +189,16 @@ class Query {
 			$args['monthnum'] = $attr['monthnum'];
 		}
 
+		if ( isset( $attr['lang'] ) ) {
+			$args['lang'] = $attr['lang'];
+		}
+
 		$args['post_status'] = 'publish';
 
 		$args = apply_filters( 'jeg_default_query_args', $args, $attr );
 
 		// Query.
-		$query = new \WP_Query( $args );
+		$query = isset( $callbacks['query'] ) ? call_user_func( $callbacks['query'], $args ) : new \WP_Query( $args );
 
 		foreach ( $query->posts as $post ) {
 			$result[] = $post;
@@ -336,6 +347,7 @@ class Query {
 			'monthnum',
 			'day',
 			'taxonomy',
+			'lang',
 		);
 
 		$accepted = apply_filters( 'jeg_accept_query_attribute', $accepted, $attr );

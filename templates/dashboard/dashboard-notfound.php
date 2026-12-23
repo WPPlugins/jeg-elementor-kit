@@ -2,7 +2,7 @@
 /**
  * Dashboard Notfound Template
  *
- * @author Jegstudio
+ * @author Jegtheme
  * @since 2.3.0
  * @package jeg-element
  */

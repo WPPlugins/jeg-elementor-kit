@@ -35,8 +35,8 @@ class Checkbox extends Field_Abstract {
 			</div>
 			<div class="widget-right">
 				<label class="checkbox-container" for="{{ data.fieldID }}">
-                    <input type="hidden" value="0" name="{{ data.fieldName }}">
-                    <input type="checkbox" class="checkbox" name="{{ data.fieldName }}" id="{{ data.fieldID }}" hidden value="1" {{ checked }}/>
+					<input type="hidden" value="0" name="{{ data.fieldName }}">
+					<input type="checkbox" class="checkbox" name="{{ data.fieldName }}" id="{{ data.fieldID }}" hidden value="1" {{ checked }}/>
 					<span class="switch"></span>
 				</label>
 				<i>{{{ data.description }}}</i>

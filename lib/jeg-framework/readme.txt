@@ -1,3 +1,21 @@
+=== 1.3.4 - [DEV] ==
+- [IMPROVEMENT] Add opt-in raw data editor support for repeater fields
+- [BUG] Fix conflict with JNews style generator on customizer
+- [BUG] Fix Repeater Control, prevent submit and handle legacy string values
+
+=== 1.3.3 ==
+- [BUG] Fix Pencil Icon feature not working on customizer from Astra theme
+
+=== 1.3.2 ==
+- [BUG] Fix conflict with some other plugins due to bootstrap library
+
+=== 1.3.1 ==
+- [BUG] Fix customizer issue with XStore Core Plugin on Customizer
+
+=== 1.3.0 ==
+- [IMPROVEMENT] Add hook for Google Fonts index
+- [IMPROVEMENT] Add unit for Font Size and Line Height
+
 === 1.2.9 ==
 - [BUG] Fix font variance and subset issue
 
@@ -42,4 +60,3 @@
 - Better handling for active callback (active callback not depend on page refresh)
 - Style Generator for Customizer Control
 - Redirect page when control changed
-

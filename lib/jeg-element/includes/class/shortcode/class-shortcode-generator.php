@@ -18,7 +18,7 @@ class Shortcode_Generator {
 
 	/**
 	 * Hold element list
-	 * 
+	 *
 	 * @var array
 	 */
 	private $elements;
@@ -88,11 +88,11 @@ class Shortcode_Generator {
 	 * @return array
 	 */
 	public function get_registered_element() {
-        if ( null === $this->elements ) {
-        	$this->elements = apply_filters( 'jeg_shortcode_elements', array() );
-        }
+		if ( null === $this->elements ) {
+			$this->elements = apply_filters( 'jeg_shortcode_elements', array() );
+		}
 
-        return $this->elements;
+		return $this->elements;
 	}
 
 	/**
@@ -101,20 +101,30 @@ class Shortcode_Generator {
 	public function enqueue_script() {
 		wp_enqueue_style( 'jeg-shortcode-style', JEG_ELEMENT_URL . '/assets/css/shortcode-builder.css', null, JEG_ELEMENT_VERSION );
 
-		wp_enqueue_script( 'jeg-shortcode-generator', JEG_ELEMENT_URL . '/assets/js/shortcode-generator.js', array(
-			'underscore',
-			'wp-util',
-			'customize-base',
-			'jquery-ui-draggable',
-		), JEG_ELEMENT_VERSION, true );
+		wp_enqueue_script(
+			'jeg-shortcode-generator',
+			JEG_ELEMENT_URL . '/assets/js/shortcode-generator.js',
+			array(
+				'underscore',
+				'wp-util',
+				'customize-base',
+				'jquery-ui-draggable',
+			),
+			JEG_ELEMENT_VERSION,
+			true
+		);
 
-		wp_localize_script( 'jeg-shortcode-generator', 'jelement', array(
-			'nonce'    => wp_create_nonce( 'jeg_element' ),
-			'elements' => $this->get_registered_element(),
-			'title'    => esc_html__( 'Shortcode Generator', 'jeg-elementor-kit' ),
-			'close'    => esc_html__( 'Close', 'jeg-elementor-kit' ),
-			'generate' => esc_html__( 'Generate', 'jeg-elementor-kit' ),
-		) );
+		wp_localize_script(
+			'jeg-shortcode-generator',
+			'jelement',
+			array(
+				'nonce'    => wp_create_nonce( 'jeg_element' ),
+				'elements' => $this->get_registered_element(),
+				'title'    => esc_html__( 'Shortcode Generator', 'jeg-elementor-kit' ),
+				'close'    => esc_html__( 'Close', 'jeg-elementor-kit' ),
+				'generate' => esc_html__( 'Generate', 'jeg-elementor-kit' ),
+			)
+		);
 	}
 
 	/**

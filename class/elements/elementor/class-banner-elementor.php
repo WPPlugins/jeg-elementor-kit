@@ -2,8 +2,8 @@
 /**
  * Banner Elementor Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 2.4.0
  */
 
@@ -22,5 +22,14 @@ class Banner_Elementor extends Elementor_Kit_Abstract {
 	 */
 	public function get_elementor_id() {
 		return 'jkit_banner';
+	}
+
+	/**
+	 * Enqueue frontend scripts.
+	 *
+	 * @return array
+	 */
+	public function get_script_depends() {
+		return array( 'jkit-element-background-lazy' );
 	}
 }

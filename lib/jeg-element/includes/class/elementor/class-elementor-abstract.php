@@ -513,8 +513,9 @@ abstract class Elementor_Abstract extends Widget_Base {
 	 * Render Element
 	 */
 	protected function render() {
-		$settings = $this->get_settings();
-		echo wp_kses( $this->get_view_instance()->build_element( $settings ), wp_kses_allowed_html( 'post' ) );
+		$settings = $this->get_parsed_dynamic_settings();
+
+		echo ( $this->get_view_instance()->build_element( $settings ) );
 	}
 
 	/**

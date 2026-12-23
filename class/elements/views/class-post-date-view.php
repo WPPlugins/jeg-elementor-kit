@@ -2,8 +2,8 @@
 /**
  * Post Date View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.5.0
  */
 
@@ -35,7 +35,7 @@ class Post_Date_View extends View_Abstract {
 
 			if ( ! empty( $date ) ) {
 				$link_to   = $this->attribute['sg_date_link_to'];
-				$html_tag  = esc_attr( $this->attribute['sg_date_html_tag'] );
+				$html_tag  = \Elementor\Utils::validate_html_tag( $this->attribute['sg_date_html_tag'] );
 				$animation = ! empty( $this->attribute['st_date_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_date_hover_animation'] ) : '';
 
 				switch ( $link_to ) {
@@ -44,6 +44,9 @@ class Post_Date_View extends View_Abstract {
 						break;
 					case 'post':
 						$content = sprintf( '<a href="%1$s">%2$s</a>', esc_url( get_the_permalink() ), $date );
+						break;
+					case 'date':
+						$content = sprintf( '<a href="%1$s">%2$s</a>', esc_url( get_day_link( get_the_time( 'Y' ), get_the_time( 'm' ), get_the_time( 'd' ) ) ), $date );
 						break;
 					case 'custom':
 						$content = $this->render_url_element( $this->attribute['sg_date_link_to_custom'], null, null, $date );

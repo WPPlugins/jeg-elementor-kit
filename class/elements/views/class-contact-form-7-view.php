@@ -2,8 +2,8 @@
 /**
  * Contact Form 7 View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 
@@ -23,10 +23,19 @@ class Contact_Form_7_View extends View_Abstract {
 
 		if ( function_exists( 'wpcf7' ) ) {
 			$form_id = intval( $this->attribute['sg_setting_contact_form'] );
+
+			if ( class_exists( 'SitePress' ) ) {
+				$form_id = apply_filters( 'wpml_object_id', $form_id, 'wpcf7_contact_form', true );
+			}
+
 			$form    = get_post( $form_id );
 
-			if ( 'wpcf7_contact_form' === $form->post_type ) {
-				$output = $this->render_wrapper( 'contact-form-7', do_shortcode( '[contact-form-7 id="' . $form_id . '"]' ) );
+			if ( $form && 'wpcf7_contact_form' === $form->post_type ) {
+				$form_html = do_shortcode( '[contact-form-7 id="' . $form_id . '"]' );
+				// Core restores &#91;/&#93; after shortcode callbacks, including Elementor's cache callback.
+				// Use hexadecimal entities so later shortcode passes keep field values literal.
+				$form_html = $this->protect_shortcode_html( $form_html );
+				$output    = $this->render_wrapper( 'contact-form-7', $form_html );
 			}
 		}
 

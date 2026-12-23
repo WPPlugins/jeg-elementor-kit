@@ -24,17 +24,19 @@ abstract class Beaver_Builder_Abstract extends \FLBuilderModule {
 	 */
 	public function __construct() {
 		$options = $this->get_option_instance();
-		parent::__construct( array(
-			'name'            => $options->get_element_name(),
-			'description'     => $options->get_element_name(),
-			'category'        => $options->get_category(),
-			'group'           => $this->get_beaver_group(),
-			'dir'             => JEG_ELEMENT_DIR . '/beaver/',
-			'url'             => JEG_ELEMENT_URL . '/beaver/',
-			'editor_export'   => false,
-			'partial_refresh' => true,
-			'icon'            => 'minus.svg',
-		) );
+		parent::__construct(
+			array(
+				'name'            => $options->get_element_name(),
+				'description'     => $options->get_element_name(),
+				'category'        => $options->get_category(),
+				'group'           => $this->get_beaver_group(),
+				'dir'             => JEG_ELEMENT_DIR . '/beaver/',
+				'url'             => JEG_ELEMENT_URL . '/beaver/',
+				'editor_export'   => false,
+				'partial_refresh' => true,
+				'icon'            => 'minus.svg',
+			)
+		);
 	}
 
 	/**

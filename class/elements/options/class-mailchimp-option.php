@@ -2,8 +2,8 @@
 /**
  * Mailchimp Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.3.0
  */
 
@@ -45,7 +45,7 @@ class Mailchimp_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Mailchimp', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Mailchimp', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Mailchimp_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -70,9 +70,16 @@ class Mailchimp_Option extends Option_Abstract {
 			return $options;
 		}
 
-		$url = 'https://' . $server[1] . '.api.mailchimp.com/3.0/lists?apikey=' . $api_key;
+		$url = 'https://' . $server[1] . '.api.mailchimp.com/3.0/lists';
 
-		$response = wp_remote_get( $url, array() );
+		$response = wp_remote_get(
+			$url,
+			array(
+				'headers' => array(
+					'Authorization' => 'apikey ' . $api_key,
+				),
+			)
+		);
 
 		if ( is_array( $response ) && ! is_wp_error( $response ) ) {
 			$body   = (array) json_decode( $response['body'] );
@@ -161,7 +168,7 @@ class Mailchimp_Option extends Option_Abstract {
 				'type'        => 'alert',
 				'title'       => '',
 				'segment'     => 'segment_form',
-				'description' => esc_html__( 'Please set Mailchimp API Key in Jeg Elementor Kit admin dashboard.', 'jeg-elementor-kit' ),
+				'description' => esc_html__( 'Please set Mailchimp API Key in Jeg Kit admin dashboard.', 'jeg-elementor-kit' ),
 			);
 		}
 
@@ -870,15 +877,6 @@ class Mailchimp_Option extends Option_Abstract {
 			'selectors' => '.jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit',
 		);
 
-		$this->options['st_button_border_radius'] = array(
-			'type'      => 'dimension',
-			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
-			'segment'   => 'style_button',
-			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit',
-			'attribute' => 'border-radius',
-		);
-
 		$this->options['st_button_padding'] = array(
 			'type'      => 'dimension',
 			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
@@ -895,20 +893,6 @@ class Mailchimp_Option extends Option_Abstract {
 			'units'     => array( 'px', '%', 'em' ),
 			'selectors' => '.jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit',
 			'attribute' => 'margin',
-		);
-
-		$this->options['st_button_border'] = array(
-			'type'      => 'border',
-			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
-			'segment'   => 'style_button',
-			'selectors' => '.jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit',
-		);
-
-		$this->options['st_button_boxshadow'] = array(
-			'type'      => 'boxshadow',
-			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
-			'segment'   => 'style_button',
-			'selectors' => '.jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit',
 		);
 
 		$this->options['st_button_width'] = array(
@@ -949,7 +933,7 @@ class Mailchimp_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -963,6 +947,29 @@ class Mailchimp_Option extends Option_Abstract {
 				'classic',
 				'gradient',
 			),
+		);
+
+		$this->options['st_button_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'selectors' => '.jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit',
+		);
+
+		$this->options['st_button_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_button_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'selectors' => '.jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit',
 		);
 
 		$this->options['st_button_normal_tab_end'] = array(
@@ -984,7 +991,7 @@ class Mailchimp_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit:hover'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit:hover svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit:hover svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -998,6 +1005,29 @@ class Mailchimp_Option extends Option_Abstract {
 				'classic',
 				'gradient',
 			),
+		);
+
+		$this->options['st_button_hover_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'selectors' => '.jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit:hover',
+		);
+
+		$this->options['st_button_hover_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit:hover',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_button_hover_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'selectors' => '.jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit:hover',
 		);
 
 		$this->options['st_button_hover_tab_end'] = array(
@@ -1029,8 +1059,8 @@ class Mailchimp_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit.position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit.position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit.position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit.position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit.position-before > i, {{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit.position-before > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit.position-before > .jkit-icon-svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit.position-after > i, {{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit.position-after > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit.position-after > .jkit-icon-svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1048,7 +1078,7 @@ class Mailchimp_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-mailchimp-submit svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1061,7 +1091,7 @@ class Mailchimp_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-input-group-text'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-input-group-text svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-input-group-text svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -1090,7 +1120,7 @@ class Mailchimp_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-input-group-text i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-input-group-text svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-mailchimp .jkit-input-group-text svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);

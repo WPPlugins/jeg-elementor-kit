@@ -2,8 +2,8 @@
 /**
  * Pie Chart View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.1.0
  */
 
@@ -87,7 +87,7 @@ class Pie_Chart_View extends View_Abstract {
 		$content_type = esc_attr( $this->attribute['sg_content_chart'] );
 
 		if ( 'yes' === $this->attribute['st_chart_size_responsive_enable'] ) {
-			$size = esc_attr( $this->attribute['st_chart_size_enable_responsive']['size'] );
+			$size = esc_attr( isset( $this->attribute['st_chart_size_enable_responsive']['size'] ) ? $this->attribute['st_chart_size_enable_responsive']['size'] : $this->attribute['st_chart_size_enable'] );
 		}
 
 		if ( 'percentage' === $content_type ) {
@@ -99,7 +99,7 @@ class Pie_Chart_View extends View_Abstract {
 				$content = $this->render_icon_element( $this->attribute['sg_content_icon_icon'] );
 			} elseif ( 'image' === $icon_type ) {
 				$image_size = $this->attribute['sg_content_image_size_imagesize_size'];
-				$content    = $this->render_image_element( $this->attribute['sg_content_icon_image'], $image_size );
+				$content    = $this->render_widget_image_element( $this->attribute['sg_content_icon_image'], $image_size, 'sg_content_icon_image' );
 			}
 		}
 
@@ -119,7 +119,7 @@ class Pie_Chart_View extends View_Abstract {
 	private function render_content() {
 		$title       = esc_attr( $this->attribute['sg_content_title'] );
 		$description = esc_attr( $this->attribute['sg_content_description'] );
-		$html_tag    = esc_attr( $this->attribute['sg_content_title_html_tag'] );
+		$html_tag    = \Elementor\Utils::validate_html_tag( $this->attribute['sg_content_title_html_tag'] );
 		$html_tag    = isset( $html_tag ) ? $html_tag : 'h2';
 
 		$content = '<' . $html_tag . ' class="pie-chart-title">' . $title . '</' . $html_tag . '><div class="pie-chart-description"><p>' . $description . '</p></div>';

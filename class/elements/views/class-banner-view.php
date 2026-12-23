@@ -2,8 +2,8 @@
 /**
  * Banner View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 2.4.0
  */
 
@@ -27,8 +27,10 @@ class Banner_View extends View_Abstract {
 	 */
 	public function render_template() {
 		$image_bg      = $this->attribute['sg_banner_image'];
-		$image_bg_size = $this->attribute['sg_banner_image_size'];
+		$image_bg_size = $this->attribute['sg_banner_image_size_imagesize_size'];
 		$image_src     = ! empty( $image_bg['id'] ) ? wp_get_attachment_image_src( $image_bg['id'], $image_bg_size ) : $image_bg['url'];
+		$image_url     = is_array( $image_src ) ? $image_src[0] : $image_src;
+		$image_loading = isset( $this->attribute['sg_banner_image_loading'] ) ? $this->attribute['sg_banner_image_loading'] : 'normal';
 
 		$subtitle    = '<h5 class="jkit-banner-subtitle">' . esc_attr( $this->attribute['sg_banner_subtitle'] ) . '</h5>';
 		$title       = '<h4 class="jkit-banner-title">' . esc_attr( $this->attribute['sg_banner_title'] ) . '</h4>';
@@ -58,12 +60,17 @@ class Banner_View extends View_Abstract {
 			$this->attribute['st_box_sale_vertical_orientation']
 		);
 
-		$image     = sprintf( '<div class="jkit-banner-image" style="background-image: url(%s)"></div>', esc_url( is_array( $image_src ) ? $image_src[0] : $image_src ) );
+		if ( 'lazy' === $image_loading ) {
+			$image = sprintf( '<div class="jkit-banner-image jkit-background-lazy" data-background="%s"></div>', esc_url( $image_url ) );
+		} else {
+			$image = sprintf( '<div class="jkit-banner-image" style="background-image: url(%s)"></div>', esc_url( $image_url ) );
+		}
+
 		$content   = '<div class="jkit-banner-content"><div class="jkit-banner-content-inner">' . $subtitle . $title . $description . $button_link . '</div></div>';
 		$box_sale  = '<div class="jkit-banner-box-sale ' . $box_sale_class . '">' . $before_box_sale_text . $box_sale_text . '</div>';
 		$type_link = ( 'all' === $this->attribute['sg_link_type'] ) ? $this->render_url_element( $this->attribute['sg_button_link'], null, 'jkit-banner-all-link' ) : '';
 		$wrapper   = '<div class="jkit-banner-wrapper">' . $image . $content . $box_sale . $type_link . '</div>';
 
-		return $wrapper;
+		return wp_kses_post( $wrapper );
 	}
 }

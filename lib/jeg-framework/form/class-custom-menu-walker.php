@@ -65,6 +65,27 @@ class Custom_Menu_Walker extends \Walker_Nav_Menu_Edit {
 	public function start_el( &$output, $item, $depth = 0, $args = array(), $id = 0 ) {
 		$item_output = '';
 		parent::start_el( $item_output, $item, $depth, $args, $id );
+
+		if ( ! empty( $item->menu_item_parent ) ) {
+			$pattern_search = '/(?:(<li[\s\S]+?(?:id="menu-item-' . $item->menu_item_parent . '")+[\s\S]+?class=")([\s\S]+?)(">))/';
+			$regex_search   = preg_match_all( $pattern_search, $output, $matches );
+
+			if ( $regex_search > 0 && is_array( $matches[0] ) ) {
+				$search_class_pattern = '/(class=")([\s\S]*)(")/';
+
+				foreach ( $matches[0] as $key => $match ) {
+					$selector       = array( 'have-child' );
+					$exploded_class = explode( ' ', $matches[2][ $key ] );
+					$merge          = array_unique( array_merge( $exploded_class, $selector ) );
+					$new_class      = implode( ' ', $merge );
+
+					preg_match( $search_class_pattern, $match, $tag_match );
+
+					$output = preg_replace( $pattern_search, '$1' . $new_class . '$3', $output );
+				}
+			}
+		}
+
 		$output .= preg_replace(
 			'/(?=<(fieldset|p)[^>]+class="[^"]*field-move)/',
 			$this->get_fields( $item ),

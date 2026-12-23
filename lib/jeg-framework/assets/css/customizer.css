@@ -1671,11 +1671,6 @@ span.CodeMirror-selectedtext {
   border-left: 0 !important;
 }
 
-/* fix dropdown overlap */
-#customize-theme-controls .customize-pane-child.accordion-section-content {
-  min-height: 100%;
-}
-
 .customize-control select {
   width: 100%;
   font-family: inherit;
@@ -2127,6 +2122,48 @@ span.CodeMirror-selectedtext {
 
 .customize-control-jeg-typography .wrapper .color {
   width: 100%;
+}
+
+.customize-control-jeg-typography .font-size .form-group,
+.customize-control-jeg-typography .line-height .form-group {
+    position: relative;
+}
+
+.customize-control-jeg-typography .font-size .form-group .selectize-control,
+.customize-control-jeg-typography .line-height .form-group .selectize-control {
+    width: 60px;
+    text-align: left;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.customize-control-jeg-typography .font-size .form-group .selectize-control .selectize-input,
+.customize-control-jeg-typography .line-height .form-group .selectize-control .selectize-input {
+    padding: 6px 12px;
+}
+
+.customize-control-jeg-typography .font-size .form-group .selectize-control .selectize-input:after,
+.customize-control-jeg-typography .line-height .form-group .selectize-control .selectize-input:after {
+    content: unset;
+}
+
+.customize-control-jeg-typography .font-size .form-group .selectize-control .selectize-dropdown,
+.customize-control-jeg-typography .line-height .form-group .selectize-control .selectize-dropdown {
+    width: auto !important;
+}
+
+.customize-control-jeg-typography .font-size .form-group .selectize-control .selectize-dropdown .selectize-dropdown-content,
+.customize-control-jeg-typography .line-height .form-group .selectize-control .selectize-dropdown .selectize-dropdown-content {
+    box-sizing: border-box;
+}
+
+.customize-control-jeg-typography .font-size .form-group .selectize-control .selectize-dropdown .selectize-dropdown-content .option,
+.customize-control-jeg-typography .line-height .form-group .selectize-control .selectize-dropdown .selectize-dropdown-content .option {
+    max-width: 100%;
+    display: block;
+    padding: 5px 12px;
+    text-align: left;
 }
 
 .hint,

@@ -2,8 +2,8 @@
 /**
  * Testimonials View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 
@@ -23,10 +23,10 @@ class Testimonials_View extends View_Abstract {
 		$arrow_position = 'arrow-' . esc_attr( $this->attribute['sg_setting_arrow_position'] );
 		$layout         = esc_attr( $this->attribute['sg_layout_testimonial_choose'] );
 
-		$output =
-		'<div class="testimonials-list">
-            <div class="testimonials-track">' . $this->render_testimonials() . '</div>
-        </div>';
+		$controls       = $this->render_navigation();
+		$track          = '<div class="testimonials-track">' . $this->render_testimonials() . '</div>';
+		$controls_first = 'top-left' === $this->attribute['sg_setting_arrow_position'] || 'top-right' === $this->attribute['sg_setting_arrow_position'];
+		$output         = '<div class="testimonials-list">' . ( $controls_first ? $controls . $track : $track . $controls ) . '</div>';
 
 		return $this->render_wrapper(
 			'testimonials',
@@ -71,24 +71,32 @@ class Testimonials_View extends View_Abstract {
 		$testimonials            = '';
 		$height                  = 'yes' === $this->attribute['st_wrapper_fix_height'] ? 'fix-height' : '';
 		$icon                    = 'yes' === $this->attribute['sg_setting_quote'] ? $this->render_icon_element( $this->attribute['sg_setting_quote_icon'] ) : '';
+		$icon_class              = 'icon-content';
 		$hover_direction         = esc_attr( $this->attribute['st_layout_hover_direction'] );
 		$image_size              = esc_attr( $this->attribute['sg_testimonials_image_size_imagesize_size'] );
 		$override_quote_position = esc_attr( $this->attribute['st_quote_override_position'] );
 
+		if ( 'gradient' === $this->attribute['st_quote_normal_background_background_background'] || 'gradient' === $this->attribute['st_quote_hover_background_background_background'] ) {
+			$icon_class .= ' hover-gradient';
+			$icon        = '<span>' . $icon . '</span>';
+		}
+
 		foreach ( $this->attribute['sg_testimonials_list'] as $testimonial ) {
 			$client_name        = esc_attr( $testimonial['sg_testimonials_list_client_name'] );
 			$client_designation = esc_attr( $testimonial['sg_testimonials_list_designation'] );
-			$client_review      = esc_attr( $testimonial['sg_testimonials_list_review'] );
+			$client_review      = wp_kses_post( $testimonial['sg_testimonials_list_review'] );
 			$id                 = 'elementor-repeater-item-' . esc_attr( $testimonial['_id'] );
 			$rating_stars       = 'yes' === $this->attribute['sg_setting_rating'] ? $this->render_rating( floatval( $testimonial['sg_testimonials_list_rating']['size'] ) ) : '';
-			$icon_content       = '<div class="icon-content">' . $icon . '</div>';
+			$icon_content       = '<div class="' . $icon_class . '">' . $icon . '</div>';
 			$content            = null;
 
-			if ( \Elementor\Utils::get_placeholder_image_src() === $testimonial['sg_testimonials_list_client_avatar']['url'] ) {
-				$profile_image = '';
-			} else {
-				$profile_image = $this->render_image_element( $testimonial['sg_testimonials_list_client_avatar'], $image_size, null, null, esc_attr( $testimonial['sg_testimonials_list_client_name'] ) );
+			$img_source = 'source-url';
+
+			if ( isset( $testimonial['sg_testimonials_list_client_avatar']['source'] ) ) {
+				$img_source = 'source-' . $testimonial['sg_testimonials_list_client_avatar']['source'];
 			}
+
+			$profile_image = $this->render_widget_image_element( $testimonial['sg_testimonials_list_client_avatar'], $image_size, 'sg_testimonials_list_client_avatar', $testimonial, null, $img_source, esc_attr( $testimonial['sg_testimonials_list_client_name'] ) );
 
 			$comment_bio =
 			'<div class="comment-bio">
@@ -126,20 +134,33 @@ class Testimonials_View extends View_Abstract {
 		$testimonials            = '';
 		$height                  = 'yes' === $this->attribute['st_wrapper_fix_height'] ? 'fix-height' : '';
 		$icon                    = 'yes' === $this->attribute['sg_setting_quote'] ? $this->render_icon_element( $this->attribute['sg_setting_quote_icon'] ) : '';
+		$icon_class              = 'icon-content';
 		$image_position          = esc_attr( $this->attribute['sg_layout_image_position'] );
 		$hover_direction         = esc_attr( $this->attribute['st_layout_hover_direction'] );
 		$image_size              = esc_attr( $this->attribute['sg_testimonials_image_size_imagesize_size'] );
 		$override_quote_position = esc_attr( $this->attribute['st_quote_override_position'] );
 
+		if ( 'gradient' === $this->attribute['st_quote_normal_background_background_background'] || 'gradient' === $this->attribute['st_quote_hover_background_background_background'] ) {
+			$icon_class .= ' hover-gradient';
+			$icon        = '<span>' . $icon . '</span>';
+		}
+
 		foreach ( $this->attribute['sg_testimonials_list'] as $testimonial ) {
 			$client_name        = esc_attr( $testimonial['sg_testimonials_list_client_name'] );
 			$client_designation = esc_attr( $testimonial['sg_testimonials_list_designation'] );
-			$client_review      = esc_attr( $testimonial['sg_testimonials_list_review'] );
+			$client_review      = wp_kses_post( $testimonial['sg_testimonials_list_review'] );
 			$id                 = 'elementor-repeater-item-' . esc_attr( $testimonial['_id'] );
 			$rating_stars       = 'yes' === $this->attribute['sg_setting_rating'] ? $this->render_rating( floatval( $testimonial['sg_testimonials_list_rating']['size'] ) ) : '';
-			$icon_content       = '<div class="icon-content">' . $icon . '</div>';
-			$profile_image      = $this->render_image_element( $testimonial['sg_testimonials_list_client_avatar'], $image_size, null, null, esc_attr( $testimonial['sg_testimonials_list_client_name'] ) );
+			$icon_content       = '<div class="' . $icon_class . '">' . $icon . '</div>';
 			$content            = null;
+
+			$img_source = 'source-url';
+
+			if ( isset( $testimonial['sg_testimonials_list_client_avatar']['source'] ) ) {
+				$img_source = 'source-' . $testimonial['sg_testimonials_list_client_avatar']['source'];
+			}
+
+			$profile_image = $this->render_widget_image_element( $testimonial['sg_testimonials_list_client_avatar'], $image_size, 'sg_testimonials_list_client_avatar', $testimonial, null, $img_source, esc_attr( $testimonial['sg_testimonials_list_client_name'] ) );
 
 			$bio_details =
 			'<div class="bio-details">
@@ -155,19 +176,17 @@ class Testimonials_View extends View_Abstract {
 				'<div class="comment-header"><ul class="rating-stars">' . $rating_stars . '</ul></div>
                 <div class="comment-bio">' . $bio_details . $icon_content . '</div>
                 <div class="comment-content"><p>' . $client_review . '</p></div>';
-			} else {
-				if ( 'yes' === $override_quote_position ) {
+			} elseif ( 'yes' === $override_quote_position ) {
 					$content =
 					$icon_content . '
                     <div class="comment-content"><p>' . $client_review . '</p></div>
                     <div class="comment-header"><ul class="rating-stars">' . $rating_stars . '</ul></div>
                     <div class="comment-bio">' . $bio_details . '</div>';
-				} else {
-					$content =
-					'<div class="comment-content"><p>' . $client_review . '</p></div>
+			} else {
+				$content =
+				'<div class="comment-content"><p>' . $client_review . '</p></div>
                     <div class="comment-header"><ul class="rating-stars">' . $rating_stars . '</ul></div>
                     <div class="comment-bio">' . $bio_details . $icon_content . '</div>';
-				}
 			}
 
 			$testimonials = $testimonials .
@@ -188,19 +207,32 @@ class Testimonials_View extends View_Abstract {
 		$testimonials    = '';
 		$height          = 'yes' === $this->attribute['st_wrapper_fix_height'] ? 'fix-height' : '';
 		$icon            = 'yes' === $this->attribute['sg_setting_quote'] ? $this->render_icon_element( $this->attribute['sg_setting_quote_icon'] ) : '';
+		$icon_class      = 'icon-content';
 		$image_position  = esc_attr( $this->attribute['sg_layout_image_position'] );
 		$hover_direction = esc_attr( $this->attribute['st_layout_hover_direction'] );
 		$image_size      = esc_attr( $this->attribute['sg_testimonials_image_size_imagesize_size'] );
 
+		if ( 'gradient' === $this->attribute['st_quote_normal_background_background_background'] || 'gradient' === $this->attribute['st_quote_hover_background_background_background'] ) {
+			$icon_class .= ' hover-gradient';
+			$icon        = '<span>' . $icon . '</span>';
+		}
+
 		foreach ( $this->attribute['sg_testimonials_list'] as $testimonial ) {
 			$client_name        = esc_attr( $testimonial['sg_testimonials_list_client_name'] );
 			$client_designation = esc_attr( $testimonial['sg_testimonials_list_designation'] );
-			$client_review      = esc_attr( $testimonial['sg_testimonials_list_review'] );
+			$client_review      = wp_kses_post( $testimonial['sg_testimonials_list_review'] );
 			$id                 = 'elementor-repeater-item-' . esc_attr( $testimonial['_id'] );
 			$rating_stars       = 'yes' === $this->attribute['sg_setting_rating'] ? $this->render_rating( floatval( $testimonial['sg_testimonials_list_rating']['size'] ) ) : '';
-			$icon_content       = '<div class="icon-content">' . $icon . '</div>';
-			$profile_image      = $this->render_image_element( $testimonial['sg_testimonials_list_client_avatar'], $image_size, null, null, esc_attr( $testimonial['sg_testimonials_list_client_name'] ) );
+			$icon_content       = '<div class="' . $icon_class . '">' . $icon . '</div>';
 			$content            = null;
+
+			$img_source = 'source-url';
+
+			if ( isset( $testimonial['sg_testimonials_list_client_avatar']['source'] ) ) {
+				$img_source = 'source-' . $testimonial['sg_testimonials_list_client_avatar']['source'];
+			}
+
+			$profile_image = $this->render_widget_image_element( $testimonial['sg_testimonials_list_client_avatar'], $image_size, 'sg_testimonials_list_client_avatar', $testimonial, null, $img_source, esc_attr( $testimonial['sg_testimonials_list_client_name'] ) );
 
 			$comment_bio =
 			'<div class="comment-bio">
@@ -236,19 +268,32 @@ class Testimonials_View extends View_Abstract {
 		$testimonials    = '';
 		$height          = 'yes' === $this->attribute['st_wrapper_fix_height'] ? 'fix-height' : '';
 		$icon            = 'yes' === $this->attribute['sg_setting_quote'] ? $this->render_icon_element( $this->attribute['sg_setting_quote_icon'] ) : '';
+		$icon_class      = 'icon-content';
 		$image_position  = esc_attr( $this->attribute['sg_layout_image_position'] );
 		$hover_direction = esc_attr( $this->attribute['st_layout_hover_direction'] );
 		$image_size      = esc_attr( $this->attribute['sg_testimonials_image_size_imagesize_size'] );
 
+		if ( 'gradient' === $this->attribute['st_quote_normal_background_background_background'] || 'gradient' === $this->attribute['st_quote_hover_background_background_background'] ) {
+			$icon_class .= ' hover-gradient';
+			$icon        = '<span>' . $icon . '</span>';
+		}
+
 		foreach ( $this->attribute['sg_testimonials_list'] as $testimonial ) {
 			$client_name        = esc_attr( $testimonial['sg_testimonials_list_client_name'] );
 			$client_designation = esc_attr( $testimonial['sg_testimonials_list_designation'] );
-			$client_review      = esc_attr( $testimonial['sg_testimonials_list_review'] );
+			$client_review      = wp_kses_post( $testimonial['sg_testimonials_list_review'] );
 			$id                 = 'elementor-repeater-item-' . esc_attr( $testimonial['_id'] );
 			$rating_stars       = 'yes' === $this->attribute['sg_setting_rating'] ? $this->render_rating( floatval( $testimonial['sg_testimonials_list_rating']['size'] ) ) : '';
-			$icon_content       = '<div class="icon-content">' . $icon . '</div>';
-			$profile_image      = $this->render_image_element( $testimonial['sg_testimonials_list_client_avatar'], $image_size, null, null, esc_attr( $testimonial['sg_testimonials_list_client_name'] ) );
+			$icon_content       = '<div class="' . $icon_class . '">' . $icon . '</div>';
 			$content            = null;
+
+			$img_source = 'source-url';
+
+			if ( isset( $testimonial['sg_testimonials_list_client_avatar']['source'] ) ) {
+				$img_source = 'source-' . $testimonial['sg_testimonials_list_client_avatar']['source'];
+			}
+
+			$profile_image = $this->render_widget_image_element( $testimonial['sg_testimonials_list_client_avatar'], $image_size, 'sg_testimonials_list_client_avatar', $testimonial, null, $img_source, esc_attr( $testimonial['sg_testimonials_list_client_name'] ) );
 
 			$comment_bio =
 			'<div class="comment-bio">
@@ -302,43 +347,76 @@ class Testimonials_View extends View_Abstract {
 	}
 
 	/**
+	 * Render carousel navigation.
+	 */
+	private function render_navigation() {
+		$nav_left  = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_left'] ) );
+		$nav_right = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_right'] ) );
+
+		if ( 'gradient' === $this->attribute['st_arrow_normal_background_background_background'] || 'gradient' === $this->attribute['st_arrow_hover_background_background_background'] ) {
+			$nav_left  = '<span class="hover-gradient">' . $nav_left . '</span>';
+			$nav_right = '<span class="hover-gradient">' . $nav_right . '</span>';
+		} else {
+			$nav_left  = '<span>' . $nav_left . '</span>';
+			$nav_right = '<span>' . $nav_right . '</span>';
+		}
+
+		return '<div class="tns-controls"><button type="button">' . $nav_left . '</button><button type="button">' . $nav_right . '</button></div>';
+	}
+
+	/**
 	 * Render Option
 	 */
 	private function render_option() {
-		$default   = array(
-			'widescreen' => array(
+		$breakpoints = jkit_get_responsive_breakpoints();
+		$default     = array(
+			'widescreen'   => array(
 				'items'  => 3,
 				'margin' => 10,
 			),
-			'dekstop' => array(
+			'dekstop'      => array(
 				'items'  => 3,
 				'margin' => 10,
 			),
-			'laptop'  => array(
+			'laptop'       => array(
 				'items'  => 3,
 				'margin' => 10,
 			),
-			'tablet_extra'  => array(
+			'tablet_extra' => array(
 				'items'  => 3,
 				'margin' => 10,
 			),
-			'tablet'  => array(
+			'tablet'       => array(
 				'items'  => 2,
 				'margin' => 10,
 			),
-			'mobile_extra'  => array(
+			'mobile_extra' => array(
 				'items'  => 2,
 				'margin' => 10,
 			),
-			'mobile'  => array(
+			'mobile'       => array(
 				'items'  => 1,
 				'margin' => 10,
 			),
 		);
-		$nav_left  = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_left'] ) );
-		$nav_right = preg_replace( '~[\r\n\s]+~', ' ', $this->render_icon_element( $this->attribute['sg_setting_arrow_right'] ) );
-		$items     = ! empty( $this->attribute['sg_setting_slide_show_responsive']['size'] ) ? $this->attribute['sg_setting_slide_show_responsive']['size'] : $default['dekstop']['items'];
-		$margin    = ! empty( $this->attribute['sg_setting_margin_responsive']['size'] ) ? $this->attribute['sg_setting_margin_responsive']['size'] : $default['dekstop']['margin'];
+		$items       = ! empty( $this->attribute['sg_setting_slide_show_responsive']['size'] ) ? $this->attribute['sg_setting_slide_show_responsive']['size'] : $default['dekstop']['items'];
+		$margin      = ! empty( $this->attribute['sg_setting_margin_responsive']['size'] ) ? $this->attribute['sg_setting_margin_responsive']['size'] : $default['dekstop']['margin'];
+
+		if ( isset( $breakpoints[0]['key'] ) && 'widescreen' === $breakpoints[0]['key'] ) {
+			$responsive[ $breakpoints[0]['key'] ] = array(
+				'items'      => $items,
+				'margin'     => $margin,
+				'breakpoint' => $breakpoints[0]['value'],
+			);
+
+			if ( isset( $this->attribute['sg_setting_slide_show_responsive_widescreen'] ) ) {
+				$responsive['widescreen']['items'] = ! empty( $this->attribute[ 'sg_setting_slide_show_responsive_' . $breakpoints[0]['key'] ]['size'] ) ? $this->attribute[ 'sg_setting_slide_show_responsive_' . $breakpoints[0]['key'] ]['size'] : $items;
+			}
+
+			if ( isset( $this->attribute['sg_setting_margin_responsive_widescreen'] ) ) {
+				$responsive['widescreen']['margin'] = ! empty( $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoints[0]['key'] ]['size'] ) ? $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoints[0]['key'] ]['size'] : $margin;
+			}
+		}
 
 		$prev_key              = 'desktop';
 		$responsive['desktop'] = array(
@@ -347,20 +425,29 @@ class Testimonials_View extends View_Abstract {
 			'breakpoint' => 0,
 		);
 
-		foreach ( jkit_get_responsive_breakpoints() as $breakpoint ) {
-			$responsive[ $breakpoint['key'] ]      = array(
-				'items'      => $default[ $breakpoint['key'] ]['items'],
-				'margin'     => $default[ $breakpoint['key'] ]['margin'],
+		foreach ( $breakpoints as $breakpoint ) {
+			if ( 'widescreen' === $breakpoint['key'] ) {
+				continue; // Skip widescreen as it's already handled above.
+			}
+
+			$responsive[ $breakpoint['key'] ] = array(
+				'items'      => $responsive[ $prev_key ]['items'],
+				'margin'     => $responsive[ $prev_key ]['margin'],
 				'breakpoint' => 0,
 			);
+
 			$responsive[ $prev_key ]['breakpoint'] = $breakpoint['value'] + 1;
 
 			if ( isset( $this->attribute[ 'sg_setting_slide_show_responsive_' . $breakpoint['key'] ] ) ) {
 				$responsive[ $breakpoint['key'] ]['items'] = ! empty( $this->attribute[ 'sg_setting_slide_show_responsive_' . $breakpoint['key'] ]['size'] ) ? $this->attribute[ 'sg_setting_slide_show_responsive_' . $breakpoint['key'] ]['size'] : $responsive[ $prev_key ]['items'];
+			} elseif ( in_array( $breakpoint['key'], array( 'tablet', 'mobile' ) ) ) {
+				$responsive[ $breakpoint['key'] ]['items'] = $default[ $breakpoint['key'] ]['items'];
 			}
 
 			if ( isset( $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoint['key'] ] ) ) {
-				$responsive[ $breakpoint['key'] ]['margin'] = ! empty( $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoint['key'] ]['size'] ) ? $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoint['key'] ]['size'] : $responsive[ $prev_key ]['margin'];
+				$responsive[ $breakpoint['key'] ]['margin'] = ! empty( $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoint['key'] ]['margin'] ) ? $this->attribute[ 'sg_setting_margin_responsive_' . $breakpoint['key'] ]['margin'] : $responsive[ $prev_key ]['margin'];
+			} elseif ( in_array( $breakpoint['key'], array( 'tablet', 'mobile' ) ) ) {
+				$responsive[ $breakpoint['key'] ]['margin'] = $default[ $breakpoint['key'] ]['margin'];
 			}
 
 			$prev_key = $breakpoint['key'];
@@ -371,8 +458,6 @@ class Testimonials_View extends View_Abstract {
 			'autoplay_speed'       => ! empty( $this->attribute['sg_setting_autoplay_speed']['size'] ) ? intval( $this->attribute['sg_setting_autoplay_speed']['size'] ) : '',
 			'autoplay_hover_pause' => 'yes' === $this->attribute['sg_setting_autoplay_pause'],
 			'show_navigation'      => 'yes' === $this->attribute['sg_setting_arrow'],
-			'navigation_left'      => $nav_left,
-			'navigation_right'     => $nav_right,
 			'show_dots'            => 'yes' === $this->attribute['sg_setting_dots'],
 			'arrow_position'       => 'top-left' === $this->attribute['sg_setting_arrow_position'] || 'top-right' === $this->attribute['sg_setting_arrow_position'] ? 'top' : 'bottom',
 			'responsive'           => $responsive,

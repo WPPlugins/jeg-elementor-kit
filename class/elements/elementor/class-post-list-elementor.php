@@ -2,8 +2,8 @@
 /**
  * Post List Elementor Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.2.0
  */
 
@@ -30,6 +30,6 @@ class Post_List_Elementor extends Elementor_Kit_Abstract {
 	 * @return array
 	 */
 	public function get_script_depends() {
-		return array( 'jkit-element-pagination' );
+		return array( 'jkit-element-pagination', 'jkit-element-background-lazy' );
 	}
 }

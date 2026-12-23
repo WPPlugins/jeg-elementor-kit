@@ -46,16 +46,16 @@ class Image_Background_Load implements Image_Interface {
 		$image = wp_get_attachment_image_src( $image_id, $size );
 
 		if ( is_array( $image ) ) {
-            if ( $this->is_gif_file( $image[0] ) ) {
-                $image = wp_get_attachment_image_src( $image_id, 'full' );
+			if ( $this->is_gif_file( $image[0] ) ) {
+				$image = wp_get_attachment_image_src( $image_id, 'full' );
 
-                return $image[0];
-            } else {
-                return $image[0];
-            }
-        } else {
-		    return '';
-        }
+				return $image[0];
+			} else {
+				return $image[0];
+			}
+		} else {
+			return '';
+		}
 	}
 
 	/**

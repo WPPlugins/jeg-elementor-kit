@@ -2,8 +2,8 @@
 /**
  * Heading View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.4.0
  */
 
@@ -84,28 +84,52 @@ class Heading_View extends View_Abstract {
 	 * @return mixed
 	 */
 	private function render_title() {
-		$title = '';
-		$class = '';
+		$title   = '';
+		$class   = '';
+		$content = '';
 
-		$html_tag      = esc_attr( $this->attribute['sg_title_html_tag'] );
-		$before        = esc_attr( $this->attribute['sg_title_before'] );
-		$focused       = esc_attr( $this->attribute['sg_title_focused'] );
-		$after         = esc_attr( $this->attribute['sg_title_after'] );
-		$border_enable = 'yes' === $this->attribute['sg_title_border_enable'];
-
-		if ( ! empty( $focused ) ) {
+		if ( 'highlight' === $this->attribute['sg_title_concept'] ) {
+			$title         = esc_attr( $this->attribute['sg_title_text'] );
 			$focused_class = 'style-' . esc_attr( $this->attribute['st_focused_color_style'] );
-			$focused       = '<span class="' . $focused_class . '"><span>' . $focused . '</span></span>';
+
+			$title = str_replace( '{{', '<span class="' . $focused_class . '"><span>', $title );
+			$title = str_replace( '}}', '</span></span>', $title );
+
+			$content = $title;
+		} else {
+			$before  = esc_attr( $this->attribute['sg_title_before'] );
+			$focused = esc_attr( $this->attribute['sg_title_focused'] );
+			$after   = esc_attr( $this->attribute['sg_title_after'] );
+
+			if ( ! empty( $focused ) ) {
+				$focused_class = 'style-' . esc_attr( $this->attribute['st_focused_color_style'] );
+				$focused       = '<span class="' . $focused_class . '"><span>' . $focused . '</span></span>';
+			}
+
+			$content = $before . $focused . $after;
 		}
+
+		$html_tag      = \Elementor\Utils::validate_html_tag( $this->attribute['sg_title_html_tag'] );
+		$border_enable = 'yes' === $this->attribute['sg_title_border_enable'];
 
 		if ( $border_enable ) {
 			$position = esc_attr( $this->attribute['sg_title_border_position'] );
 			$class    = 'border-enable ' . $position;
 		}
 
-		$title = '<div class="heading-section-title ' . $class . '"><' . $html_tag . ' class="heading-title">' . $before . $focused . $after . '</' . $html_tag . '></div>';
+		$focused_title_display = $this->attribute['sg_title_focused_title_display'];
 
-		return $title;
+		if ( ! empty( $focused_title_display ) ) {
+			$class .= ' display-' . $focused_title_display;
+		}
+
+		if ( ! empty( $this->attribute['sg_title_link']['url'] ) ) {
+			$content = $this->render_url_element( $this->attribute['sg_title_link'], null, 'heading-title-link', $content );
+		}
+
+		$title = '<div class="heading-section-title ' . $class . '"><' . $html_tag . ' class="heading-title">' . $content . '</' . $html_tag . '></div>';
+
+		return wp_kses_post( $title );
 	}
 
 	/**
@@ -120,7 +144,7 @@ class Heading_View extends View_Abstract {
 		$enable = 'yes' === $this->attribute['sg_subtitle_enable'];
 
 		if ( $enable ) {
-			$html_tag       = esc_attr( $this->attribute['sg_subtitle_html_tag'] );
+			$html_tag       = \Elementor\Utils::validate_html_tag( $this->attribute['sg_subtitle_html_tag'] );
 			$subtitle       = esc_attr( $this->attribute['sg_subtitle_heading'] );
 			$color_style    = esc_attr( $this->attribute['st_subtitle_color_style'] );
 			$outline_enable = 'yes' === $this->attribute['sg_subtitle_outline_enable'];
@@ -176,7 +200,7 @@ class Heading_View extends View_Abstract {
 
 			if ( 'custom' === $style ) {
 				$image_size      = $this->attribute['sg_separator_image_size_imagesize_size'];
-				$image_separator = $this->render_image_element( $this->attribute['sg_separator_image'], $image_size );
+				$image_separator = $this->render_widget_image_element( $this->attribute['sg_separator_image'], $image_size, 'sg_separator_image' );
 			}
 
 			$content = '<div class="heading-section-separator"><div class="separator-wrapper style-' . $style . '">' . $image_separator . '</div></div>';

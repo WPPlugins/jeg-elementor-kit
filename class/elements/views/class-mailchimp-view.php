@@ -2,8 +2,8 @@
 /**
  * Mailchimp View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.3.0
  */
 
@@ -15,6 +15,24 @@ namespace Jeg\Elementor_Kit\Elements\Views;
  * @package Jeg\Elementor_Kit\Elements\Views
  */
 class Mailchimp_View extends View_Abstract {
+	/**
+	 * Mailchimp API Key
+	 *
+	 * @var string $mailchimp_api_key
+	 */
+	private $mailchimp_api_key = '';
+
+	/**
+	 * Set Mailchimp API Key.
+	 */
+	private function set_mailchimp_api_key() {
+		$user_data = get_option( 'jkit_user_data', '' );
+
+		if ( is_array( $user_data ) && isset( $user_data['mailchimp']['api_key'] ) && ! empty( $user_data['mailchimp']['api_key'] ) ) {
+			$this->mailchimp_api_key = $user_data['mailchimp']['api_key'];
+		}
+	}
+
 	/**
 	 * Build block content
 	 */
@@ -267,16 +285,14 @@ class Mailchimp_View extends View_Abstract {
 	 * Ajax request handler
 	 */
 	public function ajax_request() {
-		$api_key = '';
-		// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
-		$data        = jeg_sanitize_input_field( $_REQUEST['data'] );
+		$this->set_mailchimp_api_key();
+
+		// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_array
+		$data        = jeg_sanitize_array( $_REQUEST['data'] );
 		// @codingStandardsIgnoreEnd
-		$user_data   = get_option( 'jkit_user_data' );
 		$check_admin = in_array( 'administrator', wp_get_current_user()->roles, true );
 
-		if ( is_array( $user_data ) && isset( $user_data['mailchimp']['api_key'] ) && ! empty( $user_data['mailchimp']['api_key'] ) ) {
-			$api_key = $user_data['mailchimp']['api_key'];
-		} else {
+		if ( empty( $this->mailchimp_api_key ) ) {
 			$error_message = esc_html__( 'Something went wrong', 'jeg-elementor-kit' );
 
 			if ( $check_admin ) {
@@ -293,9 +309,9 @@ class Mailchimp_View extends View_Abstract {
 			return;
 		}
 
-		$server = explode( '-', $api_key );
+		$server = explode( '-', $this->mailchimp_api_key );
 
-		if ( ! isset( $server[1] ) || empty( $server[1] ) ) {
+		if ( ! isset( $server[1] ) || empty( $server[1] ) || preg_match( '/^.*\..+$/', $server[1] ) ) {
 			$error_message = esc_html__( 'Something went wrong', 'jeg-elementor-kit' );
 
 			if ( $check_admin ) {
@@ -331,8 +347,9 @@ class Mailchimp_View extends View_Abstract {
 				'data_format' => 'body',
 				'timeout'     => 45,
 				'headers'     => array(
-					'Authorization' => 'apikey ' . $api_key,
-					'Content-Type'  => 'application/json; charset=utf-8',
+					'Authorization'    => 'apikey ' . $this->mailchimp_api_key,
+					'Content-Type'     => 'application/json; charset=utf-8',
+					'Content-Language' => get_locale(),
 				),
 				'body'        => wp_json_encode( $payload ),
 			)
@@ -353,12 +370,16 @@ class Mailchimp_View extends View_Abstract {
 		$response_body = ! is_array( $response_body ) ? json_decode( $response_body ) : $response_body;
 
 		if ( is_object( $response_body ) && $response_body->status >= 400 ) {
-			wp_send_json(
+			$response_data = apply_filters(
+				'jkit_mailchimp_response',
 				array(
 					'message'     => $response_body->title,
 					'status_code' => $response_body->status,
-				)
+				),
+				$response_body
 			);
+
+			wp_send_json( $response_data );
 			return;
 		}
 

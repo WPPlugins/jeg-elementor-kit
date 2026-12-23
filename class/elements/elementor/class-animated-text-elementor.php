@@ -2,8 +2,8 @@
 /**
  * Animated Text Elementor Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.1.0
  */
 

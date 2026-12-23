@@ -2,8 +2,8 @@
 /**
  * Tabs View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.8.0
  */
 
@@ -39,6 +39,7 @@ class Tabs_View extends View_Abstract {
 		$icon_enable   = 'yes' === $this->attribute['sg_general_icon_enable'];
 		$toggle_tab    = 'yes' === $this->attribute['sg_general_toggle_tab_enable'] ? 'toggle-tab' : '';
 		$icon_position = $icon_enable ? 'icon-position-' . esc_attr( $this->attribute['sg_general_icon_position'] ) : '';
+		$animation     = isset( $this->attribute['sg_general_animation'] ) ? esc_attr( $this->attribute['sg_general_animation'] ) : '';
 
 		foreach ( $lists as $list ) {
 			$active      = 'yes' === $list['sg_content_set_default'] ? 'active' : '';
@@ -47,6 +48,7 @@ class Tabs_View extends View_Abstract {
 			$tab_id      = 'tab-' . esc_attr( $list['_id'] );
 			$icon_type   = $list['sg_content_icon_type'];
 			$button      = '';
+			$tab_class   = 'tab-nav ' . $active . ' ' . $toggle_tab;
 
 			if ( 'yes' === $list['sg_content_list_button'] ) {
 				$url            = $list['sg_content_list_button_link'];
@@ -66,17 +68,23 @@ class Tabs_View extends View_Abstract {
 					}
 				} elseif ( 'image' === $icon_type ) {
 					if ( 'icon-position-after' === $icon_position ) {
-						$title = $title . $this->render_image_element( $list['sg_content_image'], $list['sg_content_image_size_imagesize_size'] );
+						$title = $title . $this->render_widget_image_element( $list['sg_content_image'], $list['sg_content_image_size_imagesize_size'], 'sg_content_image', $list, null, null, esc_attr( $list['sg_content_list_title'] ) );
 					} else {
-						$title = $this->render_image_element( $list['sg_content_image'], $list['sg_content_image_size_imagesize_size'] ) . $title;
+						$title = $this->render_widget_image_element( $list['sg_content_image'], $list['sg_content_image_size_imagesize_size'], 'sg_content_image', $list, null, null, esc_attr( $list['sg_content_list_title'] ) ) . $title;
 					}
 				}
 			}
 
-			$nav .= '<li class="tab-nav ' . $active . ' ' . $toggle_tab . '" data-tab="' . $tab_id . '">' . $title . $content . '</li>';
+			$nav_item = $title . $content;
+
+			if ( 'gradient' === $this->attribute['st_tab_normal_background_background_background'] || 'gradient' === $this->attribute['st_tab_hover_background_background_background'] || 'gradient' === $this->attribute['st_tab_active_background_background_background'] ) {
+				$tab_class .= ' hover-gradient';
+			}
+
+			$nav .= '<li class="' . $tab_class . '" data-tab="' . $tab_id . '">' . $nav_item . '</li>';
 		}
 
-		$nav = '<div class="tab-navigation"><ul class="tab-nav-list ' . $icon_position . ' ' . $caret . '" data-toggle="' . $this->attribute['sg_general_toggle_tab_enable'] . '">' . $nav . '</ul></div>';
+		$nav = '<div class="tab-navigation"><ul class="tab-nav-list ' . $icon_position . ' ' . $animation . ' ' . $caret . '" data-toggle="' . esc_attr( $this->attribute['sg_general_toggle_tab_enable'] ) . '">' . $nav . '</ul></div>';
 
 		return $nav;
 	}
@@ -97,7 +105,14 @@ class Tabs_View extends View_Abstract {
 			if ( 'content' === $content_type ) {
 				$content .= '<div class="tab-content ' . $tab_id . ' ' . $active . '">' . wp_kses_post( $list['sg_content_text'] ) . '</div>';
 			} elseif ( 'template' === $content_type ) {
-				$content .= '<div class="tab-content ' . $tab_id . ' ' . $active . '">' . Plugin::$instance->frontend->get_builder_content( $list['sg_content_template'], true ) . '</div>';
+				$template_id = jkit_get_selected_elementor_template( $list['sg_content_template'] );
+				$template    = '';
+
+				if ( $template_id ) {
+					$template = Plugin::$instance->frontend->get_builder_content( $list['sg_content_template'], true );
+				}
+
+				$content .= '<div class="tab-content ' . $tab_id . ' ' . $active . '">' . $template . '</div>';
 			}
 		}
 

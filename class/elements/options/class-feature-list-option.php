@@ -2,8 +2,8 @@
 /**
  * Feature List Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.11.0
  */
 
@@ -45,7 +45,7 @@ class Feature_List_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Feature List', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Feature List', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Feature_List_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -113,52 +113,66 @@ class Feature_List_Option extends Option_Abstract {
 			'title'       => esc_html__( 'Feature List', 'jeg-elementor-kit' ),
 			'segment'     => 'segment_setting',
 			'title_field' => '<i class="{{ sg_setting_list_icon.value }}" aria-hidden="true"></i> {{ sg_setting_list_title }}',
-			'fields'      => array(
-				'sg_setting_list_icon_type'              => array(
-					'type'    => 'radio',
-					'title'   => esc_html__( 'Icon Type', 'jeg-elementor-kit' ),
-					'segment' => 'sg_setting_list',
-					'default' => 'icon',
-					'options' => array(
-						'icon'  => array(
-							'title' => esc_html__( 'Icon', 'jeg-elementor-kit' ),
-							'icon'  => 'fas fa-icons',
+			'fields'      => array_merge(
+				array(
+					'sg_setting_list_icon_type'  => array(
+						'type'    => 'radio',
+						'title'   => esc_html__( 'Icon Type', 'jeg-elementor-kit' ),
+						'segment' => 'sg_setting_list',
+						'default' => 'icon',
+						'options' => array(
+							'icon'  => array(
+								'title' => esc_html__( 'Icon', 'jeg-elementor-kit' ),
+								'icon'  => 'fas fa-icons',
+							),
+							'image' => array(
+								'title' => esc_html__( 'Image', 'jeg-elementor-kit' ),
+								'icon'  => 'fas fa-image',
+							),
 						),
-						'image' => array(
-							'title' => esc_html__( 'Image', 'jeg-elementor-kit' ),
-							'icon'  => 'fas fa-image',
+					),
+					'sg_setting_list_image'      => array(
+						'type'       => 'image',
+						'segment'    => 'sg_setting_list',
+						'title'      => esc_html__( 'Image', 'jeg-elementor-kit' ),
+						'default'    => array(
+							'url' => \Elementor\Utils::get_placeholder_image_src(),
+						),
+						'dependency' => array(
+							array(
+								'field'    => 'sg_setting_list_icon_type',
+								'operator' => '==',
+								'value'    => 'image',
+							),
+						),
+					),
+					'sg_setting_list_image_size' => array(
+						'type'       => 'imagesize',
+						'title'      => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
+						'segment'    => 'sg_setting_list',
+						'default'    => 'thumbnail',
+						'dependency' => array(
+							array(
+								'field'    => 'sg_setting_list_icon_type',
+								'operator' => '==',
+								'value'    => 'image',
+							),
 						),
 					),
 				),
-				'sg_setting_list_image'                  => array(
-					'type'       => 'image',
-					'segment'    => 'sg_setting_list',
-					'title'      => esc_html__( 'Image', 'jeg-elementor-kit' ),
-					'default'    => array(
-						'url' => \Elementor\Utils::get_placeholder_image_src(),
-					),
-					'dependency' => array(
+				$this->get_image_attribute_fields(
+					'sg_setting_list_image',
+					'sg_setting_list',
+					array(
 						array(
 							'field'    => 'sg_setting_list_icon_type',
 							'operator' => '==',
 							'value'    => 'image',
 						),
-					),
+					)
 				),
-				'sg_setting_list_image_size'             => array(
-					'type'       => 'imagesize',
-					'title'      => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
-					'segment'    => 'sg_setting_list',
-					'default'    => 'thumbnail',
-					'dependency' => array(
-						array(
-							'field'    => 'sg_setting_list_icon_type',
-							'operator' => '==',
-							'value'    => 'image',
-						),
-					),
-				),
-				'sg_setting_list_icon'                   => array(
+				array(
+					'sg_setting_list_icon'                   => array(
 					'type'       => 'iconpicker',
 					'title'      => esc_html__( 'Icon', 'jeg-elementor-kit' ),
 					'default'    => array(
@@ -213,7 +227,7 @@ class Feature_List_Option extends Option_Abstract {
 					'selectors'  => array(
 						'custom' => array(
 							'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item{{CURRENT_ITEM}} .feature-list-icon i'   => 'color: {{VALUE}};',
-							'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item{{CURRENT_ITEM}} .feature-list-icon svg' => 'fill: {{VALUE}};',
+							'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item{{CURRENT_ITEM}} .feature-list-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 						),
 					),
 					'dependency' => array(
@@ -270,7 +284,7 @@ class Feature_List_Option extends Option_Abstract {
 					'selectors'  => array(
 						'custom' => array(
 							'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item{{CURRENT_ITEM}} .feature-list-icon:hover i'   => 'color: {{VALUE}};',
-							'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item{{CURRENT_ITEM}} .feature-list-icon:hover svg' => 'fill: {{VALUE}};',
+							'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item{{CURRENT_ITEM}} .feature-list-icon:hover svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 						),
 					),
 					'dependency' => array(
@@ -309,11 +323,12 @@ class Feature_List_Option extends Option_Abstract {
 					'segment' => 'sg_setting_list',
 					'default' => esc_html__( 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s.', 'jeg-elementor-kit' ),
 				),
-				'sg_setting_list_link'                   => array(
-					'type'    => 'link',
-					'title'   => esc_html__( 'Link', 'jeg-elementor-kit' ),
-					'segment' => 'sg_setting_list',
-				),
+					'sg_setting_list_link'                   => array(
+						'type'    => 'link',
+						'title'   => esc_html__( 'Link', 'jeg-elementor-kit' ),
+						'segment' => 'sg_setting_list',
+					),
+				)
 			),
 			'default'     => array(
 				array(
@@ -445,6 +460,7 @@ class Feature_List_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list' => '--space-between: calc({{SIZE}}{{UNIT}}/2);',
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item:not(:first-child)' => 'padding-top: calc({{SIZE}}{{UNIT}}/2);',
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item:not(:last-child)'  => 'padding-bottom: calc({{SIZE}}{{UNIT}}/2);',
 				),
@@ -564,7 +580,8 @@ class Feature_List_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item:after' => 'top: {{SIZE}}{{UNIT}} !important;',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item:after' => 'top: calc({{SIZE}}{{UNIT}} + var(--space-between, 0px)) !important;',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item:first-child:after' => 'top: {{SIZE}}{{UNIT}} !important;',
 				),
 			),
 		);
@@ -617,7 +634,7 @@ class Feature_List_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item .feature-list-icon i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item .feature-list-icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item .feature-list-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -678,7 +695,7 @@ class Feature_List_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item .feature-list-icon:hover i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item .feature-list-icon:hover svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item .feature-list-icon:hover svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -716,6 +733,7 @@ class Feature_List_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item .feature-list-icon-box .feature-list-icon' => 'height: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-feature-list' => '--icon-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -787,20 +805,20 @@ class Feature_List_Option extends Option_Abstract {
 		);
 
 		$this->options['st_icon_spacing'] = array(
-			'type'           => 'slider',
-			'title'          => esc_html__( 'Spacing', 'jeg-elementor-kit' ),
-			'segment'        => 'style_icon',
-			'default'        => 30,
-			'tablet_default' => array(
+			'type'                 => 'slider',
+			'title'                => esc_html__( 'Spacing', 'jeg-elementor-kit' ),
+			'segment'              => 'style_icon',
+			'default'              => 30,
+			'tablet_default'       => array(
 				'size' => 20,
 			),
-			'mobile_default' => array(
+			'mobile_default'       => array(
 				'size' => 10,
 			),
-			'widescreen_default' => array(
+			'widescreen_default'   => array(
 				'size' => 40,
 			),
-			'laptop_default' => array(
+			'laptop_default'       => array(
 				'size' => 30,
 			),
 			'tablet_extra_default' => array(
@@ -809,14 +827,14 @@ class Feature_List_Option extends Option_Abstract {
 			'mobile_extra_default' => array(
 				'size' => 20,
 			),
-			'options'        => array(
+			'options'              => array(
 				'min'  => 0,
 				'max'  => 100,
 				'step' => 1,
 			),
-			'responsive'     => true,
-			'selectors'      => '.jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item .feature-list-content-box',
-			'attribute'      => 'margin',
+			'responsive'           => true,
+			'selectors'            => '.jeg-elementor-kit.jkit-feature-list .feature-list-items .feature-list-item .feature-list-content-box',
+			'attribute'            => 'margin',
 		);
 
 		$this->options['st_content_title_heading'] = array(

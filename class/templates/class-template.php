@@ -1,10 +1,10 @@
 <?php
 /**
- * Jeg Elementor Kit Class
+ * Jeg Kit Class
  *
- * @package jeg-elementor-kit
+ * @package jeg-kit
  *
- * @author JegStudio
+ * @author Jegtheme
  *
  * @since 2.0.0
  */
@@ -72,8 +72,35 @@ class Template {
 	 * Enqueue Styles
 	 */
 	public function enqueue_styles() {
-		if ( class_exists( '\Elementor\Plugin' ) ) {
+		if ( class_exists( '\Elementor\Plugin' ) && ! empty( \Elementor\Plugin::$instance->frontend ) ) {
+			$this->register_header_footer_template_styles();
 			\Elementor\Plugin::$instance->frontend->enqueue_styles();
+		}
+	}
+
+	/**
+	 * Register active header/footer template IDs before Elementor enqueues post styles.
+	 */
+	private function register_header_footer_template_styles() {
+		$post_id      = get_the_ID();
+		$template_ids = array();
+
+		foreach ( $this->get_header_template() as $header ) {
+			if ( $this->check_conditions( $post_id, $header['id'] ) ) {
+				$template_ids[] = $header['id'];
+				break;
+			}
+		}
+
+		foreach ( $this->get_footer_template() as $footer ) {
+			if ( $this->check_conditions( $post_id, $footer['id'] ) ) {
+				$template_ids[] = $footer['id'];
+				break;
+			}
+		}
+
+		foreach ( array_unique( array_filter( $template_ids ) ) as $template_id ) {
+			do_action( 'elementor/post/render', $template_id );
 		}
 	}
 
@@ -195,9 +222,7 @@ class Template {
 		if ( $footer_id ) {
 			?>
 				<footer itemscope="itemscope" itemtype="https://schema.org/WPFooter">
-					<?php
-					echo wp_kses( $this->get_footer_content( $footer_id ), wp_kses_allowed_html( 'post' ) );
-					?>
+					<?php $this->get_footer_content( $footer_id ); ?>
 				</footer>
 			<?php
 		}
@@ -223,9 +248,7 @@ class Template {
 		if ( $header_id ) {
 			?>
 				<header id="masthead" itemscope="itemscope" itemtype="https://schema.org/WPHeader">
-					<?php
-					echo wp_kses( $this->get_header_content( $header_id ), wp_kses_allowed_html( 'post' ) );
-					?>
+					<?php $this->get_header_content( $header_id ); ?>
 				</header>
 			<?php
 		}
@@ -235,14 +258,16 @@ class Template {
 	 * Get content of custom footer template
 	 */
 	public function get_footer_content( $footer_id ) {
-		return \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $footer_id, true );
+		/** Handled by Elementor self */
+		echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $footer_id, true );
 	}
 
 	/**
 	 * Get content of custom header template
 	 */
 	public function get_header_content( $header_id ) {
-		return \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $header_id, true );
+		/** Handled by Elementor self */
+		echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $header_id, true );
 	}
 
 	/**
@@ -252,8 +277,12 @@ class Template {
 		$flag       = true;
 		$conditions = get_post_meta( $header_id, Dashboard::$jkit_condition, true );
 
-		if ( $conditions ) {
+		if ( is_array( $conditions ) ) {
 			foreach ( $conditions as $condition ) {
+				if ( ! is_array( $condition ) || empty( $condition['location'] ) ) {
+					continue;
+				}
+
 				switch ( $condition['location'] ) {
 					case 'singular':
 					case 'post_single':
@@ -278,6 +307,10 @@ class Template {
 						break;
 				}
 			}
+
+			if ( jkit_is_multilanguage() && ! empty( $condition['language'] ) ) {
+				$flag = $flag && $condition['language'] === jkit_get_current_language();
+			}
 		} else {
 			$flag = false;
 		}
@@ -295,10 +328,8 @@ class Template {
 			if ( ! $flag ) {
 				return false;
 			}
-		} else {
-			if ( $flag ) {
+		} elseif ( $flag ) {
 				return false;
-			}
 		}
 
 		return true;
@@ -314,10 +345,8 @@ class Template {
 			if ( ! $flag ) {
 				return false;
 			}
-		} else {
-			if ( $flag ) {
+		} elseif ( $flag ) {
 				return false;
-			}
 		}
 
 		return true;
@@ -343,10 +372,8 @@ class Template {
 			if ( empty( $flag ) ) {
 				return false;
 			}
-		} else {
-			if ( $flag ) {
+		} elseif ( $flag ) {
 				return false;
-			}
 		}
 
 		return true;
@@ -365,10 +392,8 @@ class Template {
 				if ( empty( $flag ) ) {
 					return false;
 				}
-			} else {
-				if ( $flag ) {
+			} elseif ( $flag ) {
 					return false;
-				}
 			}
 		}
 
@@ -386,6 +411,7 @@ class Template {
 			case 'front':
 				$flag = is_front_page();
 				break;
+			case 'singular':
 			default:
 				$flag = is_singular() && $this->condition_singular_detail( $post_id, $condition );
 		}
@@ -439,6 +465,11 @@ class Template {
 						$flag = $flag && false;
 					}
 				}
+				break;
+
+			case 'all_archive':
+			default:
+				$flag = is_archive();
 				break;
 		}
 

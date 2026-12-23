@@ -99,18 +99,24 @@ class Ajax {
 	 * Find Author
 	 */
 	public function find_ajax_author() {
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
 		if ( isset( $_REQUEST['nonce'], $_REQUEST['query'] ) && wp_verify_nonce( sanitize_key( $_REQUEST['nonce'] ), 'jeg_find_author' ) ) {
 			$query = sanitize_text_field( wp_unslash( $_REQUEST['query'] ) );
 
-			$users = new \WP_User_Query( array(
-				'search'         => "*{$query}*",
-				'search_columns' => array(
-					'user_login',
-					'user_nicename',
-					'user_email',
-					'user_url',
-				),
-			) );
+			$users = new \WP_User_Query(
+				array(
+					'search'         => "*{$query}*",
+					'search_columns' => array(
+						'user_login',
+						'user_nicename',
+						'user_email',
+						'user_url',
+					),
+				)
+			);
 
 			$users_found = $users->get_results();
 
@@ -170,7 +176,7 @@ class Ajax {
 			$query = sanitize_text_field( wp_unslash( $_REQUEST['query'] ) );
 
 			$args = array(
-				'taxonomy'   => [ $_REQUEST['slug'] ],
+				'taxonomy'   => array( $_REQUEST['slug'] ),
 				'orderby'    => 'id',
 				'order'      => 'ASC',
 				'hide_empty' => true,
@@ -202,12 +208,15 @@ class Ajax {
 		if ( isset( $_REQUEST['nonce'], $_REQUEST['query'] ) && wp_verify_nonce( sanitize_key( $_REQUEST['nonce'] ), 'jeg_find_post' ) ) {
 			$query = sanitize_text_field( wp_unslash( $_REQUEST['query'] ) );
 
-			add_filter( 'posts_where', function ( $where ) use ( $query ) {
-				global $wpdb;
-				$where .= $wpdb->prepare( "AND {$wpdb->posts}.post_title LIKE %s", '%' . $wpdb->esc_like( $query ) . '%' );
+			add_filter(
+				'posts_where',
+				function ( $where ) use ( $query ) {
+					global $wpdb;
+					$where .= $wpdb->prepare( "AND {$wpdb->posts}.post_title LIKE %s", '%' . $wpdb->esc_like( $query ) . '%' );
 
-				return $where;
-			} );
+					return $where;
+				}
+			);
 
 			$query = new \WP_Query(
 				array(
@@ -244,16 +253,19 @@ class Ajax {
 		if ( isset( $_REQUEST['nonce'], $_REQUEST['query'] ) && wp_verify_nonce( sanitize_key( $_REQUEST['nonce'] ), 'jeg_find_cpt' ) ) {
 			$query = sanitize_text_field( wp_unslash( $_REQUEST['query'] ) );
 
-			add_filter( 'posts_where', function ( $where ) use ( $query ) {
-				global $wpdb;
-				$where .= $wpdb->prepare( "AND {$wpdb->posts}.post_title LIKE %s", '%' . $wpdb->esc_like( $query ) . '%' );
+			add_filter(
+				'posts_where',
+				function ( $where ) use ( $query ) {
+					global $wpdb;
+					$where .= $wpdb->prepare( "AND {$wpdb->posts}.post_title LIKE %s", '%' . $wpdb->esc_like( $query ) . '%' );
 
-				return $where;
-			} );
+					return $where;
+				}
+			);
 
 			$query = new \WP_Query(
 				array(
-					'post_type'      => [ $_REQUEST['slug'] ],
+					'post_type'      => array( $_REQUEST['slug'] ),
 					'posts_per_page' => '15',
 					'post_status'    => 'publish',
 					'orderby'        => 'date',

@@ -379,10 +379,9 @@ class Style_Generator {
 	public function inline_dynamic_css() {
 		do_action( 'jeg_before_inline_dynamic_css' );
 
-		wp_enqueue_style( 'jeg-dynamic-style', JEG_URL . '/assets/css/jeg-dynamic-styles.css', null, JEG_VERSION );
-
 		if ( is_customize_preview() ) {
-			wp_add_inline_style( 'jeg-dynamic-style', apply_filters( 'jeg_generate_inline_style', '' ) );
+			$styles = apply_filters( 'jeg_generate_inline_style', '' );
+			Style_Loader::enqueue_style( 'jeg-dynamic-style', JEG_DIR . '/assets/css/jeg-dynamic-styles.css', JEG_URL . '/assets/css/jeg-dynamic-styles.css', null, JEG_VERSION, 'all', 'asset', JEG_URL . '/assets/css/', $styles );
 
 			$fields = Customizer::get_instance()->get_all_fields();
 
@@ -392,13 +391,13 @@ class Style_Generator {
 		} else {
 			$styles = get_option( 'jeg-dynamic-css' );
 
-			if ( null === $styles ) {
+			if ( $styles == null ) {
 				$styles = apply_filters( 'jeg_generate_inline_style', $this->build_inline_style() );
 
 				update_option( 'jeg-dynamic-css', $styles );
 			}
 
-			wp_add_inline_style( 'jeg-dynamic-style', $styles );
+			echo '<style id="jeg_dynamic_css" type="text/css" data-type="jeg_custom-css">' . $styles . '</style>';
 		}
 
 		do_action( 'jeg_after_inline_dynamic_css' );
@@ -863,7 +862,16 @@ class Style_Generator {
 			}
 
 			if ( ! empty( $font['font-size'] ) ) {
-				$style .= 'font-size: ' . $font['font-size'] . '; ';
+				$font_size = Sanitize::css_dimension( $font['font-size'] );
+				if ( is_numeric( $font_size ) ) {
+					if ( $font['font-size-unit'] && '' !== $font['font-size-unit'] ) {
+						$style .= 'font-size: ' . $font_size . $font['font-size-unit'] . '; ';
+					} else {
+						$style .= 'font-size: ' . $font_size . 'px; ';
+					}
+				} else {
+					$style .= 'font-size: ' . $font['font-size'] . '; ';
+				}
 			}
 
 			if ( ! empty( $font['letter-spacing'] ) ) {
@@ -871,7 +879,16 @@ class Style_Generator {
 			}
 
 			if ( ! empty( $font['line-height'] ) ) {
-				$style .= 'line-height: ' . $font['line-height'] . '; ';
+				$line_height = Sanitize::css_dimension( $font['line-height'] );
+				if ( is_numeric( $line_height ) ) {
+					if ( $font['line-height-unit'] && '' !== $font['line-height-unit'] && 'none' !== $font['line-height-unit'] ) {
+						$style .= 'line-height: ' . $line_height . $font['line-height-unit'] . '; ';
+					} else {
+						$style .= 'line-height: ' . $line_height . '; ';
+					}
+				} else {
+					$style .= 'line-height: ' . $font['line-height'] . '; ';
+				}
 			}
 
 			if ( ! empty( $font['color'] ) ) {

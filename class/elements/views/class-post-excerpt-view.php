@@ -2,8 +2,8 @@
 /**
  * Post Excerpt View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.5.0
  */
 
@@ -20,11 +20,12 @@ class Post_Excerpt_View extends View_Abstract {
 	 */
 	public function build_content() {
 		$content = '';
-		$excerpt = get_the_excerpt();
+
+		$excerpt = ! jeg_is_editor_elementor() ? get_the_excerpt() : esc_html__( 'This is dummy excerpt and will be replaced with real excerpt of your post', 'jeg-elementor-kit' );
 
 		if ( ! empty( $excerpt ) ) {
 			$link_to   = $this->attribute['sg_excerpt_link_to'];
-			$html_tag  = esc_attr( $this->attribute['sg_excerpt_html_tag'] );
+			$html_tag  = \Elementor\Utils::validate_html_tag( $this->attribute['sg_excerpt_html_tag'] );
 			$animation = ! empty( $this->attribute['st_excerpt_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_excerpt_hover_animation'] ) : '';
 
 			switch ( $link_to ) {

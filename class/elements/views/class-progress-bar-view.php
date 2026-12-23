@@ -2,8 +2,8 @@
 /**
  * Progress Bar View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 

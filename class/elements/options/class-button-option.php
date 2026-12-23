@@ -2,8 +2,8 @@
 /**
  * Button Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.2.0
  */
 
@@ -45,7 +45,7 @@ class Button_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Button', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Button', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Button_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -241,13 +241,6 @@ class Button_Option extends Option_Abstract {
 			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper',
 		);
 
-		$this->options['st_button_textshadow'] = array(
-			'type'      => 'textshadow',
-			'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
-			'segment'   => 'style_button',
-			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper',
-		);
-
 		$this->options['st_button_tabs_start'] = array(
 			'type'    => 'control_tabs_start',
 			'segment' => 'style_button',
@@ -267,20 +260,32 @@ class Button_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_button_normal_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Normal Background Color', 'jeg-elementor-kit' ),
-			'segment'   => 'style_button',
-			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Normal Background Color', 'jeg-elementor-kit' ),
+			'segment'        => 'style_button',
+			'selectors'      => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper',
+			'options'        => array(
 				'classic',
 				'gradient',
 			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
+			),
+		);
+
+		$this->options['st_button_textshadow'] = array(
+			'type'      => 'textshadow',
+			'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper',
 		);
 
 		$this->options['st_button_normal_tab_end'] = array(
@@ -294,6 +299,22 @@ class Button_Option extends Option_Abstract {
 			'segment' => 'style_button',
 		);
 
+		$this->options['st_button_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper, {{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper i' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
 		$this->options['st_button_hover_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
@@ -302,20 +323,32 @@ class Button_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_button_hover_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Hover Background Color', 'jeg-elementor-kit' ),
-			'segment'   => 'style_button',
-			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Hover Background Color', 'jeg-elementor-kit' ),
+			'segment'        => 'style_button',
+			'selectors'      => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper:not(.hover-gradient):hover, {{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper.hover-gradient:before',
+			'options'        => array(
 				'classic',
 				'gradient',
 			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
+			),
+		);
+
+		$this->options['st_button_hover_textshadow'] = array(
+			'type'      => 'textshadow',
+			'title'     => esc_html__( 'Text Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover',
 		);
 
 		$this->options['st_button_hover_tab_end'] = array(
@@ -392,11 +425,59 @@ class Button_Option extends Option_Abstract {
 			'segment' => 'style_border',
 		);
 
+		$this->options['st_shadow_tabs_start'] = array(
+			'type'    => 'control_tabs_start',
+			'segment' => 'style_shadow',
+		);
+
+		$this->options['st_shadow_normal_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
+			'segment' => 'style_shadow',
+		);
+
 		$this->options['st_shadow_boxshadow'] = array(
 			'type'      => 'boxshadow',
 			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_shadow',
 			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper',
+		);
+
+		$this->options['st_shadow_normal_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_shadow',
+		);
+
+		$this->options['st_shadow_hover_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+			'segment' => 'style_shadow',
+		);
+
+		$this->options['st_shadow_hover_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_shadow',
+			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover',
+		);
+
+		$this->options['st_shadow_hover_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_shadow',
+		);
+
+		$this->options['st_shadow_tabs_end'] = array(
+			'type'    => 'control_tabs_end',
+			'segment' => 'style_shadow',
+		);
+
+		$this->options['st_icon_padding'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'units'     => array( 'px', '%', 'em', 'custom' ),
+			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper i, {{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper svg',
+			'attribute' => 'padding',
 		);
 
 		$this->options['st_icon_size'] = array(
@@ -412,7 +493,7 @@ class Button_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'responsive' => true,
@@ -432,8 +513,8 @@ class Button_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-before .jkit-button-wrapper i, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-before .jkit-button-wrapper svg' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-after .jkit-button-wrapper i, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-after .jkit-button-wrapper svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-before .jkit-button-wrapper > i, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-before .jkit-button-wrapper > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-before .jkit-button-wrapper > .jkit-icon-svg, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-before .jkit-button-wrapper > span > i, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-before .jkit-button-wrapper > span > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-before .jkit-button-wrapper > span > .jkit-icon-svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-after .jkit-button-wrapper > i, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-after .jkit-button-wrapper > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-after .jkit-button-wrapper > .jkit-icon-svg, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-after .jkit-button-wrapper > span > i, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-after .jkit-button-wrapper > span > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-button.icon-position-after .jkit-button-wrapper > span > .jkit-icon-svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -454,6 +535,120 @@ class Button_Option extends Option_Abstract {
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper i, {{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper svg' => '-webkit-transform: translateY({{SIZE}}{{UNIT}}); -ms-transform: translateY({{SIZE}}{{UNIT}}); -o-transform: translateY({{SIZE}}{{UNIT}}); -moz-transform: translateY({{SIZE}}{{UNIT}}); transform: translateY({{SIZE}}{{UNIT}});',
 				),
 			),
+		);
+
+		$this->options['st_icon_tabs_start'] = array(
+			'type'    => 'control_tabs_start',
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_normal_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_normal_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper:not(:hover) i'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper:not(:hover) svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				),
+			),
+		);
+
+		$this->options['st_icon_normal_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Normal Background Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper i, {{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper svg',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'exclude'   => array( 'image' ),
+		);
+
+		$this->options['st_icon_normal_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper i, {{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper svg',
+		);
+
+		$this->options['st_icon_normal_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'units'     => array( 'px', '%', 'em', 'custom' ),
+			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper i, {{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper svg',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_icon_normal_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_hover_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_hover_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover i'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				),
+			),
+		);
+
+		$this->options['st_icon_hover_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Hover Background Color', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover i, {{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover svg',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'exclude'   => array( 'image' ),
+		);
+
+		$this->options['st_icon_hover_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover i, {{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover svg',
+		);
+
+		$this->options['st_icon_hover_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'units'     => array( 'px', '%', 'em', 'custom' ),
+			'selectors' => '.jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover i, {{WRAPPER}} .jeg-elementor-kit.jkit-button .jkit-button-wrapper:hover svg',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_icon_hover_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_tabs_end'] = array(
+			'type'    => 'control_tabs_end',
+			'segment' => 'style_icon',
 		);
 
 		parent::additional_style();

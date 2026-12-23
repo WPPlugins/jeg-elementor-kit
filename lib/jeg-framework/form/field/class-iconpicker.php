@@ -33,7 +33,7 @@ class Iconpicker extends Field_Abstract {
 				<label for="{{ data.fieldID }}">{{{ data.title }}}</label>
 			</div>
 			<div class="widget-right">
-				<button class="btn btn-default iconpicker" id="{{ data.fieldID }}" name="{{ data.fieldName }}" data-iconset="fontawesome" data-icon="{{ data.value }}"></button>
+				<button class="btn btn-default iconpicker" id="{{ data.fieldID }}" name="{{ data.fieldName }}" data-iconset="fontawesome" data-icon="{{ data.value }}" data-bs-custom-class="iconpicker-popover jeg-iconpicker-popover" ></button>
 				<i>{{{ data.description }}}</i>
 			</div>
 		</div>

@@ -2,8 +2,8 @@
 /**
  * Product Carousel Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 2.4.0
  */
 
@@ -58,7 +58,7 @@ class Product_Carousel_Option extends Option_WooCommerce_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Product Carousel', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Product Carousel', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -67,7 +67,7 @@ class Product_Carousel_Option extends Option_WooCommerce_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -293,6 +293,13 @@ class Product_Carousel_Option extends Option_WooCommerce_Abstract {
 			'description' => esc_html__( 'Arrange the element order. You also can add and remove a certain element.', 'jeg-elementor-kit' ),
 		);
 
+		$this->options['sg_content_show_button'] = array(
+			'type'    => 'checkbox',
+			'title'   => esc_html__( 'Show Button', 'jeg-elementor-kit' ),
+			'segment' => 'segment_content',
+			'default' => true,
+		);
+
 		$this->options['sg_content_image_heading'] = array(
 			'type'      => 'heading',
 			'title'     => esc_html__( 'Product Image', 'jeg-elementor-kit' ),
@@ -307,6 +314,8 @@ class Product_Carousel_Option extends Option_WooCommerce_Abstract {
 			'label_block' => true,
 		);
 
+		$this->add_image_attribute_options( 'sg_content_image', 'segment_content' );
+
 		$this->options['sg_content_sale'] = array(
 			'type'    => 'checkbox',
 			'title'   => esc_html__( 'Show Sale', 'jeg-elementor-kit' ),
@@ -319,6 +328,31 @@ class Product_Carousel_Option extends Option_WooCommerce_Abstract {
 			'title'   => esc_html__( 'Show Sale Percentage', 'jeg-elementor-kit' ),
 			'segment' => 'segment_content',
 			'default' => true,
+		);
+
+		$this->options['sg_content_title_heading'] = array(
+			'type'      => 'heading',
+			'title'     => esc_html__( 'Product Title', 'jeg-elementor-kit' ),
+			'segment'   => 'segment_content',
+			'separator' => 'before',
+		);
+
+		$this->options['sg_content_title_html_tag'] = array(
+			'type'    => 'select',
+			'title'   => esc_html__( 'Title HTML Tag', 'jeg-elementor-kit' ),
+			'default' => 'h2',
+			'segment' => 'segment_content',
+			'options' => array(
+				'h1'   => 'H1',
+				'h2'   => 'H2',
+				'h3'   => 'H3',
+				'h4'   => 'H4',
+				'h5'   => 'H5',
+				'h6'   => 'H6',
+				'div'  => 'div',
+				'span' => 'span',
+				'p'    => 'p',
+			),
 		);
 	}
 
@@ -552,7 +586,7 @@ class Product_Carousel_Option extends Option_WooCommerce_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-product-carousel .tns-controls button i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-product-carousel .tns-controls button svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-product-carousel .tns-controls button svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -626,7 +660,7 @@ class Product_Carousel_Option extends Option_WooCommerce_Abstract {
 			'selectors' => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-product-carousel .tns-controls button i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-product-carousel .tns-controls button svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-product-carousel .tns-controls button svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -754,7 +788,7 @@ class Product_Carousel_Option extends Option_WooCommerce_Abstract {
 			'selectors' => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-product-carousel .tns-controls button i:hover'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-product-carousel .tns-controls button svg:hover' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-product-carousel .tns-controls button svg:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);

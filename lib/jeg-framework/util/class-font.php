@@ -231,7 +231,7 @@ final class Font {
 	 */
 	public static function is_google_font( $fontname ) {
 		if ( is_null( self::$google_font_index ) ) {
-			self::$google_font_index = include JEG_DIR . '/data/googlefontsindex.php';
+			self::$google_font_index = apply_filters( 'jeg_fonts_google_fonts_index', include JEG_DIR . '/data/googlefontsindex.php' );
 		}
 
 		return in_array( $fontname, self::$google_font_index, true );
@@ -256,17 +256,17 @@ final class Font {
 
 	/**
 	 * Load file content
-	 * 
+	 *
 	 * @param  string $filepath File path
-	 * 
+	 *
 	 * @return mixed
 	 */
 	public static function load_file_content( $filepath ) {
-        ob_start();
-        include $filepath;
-        $content = ob_get_contents();
-        ob_end_clean();
+		ob_start();
+		include $filepath;
+		$content = ob_get_contents();
+		ob_end_clean();
 
-        return $content;
-    }
+		return $content;
+	}
 }

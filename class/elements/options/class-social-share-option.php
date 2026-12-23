@@ -4,7 +4,7 @@
  *
  * @author Jegtheme
  * @since 1.6.0
- * @package jeg-elementor-kit
+ * @package jeg-kit
  */
 
 namespace Jeg\Elementor_Kit\Elements\Options;
@@ -45,7 +45,7 @@ class Social_Share_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Social Share', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Social Share', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Social_Share_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -160,8 +160,8 @@ class Social_Share_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-after > i, {{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-after > svg'     => 'margin-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-before > i, {{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-before > svg '  => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-after > i, {{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-after > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-after > .jkit-icon-svg'    => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-before > i, {{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-before > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list span.icon-position-before > .jkit-icon-svg ' => 'margin-right: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'dependency' => array(
@@ -203,7 +203,7 @@ class Social_Share_Option extends Option_Abstract {
 			'segment'     => 'segment_social',
 			'title_field' => '{{ sg_social_brand }}',
 			'fields'      => array(
-				'sg_social_icon'              => array(
+				'sg_social_icon'                      => array(
 					'type'    => 'iconpicker',
 					'title'   => esc_html__( 'Icon', 'jeg-elementor-kit' ),
 					'segment' => 'sg_social_list',
@@ -212,7 +212,7 @@ class Social_Share_Option extends Option_Abstract {
 						'library' => 'fa-brands',
 					),
 				),
-				'sg_social_brand'             => array(
+				'sg_social_brand'                     => array(
 					'type'    => 'select',
 					'title'   => esc_html__( 'Social Media', 'jeg-elementor-kit' ),
 					'segment' => 'sg_social_list',
@@ -248,109 +248,134 @@ class Social_Share_Option extends Option_Abstract {
 						'line'          => esc_html__( 'Line', 'jeg-elementor-kit' ),
 					),
 				),
-				'sg_social_label'             => array(
+				'sg_social_label'                     => array(
 					'type'        => 'text',
 					'title'       => esc_html__( 'Label', 'jeg-elementor-kit' ),
 					'segment'     => 'sg_social_list',
 					'label_block' => false,
 					'default'     => esc_html__( 'Facebook', 'jeg-elementor-kit' ),
 				),
-				'sg_social_tabs_start'        => array(
+				'sg_social_tabs_start'                => array(
 					'type'    => 'control_tabs_start',
 					'segment' => 'sg_social_list',
 				),
-				'sg_social_normal_tab_start'  => array(
+				'sg_social_normal_tab_start'          => array(
 					'type'    => 'control_tab_start',
 					'title'   => esc_html__( 'Normal', 'jeg-elementor-kit' ),
 					'segment' => 'sg_social_list',
 				),
-				'sg_social_normal_color'      => array(
+				'sg_social_normal_color'              => array(
 					'type'      => 'color',
 					'title'     => esc_html__( 'Normal Color', 'jeg-elementor-kit' ),
 					'segment'   => 'sg_social_list',
 					'selectors' => array(
 						'custom' => array(
 							'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a'     => 'color: {{VALUE}};',
-							'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a svg' => 'fill: {{VALUE}};',
+							'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 						),
 					),
 				),
-				'sg_social_normal_background' => array(
-					'type'      => 'background',
-					'title'     => esc_html__( 'Normal Background Color', 'jeg-elementor-kit' ),
-					'segment'   => 'sg_social_list',
-					'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a',
-					'options'   => array(
+				'sg_social_normal_background'         => array(
+					'type'           => 'background',
+					'title'          => esc_html__( 'Normal Background Color', 'jeg-elementor-kit' ),
+					'segment'        => 'sg_social_list',
+					'selectors'      => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a',
+					'options'        => array(
 						'classic',
 						'gradient',
 					),
+					'fields_options' => array(
+						'background' => array(
+							'render_type' => 'template',
+						),
+					),
 				),
-				'sg_social_normal_border'     => array(
+				'sg_social_normal_border'             => array(
 					'type'      => 'border',
 					'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
 					'segment'   => 'sg_social_list',
 					'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a',
 				),
-				'sg_social_normal_boxshadow'  => array(
+				'sg_social_normal_boxshadow'          => array(
 					'type'      => 'boxshadow',
 					'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
 					'segment'   => 'sg_social_list',
 					'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a',
 				),
-				'sg_social_normal_textshadow' => array(
+				'sg_social_normal_textshadow'         => array(
 					'type'      => 'textshadow',
 					'title'     => esc_html__( 'Normal Text Shadow', 'jeg-elementor-kit' ),
 					'segment'   => 'sg_social_list',
 					'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a',
 				),
-				'sg_social_normal_tab_end'    => array(
+				'sg_social_normal_tab_end'            => array(
 					'type'    => 'control_tab_end',
 					'segment' => 'sg_social_list',
 				),
-				'sg_social_hover_tab_start'   => array(
+				'sg_social_hover_tab_start'           => array(
 					'type'    => 'control_tab_start',
 					'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
 					'segment' => 'sg_social_list',
 				),
-				'sg_social_hover_color'       => array(
+				'sg_social_hover_transition_duration' => array(
+					'type'      => 'slider',
+					'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+					'segment'   => 'sg_social_list',
+					'options'   => array(
+						'min'  => 0,
+						'max'  => 10,
+						'step' => 0.1,
+					),
+					'selectors' => array(
+						'custom' => array(
+							'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a' => 'transition-duration: {{SIZE}}s;',
+						),
+					),
+				),
+				'sg_social_hover_color'               => array(
 					'type'      => 'color',
 					'title'     => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
 					'segment'   => 'sg_social_list',
 					'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}}:hover a',
 				),
-				'sg_social_hover_background'  => array(
-					'type'      => 'background',
-					'title'     => esc_html__( 'Hover Background Color', 'jeg-elementor-kit' ),
-					'segment'   => 'sg_social_list',
-					'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}}:hover a',
-					'options'   => array(
+				'sg_social_hover_background'          => array(
+					'type'           => 'background',
+					'title'          => esc_html__( 'Hover Background Color', 'jeg-elementor-kit' ),
+					'segment'        => 'sg_social_list',
+					'selectors'      => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}}:hover a:not(.hover-gradient), {{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}} a.hover-gradient:before',
+					'options'        => array(
 						'classic',
 						'gradient',
 					),
+					'fields_options' => array(
+						'background' => array(
+							'render_type' => 'template',
+						),
+					),
 				),
-				'sg_social_hover_border'      => array(
+				'sg_social_hover_border'              => array(
 					'type'      => 'border',
 					'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
 					'segment'   => 'sg_social_list',
 					'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}}:hover a',
 				),
-				'sg_social_hover_boxshadow'   => array(
+				'sg_social_hover_boxshadow'           => array(
 					'type'      => 'boxshadow',
 					'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
 					'segment'   => 'sg_social_list',
 					'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}}:hover a',
 				),
-				'sg_social_hover_textshadow'  => array(
+				'sg_social_hover_textshadow'          => array(
 					'type'      => 'textshadow',
 					'title'     => esc_html__( 'Hover Text Shadow', 'jeg-elementor-kit' ),
 					'segment'   => 'sg_social_list',
 					'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li{{CURRENT_ITEM}}:hover a',
 				),
-				'sg_social_hover_tab_end'     => array(
+				'sg_social_hover_tab_end'             => array(
 					'type'    => 'control_tab_end',
 					'segment' => 'sg_social_list',
 				),
-				'sg_social_tabs_end'          => array(
+				'sg_social_tabs_end'                  => array(
 					'type'    => 'control_tabs_end',
 					'segment' => 'sg_social_list',
 				),
@@ -593,19 +618,24 @@ class Social_Share_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li a'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li a svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li a svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_social_normal_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_social',
-			'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li a',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_social',
+			'selectors'      => '.jeg-elementor-kit.jkit-social-share .social-share-list > li a',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -620,6 +650,22 @@ class Social_Share_Option extends Option_Abstract {
 			'segment' => 'style_social',
 		);
 
+		$this->options['st_social_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_social',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li a' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
 		$this->options['st_social_hover_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
@@ -628,19 +674,24 @@ class Social_Share_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li:hover a'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li:hover a svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li:hover a svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_social_hover_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_social',
-			'selectors' => '.jeg-elementor-kit.jkit-social-share .social-share-list > li:hover a',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_social',
+			'selectors'      => '.jeg-elementor-kit.jkit-social-share .social-share-list > li:hover a:not(.hover-gradient), {{WRAPPER}} .jeg-elementor-kit.jkit-social-share .social-share-list > li a.hover-gradient:before',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 

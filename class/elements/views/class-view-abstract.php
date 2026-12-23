@@ -2,8 +2,8 @@
 /**
  * Elements View Abstract Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.1.0
  */
 
@@ -11,6 +11,9 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 
 use Jeg\Element\Elements\Elements_View_Abstract;
 use Elementor\Icons_Manager;
+use Jeg\Element\Query;
+use Jeg\Elementor_Kit\Ajax\Public_Query_Policy;
+use Jeg\Elementor_Kit\Ajax\Public_Query_Scope;
 
 /**
  * Class View_Abstract
@@ -18,6 +21,83 @@ use Elementor\Icons_Manager;
  * @package Jeg\Elementor_Kit\Elements\Views
  */
 class View_Abstract extends Elements_View_Abstract {
+	/** @var bool Restrict only an explicitly entered public AJAX query. */
+	private $public_ajax_query = false;
+
+	/**
+	 * Validate raw public input before any query, cache, hook or renderer.
+	 *
+	 * @param bool $product Whether this is the product-only handler.
+	 * @return array
+	 */
+	protected function get_public_ajax_request( $product = false ) {
+		nocache_headers();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public route; content authorization is server-side.
+		$data = Public_Query_Policy::normalize_request( isset( $_REQUEST['data'] ) ? $_REQUEST['data'] : null );
+		if ( is_wp_error( $data ) || ( $product && array( 'product' ) !== array_values( (array) $data['attr']['post_type'] ) ) ) {
+			$this->reject_public_ajax_request();
+		}
+		return $data;
+	}
+
+	/** Terminate without content, identifiers, counts or authorization details. */
+	protected function reject_public_ajax_request() {
+		wp_send_json_error(
+			array(
+				'code'    => 'jkit_invalid_public_query',
+				'message' => __( 'Unable to load content. Please try again.', 'jeg-elementor-kit' ),
+			),
+			400
+		);
+	}
+
+	/**
+	 * Enter the public policy only for this call, preserving editor consumers.
+	 *
+	 * @param array $attr Query attributes.
+	 * @return array
+	 */
+	protected function build_public_query( $attr ) {
+		$previous = $this->public_ajax_query;
+		$this->public_ajax_query = true;
+		try {
+			return $this->build_query( $attr );
+		} finally {
+			$this->public_ajax_query = $previous;
+		}
+	}
+
+	/**
+	 * Shared-library extension, before thumbnail caching and result-related hooks.
+	 *
+	 * @param array $attr Effective query attributes (including unique exclusions).
+	 * @return array
+	 */
+	protected function get_query( $attr ) {
+		if ( ! $this->public_ajax_query ) {
+			return parent::get_query( $attr );
+		}
+		$attr = Public_Query_Policy::normalize_attributes( $attr );
+		if ( is_wp_error( $attr ) ) {
+			$this->reject_public_ajax_request();
+		}
+		$scope = new Public_Query_Scope( $attr );
+		return Query::get( $attr, array( 'query' => array( $scope, 'query' ), 'results' => array( $scope, 'results' ) ) );
+	}
+	/**
+	 * Whether a loop image has already received high fetch priority.
+	 *
+	 * @var bool
+	 */
+	protected $loop_high_priority_used = false;
+
+	/**
+	 * Temporary Attr
+	 *
+	 * @var array
+	 */
+	public $attr = array();
+
 	/**
 	 * Render element for frontend site
 	 *
@@ -86,20 +166,27 @@ class View_Abstract extends Elements_View_Abstract {
 	 * @return string
 	 */
 	protected function render_url_element( $attr, $additional_id = null, $additional_class = null, $child_element = null, $data_attribute = null ) {
-		$id                = ! empty( $additional_id ) ? ' id="' . $additional_id . '"' : '';
-		$class             = ! empty( $additional_class ) ? ' class="' . $additional_class . '"' : '';
+		$id                = ! empty( $additional_id ) ? ' id="' . $additional_id . '" ' : '';
+		$class             = ! empty( $additional_class ) ? ' class="' . $additional_class . '" ' : '';
 		$target            = 'on' === $attr['is_external'] ? ' target="_blank" ' : '';
 		$nofollow          = 'on' === $attr['nofollow'] ? ' rel="nofollow" ' : '';
-		$custom_attributes = '';
+		$custom_attributes = ' ';
 
 		foreach ( explode( ',', $attr['custom_attributes'] ) as $attribute ) {
 			if ( $attribute ) {
-				$value             = explode( '|', $attribute );
-				$custom_attributes = $custom_attributes . ' ' . $value[0] . '="' . $value[1] . '" ';
+				$key_value = explode( '|', $attribute );
+				$key       = $key_value[0];
+				$value     = '';
+
+				if ( isset( $key_value[1] ) ) {
+					$value = trim( $key_value[1] );
+				}
+
+				$custom_attributes = $custom_attributes . ' ' . $key . '="' . $value . '" ';
 			}
 		}
 
-		return '<a href="' . esc_url( $attr['url'] ) . '" ' . $id . $class . $target . $nofollow . $custom_attributes . $data_attribute . '>' . $child_element . '</a>';
+		return wp_kses_post( '<a href="' . esc_url( $attr['url'] ) . '" ' . $id . $class . $target . $nofollow . $custom_attributes . $data_attribute . '>' . $child_element . '</a>' );
 	}
 
 	/**
@@ -114,16 +201,252 @@ class View_Abstract extends Elements_View_Abstract {
 	 * @return string
 	 */
 	protected function render_image_element( $attr, $image_size = 'thumbnail', $additional_id = null, $additional_class = null, $additional_alt = null ) {
+		if ( ! empty( $attr['id'] ) ) {
+			$attachment_id = $attr['id'];
+			unset( $attr['id'] );
+
+			if ( ! empty( $additional_id ) ) {
+				$attr['id'] = $additional_id;
+			}
+
+			if ( ! empty( $additional_class ) ) {
+				$attr['class'] = $additional_class;
+			}
+
+			if ( ! empty( $additional_alt ) ) {
+				$attr['alt'] = $additional_alt;
+			}
+
+			foreach ( $attr as $key => $data ) {
+				if ( empty( $data ) ) {
+					unset( $attr[ $key ] );
+				}
+			}
+
+			$attr = apply_filters( 'jkit_render_image_element', $attr, $this->attribute );
+
+			return wp_get_attachment_image( $attachment_id, $image_size, false, $attr );
+		}
+
 		$id         = ! empty( $additional_id ) ? ' id="' . $additional_id . '"' : '';
 		$class      = ! empty( $additional_class ) ? ' class="' . $additional_class . '"' : '';
-		$alt        = ! empty( $additional_alt ) ? ' alt="' . $additional_alt . '"' : '';
+		$alt        = ! empty( $additional_alt ) ? ' alt="' . $additional_alt . '"' : ( isset( $attr['alt'] ) && ! empty( $attr['alt'] ) ? ' alt="' . $attr['alt'] . '"' : '' );
 		$width      = ! empty( $attr['width'] ) ? ' width="' . $attr['width'] . '"' : '';
 		$height     = ! empty( $attr['height'] ) ? ' height="' . $attr['height'] . '"' : '';
 		$attachment = ! empty( $attr['id'] ) ? wp_get_attachment_image_src( $attr['id'], $image_size ) : '';
 		$image      = ! empty( $attachment[0] ) ? '<img src="' . esc_url( $attachment[0] ) . '" ' . $id . $class . $alt . $width . $height . '>' : '';
 		$image      = ! empty( $attr['url'] ) && empty( $image ) ? '<img src="' . esc_url( $attr['url'] ) . '" ' . $id . $class . $alt . $width . $height . '>' : $image;
 
-		return $image;
+		ob_start();
+		\Elementor\Utils::print_wp_kses_extended( $image, array( 'image' ) );
+		return ob_get_clean();
+	}
+
+	/**
+	 * Render image element with widget-specific image attributes.
+	 *
+	 * @param array       $attr Image options.
+	 * @param string      $image_size Image size.
+	 * @param string      $setting_prefix Control prefix.
+	 * @param array|null  $settings Settings source.
+	 * @param string|null $additional_id ID.
+	 * @param string|null $additional_class Class.
+	 * @param string|null $additional_alt Alt fallback.
+	 *
+	 * @return string
+	 */
+	protected function render_widget_image_element( $attr, $image_size = 'thumbnail', $setting_prefix = '', $settings = null, $additional_id = null, $additional_class = null, $additional_alt = null ) {
+		$settings     = is_array( $settings ) ? $settings : $this->attribute;
+		$image_attr   = is_array( $attr ) ? $attr : array();
+		$alt_source   = '';
+
+		if ( ! empty( $setting_prefix ) && isset( $settings[ $setting_prefix . '_alt_source' ] ) ) {
+			$alt_source = $settings[ $setting_prefix . '_alt_source' ];
+		}
+
+		$use_media_alt = 'media' === $alt_source && ! empty( $image_attr['id'] );
+		$alt_fallback  = $use_media_alt ? null : $additional_alt;
+		$extra_attr    = $this->get_widget_image_attributes( $settings, $setting_prefix, $alt_fallback );
+
+		if ( ! empty( $image_attr['id'] ) ) {
+			$attachment_id = $image_attr['id'];
+			unset( $image_attr['id'] );
+
+			if ( ! empty( $additional_id ) ) {
+				$image_attr['id'] = $additional_id;
+			}
+
+			if ( ! empty( $additional_class ) ) {
+				$image_attr['class'] = $additional_class;
+			}
+
+			$image_attr = array_merge( $image_attr, $extra_attr );
+
+			foreach ( $image_attr as $key => $data ) {
+				if ( null === $data || ( '' === $data && 'alt' !== $key ) ) {
+					unset( $image_attr[ $key ] );
+				}
+			}
+
+			$image_attr = apply_filters( 'jkit_render_image_element', $image_attr, $this->attribute );
+
+			return wp_get_attachment_image( $attachment_id, $image_size, false, $image_attr );
+		}
+
+		$src = ! empty( $image_attr['url'] ) ? $image_attr['url'] : '';
+
+		if ( empty( $src ) ) {
+			return '';
+		}
+
+		$manual_attr = array(
+			'src' => esc_url( $src ),
+		);
+
+		if ( ! empty( $additional_id ) ) {
+			$manual_attr['id'] = $additional_id;
+		}
+
+		if ( ! empty( $additional_class ) ) {
+			$manual_attr['class'] = $additional_class;
+		}
+
+		if ( ! empty( $image_attr['width'] ) ) {
+			$manual_attr['width'] = $image_attr['width'];
+		}
+
+		if ( ! empty( $image_attr['height'] ) ) {
+			$manual_attr['height'] = $image_attr['height'];
+		}
+
+		$manual_attr = array_merge( $manual_attr, $extra_attr );
+
+		ob_start();
+		\Elementor\Utils::print_wp_kses_extended( '<img ' . $this->build_html_attributes( $manual_attr ) . ' />', array( 'image' ) );
+		return ob_get_clean();
+	}
+
+	/**
+	 * Build widget image attributes from controls.
+	 *
+	 * @param array       $settings Settings source.
+	 * @param string      $setting_prefix Control prefix.
+	 * @param string|null $additional_alt Alt fallback.
+	 *
+	 * @return array
+	 */
+	protected function get_widget_image_attributes( $settings, $setting_prefix, $additional_alt = null ) {
+		$attributes = array();
+		$lazy       = ! empty( $setting_prefix ) && isset( $settings[ $setting_prefix . '_loading' ] ) && 'lazy' === $settings[ $setting_prefix . '_loading' ];
+
+		if ( $lazy ) {
+			$attributes['loading'] = 'lazy';
+		}
+
+		if ( ! $lazy && ! empty( $setting_prefix ) && isset( $settings[ $setting_prefix . '_fetchpriority' ] ) && 'high' === $settings[ $setting_prefix . '_fetchpriority' ] ) {
+			$attributes['fetchpriority'] = 'high';
+		}
+
+		$alt_source = ! empty( $setting_prefix ) && isset( $settings[ $setting_prefix . '_alt_source' ] ) ? $settings[ $setting_prefix . '_alt_source' ] : '';
+		$custom_alt = ! empty( $setting_prefix ) && isset( $settings[ $setting_prefix . '_alt' ] ) ? $settings[ $setting_prefix . '_alt' ] : '';
+
+		if ( 'decorative' === $alt_source ) {
+			$attributes['alt'] = '';
+		} elseif ( 'custom' === $alt_source && '' !== $custom_alt ) {
+			$attributes['alt'] = $custom_alt;
+		} elseif ( ! empty( $custom_alt ) && empty( $alt_source ) ) {
+			$attributes['alt'] = $custom_alt;
+		} elseif ( ! empty( $additional_alt ) ) {
+			$attributes['alt'] = $additional_alt;
+		}
+
+		return $attributes;
+	}
+
+	/**
+	 * Build image attributes while limiting high priority to the first loop item.
+	 *
+	 * @param array       $settings Settings source.
+	 * @param string      $setting_prefix Control prefix.
+	 * @param string|null $additional_alt Alt fallback.
+	 *
+	 * @return array
+	 */
+	protected function get_widget_loop_image_attributes( $settings, $setting_prefix, $additional_alt = null ) {
+		$settings = $this->get_widget_loop_image_settings( $settings, $setting_prefix );
+
+		return $this->get_widget_image_attributes( $settings, $setting_prefix, $additional_alt );
+	}
+
+	/**
+	 * Render an image while limiting high priority to the first loop item.
+	 *
+	 * @param array       $attr Image options.
+	 * @param string      $image_size Image size.
+	 * @param string      $setting_prefix Control prefix.
+	 * @param array|null  $settings Settings source.
+	 * @param string|null $additional_id ID.
+	 * @param string|null $additional_class Class.
+	 * @param string|null $additional_alt Alt fallback.
+	 *
+	 * @return string
+	 */
+	protected function render_widget_loop_image_element( $attr, $image_size = 'thumbnail', $setting_prefix = '', $settings = null, $additional_id = null, $additional_class = null, $additional_alt = null ) {
+		$settings = is_array( $settings ) ? $settings : $this->attribute;
+		$settings = $this->get_widget_loop_image_settings( $settings, $setting_prefix );
+
+		return $this->render_widget_image_element( $attr, $image_size, $setting_prefix, $settings, $additional_id, $additional_class, $additional_alt );
+	}
+
+	/**
+	 * Reset loop image priority before rendering a new result set.
+	 */
+	protected function reset_widget_loop_image_priority() {
+		$this->loop_high_priority_used = false;
+	}
+
+	/**
+	 * Downgrade high priority after the first loop image.
+	 *
+	 * @param array  $settings Settings source.
+	 * @param string $setting_prefix Control prefix.
+	 *
+	 * @return array
+	 */
+	private function get_widget_loop_image_settings( $settings, $setting_prefix ) {
+		$fetchpriority_key = $setting_prefix . '_fetchpriority';
+		$loading_key       = $setting_prefix . '_loading';
+		$lazy              = isset( $settings[ $loading_key ] ) && 'lazy' === $settings[ $loading_key ];
+		$high              = isset( $settings[ $fetchpriority_key ] ) && 'high' === $settings[ $fetchpriority_key ];
+
+		if ( $high && ! $lazy && ! $this->loop_high_priority_used && ! wp_doing_ajax() ) {
+			$this->loop_high_priority_used = true;
+		} elseif ( $high ) {
+			$settings[ $fetchpriority_key ] = 'auto';
+		}
+
+		return $settings;
+	}
+
+	/**
+	 * Build HTML attribute string.
+	 *
+	 * @param array $attributes Attribute map.
+	 *
+	 * @return string
+	 */
+	protected function build_html_attributes( $attributes ) {
+		$html = array();
+
+		foreach ( $attributes as $key => $value ) {
+			if ( null === $value ) {
+				continue;
+			}
+
+			$html[] = sprintf( '%s="%s"', esc_attr( $key ), esc_attr( $value ) );
+		}
+
+		return implode( ' ', $html );
 	}
 
 	/**
@@ -137,12 +460,42 @@ class View_Abstract extends Elements_View_Abstract {
 	protected function render_icon_element( $icon, $attr = array() ) {
 		$attr = array_merge( $attr, array( 'aria-hidden' => 'true' ) );
 
+		if ( is_array( $icon ) && 'jkiticon' === ( isset( $icon['library'] ) ? $icon['library'] : '' ) && ! empty( $icon['value'] ) && is_string( $icon['value'] ) && false === strpos( $icon['value'], 'jki-' ) ) {
+			$icon['value'] = 'jki-' . $icon['value'];
+		}
+
+		if ( function_exists( 'jkit_render_icon_markup' ) && is_array( $icon ) && ! empty( $icon['value'] ) && is_string( $icon['value'] ) && ( false !== strpos( $icon['value'], 'fa-' ) || 'jkiticon' === ( isset( $icon['library'] ) ? $icon['library'] : '' ) || false !== strpos( $icon['value'], 'jki-' ) ) ) {
+			$icon_markup = jkit_render_icon_markup( $icon['value'], $attr );
+
+			if ( '' !== $icon_markup ) {
+				return $icon_markup;
+			}
+		}
+
 		ob_start();
 		Icons_Manager::render_icon( $icon, $attr );
 		$output = ob_get_contents();
 		ob_end_clean();
 
 		return $output;
+	}
+
+	/**
+	 * Keep literal brackets intact through later WordPress shortcode cleanup.
+	 *
+	 * This is not an HTML sanitizer. Apply contextual escaping before this helper;
+	 * do not use it to rewrite executable script or style content.
+	 *
+	 * @param string $value Literal output, already escaped for its HTML context.
+	 * @return string
+	 */
+	protected function protect_shortcode_literals( $value ) {
+		return Shortcode_Output::literal( $value );
+	}
+
+	/** @param string $html Contextually escaped template HTML. @return string */
+	protected function protect_shortcode_html( $html ) {
+		return Shortcode_Output::html( $html );
 	}
 
 	/**
@@ -165,14 +518,14 @@ class View_Abstract extends Elements_View_Abstract {
 		}
 
 		foreach ( $array_data as $key => $value ) {
-			$data = $data . ' data-' . $key . '="' . $value . '"';
+			$data = $data . ' data-' . $key . '="' . esc_attr( $value ) . '"';
 		}
 
 		if ( $id ) {
-			$id = 'id="' . $id . '"';
+			$id = 'id="' . esc_attr( $id ) . '"';
 		}
 
-		$classes = 'jeg-elementor-kit jkit-' . $element_name . $classes . ' ' . $this->unique_id;
+		$classes = esc_attr( 'jeg-elementor-kit jkit-' . $element_name . $classes . ' ' . $this->unique_id );
 
 		return '<div ' . $id . ' class="' . $classes . '" ' . $data . '>' . $inner . '</div>';
 	}
@@ -235,7 +588,7 @@ class View_Abstract extends Elements_View_Abstract {
 
 		$thumbnail =
 		'<div class="thumbnail-container ' . $additional_class . '">
-            ' . get_the_post_thumbnail( $post_id, $size ) . '
+            ' . get_the_post_thumbnail( $post_id, $size, array( 'loading' => 'lazy' ) ) . '
         </div>';
 
 		return $thumbnail;
@@ -288,8 +641,8 @@ class View_Abstract extends Elements_View_Abstract {
 				$next_class = $next ? '' : 'disabled';
 
 				if ( 'text' === $pagination_button_display ) {
-					$prev = isset( $this->attribute['pagination_prev_text'] ) ? $this->attribute['pagination_prev_text'] : '';
-					$next = isset( $this->attribute['pagination_next_text'] ) ? $this->attribute['pagination_next_text'] : '';
+					$prev = isset( $this->attribute['pagination_prev_text'] ) ? esc_html( $this->attribute['pagination_prev_text'] ) : '';
+					$next = isset( $this->attribute['pagination_next_text'] ) ? esc_html( $this->attribute['pagination_next_text'] ) : '';
 				} elseif ( 'icon' === $pagination_button_display ) {
 					$prev = $this->render_icon_element( $this->attribute['pagination_prev_icon'] );
 					$next = $this->render_icon_element( $this->attribute['pagination_next_icon'] );
@@ -298,20 +651,20 @@ class View_Abstract extends Elements_View_Abstract {
 				$class = sprintf(
 					'jkit-block-%s jkit-nextprev-%s',
 					$this->attribute['pagination_mode'],
-					isset( $this->attribute['pagination_style'] ) ? $this->attribute['pagination_style'] : ''
+					isset( $this->attribute['pagination_style'] ) ? esc_attr( $this->attribute['pagination_style'] ) : ''
 				);
 
 				$output =
 					'<div class="jkit-pagination-button ' . $class . '">
-						<a href="#" class="prev ' . $prev_class . '" title="' . esc_html__( 'Previous', 'jeg-elementor-kit' ) . '">' . $prev . '</a>
-						<a href="#" class="next ' . $next_class . '" title="' . esc_html__( 'Next', 'jeg-elementor-kit' ) . '">' . $next . '</a>
+						<button type="button" class="prev ' . $prev_class . '" title="' . esc_html__( 'Previous', 'jeg-elementor-kit' ) . '">' . $prev . '</button>
+						<button type="button" class="next ' . $next_class . '" title="' . esc_html__( 'Next', 'jeg-elementor-kit' ) . '">' . $next . '</button>
 					</div>';
 				$output = '<div class="jkit-block-pagination jkit-align' . $pagination_align . '">' . apply_filters( 'jkit_module_block_pagination_extend', $output, $this->attribute ) . '</div>';
 			} elseif ( in_array( $this->attribute['pagination_mode'], array( 'loadmore', 'scrollload' ), true ) && $next ) {
 				$icon          = $this->render_icon_element( $this->attribute['pagination_icon'] );
 				$icon_position = esc_attr( $this->attribute['pagination_icon_position'] );
 
-				$output = '<a href="#" data-load="' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '" data-loading="' . esc_attr( $this->attribute['pagination_loading_text'] ) . '">' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '</a>';
+				$output = '<span data-load="' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '" data-loading="' . esc_attr( $this->attribute['pagination_loading_text'] ) . '">' . esc_attr( $this->attribute['pagination_loadmore_text'] ) . '</span>';
 
 				if ( ! empty( $icon ) ) {
 					if ( 'before' === $icon_position ) {
@@ -321,7 +674,7 @@ class View_Abstract extends Elements_View_Abstract {
 					}
 				}
 
-				$output = '<div class="jkit-pagination-button jkit-block-' . $this->attribute['pagination_mode'] . ' icon-position-' . $icon_position . '">' . $output . '</div>';
+				$output = '<button type="button" class="jkit-pagination-button jkit-block-' . $this->attribute['pagination_mode'] . ' icon-position-' . $icon_position . '">' . $output . '</button>';
 				$output = '<div class="jkit-block-pagination jkit-align' . $pagination_align . '">' . apply_filters( 'jkit_module_block_pagination_extend', $output, $this->attribute ) . '</div>';
 			}
 		}
@@ -358,7 +711,7 @@ class View_Abstract extends Elements_View_Abstract {
 	 */
 	protected function render_settings() {
 		if ( $this->unique_id ) {
-			$keys = $this->get_ajax_param();
+			$keys = array_merge( $this->get_ajax_param(), array_keys( jeg_get_enabled_custom_taxonomy() ) );
 
 			$attr = array_filter(
 				$this->attribute,
@@ -475,7 +828,7 @@ class View_Abstract extends Elements_View_Abstract {
 		if ( isset( $attr['content_selection'] ) && 'related' === $attr['content_selection'] ) {
 			$post_id   = get_the_ID();
 			$post_type = get_post_type( $post_id );
-			$category  = $post_tag  = array();
+			$category  = $post_tag = array();
 
 			if ( in_array( $attr['related_filter'], array( 'category', 'both' ), true ) ) {
 				$cats = get_the_category( $post_id );
@@ -497,7 +850,7 @@ class View_Abstract extends Elements_View_Abstract {
 				}
 			}
 
-			if ( ! is_archive() ) {
+			if ( ! is_archive() && ! is_search() ) {
 				if ( ! empty( $attr['exclude_post'] ) ) {
 					$attr['exclude_post'] .= ',' . $post_id;
 				} else {
@@ -514,31 +867,55 @@ class View_Abstract extends Elements_View_Abstract {
 			$attr['include_tag']      = implode( ',', $post_tag );
 			$attr['include_category'] = implode( ',', $category );
 
+			$this->attr = $attr;
+
 			add_filter(
 				'jeg_default_query_args',
-				function ( $args, $filtered_attr ) use ( $attr ) {
-					if ( isset( $attr['content_selection'] ) && 'related' === $attr['content_selection'] ) {
-						if ( in_array( $attr['related_filter'], array( 'tag', 'both' ), true ) ) {
-							if ( empty( $attr['include_tag'] ) ) {
-								$args['tag__in'] = array( 0 );
-							}
-						}
-
-						if ( in_array( $attr['related_filter'], array( 'category', 'both' ), true ) ) {
-							if ( empty( $attr['include_category'] ) ) {
-								$args['category__in'] = array( 0 );
-							}
-						}
-					}
-
-					return $args;
-				},
+				array( $this, 'custom_jeg_query_args' ),
 				10,
 				2
 			);
 		}
 
+		if ( jkit_is_multilanguage() ) {
+			$attr['lang'] = jkit_get_current_language();
+		}
+
 		return $attr;
+	}
+
+	/**
+	 * Custom Jeg Query Args
+	 *
+	 * @param array $args
+	 * @param array $filtered_attr
+	 *
+	 * @return array $args
+	 */
+	public function custom_jeg_query_args( $args, $filtered_attr ) {
+		if ( isset( $this->attr['content_selection'] ) && 'related' === $this->attr['content_selection'] ) {
+			if ( in_array( $this->attr['related_filter'], array( 'tag', 'both' ), true ) ) {
+				if ( empty( $this->attr['include_tag'] ) ) {
+					$args['tag__in'] = array( 0 );
+				}
+			}
+
+			if ( in_array( $this->attr['related_filter'], array( 'category', 'both' ), true ) ) {
+				if ( empty( $this->attr['include_category'] ) ) {
+					$args['category__in'] = array( 0 );
+				}
+			}
+
+			if ( $this->attr['related_filter'] === 'none' ) {
+				if ( is_archive() || is_search() ) {
+					$args = array_merge( $args, $GLOBALS['wp_query']->query );
+				}
+			}
+		}
+
+		remove_filter( 'jeg_default_query_args', array( $this, 'custom_jeg_query_args' ) );
+
+		return $args;
 	}
 
 	/**

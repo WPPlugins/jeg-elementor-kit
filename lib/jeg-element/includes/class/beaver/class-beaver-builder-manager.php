@@ -230,9 +230,9 @@ class Beaver_Builder_Manager {
 						$toggle   = $this->get_toggle_select_content( $id, $fields );
 
 						if ( isset( $option['options'] ) && 'jeg_get_custom_term_option' === $option['options'] ) {
-							$options = call_user_func_array( $option['options'], [ '', $option['slug'] ] );
+							$options = call_user_func_array( $option['options'], array( '', $option['slug'] ) );
 						} else {
-							$options  = jeg_field_select_option( $option );
+							$options = jeg_field_select_option( $option );
 						}
 
 						if ( ! isset( $option['ajax'] ) && 1 === $multiple ) {

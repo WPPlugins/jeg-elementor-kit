@@ -124,8 +124,8 @@ class Active_Callback {
 	/**
 	 * Compares the 2 values given the condition
 	 *
-	 * @param mixed $value1 The 1st value in the comparison.
-	 * @param mixed $value2 The 2nd value in the comparison.
+	 * @param mixed  $value1 The 1st value in the comparison.
+	 * @param mixed  $value2 The 2nd value in the comparison.
 	 * @param string $operator The operator we'll use for the comparison.
 	 *
 	 * @return boolean whether The comparison has succeded (true) or failed (false).

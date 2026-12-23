@@ -20,7 +20,7 @@ class Elements_Manager {
 	 *
 	 * @var array
 	 */
-	private $options = [];
+	private $options = array();
 
 	/**
 	 * Element count. Increase everytime item added.
@@ -62,7 +62,6 @@ class Elements_Manager {
 	 *
 	 * @return string
 	 * @since 4.7.0
-	 *
 	 */
 	public function reset_column_width( $output, $tag ) {
 		$flag = apply_filters( 'jeg_shortcode_reset_width', false, $tag );
@@ -80,13 +79,12 @@ class Elements_Manager {
 	 * Passing a truthy value to the filter will effectively short-circuit the
 	 * shortcode generation process, returning that value instead.
 	 *
-	 * @param bool|string $return Short-circuit return value. Either false or the value to replace the shortcode with.
-	 * @param string $tag Shortcode name.
+	 * @param bool|string  $return Short-circuit return value. Either false or the value to replace the shortcode with.
+	 * @param string       $tag Shortcode name.
 	 * @param array|string $attr Shortcode attributes array or empty string.
 	 *
 	 * @return boolean
 	 * @since 4.7.0
-	 *
 	 */
 	public function register_column_width( $return, $tag, $attr ) {
 		$width = apply_filters( 'jeg_get_shortcode_width', null, $tag, $attr );
@@ -181,7 +179,7 @@ class Elements_Manager {
 	 * @return array
 	 */
 	public function populate_elements() {
-		return apply_filters( 'jeg_register_elements', [] );
+		return apply_filters( 'jeg_register_elements', array() );
 	}
 
 	/**
@@ -192,15 +190,18 @@ class Elements_Manager {
 			$class = $this;
 
 			foreach ( $this->populate_elements() as $id => $element ) {
-				add_shortcode( $id, function ( $attr, $content ) use ( $id, $class ) {
-					$instance = $class->get_element_view( $id );
+				add_shortcode(
+					$id,
+					function ( $attr, $content ) use ( $id, $class ) {
+						$instance = $class->get_element_view( $id );
 
-					if ( $instance instanceof Elements_View_Abstract ) {
-						return $instance->build_element( $attr, $content );
-					} else {
-						return null;
+						if ( $instance instanceof Elements_View_Abstract ) {
+							return $instance->build_element( $attr, $content );
+						} else {
+							return null;
+						}
 					}
-				} );
+				);
 			}
 		}
 	}
@@ -277,7 +278,7 @@ class Elements_Manager {
 	/**
 	 * Add Unique article into group.
 	 *
-	 * @param string $group Name of group.
+	 * @param string        $group Name of group.
 	 * @param array|integer $unique Post to add into group.
 	 */
 	public function add_unique_article( $group, $unique ) {

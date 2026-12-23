@@ -2,8 +2,8 @@
 /**
  * Post Block View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 
@@ -74,11 +74,9 @@ class Post_Block_View extends View_Abstract {
 	 * Ajax request handler
 	 */
 	public function ajax_request() {
-		// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
-		$attr        = jeg_sanitize_input_field( $_REQUEST['data'] );
-		// @codingStandardsIgnoreEnd
+		$attr        = $this->get_public_ajax_request();
 		$query_param = $this->build_ajax_query( $attr );
-		$results     = $this->build_query( $query_param );
+		$results     = $this->build_public_query( $query_param );
 
 		$this->set_attribute( $attr['attr'] );
 
@@ -133,7 +131,7 @@ class Post_Block_View extends View_Abstract {
 	 * @param  int|\WP_Post $post Post object.
 	 * @return mixed
 	 */
-	protected function get_readmore( $post ) {
+	protected function get_readmore( $post, $post_title ) {
 		$readmore        = null;
 		$readmore_enable = 'yes' === $this->attribute['sg_content_readmore_enable'];
 
@@ -150,7 +148,7 @@ class Post_Block_View extends View_Abstract {
 
 			$readmore =
 			'<div class="jkit-meta-readmore icon-position-' . $icon_position . '">
-                <a href="' . esc_url( get_the_permalink( $post ) ) . '" class="jkit-readmore">' . $readmore . '</a>
+                <a title="' . $post_title . '" href="' . esc_url( get_the_permalink( $post ) ) . '" class="jkit-readmore">' . $readmore . '</a>
             </div>';
 		}
 
@@ -222,6 +220,7 @@ class Post_Block_View extends View_Abstract {
 	 */
 	public function get_ajax_param() {
 		return array(
+			'lang',
 			'post_type',
 			'number_post',
 			'post_offset',
@@ -235,7 +234,13 @@ class Post_Block_View extends View_Abstract {
 			'exclude_tag',
 			'sort_by',
 			'sg_content_postblock_type',
+			'sg_content_element_order',
+			'sg_content_breakpoint',
 			'sg_content_image_size_imagesize_size',
+			'sg_content_image_loading',
+			'sg_content_image_fetchpriority',
+			'sg_content_image_alt_source',
+			'sg_content_image_alt',
 			'sg_content_title_html_tag',
 			'sg_content_category_enable',
 			'sg_content_excerpt_enable',
@@ -245,7 +250,6 @@ class Post_Block_View extends View_Abstract {
 			'sg_content_readmore_icon',
 			'sg_content_readmore_icon_position',
 			'sg_content_readmore_text',
-			'sg_content_comment_heading',
 			'sg_content_comment_enable',
 			'sg_content_comment_icon',
 			'sg_content_comment_icon_position',
@@ -268,6 +272,33 @@ class Post_Block_View extends View_Abstract {
 			'pagination_scroll_limit',
 			'pagination_icon',
 			'pagination_icon_position',
+		);
+	}
+
+	/**
+	 * Get post thumbnail markup with widget image attributes.
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $size Image size.
+	 *
+	 * @return string
+	 */
+	protected function get_post_thumbnail( $post_id, $size ) {
+		$additional_class = '';
+		$has_thumbnail    = has_post_thumbnail( $post_id );
+
+		if ( ! $has_thumbnail ) {
+			$additional_class = 'no_thumbnail';
+		}
+
+		$image_attr = $has_thumbnail ? $this->get_widget_loop_image_attributes( $this->attribute, 'sg_content_image' ) : array();
+		$image_attr = apply_filters( 'jkit_render_image_element', $image_attr, $this->attribute );
+		$thumbnail  = get_the_post_thumbnail( $post_id, $size, $image_attr );
+
+		return sprintf(
+			'<div class="thumbnail-container %1$s">%2$s</div>',
+			esc_attr( $additional_class ),
+			$thumbnail
 		);
 	}
 
@@ -371,32 +402,52 @@ class Post_Block_View extends View_Abstract {
 	public function build_column( $results ) {
 		$block      = '';
 		$image_size = esc_attr( $this->attribute['sg_content_image_size_imagesize_size'] );
-		$html_tag   = esc_attr( $this->attribute['sg_content_title_html_tag'] );
+		$html_tag   = \Elementor\Utils::validate_html_tag( $this->attribute['sg_content_title_html_tag'] );
 		$type       = esc_attr( $this->attribute['sg_content_postblock_type'] );
+		$order      = explode( ',', $this->attribute['sg_content_element_order'] );
+		$this->reset_widget_loop_image_priority();
 
 		foreach ( $results as $post ) {
-			$thumbnail        = $this->get_thumbnail( $post->ID, $image_size );
+			$thumbnail        = $this->get_post_thumbnail( $post->ID, $image_size );
 			$primary_category = $this->get_primary_category( $post->ID );
 			$post_url         = esc_url( get_the_permalink( $post ) );
 			$post_title       = esc_attr( get_the_title( $post ) );
+			$content          = '';
 
-			$content =
-			'<' . $html_tag . ' class="jkit-post-title"><a href="' . $post_url . '">' . $post_title . '</a></' . $html_tag . '>
-                ' . $this->post_meta( $post ) . $this->get_excerpt( $post ) . '
-            <div class="jkit-post-meta-bottom">
-                ' . $this->get_readmore( $post ) . $this->get_comment_bubble( $post ) . '
-            </div>';
+			foreach ( $order as $item ) {
+				if ( 'title' === $item ) {
+					$content .=
+						'<' . $html_tag . ' class="jkit-post-title">
+							<a href="' . $post_url . '">' . $post_title . '</a>
+						</' . $html_tag . '>';
+				}
 
-			$thumb = jkit_edit_post( $post->ID ) . '<a href="' . $post_url . '">' . $thumbnail . '</a>';
+				if ( 'meta' === $item ) {
+					$content .= $this->post_meta( $post );
+				}
+
+				if ( 'excerpt' === $item ) {
+					$content .= $this->get_excerpt( $post );
+				}
+
+				if ( 'read' === $item ) {
+					$content .=
+						'<div class="jkit-post-meta-bottom">
+							' . $this->get_readmore( $post, $post_title ) . $this->get_comment_bubble( $post ) . '
+						</div>';
+				}
+			}
+
+			$thumb = jkit_edit_post( $post->ID ) . '<a aria-label="' . $post_title . '" href="' . $post_url . '">' . $thumbnail . '</a>';
 
 			if ( 'type-3' === $type ) {
-				$block = $block .
+				$block .=
 				'<article ' . jeg_post_class( 'jkit-post', $post->ID ) . '>
                     <div class="jkit-thumb">' . $thumb . $primary_category . '</div>
                     <div class="jkit-postblock-content">' . $content . '</div>
                 </article>';
 			} else {
-				$block = $block .
+				$block .=
 				'<article ' . jeg_post_class( 'jkit-post', $post->ID ) . '>
                     <div class="jkit-thumb">' . $thumb . '</div>
                     <div class="jkit-postblock-content">' . $primary_category . $content . '</div>

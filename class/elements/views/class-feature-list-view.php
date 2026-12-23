@@ -2,8 +2,8 @@
 /**
  * Feature List View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.11.0
  */
 
@@ -33,7 +33,7 @@ class Feature_List_View extends View_Abstract {
 		$output         = '';
 		$connector      = '';
 		$connector_type = '';
-		$html_tag       = esc_attr( $this->attribute['sg_setting_html_tag'] );
+		$html_tag       = \Elementor\Utils::validate_html_tag( $this->attribute['sg_setting_html_tag'] );
 		$shape          = 'shape-' . esc_attr( $this->attribute['sg_setting_icon_shape'] );
 		$shape_view     = 'shape-view-' . esc_attr( $this->attribute['sg_setting_shape_view'] );
 
@@ -46,7 +46,7 @@ class Feature_List_View extends View_Abstract {
 			$id         = 'elementor-repeater-item-' . esc_attr( $list['_id'] );
 			$image_size = $list['sg_setting_list_image_size_imagesize_size'];
 
-			$icon = 'icon' === $list['sg_setting_list_icon_type'] ? $this->render_icon_element( $list['sg_setting_list_icon'] ) : $this->render_image_element( $list['sg_setting_list_image'], $image_size, null, 'feature-list-img' );
+			$icon = 'icon' === $list['sg_setting_list_icon_type'] ? $this->render_icon_element( $list['sg_setting_list_icon'] ) : $this->render_widget_image_element( $list['sg_setting_list_image'], $image_size, 'sg_setting_list_image', $list, null, 'feature-list-img', esc_attr( $list['sg_setting_list_title'] ) );
 			$icon = ! empty( $list['sg_setting_list_link']['url'] ) ? $this->render_url_element( $list['sg_setting_list_link'], null, null, $icon ) : $icon;
 
 			$title = esc_attr( $list['sg_setting_list_title'] );

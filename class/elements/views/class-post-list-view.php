@@ -2,8 +2,8 @@
 /**
  * Post List View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.2.0
  */
 
@@ -77,11 +77,9 @@ class Post_List_View extends View_Abstract {
 	 * Ajax request handler
 	 */
 	public function ajax_request() {
-		// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
-		$attr        = jeg_sanitize_input_field( $_REQUEST['data'] );
-		// @codingStandardsIgnoreEnd
+		$attr        = $this->get_public_ajax_request();
 		$query_param = $this->build_ajax_query( $attr );
-		$results     = $this->build_query( $query_param );
+		$results     = $this->build_public_query( $query_param );
 
 		$this->set_attribute( $attr['attr'] );
 
@@ -153,6 +151,7 @@ class Post_List_View extends View_Abstract {
 	 */
 	public function get_ajax_param() {
 		return array(
+			'lang',
 			'post_type',
 			'number_post',
 			'post_offset',
@@ -168,9 +167,15 @@ class Post_List_View extends View_Abstract {
 			'sg_content_layout',
 			'sg_content_image_enable',
 			'sg_content_background_image_enable',
+			'sg_content_background_image_loading',
+			'sg_content_background_image_fetchpriority',
 			'sg_content_icon_enable',
 			'sg_content_icon',
 			'sg_content_image_size_imagesize_size',
+			'sg_content_image_loading',
+			'sg_content_image_fetchpriority',
+			'sg_content_image_alt_source',
+			'sg_content_image_alt',
 			'sg_content_meta_enable',
 			'sg_content_meta_date_enable',
 			'sg_content_meta_date_type',
@@ -200,6 +205,7 @@ class Post_List_View extends View_Abstract {
 	public function build_column( $results ) {
 		$block      = '';
 		$image_size = $this->attribute['sg_content_image_size_imagesize_size'];
+		$this->reset_widget_loop_image_priority();
 
 		foreach ( $results as $post ) {
 			$content   = null;
@@ -213,19 +219,26 @@ class Post_List_View extends View_Abstract {
 			}
 
 			if ( 'yes' === $this->attribute['sg_content_image_enable'] ) {
-				$thumbnail = get_the_post_thumbnail( $post->ID, $image_size );
-			} else {
-				if ( 'yes' === $this->attribute['sg_content_icon_enable'] ) {
+				$image_attr = has_post_thumbnail( $post->ID ) ? $this->get_widget_loop_image_attributes( $this->attribute, 'sg_content_image' ) : array();
+				$image_attr = apply_filters( 'jkit_render_image_element', $image_attr, $this->attribute );
+				$thumbnail  = get_the_post_thumbnail( $post->ID, $image_size, $image_attr );
+			} elseif ( 'yes' === $this->attribute['sg_content_icon_enable'] ) {
 					$icon = $this->render_icon_element( $this->attribute['sg_content_icon'] );
 
-					if ( $icon ) {
-						$thumbnail = '<span class="icon-list">' . $icon . '</span>';
-					}
+				if ( $icon ) {
+					$thumbnail = '<span class="icon-list">' . $icon . '</span>';
 				}
 			}
 
 			if ( 'yes' === $this->attribute['sg_content_background_image_enable'] ) {
-				$bg = 'style="background-image: url(' . get_the_post_thumbnail_url( $post->ID, $image_size ) . ')"';
+				$image_url       = get_the_post_thumbnail_url( $post->ID, $image_size );
+				$background_lazy = isset( $this->attribute['sg_content_background_image_loading'] ) && 'lazy' === $this->attribute['sg_content_background_image_loading'];
+
+				if ( $background_lazy && $image_url ) {
+					$bg = 'class="jkit-background-lazy" data-background="' . esc_attr( $image_url ) . '"';
+				} else {
+					$bg = 'style="background-image: url(' . esc_url( $image_url ) . ')"';
+				}
 			}
 
 			$block .=

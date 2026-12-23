@@ -2,8 +2,8 @@
 /**
  * Heading Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.4.0
  */
 
@@ -45,7 +45,7 @@ class Heading_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Heading', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Heading', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Heading_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -180,24 +180,83 @@ class Heading_Option extends Option_Abstract {
 	 * Set element option
 	 */
 	public function set_element_options() {
-		$this->options['sg_title_before'] = array(
-			'type'    => 'text',
-			'title'   => esc_html__( 'Before Focused Title', 'jeg-elementor-kit' ),
+		$this->options['sg_title_concept'] = array(
+			'type'    => 'select',
+			'title'   => esc_html__( 'Concept', 'jeg-elementor-kit' ),
+			'default' => 'default',
 			'segment' => 'segment_title',
-			'default' => esc_html__( 'Trending ', 'jeg-elementor-kit' ),
+			'options' => array(
+				'default'   => 'Default',
+				'highlight' => 'Highlight',
+			),
+		);
+
+		$this->options['sg_title_before'] = array(
+			'type'       => 'text',
+			'title'      => esc_html__( 'Before Focused Title', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_title',
+			'default'    => esc_html__( 'Trending ', 'jeg-elementor-kit' ),
+			'dependency' => array(
+				'custom' => array(
+					'terms' => array(
+						array(
+							'name'     => 'sg_title_concept',
+							'operator' => 'in',
+							'value'    => array( '', 'default' ),
+						),
+					),
+				),
+			),
 		);
 
 		$this->options['sg_title_focused'] = array(
-			'type'    => 'text',
-			'title'   => esc_html__( 'Focused Title', 'jeg-elementor-kit' ),
-			'segment' => 'segment_title',
-			'default' => esc_html__( 'Stories', 'jeg-elementor-kit' ),
+			'type'       => 'text',
+			'title'      => esc_html__( 'Focused Title', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_title',
+			'default'    => esc_html__( 'Stories', 'jeg-elementor-kit' ),
+			'dependency' => array(
+				'custom' => array(
+					'terms' => array(
+						array(
+							'name'     => 'sg_title_concept',
+							'operator' => 'in',
+							'value'    => array( '', 'default' ),
+						),
+					),
+				),
+			),
 		);
 
 		$this->options['sg_title_after'] = array(
-			'type'    => 'text',
-			'title'   => esc_html__( 'After Focused Title', 'jeg-elementor-kit' ),
-			'segment' => 'segment_title',
+			'type'       => 'text',
+			'title'      => esc_html__( 'After Focused Title', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_title',
+			'dependency' => array(
+				'custom' => array(
+					'terms' => array(
+						array(
+							'name'     => 'sg_title_concept',
+							'operator' => 'in',
+							'value'    => array( '', 'default' ),
+						),
+					),
+				),
+			),
+		);
+
+		$this->options['sg_title_text'] = array(
+			'type'        => 'text',
+			'title'       => esc_html__( 'Title', 'jeg-elementor-kit' ),
+			'segment'     => 'segment_title',
+			'default'     => esc_html__( 'Trending Stories And Another Stories', 'jeg-elementor-kit' ),
+			'dependency'  => array(
+				array(
+					'field'    => 'sg_title_concept',
+					'operator' => '==',
+					'value'    => 'highlight',
+				),
+			),
+			'description' => esc_html__( 'Use the {{text}} format for focused text.', 'jeg-elementor-kit' ),
 		);
 
 		$this->options['sg_title_html_tag'] = array(
@@ -215,6 +274,25 @@ class Heading_Option extends Option_Abstract {
 				'div'  => 'div',
 				'span' => 'span',
 				'p'    => 'p',
+			),
+		);
+
+		$this->options['sg_title_link'] = array(
+			'type'          => 'link',
+			'title'         => esc_html__( 'Link', 'jeg-elementor-kit' ),
+			'segment'       => 'segment_title',
+			'placeholder'   => esc_html__( 'https://your-link.com', 'jeg-elementor-kit' ),
+			'show_external' => true,
+		);
+
+		$this->options['sg_title_focused_title_display'] = array(
+			'type'    => 'select',
+			'title'   => esc_html__( 'Focused Title Display', 'jeg-elementor-kit' ),
+			'default' => 'inline-block',
+			'segment' => 'segment_title',
+			'options' => array(
+				'inline'       => 'Inline',
+				'inline-block' => 'Inline Block',
 			),
 		);
 
@@ -516,6 +594,23 @@ class Heading_Option extends Option_Abstract {
 				),
 			),
 		);
+
+		$this->add_image_attribute_options(
+			'sg_separator_image',
+			'segment_separator',
+			array(
+				array(
+					'field'    => 'sg_separator_enable',
+					'operator' => '==',
+					'value'    => true,
+				),
+				array(
+					'field'    => 'sg_separator_style',
+					'operator' => '==',
+					'value'    => 'custom',
+				),
+			)
+		);
 	}
 
 	/**
@@ -571,6 +666,14 @@ class Heading_Option extends Option_Abstract {
 			'segment'    => 'style_title',
 			'responsive' => true,
 			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-title',
+		);
+
+		$this->options['st_title_hover_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_title',
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-heading .heading-title:hover',
 		);
 
 		$this->options['st_title_background'] = array(

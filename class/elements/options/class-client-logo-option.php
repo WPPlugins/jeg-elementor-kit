@@ -2,8 +2,8 @@
 /**
  * Client Logo Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 
@@ -45,7 +45,7 @@ class Client_Logo_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Client Logo', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Client Logo', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Client_Logo_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -262,52 +262,60 @@ class Client_Logo_Option extends Option_Abstract {
 			'title'       => esc_html__( 'Repeater List', 'jeg-elementor-kit' ),
 			'segment'     => 'segment_logo',
 			'title_field' => '{{ sg_logo_list_title }}',
-			'fields'      => array(
-				'sg_logo_list_title'        => array(
-					'type'    => 'text',
-					'segment' => 'sg_logo_list',
-					'title'   => esc_html__( 'Title', 'jeg-elementor-kit' ),
-					'default' => esc_html__( 'Title', 'jeg-elementor-kit' ),
+			'fields'      => array_merge(
+				array(
+					'sg_logo_list_title' => array(
+						'type'    => 'text',
+						'segment' => 'sg_logo_list',
+						'title'   => esc_html__( 'Title', 'jeg-elementor-kit' ),
+						'default' => esc_html__( 'Title', 'jeg-elementor-kit' ),
+					),
 				),
-				'sg_logo_list_image'        => array(
-					'type'    => 'image',
-					'segment' => 'sg_logo_list',
-					'title'   => esc_html__( 'Client Logo', 'jeg-elementor-kit' ),
+				$this->get_repeater_image_fields( 'sg_logo_list_image', 'sg_logo_list', esc_html__( 'Client Logo', 'jeg-elementor-kit' ) ),
+				array(
+					'sg_logo_list_hover_enable' => array(
+						'type'    => 'checkbox',
+						'segment' => 'sg_logo_list',
+						'title'   => esc_html__( 'Enable Hover Logo', 'jeg-elementor-kit' ),
+					),
 				),
-				'sg_logo_list_hover_enable' => array(
-					'type'    => 'checkbox',
-					'segment' => 'sg_logo_list',
-					'title'   => esc_html__( 'Enable Hover Logo', 'jeg-elementor-kit' ),
-				),
-				'sg_logo_list_hover_logo'   => array(
-					'type'       => 'image',
-					'segment'    => 'sg_logo_list',
-					'title'      => esc_html__( 'Hover Logo', 'jeg-elementor-kit' ),
-					'dependency' => array(
+				$this->get_repeater_image_fields(
+					'sg_logo_list_hover_logo',
+					'sg_logo_list',
+					esc_html__( 'Hover Logo', 'jeg-elementor-kit' ),
+					array(),
+					array(
 						array(
 							'field'    => 'sg_logo_list_hover_enable',
 							'operator' => '==',
 							'value'    => true,
 						),
 					),
+					array(
+						'loading_title'       => esc_html__( 'Hover Image Loading', 'jeg-elementor-kit' ),
+						'alt_source_title'    => esc_html__( 'Hover Alt Source', 'jeg-elementor-kit' ),
+						'alt_title'           => esc_html__( 'Hover Alt Text', 'jeg-elementor-kit' ),
+					)
 				),
-				'sg_logo_list_link_enable'  => array(
-					'type'    => 'checkbox',
-					'segment' => 'sg_logo_list',
-					'title'   => esc_html__( 'Enable Link', 'jeg-elementor-kit' ),
-				),
-				'sg_logo_list_link'         => array(
-					'type'       => 'link',
-					'segment'    => 'sg_logo_list',
-					'title'      => esc_html__( 'Link', 'jeg-elementor-kit' ),
-					'dependency' => array(
-						array(
-							'field'    => 'sg_logo_list_link_enable',
-							'operator' => '==',
-							'value'    => true,
+				array(
+					'sg_logo_list_link_enable' => array(
+						'type'    => 'checkbox',
+						'segment' => 'sg_logo_list',
+						'title'   => esc_html__( 'Enable Link', 'jeg-elementor-kit' ),
+					),
+					'sg_logo_list_link'        => array(
+						'type'       => 'link',
+						'segment'    => 'sg_logo_list',
+						'title'      => esc_html__( 'Link', 'jeg-elementor-kit' ),
+						'dependency' => array(
+							array(
+								'field'    => 'sg_logo_list_link_enable',
+								'operator' => '==',
+								'value'    => true,
+							),
 						),
 					),
-				),
+				)
 			),
 			'default'     => array(
 				array(
@@ -530,6 +538,22 @@ class Client_Logo_Option extends Option_Abstract {
 			'segment' => 'style_logo',
 		);
 
+		$this->options['st_logo_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_logo',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .client-slider .image-list' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
 		$this->options['st_logo_hover_background'] = array(
 			'type'      => 'background',
 			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
@@ -621,8 +645,8 @@ class Client_Logo_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button span'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -645,22 +669,27 @@ class Client_Logo_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button span'   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_arrow_normal_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_arrow',
-			'selectors' => array(
-				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg',
+			'type'           => 'background',
+			'title'          => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_arrow',
+			'selectors'      => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button span',
 			),
-			'options'   => array(
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -671,7 +700,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'units'     => array( 'px', '%', 'em' ),
 			'selectors' => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button span' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			),
 		);
@@ -683,7 +712,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'units'     => array( 'px', '%', 'em' ),
 			'selectors' => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button span' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			),
 		);
@@ -695,7 +724,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'units'     => array( 'px', '%', 'em' ),
 			'selectors' => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button span' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			),
 		);
@@ -705,7 +734,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
 			'selectors' => array(
-				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg',
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button span',
 			),
 		);
 
@@ -714,7 +743,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
 			'selectors' => array(
-				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg',
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button span',
 			),
 		);
 
@@ -733,7 +762,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'units'        => array( '%' ),
 			'selectors'    => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg' => 'opacity: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button span' => 'opacity: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -749,6 +778,22 @@ class Client_Logo_Option extends Option_Abstract {
 			'segment' => 'style_arrow',
 		);
 
+		$this->options['st_arrow_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_arrow',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button span, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
 		$this->options['st_arrow_hover_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
@@ -756,22 +801,27 @@ class Client_Logo_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg:hover' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button:hover span'   => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button:hover svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_arrow_hover_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_arrow',
-			'selectors' => array(
-				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg:hover',
+			'type'           => 'background',
+			'title'          => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_arrow',
+			'selectors'      => array(
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button:hover span:not(.hover-gradient), {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button span.hover-gradient:before',
 			),
-			'options'   => array(
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -783,7 +833,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'attribute' => 'padding',
 			'selectors' => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg:hover' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button:hover span' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			),
 		);
@@ -795,7 +845,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'units'     => array( 'px', '%', 'em' ),
 			'selectors' => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg:hover' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button:hover span' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			),
 		);
@@ -807,7 +857,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'units'     => array( 'px', '%', 'em' ),
 			'selectors' => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button:hover span' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			),
 		);
@@ -817,7 +867,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
 			'selectors' => array(
-				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg:hover',
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button:hover span',
 			),
 		);
 
@@ -826,7 +876,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_arrow',
 			'selectors' => array(
-				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button i:hover, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button svg:hover',
+				'custom' => '{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo .tns-controls button:hover span',
 			),
 		);
 
@@ -846,7 +896,7 @@ class Client_Logo_Option extends Option_Abstract {
 			'units'        => array( '%' ),
 			'selectors'    => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo:hover .tns-controls button i, {{WRAPPER}} .jeg-elementor-kit.jkit-client-logo:hover .tns-controls button svg' => 'opacity: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-client-logo:hover .tns-controls button span' => 'opacity: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);

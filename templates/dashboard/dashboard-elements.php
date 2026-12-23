@@ -2,7 +2,7 @@
 /**
  * Dashboard Elements Template
  *
- * @author Jegstudio
+ * @author Jegtheme
  * @since 1.9.0
  * @package jeg-element
  */
@@ -27,7 +27,7 @@ $elements = Jeg\Elementor_Kit\Elements\Element::instance()->list_elements();
 				foreach ( $elements as $element ) {
 					$item_key  = 'jkit_' . strtolower( $element );
 					$item_name = str_replace( '_', ' ', $element );
-					$checked   = ! isset( $config[ $item_key ] ) || $config[ $item_key ] ? 'checked' : '';
+					$checked   = ! isset( $config[ $item_key ] ) || filter_var( $config[ $item_key ], FILTER_VALIDATE_BOOLEAN ) ? 'checked' : '';
 					?>
 					<div class="element-checkbox-option">
 						<div class="element-info">

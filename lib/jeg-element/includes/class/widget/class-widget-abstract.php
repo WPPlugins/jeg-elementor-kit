@@ -28,9 +28,13 @@ abstract class Widget_Abstract extends \WP_Widget {
 
 		if ( apply_filters( 'jeg_widget_backend_script', is_admin() ) ) {
 			$instance = $this->get_option_instance();
-			parent::__construct( $this->get_widget_id(), $instance->get_element_name(), array(
-				'description' => $instance->get_element_name(),
-			) );
+			parent::__construct(
+				$this->get_widget_id(),
+				$instance->get_element_name(),
+				array(
+					'description' => $instance->get_element_name(),
+				)
+			);
 		} else {
 			parent::__construct( $this->get_widget_id(), null, null );
 		}
@@ -121,10 +125,15 @@ abstract class Widget_Abstract extends \WP_Widget {
 				continue;
 			}
 
-			$setting[ $key ] = jeg_prepare_field( $key, $field, $instance, array(
-				'fieldName' => $this->get_field_name( $key ),
-				'fieldID'   => $this->get_field_id( $key ),
-			) );
+			$setting[ $key ] = jeg_prepare_field(
+				$key,
+				$field,
+				$instance,
+				array(
+					'fieldName' => $this->get_field_name( $key ),
+					'fieldID'   => $this->get_field_id( $key ),
+				)
+			);
 		}
 
 		return $setting;

@@ -2,7 +2,7 @@
 /**
  * Dashboard Header
  *
- * @author Jegstudio
+ * @author Jegtheme
  * @since 1.3.0
  * @package jeg-element
  */
@@ -22,6 +22,10 @@ $dashboard = new Dashboard();
 			array_multisort( $position, SORT_ASC, $allmenu );
 
 			foreach ( $allmenu as $menu ) {
+				if ( 'rate-us' === $menu['slug'] ) {
+					continue;
+				}
+
 				$page      = isset( $_GET['page'] ) ? sanitize_text_field( $_GET['page'] ) : '';
 				$tabactive = $page && ( $page === $menu['slug'] ) ? 'tab-active' : '';
 				$pageurl   = isset( $menu['external_link'] ) ? $menu['external_link'] : menu_page_url( $menu['slug'], false );

@@ -115,6 +115,29 @@ class Sanitize {
 	}
 
 	/**
+	 * Sanitize input while keeping safe post HTML.
+	 *
+	 * @param mixed $value Value to sanitize.
+	 *
+	 * @return mixed
+	 */
+	public function sanitize_kses_post( $value ) {
+		if ( jeg_is_json( $value ) ) {
+			$value = json_decode( urldecode( $value ), true );
+		}
+
+		if ( is_array( $value ) ) {
+			foreach ( $value as $key => $item ) {
+				$value[ $key ] = $this->sanitize_kses_post( $item );
+			}
+
+			return $value;
+		}
+
+		return wp_kses_post( $value );
+	}
+
+	/**
 	 * Sanitize checkbox input value
 	 *
 	 * @param mixed $value value of checkbox input.
@@ -215,13 +238,22 @@ class Sanitize {
 		if ( isset( $value['font-size'] ) && ! empty( $value['font-size'] ) ) {
 			$value['font-size'] = self::css_dimension( $value['font-size'] );
 			if ( is_numeric( $value['font-size'] ) ) {
-				$value['font-size'] .= 'px';
+				if ( isset( $value['font-size-unit'] ) && ! empty( $value['font-size-unit'] ) ) {
+					$value['font-size'] .= $value['font-size-unit'];
+				} else {
+					$value['font-size'] .= 'px';
+				}
 			}
 		}
 
 		// Sanitize the line-height.
 		if ( isset( $value['line-height'] ) && ! empty( $value['line-height'] ) ) {
 			$value['line-height'] = self::css_dimension( $value['line-height'] );
+			if ( is_numeric( $value['line-height'] ) ) {
+				if ( isset( $value['line-height-unit'] ) && ! empty( $value['line-height-unit'] ) && 'none' !== $value['line-height-unit'] ) {
+					$value['line-height'] .= $value['line-height-unit'];
+				}
+			}
 		}
 
 		// Sanitize the letter-spacing.
@@ -241,14 +273,18 @@ class Sanitize {
 
 		// Sanitize the text-transform.
 		if ( isset( $value['text-transform'] ) && ! empty( $value['text-transform'] ) ) {
-			if ( ! in_array( $value['text-transform'], array(
-				'none',
-				'capitalize',
-				'uppercase',
-				'lowercase',
-				'initial',
-				'inherit',
-			), true ) ) {
+			if ( ! in_array(
+				$value['text-transform'],
+				array(
+					'none',
+					'capitalize',
+					'uppercase',
+					'lowercase',
+					'initial',
+					'inherit',
+				),
+				true
+			) ) {
 				$value['text-transform'] = 'none';
 			}
 		}

@@ -2,8 +2,8 @@
 /**
  * Countdown View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.2.0
  */
 
@@ -96,7 +96,7 @@ class Countdown_View extends View_Abstract {
             </div>';
 		}
 
-		return $this->render_wrapper( 'countdown', $timer, array( $separator ), $data );
+		return $this->render_wrapper( 'countdown', $timer, array( $separator ), $data ) . $this->render_template_token_script( $data );
 	}
 
 	/**
@@ -114,14 +114,40 @@ class Countdown_View extends View_Abstract {
 			$data['expired-title']   = esc_attr( $this->attribute['sg_expire_title'] );
 			$data['expired-content'] = esc_attr( $this->attribute['sg_expire_content'] );
 		} elseif ( 'redirect' === $type ) {
-			$data['redirect-link']  = esc_attr( $this->attribute['sg_expire_link'] );
+			$data['redirect-link']  = esc_url( $this->attribute['sg_expire_link'] );
 			$data['iframe-content'] = esc_html__( 'Your page will be redirected on frontend', 'jeg-elementor-kit' );
 		} elseif ( 'template' === $type ) {
-			$template         = Plugin::$instance->frontend->get_builder_content( $this->attribute['sg_expire_template'], true );
-			$template         = preg_replace( '~[\r\n\s]+~', ' ', $template );
-			$data['template'] = esc_attr( $template );
+			$template_id = jkit_get_selected_elementor_template( $this->attribute['sg_expire_template'] );
+			$template    = '';
+
+			if ( $template_id ) {
+				$template = Plugin::$instance->frontend->get_builder_content( $template_id, true );
+				$template = preg_replace( '~[\r\n\s]+~', ' ', $template );
+			}
+
+			$data['template-token'] = wp_hash( $this->unique_id . '|' . $template_id . '|' . $template );
+			$data['template']       = base64_encode( $template );
 		}
 
 		return $data;
+	}
+
+	/**
+	 * Register server-rendered Countdown template instances.
+	 *
+	 * @param array $data Countdown data attributes.
+	 *
+	 * @return string
+	 */
+	private function render_template_token_script( $data ) {
+		if ( empty( $data['template-token'] ) ) {
+			return '';
+		}
+
+		$module   = wp_json_encode( $this->unique_id );
+		$template = wp_json_encode( $data['template'] );
+		$token    = wp_json_encode( $data['template-token'] );
+
+		return '<script>(window.jkitCountdownTemplates=window.jkitCountdownTemplates||{})[' . $module . ']={template:' . $template . ',token:' . $token . '};</script>';
 	}
 }

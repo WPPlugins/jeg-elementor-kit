@@ -2,8 +2,8 @@
 /**
  * Fun Fact Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 
@@ -45,7 +45,7 @@ class Fun_Fact_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Fun Fact', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Fun Fact', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Fun_Fact_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -208,6 +208,18 @@ class Fun_Fact_Option extends Option_Abstract {
 			),
 		);
 
+		$this->options['sg_setting_number_aniamtion_duration'] = array(
+			'type'    => 'slider',
+			'title'   => esc_html__( 'Number Animation Duration', 'jeg-elementor-kit' ),
+			'segment' => 'segment_setting',
+			'default' => 3500,
+			'options' => array(
+				'min'  => 0,
+				'max'  => 10000,
+				'step' => 1,
+			),
+		);
+
 		$this->options['sg_setting_enable_hover_border_bottom'] = array(
 			'type'    => 'checkbox',
 			'title'   => esc_html__( 'Enable Hover Border Bottom', 'jeg-elementor-kit' ),
@@ -314,6 +326,18 @@ class Fun_Fact_Option extends Option_Abstract {
 			),
 		);
 
+		$this->add_image_attribute_options(
+			'sg_icon_image',
+			'segment_icon',
+			array(
+				array(
+					'field'    => 'sg_icon_type',
+					'operator' => '==',
+					'value'    => 'image',
+				),
+			)
+		);
+
 		$this->options['sg_icon_image_position'] = array(
 			'type'       => 'radio',
 			'title'      => esc_html__( 'Icon/Image Position', 'jeg-elementor-kit' ),
@@ -415,7 +439,7 @@ class Fun_Fact_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -464,7 +488,7 @@ class Fun_Fact_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact:hover .fun-fact-inner > .icon'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact:hover .fun-fact-inner > .icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact:hover .fun-fact-inner > .icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -525,7 +549,7 @@ class Fun_Fact_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon'     => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-fun-fact .fun-fact-inner > .icon svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -641,6 +665,70 @@ class Fun_Fact_Option extends Option_Abstract {
 			'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .number',
 			'attribute'  => 'margin-right',
 			'responsive' => true,
+		);
+
+		$this->options['st_content_prefix_heading'] = array(
+			'type'      => 'heading',
+			'title'     => esc_html__( 'Prefix', 'jeg-elementor-kit' ),
+			'segment'   => 'style_content',
+			'separator' => 'before',
+		);
+
+		$this->options['st_content_prefix_margin'] = array(
+			'type'               => 'dimension',
+			'title'              => esc_html__( 'Prefix Margin', 'jeg-elementor-kit' ),
+			'segment'            => 'style_content',
+			'allowed_dimensions' => array( 'left', 'right' ),
+			'units'              => array( 'px', '%', 'em' ),
+			'selectors'          => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .prefix',
+			'attribute'          => 'margin',
+		);
+
+		$this->options['st_content_prefix_typography'] = array(
+			'type'      => 'typography',
+			'title'     => esc_html__( 'Prefix Typography', 'jeg-elementor-kit' ),
+			'segment'   => 'style_content',
+			'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .prefix',
+		);
+
+		$this->options['st_content_prefix_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Prefix Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_content',
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .prefix',
+		);
+
+		$this->options['st_content_suffix_heading'] = array(
+			'type'      => 'heading',
+			'title'     => esc_html__( 'Suffix', 'jeg-elementor-kit' ),
+			'segment'   => 'style_content',
+			'separator' => 'before',
+		);
+
+		$this->options['st_content_suffix_margin'] = array(
+			'type'               => 'dimension',
+			'title'              => esc_html__( 'Prefix Margin', 'jeg-elementor-kit' ),
+			'segment'            => 'style_content',
+			'allowed_dimensions' => array( 'left', 'right' ),
+			'units'              => array( 'px', '%', 'em' ),
+			'selectors'          => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .suffix',
+			'attribute'          => 'margin',
+		);
+
+		$this->options['st_content_suffix_typography'] = array(
+			'type'      => 'typography',
+			'title'     => esc_html__( 'Suffix Typography', 'jeg-elementor-kit' ),
+			'segment'   => 'style_content',
+			'selectors' => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .suffix',
+		);
+
+		$this->options['st_content_suffix_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Suffix Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_content',
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-fun-fact .fun-fact-inner .content .number-wrapper .suffix',
 		);
 
 		$this->options['st_content_title_heading'] = array(

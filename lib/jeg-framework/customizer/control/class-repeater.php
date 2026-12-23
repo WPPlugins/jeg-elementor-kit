@@ -61,7 +61,7 @@ class Repeater extends Control_Abstract {
 
 		// Set up defaults for row labels.
 		$this->row_label = array(
-			'type' => 'text',
+			'type'  => 'text',
 			'value' => esc_attr__( 'row', 'jeg-elementor-kit' ),
 			'field' => false,
 		);
@@ -131,7 +131,7 @@ class Repeater extends Control_Abstract {
 				);
 
 				// Hackily add in the data link parameter.
-				$dropdown = str_replace( '<select', '<select data-field="'.esc_attr( $args['fields'][ $key ]['id'] ).'"' . $this->get_link(), $dropdown );
+				$dropdown = str_replace( '<select', '<select data-field="' . esc_attr( $args['fields'][ $key ]['id'] ) . '"' . $this->get_link(), $dropdown );
 
 				$args['fields'][ $key ]['dropdown'] = $dropdown;
 			}
@@ -174,8 +174,8 @@ class Repeater extends Control_Abstract {
 
 									// 'id' is needed for form hidden value, URL is needed to display the image.
 									$value = array(
-										'id'  => $attachment_id,
-										'url' => $url,
+										'id'       => $attachment_id,
+										'url'      => $url,
 										'filename' => $filename,
 									);
 								}
@@ -197,7 +197,7 @@ class Repeater extends Control_Abstract {
 
 		$fields = $this->fields;
 
-		$this->json['fields'] = $fields;
+		$this->json['fields']    = $fields;
 		$this->json['row_label'] = $this->row_label;
 
 		// If filtered_value has been set and is not empty we use it instead of the actual value.
@@ -230,8 +230,8 @@ class Repeater extends Control_Abstract {
 			<p class="limit"><?php printf( esc_attr__( 'Limit: %s rows', 'jeg-elementor-kit' ), esc_html( $this->choices['limit'] ) ); ?></p>
 		<?php endif; ?>
 		<div class="repeater-add-wrapper">
-        	<button class="button button-large button-primary repeater-add"><i class="fa fa-plus"></i></button>	
-        </div>
+			<button type="button" class="button button-large button-primary repeater-add"><i class="fa fa-plus"></i></button>	
+		</div>
 
 		<?php
 

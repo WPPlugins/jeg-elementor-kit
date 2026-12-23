@@ -30,19 +30,21 @@ class Typography extends Control_Abstract {
 	public function to_json() {
 		parent::to_json();
 		$defaults = array(
-				'font-family'    	=> false,
-				'font-size'      	=> false,
-				'variant'        	=> false,
-				'line-height'    	=> false,
-				'letter-spacing' 	=> false,
-				'color'          	=> false,
-				'text-align'     	=> false,
-				'text-transform'	=> false,
-				'show_variants'		=> true,
-				'show_subsets'		=> true,
+			'font-family'      => false,
+			'font-size'        => false,
+			'font-size-unit'   => false,
+			'variant'          => false,
+			'line-height'      => false,
+			'line-height-unit' => false,
+			'letter-spacing'   => false,
+			'color'            => false,
+			'text-align'       => false,
+			'text-transform'   => false,
+			'show_variants'    => true,
+			'show_subsets'     => true,
 		);
 
-		$this->json['default'] = wp_parse_args( $this->json['default'], $defaults );
+		$this->json['default']       = wp_parse_args( $this->json['default'], $defaults );
 		$this->json['show_variants'] = $this->json['default']['show_variants'];
 		$this->json['show_subsets']  = $this->json['default']['show_subsets'];
 	}
@@ -75,7 +77,7 @@ class Typography extends Control_Abstract {
 				<# if ( data.choices['fonts'] ) { data.fonts = data.choices['fonts']; } #>
 				<div class="font-family">
 					<h5>Font Family</h5>
-					<select id="jeg-typography-font-family-{{{ data.id }}}" placeholder="<?php echo esc_attr__('Select Font Family', 'jeg-elementor-kit'); ?>"></select>
+					<select id="jeg-typography-font-family-{{{ data.id }}}" placeholder="<?php echo esc_attr__( 'Select Font Family', 'jeg-elementor-kit' ); ?>"></select>
 				</div>
 				<# if ( true === data.show_variants || false !== data.default.variant ) { #>
 					<div class="variant hide-on-standard-fonts jeg-variant-wrapper">
@@ -94,14 +96,37 @@ class Typography extends Control_Abstract {
 			<# if ( false !== data.default['font-size'] ) { #>
 				<div class="font-size">
 					<h5>Font Size</h5>
-					<input type="text" value="{{ data.value['font-size'] }}"/>
+					<# if ( false !== data.default['font-size-unit'] ) { #>
+						<div class="form-group">
+							<input type="text" value="{{ data.value['font-size'] }}"/>
+							<select id="jeg-typography-font-size-unit-{{{ data.id }}}">
+								<option value="px"<# if ( 'px' === data.value['font-size-unit'] ) { #>selected<# } #>>PX</option>
+								<option value="em"<# if ( 'em' === data.value['font-size-unit'] ) { #>selected<# } #>>EM</option>
+								<option value="rem"<# if ( 'rem' === data.value['font-size-unit'] ) { #>selected<# } #>>REM</option>
+								<option value="vw"<# if ( 'vw' === data.value['font-size-unit'] ) { #>selected<# } #>>VW</option>
+							</select>
+						</div>
+					<# } else { #>
+						<input type="text" value="{{ data.value['font-size'] }}"/>
+					<# } #>
 				</div>
 			<# } #>
 
 			<# if ( false !== data.default['line-height'] ) { #>
 				<div class="line-height">
 					<h5>Line Height</h5>
-					<input type="text" value="{{ data.value['line-height'] }}"/>
+					<# if ( false !== data.default['line-height-unit'] ) { #>
+						<div class="form-group">
+							<input type="text" value="{{ data.value['line-height'] }}"/>
+							<select id="jeg-typography-line-height-unit-{{{ data.id }}}">
+								<option value="none"<# if ( 'none' === data.value['line-height-unit'] ) { #>selected<# } #>>-</option>
+								<option value="px"<# if ( 'px' === data.value['line-height-unit'] ) { #>selected<# } #>>PX</option>
+								<option value="em"<# if ( 'em' === data.value['line-height-unit'] ) { #>selected<# } #>>EM</option>
+							</select>
+						</div>
+					<# } else { #>
+						<input type="text" value="{{ data.value['line-height'] }}"/>
+					<# } #>
 				</div>
 			<# } #>
 

@@ -64,7 +64,7 @@ abstract class Elements_Option_Abstract {
 		add_action( 'init', array( $this, 'map_vc' ) );
 
 		// do action
-		do_action('setup_hook_element_option', $this->id, $this->classes);
+		do_action( 'setup_hook_element_option', $this->id, $this->classes );
 	}
 
 	/**
@@ -104,15 +104,21 @@ abstract class Elements_Option_Abstract {
 	 * Get Ajax Option
 	 */
 	public function get_ajax_option() {
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
 		$segments = $this->get_segments();
 		$options  = $this->get_options();
 		$segments = Element::instance()->shortcode->prepare_segments( $segments );
 		$fields   = Element::instance()->shortcode->prepare_fields( $options );
 
-		wp_send_json_success( array(
-			'segments' => $segments,
-			'fields'   => $fields,
-		) );
+		wp_send_json_success(
+			array(
+				'segments' => $segments,
+				'fields'   => $fields,
+			)
+		);
 	}
 
 	/**
@@ -497,21 +503,30 @@ abstract class Elements_Option_Abstract {
 		);
 
 		if ( in_array( 4, $this->compatible_column(), true ) ) {
-			$width = array_merge( $width, array(
-				4 => esc_html__( '4 Column Design ( 1 Block )', 'jeg-elementor-kit' ),
-			) );
+			$width = array_merge(
+				$width,
+				array(
+					4 => esc_html__( '4 Column Design ( 1 Block )', 'jeg-elementor-kit' ),
+				)
+			);
 		}
 
 		if ( in_array( 8, $this->compatible_column(), true ) ) {
-			$width = array_merge( $width, array(
-				8 => esc_html__( '8 Column Design ( 2 Block )', 'jeg-elementor-kit' ),
-			) );
+			$width = array_merge(
+				$width,
+				array(
+					8 => esc_html__( '8 Column Design ( 2 Block )', 'jeg-elementor-kit' ),
+				)
+			);
 		}
 
 		if ( in_array( 12, $this->compatible_column(), true ) ) {
-			$width = array_merge( $width, array(
-				12 => esc_html__( '12 Column Design ( 3 Block )', 'jeg-elementor-kit' ),
-			) );
+			$width = array_merge(
+				$width,
+				array(
+					12 => esc_html__( '12 Column Design ( 3 Block )', 'jeg-elementor-kit' ),
+				)
+			);
 		}
 
 		$this->options['el_id'] = array(

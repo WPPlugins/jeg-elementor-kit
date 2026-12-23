@@ -2,8 +2,8 @@
 /**
  * Post Content Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 2.2.0
  */
 
@@ -45,7 +45,7 @@ class Post_Content_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Post Content', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Post Content', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Post_Content_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit - Single Post', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Single Post', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -94,19 +94,19 @@ class Post_Content_Option extends Option_Abstract {
 			'title'      => esc_html__( 'Alignment', 'jeg-elementor-kit' ),
 			'segment'    => 'style_content',
 			'options'    => array(
-				'left'   => array(
+				'left'    => array(
 					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
 					'icon'  => 'fas fa-align-left',
 				),
-				'center' => array(
+				'center'  => array(
 					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
 					'icon'  => 'fas fa-align-center',
 				),
-				'right'  => array(
+				'right'   => array(
 					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
 					'icon'  => 'fas fa-align-right',
 				),
-				'justify'  => array(
+				'justify' => array(
 					'title' => esc_html__( 'Justify', 'jeg-elementor-kit' ),
 					'icon'  => 'fas fa-align-justify',
 				),

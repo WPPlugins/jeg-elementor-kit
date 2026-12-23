@@ -2,8 +2,8 @@
 /**
  * Portfolio Gallery Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.1.0
  */
 
@@ -45,7 +45,7 @@ class Portfolio_Gallery_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Portfolio Gallery', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Portfolio Gallery', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Portfolio_Gallery_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -177,6 +177,35 @@ class Portfolio_Gallery_Option extends Option_Abstract {
 			'title'   => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
 			'default' => 'large',
 			'segment' => 'segment_gallery',
+		);
+
+		$this->options['sg_gallery_image_loading'] = array(
+			'type'    => 'select',
+			'title'   => esc_html__( 'Image Loading', 'jeg-elementor-kit' ),
+			'segment' => 'segment_gallery',
+			'default' => 'normal',
+			'options' => array(
+				'normal' => esc_html__( 'Normal Load', 'jeg-elementor-kit' ),
+				'lazy'   => esc_html__( 'Lazy Load', 'jeg-elementor-kit' ),
+			),
+		);
+
+		$this->options['sg_gallery_image_fetchpriority'] = array(
+			'type'       => 'select',
+			'title'      => esc_html__( 'Fetch Priority', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_gallery',
+			'default'    => 'auto',
+			'options'    => array(
+				'auto' => esc_html__( 'Auto', 'jeg-elementor-kit' ),
+				'high' => esc_html__( 'High', 'jeg-elementor-kit' ),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_gallery_image_loading',
+					'operator' => '==',
+					'value'    => 'normal',
+				),
+			),
 		);
 
 		$this->options['sg_gallery_list'] = array(
@@ -549,7 +578,7 @@ class Portfolio_Gallery_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -573,7 +602,7 @@ class Portfolio_Gallery_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more a svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -647,7 +676,7 @@ class Portfolio_Gallery_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover a'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover a svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-portfolio-gallery .row-item-more:hover a svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);

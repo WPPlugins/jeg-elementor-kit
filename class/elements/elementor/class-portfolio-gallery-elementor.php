@@ -2,8 +2,8 @@
 /**
  * Portfolio Gallery Elementor Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.1.0
  */
 
@@ -30,6 +30,6 @@ class Portfolio_Gallery_Elementor extends Elementor_Kit_Abstract {
 	 * @return array
 	 */
 	public function get_script_depends() {
-		return array( 'jkit-element-portfoliogallery' );
+		return array( 'jkit-element-portfoliogallery', 'jkit-element-background-lazy' );
 	}
 }

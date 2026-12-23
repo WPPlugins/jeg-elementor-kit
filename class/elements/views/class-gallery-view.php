@@ -2,8 +2,8 @@
 /**
  * Gallery View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 
@@ -129,7 +129,7 @@ class Gallery_View extends View_Abstract {
 					'custom_attributes' => $this->attribute['sg_setting_link_media_attribute'],
 				);
 
-				$image = $this->render_image_element( $list['sg_gallery_list_image'], $image_size, null, null, $item_title );
+				$image = $this->render_widget_image_element( $list['sg_gallery_list_image'], $image_size, 'sg_gallery_list_image', $list, null, null, $item_title );
 
 				if ( 'card' === $layout_type ) {
 					if ( $enable_video ) {
@@ -283,7 +283,7 @@ class Gallery_View extends View_Abstract {
 	 */
 	private function render_caption( $list ) {
 		$caption          = null;
-		$html_tag         = ! empty( $this->attribute['sg_setting_html_tag'] ) ? esc_attr( $this->attribute['sg_setting_html_tag'] ) : 'h5';
+		$html_tag         = ! empty( $this->attribute['sg_setting_html_tag'] ) ? \Elementor\Utils::validate_html_tag( $this->attribute['sg_setting_html_tag'] ) : 'h5';
 		$enable_video     = 'yes' === $list['sg_gallery_list_enable_video'];
 		$lightbox_caption = 'yes' === $this->attribute['sg_setting_popup_caption'] ? 'data-elementor-lightbox-title="' . esc_attr( $list['sg_gallery_list_item_name'] ) . '"' : '';
 		$category         = 'yes' === $list['sg_gallery_list_enable_category'] ? '<span>' . esc_attr( $list['sg_gallery_list_category'] ) . '</span>' : '';
@@ -414,12 +414,14 @@ class Gallery_View extends View_Abstract {
                 <span class="load-more-icon icon-position-after" aria-hidden="true">' . $loadmore_icon . '</span>';
 			}
 
-			$load_more =
-			'<div class="jkit-gallery-loadmore">
-                <a href="#" class="jkit-gallery-load-more">
-                    <span class="btn-loader"></span>' . $label . '
-                </a>
-            </div>';
+			$link_attr = array(
+				'url'               => '#',
+				'is_external'       => '',
+				'nofollow'          => '',
+				'custom_attributes' => 'aria-label|Load More Button',
+			);
+
+			$load_more = '<div class="jkit-gallery-loadmore">' . $this->render_url_element( $link_attr, null, 'jkit-gallery-load-more', '<span class="btn-loader"></span>' . $label ) . '</div>';
 		}
 
 		return $load_more;

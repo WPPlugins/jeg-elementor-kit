@@ -325,7 +325,7 @@ abstract class Divi_Builder_Abstract extends \ET_Builder_Module {
 	/**
 	 * Render Element
 	 *
-	 * @param array $attr List of unprocessed attributes.
+	 * @param array  $attr List of unprocessed attributes.
 	 * @param string $content Content being processed.
 	 * @param string $render_slug Slug of module that is used for rendering output.
 	 *
@@ -336,7 +336,7 @@ abstract class Divi_Builder_Abstract extends \ET_Builder_Module {
 		$attr['el_class'] = isset( $attr['module_class'] ) ? $attr['module_class'] : '';
 
 		if ( $this->classname && is_array( $this->classname ) ) {
-			$attr['el_class'] = $attr['el_class'] . ' ' . implode(' ', $this->classname);
+			$attr['el_class'] = $attr['el_class'] . ' ' . implode( ' ', $this->classname );
 		}
 
 		return $this->get_view_instance()->build_element( $attr );
@@ -346,7 +346,7 @@ abstract class Divi_Builder_Abstract extends \ET_Builder_Module {
 	/**
 	 * Shortcode Callback for Divi Builder.
 	 *
-	 * @param array $atts List of Attribute.
+	 * @param array  $atts List of Attribute.
 	 * @param string $content Shortcode Content.
 	 * @param string $function_name Function Name.
 	 */

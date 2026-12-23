@@ -55,57 +55,69 @@ class Option_Manager {
 	 */
 	public function build_module_option( $customizer ) {
 		if ( apply_filters( 'jeg_show_default_module_customizer', true ) ) {
-			$customizer->add_panel( array(
-				'id'          => 'jeg_module_panel',
-				'title'       => apply_filters( 'jeg_module_element_option_label', esc_html__( 'JEG : Module Element Option', 'jeg-elementor-kit' ) ),
-				'description' => esc_html__( 'Jeg ', 'jeg-elementor-kit' ),
-				'priority'    => 171,
-			) );
+			$customizer->add_panel(
+				array(
+					'id'          => 'jeg_module_panel',
+					'title'       => apply_filters( 'jeg_module_element_option_label', esc_html__( 'JEG : Module Element Option', 'jeg-elementor-kit' ) ),
+					'description' => esc_html__( 'Jeg ', 'jeg-elementor-kit' ),
+					'priority'    => 171,
+				)
+			);
 
-			$customizer->add_section( array(
-				'id'         => 'jeg_module_image_section',
-				'title'      => esc_html__( 'Module Image Setting', 'jeg-elementor-kit' ),
-				'panel'      => 'jeg_module_panel',
-				'priority'   => 171,
-				'type'       => 'jeg-lazy-section',
-				'dependency' => array(),
-			) );
+			$customizer->add_section(
+				array(
+					'id'         => 'jeg_module_image_section',
+					'title'      => esc_html__( 'Module Image Setting', 'jeg-elementor-kit' ),
+					'panel'      => 'jeg_module_panel',
+					'priority'   => 171,
+					'type'       => 'jeg-lazy-section',
+					'dependency' => array(),
+				)
+			);
 
-			$customizer->add_section( array(
-				'id'         => 'jeg_module_loader_section',
-				'title'      => esc_html__( 'Module Loader', 'jeg-elementor-kit' ),
-				'panel'      => 'jeg_module_panel',
-				'priority'   => 171,
-				'type'       => 'jeg-lazy-section',
-				'dependency' => array(),
-			) );
+			$customizer->add_section(
+				array(
+					'id'         => 'jeg_module_loader_section',
+					'title'      => esc_html__( 'Module Loader', 'jeg-elementor-kit' ),
+					'panel'      => 'jeg_module_panel',
+					'priority'   => 171,
+					'type'       => 'jeg-lazy-section',
+					'dependency' => array(),
+				)
+			);
 
-			$customizer->add_section( array(
-				'id'         => 'jeg_module_meta_section',
-				'title'      => esc_html__( 'Module Meta Option', 'jeg-elementor-kit' ),
-				'panel'      => 'jeg_module_panel',
-				'priority'   => 171,
-				'type'       => 'jeg-lazy-section',
-				'dependency' => array(),
-			) );
+			$customizer->add_section(
+				array(
+					'id'         => 'jeg_module_meta_section',
+					'title'      => esc_html__( 'Module Meta Option', 'jeg-elementor-kit' ),
+					'panel'      => 'jeg_module_panel',
+					'priority'   => 171,
+					'type'       => 'jeg-lazy-section',
+					'dependency' => array(),
+				)
+			);
 
-			$customizer->add_section( array(
-				'id'         => 'jeg_module_custom_post_type_section',
-				'title'      => esc_html__( 'Module Custom Post Type', 'jeg-elementor-kit' ),
-				'panel'      => 'jeg_module_panel',
-				'priority'   => 171,
-				'type'       => 'jeg-lazy-section',
-				'dependency' => array(),
-			) );
+			$customizer->add_section(
+				array(
+					'id'         => 'jeg_module_custom_post_type_section',
+					'title'      => esc_html__( 'Module Custom Post Type', 'jeg-elementor-kit' ),
+					'panel'      => 'jeg_module_panel',
+					'priority'   => 171,
+					'type'       => 'jeg-lazy-section',
+					'dependency' => array(),
+				)
+			);
 
-			$customizer->add_section( array(
-				'id'         => 'jeg_module_font_section',
-				'title'      => esc_html__( 'Module Global Font', 'jeg-elementor-kit' ),
-				'panel'      => 'jeg_module_panel',
-				'priority'   => 171,
-				'type'       => 'jeg-lazy-section',
-				'dependency' => array(),
-			) );
+			$customizer->add_section(
+				array(
+					'id'         => 'jeg_module_font_section',
+					'title'      => esc_html__( 'Module Global Font', 'jeg-elementor-kit' ),
+					'panel'      => 'jeg_module_panel',
+					'priority'   => 171,
+					'type'       => 'jeg-lazy-section',
+					'dependency' => array(),
+				)
+			);
 		}
 	}
 
@@ -117,18 +129,18 @@ class Option_Manager {
 	 * @return array
 	 */
 	public function load_customizer( $result ) {
-		$array = [
+		$array = array(
 			'module_image',
 			'module_loader',
 			'module_meta',
 			'module_font',
 			'module_custom_post_type',
-		];
+		);
 
 		$path = JEG_ELEMENT_DIR . '/includes/class/option/sections/';
 
 		foreach ( $array as $id ) {
-			$result["jeg_{$id}_section"][] = "{$path}{$id}.php";
+			$result[ "jeg_{$id}_section" ][] = "{$path}{$id}.php";
 		}
 
 		return $result;

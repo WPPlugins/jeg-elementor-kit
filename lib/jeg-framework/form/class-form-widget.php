@@ -40,22 +40,27 @@ class Form_Widget {
 		<div id="<?php echo esc_html( $id ); ?>" data-id="<?php echo esc_html( $id ); ?>" class="widget-form-holder"></div>
 		<input type="hidden" class="widget-form-data" data-id="<?php echo esc_html( $id ); ?>" value="<?php echo esc_textarea( wp_json_encode( $data ) ); ?>">
 		<?php
-			add_action('wp_enqueue_scripts', wp_add_inline_script(
-				'jeg-form-widget-script','
-				if (undefined !== window.elementor) {
-					if (undefined !== jeg.widget) {
-						jeg.widget.build("' . $id  .  '");
-					}
-				} else {
-					(function ($) {
-						$(document).on("ready", function() {
+			add_action(
+				'wp_enqueue_scripts',
+				wp_add_inline_script(
+					'jeg-form-widget-script',
+					'
+						if (undefined !== window.elementor) {
 							if (undefined !== jeg.widget) {
-								jeg.widget.build("' .  $id .  '");
+								jeg.widget.build("' . $id . '");
 							}
-						})
-					})(jQuery);
-				}'
-			));
+						} else {
+							(function ($) {
+								$(document).on("ready", function() {
+									if (undefined !== jeg.widget) {
+										jeg.widget.build("' . $id . '");
+									}
+								})
+							})(jQuery);
+						}
+					'
+				)
+			);
 		?>
 		<?php
 	}

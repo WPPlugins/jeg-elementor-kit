@@ -2,8 +2,8 @@
 /**
  * Post Block Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 
@@ -59,7 +59,7 @@ class Post_Block_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Post Block', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Post Block', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -68,7 +68,7 @@ class Post_Block_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -277,6 +277,23 @@ class Post_Block_Option extends Option_Abstract {
 			),
 		);
 
+		$this->options['sg_content_element_order'] = array(
+			'type'        => 'select',
+			'multiple'    => PHP_INT_MAX,
+			'title'       => esc_html__( 'Element Order', 'jeg-elementor-kit' ),
+			'segment'     => 'segment_content',
+			'ajax'        => true,
+			'options'     => array(
+				'title'   => esc_html__( 'Title', 'jeg-elementor-kit' ),
+				'meta'    => esc_html__( 'Meta', 'jeg-elementor-kit' ),
+				'excerpt' => esc_html__( 'Excerpt', 'jeg-elementor-kit' ),
+				'read'    => esc_html__( 'Read More', 'jeg-elementor-kit' ),
+			),
+			'default'     => 'title,meta,excerpt,read',
+			'label_block' => true,
+			'description' => esc_html__( 'Arrange the element order. You also can add and remove a certain element.', 'jeg-elementor-kit' ),
+		);
+
 		$this->options['sg_content_breakpoint'] = array(
 			'type'       => 'select',
 			'title'      => esc_html__( 'Responsive Breakpoint', 'jeg-elementor-kit' ),
@@ -301,6 +318,8 @@ class Post_Block_Option extends Option_Abstract {
 			'title'   => esc_html__( 'Image Thumbnail Size', 'jeg-elementor-kit' ),
 			'segment' => 'segment_content',
 		);
+
+		$this->add_image_attribute_options( 'sg_content_image', 'segment_content' );
 
 		$this->options['sg_content_column'] = array(
 			'type'           => 'slider',
@@ -1289,6 +1308,22 @@ class Post_Block_Option extends Option_Abstract {
 			'segment' => 'style_title',
 		);
 
+		$this->options['st_title_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-title a, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock.postblock-type-4 .jkit-post-title a' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
 		$this->options['st_title_hover_typography'] = array(
 			'type'      => 'typography',
 			'title'     => esc_html__( 'Hover Typography', 'jeg-elementor-kit' ),
@@ -1378,8 +1413,8 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-before .jkit-readmore > i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-before .jkit-readmore > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-before .jkit-readmore > .jkit-icon-svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-after .jkit-readmore > i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-after .jkit-readmore > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore.icon-position-after .jkit-readmore > .jkit-icon-svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1396,8 +1431,8 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore i'     => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore svg'   => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore i'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-readmore svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1432,7 +1467,7 @@ class Post_Block_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-readmore'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-readmore svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-readmore svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -1490,7 +1525,7 @@ class Post_Block_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-readmore:hover'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-readmore:hover svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-readmore:hover svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -1536,7 +1571,7 @@ class Post_Block_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment a'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment a svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment a svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -1553,8 +1588,8 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment a'     => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment a'   => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta-bottom .jkit-meta-comment svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1572,8 +1607,8 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-before > a > i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-before > a > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-before > a > .jkit-icon-svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-after > a > i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-after > a > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-comment.icon-position-after > a > .jkit-icon-svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1611,7 +1646,7 @@ class Post_Block_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -1638,7 +1673,7 @@ class Post_Block_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta a'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta a svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-post-meta a svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 			'dependency' => array(
@@ -1672,8 +1707,8 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-before > i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-before > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-before > .jkit-icon-svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-after > i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-after > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author.icon-position-after > .jkit-icon-svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1691,8 +1726,8 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-before > i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-before > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-before > .jkit-icon-svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-after > i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-after > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date.icon-position-after > .jkit-icon-svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1710,7 +1745,7 @@ class Post_Block_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-author svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1728,7 +1763,7 @@ class Post_Block_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-meta-date svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1771,7 +1806,7 @@ class Post_Block_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
 			'units'     => array( 'px', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev button',
 			'attribute' => 'padding',
 		);
 
@@ -1779,7 +1814,7 @@ class Post_Block_Option extends Option_Abstract {
 			'type'       => 'typography',
 			'title'      => esc_html__( 'Typography', 'jeg-elementor-kit' ),
 			'segment'    => 'style_pagination',
-			'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button a',
+			'selectors'  => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button button, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination button.jkit-pagination-button',
 			'dependency' => array(
 				'custom' => array(
 					'relation' => 'or',
@@ -1822,7 +1857,7 @@ class Post_Block_Option extends Option_Abstract {
 				'max'  => 100,
 				'step' => 1,
 			),
-			'units'        => array( '%' ),
+			'units'        => array( '%', 'px', 'em' ),
 			'default_unit' => '%',
 			'responsive'   => true,
 			'selectors'    => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button',
@@ -1849,8 +1884,8 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.icon-position-before i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.icon-position-before svg' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.icon-position-after i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.icon-position-after svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.icon-position-before > i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.icon-position-before > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.icon-position-before > .jkit-icon-svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.icon-position-after > i, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.icon-position-after > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.icon-position-after > .jkit-icon-svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'dependency' => array(
@@ -1876,7 +1911,7 @@ class Post_Block_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'dependency' => array(
@@ -2018,8 +2053,8 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button a' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button svg'                                                                                          => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button button' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button svg'                                                                                                  => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -2028,7 +2063,7 @@ class Post_Block_Option extends Option_Abstract {
 			'type'      => 'background',
 			'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev button',
 			'options'   => array(
 				'classic',
 				'gradient',
@@ -2040,7 +2075,7 @@ class Post_Block_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Normal Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev button',
 			'attribute' => 'border-radius',
 		);
 
@@ -2048,14 +2083,14 @@ class Post_Block_Option extends Option_Abstract {
 			'type'      => 'border',
 			'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev button',
 		);
 
 		$this->options['st_pagination_normal_boxshadow'] = array(
 			'type'      => 'boxshadow',
 			'title'     => esc_html__( 'Normal Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev button',
 		);
 
 		$this->options['st_pagination_normal_tab_end'] = array(
@@ -2076,8 +2111,8 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev) a, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover:not(.disabled)' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev) svg'                                                                                                => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev) button, {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev button:hover:not(.disabled)' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev) svg'                                                                                                                                                                                                                                                                                => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -2086,7 +2121,7 @@ class Post_Block_Option extends Option_Abstract {
 			'type'      => 'background',
 			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover:not(.disabled)',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev button:hover:not(.disabled)',
 			'options'   => array(
 				'classic',
 				'gradient',
@@ -2098,7 +2133,7 @@ class Post_Block_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Hover Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover:not(.disabled)',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev button:hover:not(.disabled)',
 			'attribute' => 'border-radius',
 		);
 
@@ -2106,14 +2141,14 @@ class Post_Block_Option extends Option_Abstract {
 			'type'      => 'border',
 			'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover:not(.disabled)',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev button:hover:not(.disabled)',
 		);
 
 		$this->options['st_pagination_hover_boxshadow'] = array(
 			'type'      => 'boxshadow',
 			'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
 			'segment'   => 'style_pagination',
-			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev a:hover:not(.disabled)',
+			'selectors' => '.jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button:hover:not(.jkit-block-nextprev), {{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev button:hover:not(.disabled)',
 		);
 
 		$this->options['st_pagination_hover_tab_end'] = array(
@@ -2157,8 +2192,8 @@ class Post_Block_Option extends Option_Abstract {
 			'responsive' => true,
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev .disabled' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev .disabled svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev .disabled'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-postblock .jkit-block-pagination .jkit-pagination-button.jkit-block-nextprev .disabled svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);

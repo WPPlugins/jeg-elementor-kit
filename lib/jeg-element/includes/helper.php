@@ -301,7 +301,7 @@ if ( ! function_exists( 'jeg_get_category_option' ) ) {
  * @return array
  */
 if ( ! function_exists( 'jeg_get_author_option' ) ) {
-	function jeg_get_author_option( $value = null ) {
+	function jeg_get_author_option( $value = '' ) {
 		$result  = array();
 		$options = array_flip( jeg_get_all_author() );
 

@@ -2,8 +2,8 @@
 /**
  * Off Canvas Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.7.0
  */
 
@@ -45,7 +45,7 @@ class Off_Canvas_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Off-Canvas', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Off-Canvas', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Off_Canvas_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -113,6 +113,13 @@ class Off_Canvas_Option extends Option_Abstract {
 			'title'   => esc_html__( 'Select Template', 'jeg-elementor-kit' ),
 			'segment' => 'segment_setting',
 			'options' => jkit_get_elementor_saved_template_option(),
+		);
+
+		$this->options['sg_setting_overflow_hidden'] = array(
+			'type'               => 'checkbox',
+			'title'              => esc_html__( 'Overflow Hidden', 'jeg-elementor-kit' ),
+			'segment'            => 'segment_setting',
+			'frontend_available' => true,
 		);
 
 		$this->options['sg_setting_overlay_color'] = array(
@@ -235,19 +242,24 @@ class Off_Canvas_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_open_normal_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_open',
-			'selectors' => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_open',
+			'selectors'      => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -269,6 +281,22 @@ class Off_Canvas_Option extends Option_Abstract {
 			'segment' => 'style_open',
 		);
 
+		$this->options['st_open_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_open',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
 		$this->options['st_open_hover_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
@@ -277,19 +305,24 @@ class Off_Canvas_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button:hover'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button:hover svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button:hover svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_open_hover_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_open',
-			'selectors' => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button:hover',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_open',
+			'selectors'      => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button:not(.hover-gradient):hover, {{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button.hover-gradient:before',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -364,7 +397,7 @@ class Off_Canvas_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button'     => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-sidebar-button svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'dependency' => array(
@@ -444,19 +477,24 @@ class Off_Canvas_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_close_normal_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_close',
-			'selectors' => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_close',
+			'selectors'      => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -478,6 +516,22 @@ class Off_Canvas_Option extends Option_Abstract {
 			'segment' => 'style_close',
 		);
 
+		$this->options['st_close_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_close',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
 		$this->options['st_close_hover_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
@@ -486,19 +540,24 @@ class Off_Canvas_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button:hover'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button:hover svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button:hover svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_close_hover_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_close',
-			'selectors' => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button:hover',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_close',
+			'selectors'      => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button:not(.hover-gradient):hover, {{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button.hover-gradient:before',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -517,6 +576,42 @@ class Off_Canvas_Option extends Option_Abstract {
 		$this->options['st_close_tabs_end'] = array(
 			'type'    => 'control_tabs_end',
 			'segment' => 'style_close',
+		);
+
+		$this->options['st_close_width'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Width', 'jeg-elementor-kit' ),
+			'segment'    => 'style_close',
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 1000,
+				'step' => 1,
+			),
+			'units'      => array( 'px', '%' ),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button',
+			'attribute'  => 'width',
+			'separator'  => 'before',
+		);
+
+		$this->options['st_close_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_close',
+			'units'      => array( 'px' ),
+			'default'    => 20,
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 100,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button svg' => 'font-size: {{SIZE}}{{UNIT}};',
+				),
+			),
 		);
 
 		$this->options['st_close_alignment'] = array(
@@ -541,39 +636,11 @@ class Off_Canvas_Option extends Option_Abstract {
 			'selectors'  => '.jeg-elementor-kit.jkit-off-canvas .widget-heading',
 			'attribute'  => 'text-align',
 			'default'    => 'left',
-		);
-
-		$this->options['st_close_width'] = array(
-			'type'       => 'slider',
-			'title'      => esc_html__( 'Width', 'jeg-elementor-kit' ),
-			'segment'    => 'style_close',
-			'options'    => array(
-				'min'  => 0,
-				'max'  => 1000,
-				'step' => 1,
-			),
-			'units'      => array( 'px', '%' ),
-			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button',
-			'attribute'  => 'width',
-		);
-
-		$this->options['st_close_size'] = array(
-			'type'       => 'slider',
-			'title'      => esc_html__( 'Size', 'jeg-elementor-kit' ),
-			'segment'    => 'style_close',
-			'units'      => array( 'px' ),
-			'default'    => 20,
-			'options'    => array(
-				'min'  => 0,
-				'max'  => 100,
-				'step' => 1,
-			),
-			'responsive' => true,
-			'selectors'  => array(
-				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button'     => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button svg' => 'width: {{SIZE}}{{UNIT}};',
+			'dependency' => array(
+				array(
+					'field'    => 'st_close_position_absolute!',
+					'operator' => '==',
+					'value'    => 'absolute',
 				),
 			),
 		);
@@ -618,6 +685,113 @@ class Off_Canvas_Option extends Option_Abstract {
 			'units'     => array( 'px', '%', 'em' ),
 			'selectors' => '.jeg-elementor-kit.jkit-off-canvas .offcanvas-close-button',
 			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_close_position_absolute'] = array(
+			'type'         => 'checkbox',
+			'title'        => esc_html__( 'Position Absolute', 'jeg-elementor-kit' ),
+			'segment'      => 'style_close',
+			'return_value' => 'absolute',
+			'prefix_class' => 'jkit-close-position-',
+			'separator'    => 'before',
+		);
+
+		$this->options['st_close_position_horizontal_orientation'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Horizontal Orientation', 'jeg-elementor-kit' ),
+			'segment'    => 'style_close',
+			'options'    => array(
+				'left'  => array(
+					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-left',
+				),
+				'right' => array(
+					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-right',
+				),
+			),
+			'default'    => 'right',
+			'toggle'     => false,
+			'dependency' => array(
+				array(
+					'field'    => 'st_close_position_absolute',
+					'operator' => '==',
+					'value'    => 'absolute',
+				),
+			),
+		);
+
+		$this->options['st_close_position_horizontal_offset'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Offset', 'jeg-elementor-kit' ),
+			'segment'    => 'style_close',
+			'responsive' => true,
+			'units'      => array( 'px', '%', 'em' ),
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 100,
+				'step' => 1,
+			),
+			'default'    => 0,
+			'selectors'  => array(
+				'custom' => array( '{{WRAPPER}}.jkit-close-position-absolute .widget-heading' => '{{st_close_position_horizontal_orientation.VALUE}}: {{SIZE}}{{UNIT}};' ),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'st_close_position_absolute',
+					'operator' => '==',
+					'value'    => 'absolute',
+				),
+			),
+		);
+
+		$this->options['st_close_position_vertical_orientation'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Vertical Orientation', 'jeg-elementor-kit' ),
+			'segment'    => 'style_close',
+			'options'    => array(
+				'top'    => array(
+					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-top',
+				),
+				'bottom' => array(
+					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-bottom',
+				),
+			),
+			'default'    => 'top',
+			'toggle'     => false,
+			'dependency' => array(
+				array(
+					'field'    => 'st_close_position_absolute',
+					'operator' => '==',
+					'value'    => 'absolute',
+				),
+			),
+		);
+
+		$this->options['st_close_position_vertical_offset'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Offset', 'jeg-elementor-kit' ),
+			'segment'    => 'style_close',
+			'responsive' => true,
+			'units'      => array( 'px', '%', 'em' ),
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 100,
+				'step' => 1,
+			),
+			'default'    => 0,
+			'selectors'  => array(
+				'custom' => array( '{{WRAPPER}}.jkit-close-position-absolute .widget-heading' => '{{st_close_position_vertical_orientation.VALUE}}: {{SIZE}}{{UNIT}};' ),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'st_close_position_absolute',
+					'operator' => '==',
+					'value'    => 'absolute',
+				),
+			),
 		);
 
 		$this->options['st_panel_position'] = array(

@@ -2,8 +2,8 @@
 /**
  * Progress Bar Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 
@@ -45,7 +45,7 @@ class Progress_Bar_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Progress Bar', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Progress Bar', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Progress_Bar_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -437,6 +437,90 @@ class Progress_Bar_Option extends Option_Abstract {
 			'selectors' => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .number-percentage',
 		);
 
+		$this->options['st_percent_wrapper_width'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Width', 'jeg-elementor-kit' ),
+			'segment'    => 'style_percent',
+			'options'    => array(
+				'min'  => 1,
+				'max'  => 200,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar .skill-track .number-percentage-wrapper',
+			'attribute'  => 'width',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_progress_style',
+					'operator' => 'in',
+					'value'    => array( 'tooltip-style', 'tooltip-box', 'tooltip-circle', 'tooltip-rounded', 'ribbon', 'stripe' ),
+				),
+			),
+		);
+
+		$this->options['st_percent_wrapper_height'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Height', 'jeg-elementor-kit' ),
+			'segment'    => 'style_percent',
+			'options'    => array(
+				'min'  => 1,
+				'max'  => 200,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar .skill-track .number-percentage-wrapper',
+			'attribute'  => 'height',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_progress_style',
+					'operator' => 'in',
+					'value'    => array( 'tooltip-style', 'tooltip-box', 'tooltip-circle', 'tooltip-rounded', 'ribbon', 'stripe' ),
+				),
+			),
+		);
+
+		$this->options['st_percent_wrapper_top_position'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Top Position', 'jeg-elementor-kit' ),
+			'segment'    => 'style_percent',
+			'options'    => array(
+				'min'  => -200,
+				'max'  => 200,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar .skill-track .number-percentage-wrapper',
+			'attribute'  => 'top',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_progress_style',
+					'operator' => 'in',
+					'value'    => array( 'tooltip-style', 'tooltip-box', 'tooltip-circle', 'tooltip-rounded', 'stripe' ),
+				),
+			),
+		);
+
+		$this->options['st_percent_wrapper_right_position'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Right Position', 'jeg-elementor-kit' ),
+			'segment'    => 'style_percent',
+			'options'    => array(
+				'min'  => -200,
+				'max'  => 200,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-progress-bar .progress-group .progress-skill-bar .skill-bar .skill-track .number-percentage-wrapper',
+			'attribute'  => 'right',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_progress_style',
+					'operator' => 'in',
+					'value'    => array( 'tooltip-style', 'tooltip-box', 'tooltip-circle', 'tooltip-rounded', 'stripe' ),
+				),
+			),
+		);
+
 		$this->options['st_icon_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
@@ -445,7 +529,7 @@ class Progress_Bar_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.inner-content .progress-skill-bar .skill-bar .skill-track .skill-track-icon i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.inner-content .progress-skill-bar .skill-bar .skill-track .skill-track-icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.inner-content .progress-skill-bar .skill-bar .skill-track .skill-track-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -464,7 +548,7 @@ class Progress_Bar_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.inner-content .progress-skill-bar .skill-bar .skill-track .skill-track-icon i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.inner-content .progress-skill-bar .skill-bar .skill-track .skill-track-icon svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-progress-bar .progress-group.inner-content .progress-skill-bar .skill-bar .skill-track .skill-track-icon svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);

@@ -12,12 +12,14 @@ namespace Jeg\Customizer\Setting;
 class Default_Setting extends \WP_Customize_Setting {
 	/**
 	 * setting(section)(id)
+	 *
 	 * @var string pattern
 	 */
 	public static $lazy_pattern = '/^setting\((?P<section>[^\)]+)\)\((?P<id>[^\)]+)\)$/';
 
 	/**
 	 * Pattern for javascript
+	 *
 	 * @var string
 	 */
 	public static $lazy_js_pattern = 'setting\(([^)]+)\)\(([^)]+)\)';
@@ -45,7 +47,7 @@ class Default_Setting extends \WP_Customize_Setting {
 	 * @param string                $id An specific ID of the setting. Can be a
 	 *                                      theme mod or option name.
 	 *
-	 * @param array $args Setting arguments.
+	 * @param array                 $args Setting arguments.
 	 */
 	public function __construct( $manager, $id, $args = array() ) {
 		$keys = array_keys( get_object_vars( $this ) );

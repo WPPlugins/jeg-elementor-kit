@@ -245,7 +245,7 @@ class Ari_Color {
 	 * Figure out what mode we're using.
 	 *
 	 * @param string|array
-	 * @param string $color
+	 * @param string       $color
 	 *
 	 * @return string|null
 	 */
@@ -473,6 +473,7 @@ class Ari_Color {
 
 	/**
 	 * Calculates the red, green, blue values of an HSL color
+	 *
 	 * @see https://gist.github.com/brandonheyer/5254516
 	 */
 	private function from_hsl_array() {
@@ -487,7 +488,7 @@ class Ari_Color {
 		if ( $v > 0 ) {
 			$m       = $l + $l - $v;
 			$sv      = ( $v - $m ) / $v;
-			$h       *= 6.0;
+			$h      *= 6.0;
 			$sextant = floor( $h );
 			$fract   = $h - $sextant;
 			$vsf     = $v * $sv * $fract;

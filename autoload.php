@@ -2,7 +2,7 @@
 /**
  * Jeg Element Autoload
  *
- * @author Jegstudio
+ * @author Jegtheme
  * @since 1.0.0
  * @package jeg-element
  */
@@ -26,7 +26,6 @@ spl_autoload_register(
 		$class_name = 'class-' . $relative_class . '.php';
 		$class_name = str_replace( '_', '-', $class_name );
 		$file       = rtrim( $base_dir, '/' ) . '/' . $class_path . '/' . strtolower( $class_name );
-
 		if ( is_link( $file ) ) {
 			$file = readlink( $file );
 		}

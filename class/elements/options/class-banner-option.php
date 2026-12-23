@@ -2,8 +2,8 @@
 /**
  * Banner Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 2.4.0
  */
 
@@ -45,7 +45,7 @@ class Banner_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Banner', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Banner', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Banner_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -132,6 +132,35 @@ class Banner_Option extends Option_Abstract {
 			'type'    => 'imagesize',
 			'title'   => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
 			'segment' => 'segment_banner',
+		);
+
+		$this->options['sg_banner_image_loading'] = array(
+			'type'    => 'select',
+			'title'   => esc_html__( 'Image Loading', 'jeg-elementor-kit' ),
+			'segment' => 'segment_banner',
+			'default' => 'normal',
+			'options' => array(
+				'normal' => esc_html__( 'Normal Load', 'jeg-elementor-kit' ),
+				'lazy'   => esc_html__( 'Lazy Load', 'jeg-elementor-kit' ),
+			),
+		);
+
+		$this->options['sg_banner_image_fetchpriority'] = array(
+			'type'       => 'select',
+			'title'      => esc_html__( 'Fetch Priority', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_banner',
+			'default'    => 'auto',
+			'options'    => array(
+				'auto' => esc_html__( 'Auto', 'jeg-elementor-kit' ),
+				'high' => esc_html__( 'High', 'jeg-elementor-kit' ),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_banner_image_loading',
+					'operator' => '==',
+					'value'    => 'normal',
+				),
+			),
 		);
 
 		$this->options['sg_banner_title'] = array(

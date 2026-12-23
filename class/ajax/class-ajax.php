@@ -1,9 +1,9 @@
 <?php
 /**
- * Jeg Elementor Kit Class
+ * Jeg Kit Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.2.0
  */
 
@@ -27,6 +27,12 @@ class Ajax {
 	 * @var string
 	 */
 	private $endpoint = 'jkit-ajax-request';
+
+	/** @var string[] Built-in views intentionally exposed through this dispatcher. */
+	private $ajax_elements = array( 'jkit_post_block', 'jkit_post_list', 'jkit_product_grid', 'jkit_mailchimp' );
+
+	/** @var string|null Current built-in view registration, scoped to one call. */
+	private $element_name_ajax;
 
 	/**
 	 * Block ajax prefix
@@ -68,8 +74,10 @@ class Ajax {
 	 * Setup Hooks
 	 */
 	private function setup_hook() {
-		add_action( 'parse_request', array( $this, 'ajax_parse_request' ) );
+		add_action( 'parse_request', array( $this, 'element_ajax_parse_request' ) );
 		add_filter( 'query_vars', array( $this, 'ajax_query_vars' ) );
+
+		add_action( 'parse_request', array( $this, 'admin_ajax_parse_request' ) );
 
 		add_action( 'wp_ajax_jkit_create_element', array( $this, 'create_element' ) );
 		add_action( 'wp_ajax_jkit_delete_element', array( $this, 'delete_element' ) );
@@ -101,63 +109,103 @@ class Ajax {
 	 *
 	 * @param WP $wp Current WordPress environment instance (passed by reference).
 	 */
-	public function ajax_parse_request( $wp ) {
+	public function element_ajax_parse_request( $wp ) {
 		if ( array_key_exists( $this->endpoint, $wp->query_vars ) ) {
 			add_filter( 'wp_doing_ajax', array( $this, 'is_doing_ajax' ) );
 
-			$action         = $wp->query_vars['action'];
-			$element_prefix = self::$element_ajax_prefix;
-
-			if ( 0 === strpos( $action, $element_prefix ) ) {
-				$element_name = str_replace( $element_prefix, '', $action );
-				$this->element_ajax( $element_name );
-			}
-
-			if ( isset( $_POST['form_data'], $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['nonce'] ), jkit_get_nonce_identifier() ) ) {
-				if ( 'save_user_data' === $action ) {
-					// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
-					$this->save_user_data( jeg_sanitize_input_field( wp_unslash( $_POST['form_data'] ) ) );
-					// @codingStandardsIgnoreEnd
-					wp_send_json(
-						array(
-							'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
-						),
-						200
-					);
-				} elseif ( 'save_elements_enable' === $action ) {
-					// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
-					$this->save_elements_enable( jeg_sanitize_input_field( wp_unslash( $_POST['form_data'] ) ) );
-					// @codingStandardsIgnoreEnd
-					wp_send_json(
-						array(
-							'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
-						),
-						200
-					);
-				} elseif ( 'save_settings' === $action ) {
-					// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
-					$this->save_settings( jeg_sanitize_input_field( wp_unslash( $_POST['form_data'] ) ) );
-					// @codingStandardsIgnoreEnd
-					wp_send_json(
-						array(
-							'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
-						),
-						200
-					);
-				} elseif ( 'save_notfound' === $action ) {
-					$this->save_notfound( jeg_sanitize_input_field( wp_unslash( $_POST['form_data'] ) ) );
-
-					wp_send_json(
-						array(
-							'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
-						),
-						200
-					);
+			if ( isset( $wp->query_vars['action'] ) ) {
+				$action         = $wp->query_vars['action'];
+				$element_prefix = self::$element_ajax_prefix;
+				if ( ! is_string( $action ) || '' === $action ) {
+					$this->reject_element_ajax();
+					return;
 				}
-			}
 
-			do_action( 'jkit_elements_ajax_' . $action );
-			exit;
+				if ( 0 === strpos( $action, $element_prefix ) ) {
+					$element_name = substr( $action, strlen( $element_prefix ) );
+					if ( in_array( $element_name, $this->ajax_elements, true ) ) {
+						$this->element_ajax( $element_name );
+					} elseif ( false === has_action( 'jkit_elements_ajax_' . $action ) ) {
+						$this->reject_element_ajax();
+						return;
+					}
+				}
+
+				do_action( 'jkit_elements_ajax_' . $action );
+			}
+		}
+	}
+
+	/** Reject malformed/unknown built-in actions without exposing dispatch details. */
+	private function reject_element_ajax() {
+		nocache_headers();
+		wp_send_json_error(
+			array(
+				'code'    => 'jkit_invalid_public_query',
+				'message' => __( 'Unable to load content. Please try again.', 'jeg-elementor-kit' ),
+			),
+			400
+		);
+	}
+
+	/**
+	 * Parse ajax request handler
+	 *
+	 * @param WP $wp Current WordPress environment instance (passed by reference).
+	 */
+	public function admin_ajax_parse_request( $wp ) {
+		if ( array_key_exists( $this->endpoint, $wp->query_vars ) ) {
+			add_filter( 'wp_doing_ajax', array( $this, 'is_doing_ajax' ) );
+
+			if ( isset( $wp->query_vars['action'] ) ) {
+				$action = $wp->query_vars['action'];
+
+				if ( isset( $_POST['form_data'], $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['nonce'] ), jkit_get_nonce_identifier( 'dashboard' ) ) && current_user_can( 'edit_theme_options' ) ) {
+					if ( 'save_user_data' === $action ) {
+						// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_array
+						$this->save_user_data( jeg_sanitize_array( wp_unslash( $_POST['form_data'] ) ) );
+						// @codingStandardsIgnoreEnd
+						wp_send_json(
+							array(
+								'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
+							),
+							200
+						);
+					} elseif ( 'save_elements_enable' === $action ) {
+						// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_array
+						$this->save_elements_enable( jeg_sanitize_array( wp_unslash( $_POST['form_data'] ) ) );
+						// @codingStandardsIgnoreEnd
+						wp_send_json(
+							array(
+								'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
+							),
+							200
+						);
+					} elseif ( 'save_settings' === $action ) {
+						// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_array
+						$this->save_settings( jeg_sanitize_array( wp_unslash( $_POST['form_data'] ) ) );
+						// @codingStandardsIgnoreEnd
+						wp_send_json(
+							array(
+								'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
+							),
+							200
+						);
+					} elseif ( 'save_notfound' === $action ) {
+						$this->save_notfound( jeg_sanitize_array( wp_unslash( $_POST['form_data'] ) ) );
+
+						wp_send_json(
+							array(
+								'message' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
+							),
+							200
+						);
+					}
+				}
+
+				do_action( 'jkit_elements_ajax_' . $action );
+				exit;
+			}
 		}
 	}
 
@@ -168,14 +216,24 @@ class Ajax {
 	 * @return mixed
 	 */
 	public function element_ajax( $element_ajax ) {
+		if ( ! in_array( $element_ajax, $this->ajax_elements, true ) ) {
+			return null;
+		}
+		if ( 'jkit_product_grid' === $element_ajax && ! class_exists( 'WC_Query' ) ) {
+			$this->reject_element_ajax();
+			return null;
+		}
+		$previous = $this->element_name_ajax;
 		$this->element_name_ajax = $element_ajax;
 		add_filter( 'jeg_register_elements', array( $this, 'register_ajax_element' ) );
-		$instance = $this->manager->get_element_view( $element_ajax );
-
-		if ( $instance instanceof View_Abstract ) {
-			$instance->ajax_request();
-		} else {
-			return null;
+		try {
+			$instance = $this->manager->get_element_view( $element_ajax );
+			if ( $instance instanceof View_Abstract ) {
+				$instance->ajax_request();
+			}
+		} finally {
+			remove_filter( 'jeg_register_elements', array( $this, 'register_ajax_element' ) );
+			$this->element_name_ajax = $previous;
 		}
 	}
 
@@ -186,6 +244,9 @@ class Ajax {
 	 * @return array
 	 */
 	public function register_ajax_element( $elements ) {
+		if ( ! in_array( $this->element_name_ajax, $this->ajax_elements, true ) ) {
+			return $elements;
+		}
 		$name      = str_replace( 'jkit_', '', $this->element_name_ajax );
 		$namespace = '\Jeg\Elementor_Kit\Elements';
 
@@ -225,13 +286,53 @@ class Ajax {
 	 * @param array $data User data.
 	 */
 	public function save_user_data( $data ) {
-		$save = array(
-			'mailchimp' => array(
-				'api_key' => isset( $data['mailchimp_api_key'] ) ? $data['mailchimp_api_key'] : '',
-			),
-		);
+		if ( isset( $data['mailchimp_api_key'] ) ) {
+			$save = array(
+				'mailchimp' => array(
+					'api_key' => $data['mailchimp_api_key'],
+				),
+			);
 
-		update_option( 'jkit_user_data', $save );
+			$split = explode( '-', $data['mailchimp_api_key'] );
+
+			if ( '' !== $data['mailchimp_api_key'] && ( ! isset( $split[1] ) || empty( $split[1] ) || preg_match( '/^.*\..+$/', $split[1] ) ) ) {
+				wp_send_json(
+					array(
+						'message' => esc_html__( 'API Key is Invalid.', 'jeg-elementor-kit' ),
+					),
+					400
+				);
+			}
+
+			if ( isset( $split[1] ) ) {
+				$dc = $split[1];
+
+				$response = wp_remote_request(
+					'https://' . $dc . '.api.mailchimp.com/3.0/?fields=account_id',
+					array(
+						'method'  => 'GET',
+						'headers' =>
+							array(
+								'Authorization' => sprintf( 'Basic %s', base64_encode( 'mc4wp:' . $data['mailchimp_api_key'] ) ),
+							),
+						'timeout' => 30,
+					)
+				);
+
+				$mc_response = json_decode( wp_remote_retrieve_body( $response ) );
+			}
+
+			if ( '' === $data['mailchimp_api_key'] || is_object( $mc_response ) && property_exists( $mc_response, 'account_id' ) ) {
+				update_option( 'jkit_user_data', $save );
+			} else {
+				wp_send_json(
+					array(
+						'message' => $mc_response ? $mc_response->detail : 'API Key is Invalid',
+					),
+					$mc_response ? $mc_response->status : 400
+				);
+			}
+		}
 	}
 
 	/**
@@ -260,7 +361,7 @@ class Ajax {
 	 * Find Taxonomy
 	 */
 	public function find_taxonomy() {
-		if ( $this->is_nonce_valid() ) {
+		if ( $this->is_nonce_valid( 'dashboard' ) && current_user_can( 'edit_theme_options' ) ) {
 			$result = array();
 			$query  = sanitize_text_field( wp_unslash( $_POST['query'] ) );
 			$slug   = isset( $_POST['slug'] ) ? sanitize_text_field( wp_unslash( $_POST['slug'] ) ) : '';
@@ -301,7 +402,7 @@ class Ajax {
 	 * Find all post type
 	 */
 	public function find_posts() {
-		if ( $this->is_nonce_valid() ) {
+		if ( $this->is_nonce_valid( 'dashboard' ) && current_user_can( 'edit_theme_options' ) ) {
 			$query = sanitize_text_field( wp_unslash( $_REQUEST['query'] ) );
 
 			add_filter(
@@ -353,7 +454,7 @@ class Ajax {
 	 * Find Author
 	 */
 	public function find_author() {
-		if ( $this->is_nonce_valid() ) {
+		if ( $this->is_nonce_valid( 'dashboard' ) && current_user_can( 'edit_theme_options' ) ) {
 			$values = '';
 
 			if ( isset( $_POST['value'] ) && $_POST['value'] ) {
@@ -370,32 +471,43 @@ class Ajax {
 	 *
 	 * @return bool
 	 */
-	public function is_nonce_valid() {
-		return isset( $_POST['action'], $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['nonce'] ), jkit_get_nonce_identifier() );
+	public function is_nonce_valid( $slug = '' ) {
+		return isset( $_POST['action'], $_POST['nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['nonce'] ), jkit_get_nonce_identifier( $slug ) );
 	}
 
 	/**
 	 * Clone
 	 */
 	public function clone_element() {
-		if ( $this->is_nonce_valid() ) {
-			$data    = jeg_sanitize_input_field( $_POST );
+		if ( $this->is_nonce_valid( 'dashboard' ) && current_user_can( 'edit_theme_options' ) ) {
+			$data      = jeg_sanitize_array( $_POST );
+			$post_type = sanitize_key( $data['type'] );
+
+			if ( jkit_is_free_header_footer_template_limit_reached( $post_type ) ) {
+				wp_send_json_error(
+					array(
+						'code'         => 'jkit_template_limit_reached',
+						'show_pricing' => true,
+						'message'      => esc_html__( 'Upgrade to Pro to create more header or footer templates.', 'jeg-elementor-kit' ),
+					)
+				);
+			}
+
 			$post_id = $this->duplicate_element( $data['id'] );
 
-			$published = jkit_get_element_data( $_POST['type'] )['publish'];
+			$published = jkit_get_element_data( $post_type )['publish'];
 			$keys      = jkit_extract_ids( $published );
 			$keys      = jkit_remove_array( $post_id, $keys );
 			array_unshift( $keys, $post_id );
 			$this->update_post_sequence( $keys );
 
-			$element = apply_filters( 'jkit_element_data_clone', jkit_get_element_data( $_POST['type'] ), $_POST['type'], $_POST['page'] );
+			$element = apply_filters( 'jkit_element_data_clone', jkit_get_element_data( $post_type ), $post_type, $_POST['page'] );
 			wp_send_json_success( $element );
 		}
 	}
 
-
 	/**
-	 * JKit Update Sequence
+	 * Jeg Kit Update Sequence
 	 *
 	 * @param $ids
 	 */
@@ -409,7 +521,6 @@ class Ajax {
 			);
 		}
 	}
-
 
 	/**
 	 * Duplicate Element
@@ -443,11 +554,22 @@ class Ajax {
 	 * Create Element
 	 */
 	public function create_element() {
-		if ( $this->is_nonce_valid() ) {
-			$post_type = sanitize_key($_POST['type']);
+		if ( $this->is_nonce_valid( 'dashboard' ) && current_user_can( 'edit_theme_options' ) ) {
+			$post_type = sanitize_key( $_POST['type'] );
+
+			if ( jkit_is_free_header_footer_template_limit_reached( $post_type ) ) {
+				wp_send_json_error(
+					array(
+						'code'         => 'jkit_template_limit_reached',
+						'show_pricing' => true,
+						'message'      => esc_html__( 'Upgrade to Pro to create more header or footer templates.', 'jeg-elementor-kit' ),
+					)
+				);
+			}
+
 			$published = jkit_get_element_data( $post_type )['publish'];
 			$keys      = jkit_extract_ids( $published );
-			$data      = jeg_sanitize_input_field( $_POST ['data'] );
+			$data      = jeg_sanitize_array( $_POST['data'] );
 			$condition = isset( $data['condition'] ) ? $data['condition'] : '';
 			$post_args = array(
 				'post_title'  => $data['option']['title'],
@@ -456,22 +578,22 @@ class Ajax {
 				'meta_input'  => array(
 					'_elementor_edit_mode'     => 'builder',
 					'_elementor_template_type' => 'page',
-					'_elementor_data'          => array(),
+					'_elementor_data'          => json_encode( array() ),
 					'_wp_page_template'        => 'elementor_canvas',
 				),
 			);
 			$meta      = null;
 
 			if ( isset( $post_type ) && 'jkit-template' === $post_type ) {
-				$page = sanitize_key($_POST['page']);
+				$page                                          = sanitize_key( $_POST['page'] );
 				$post_args['meta_input']['_wp_page_template']  = 'elementor_header_footer';
 				$post_args['meta_input']['jkit-template-type'] = $page;
-				$meta = $page;
-			};
+				$meta                                          = $page;
+			}
 
 			$post_id = wp_insert_post( $post_args );
 
-			update_post_meta( $post_id, sanitize_key(Dashboard::$jkit_condition), $condition );
+			update_post_meta( $post_id, sanitize_key( Dashboard::$jkit_condition ), $condition );
 			array_unshift( $keys, $post_id );
 			$this->update_post_sequence( $keys );
 
@@ -485,8 +607,8 @@ class Ajax {
 	 * Detail Element
 	 */
 	public function detail_element() {
-		if ( $this->is_nonce_valid() ) {
-			$data   = jeg_sanitize_input_field( $_POST );
+		if ( $this->is_nonce_valid( 'dashboard' ) && current_user_can( 'edit_theme_options' ) ) {
+			$data   = jeg_sanitize_array( $_POST );
 			$result = $this->get_fields( $data['id'], $data['page'] );
 			wp_send_json_success( $result );
 		}
@@ -552,10 +674,10 @@ class Ajax {
 	 * Update Element
 	 */
 	public function update_element() {
-		if ( $this->is_nonce_valid() ) {
-			$data		= jeg_sanitize_input_field( $_POST )['data'];
-			$condition	= isset( $data['condition'] ) ? $data['condition'] : '';
-			$post_id	= sanitize_post_field('post_id', $_POST['id'], $_POST['id']);
+		if ( $this->is_nonce_valid( 'dashboard' ) && current_user_can( 'edit_theme_options' ) ) {
+			$data      = jeg_sanitize_array( $_POST )['data'];
+			$condition = isset( $data['condition'] ) ? $data['condition'] : '';
+			$post_id   = sanitize_post_field( 'post_id', $_POST['id'], $_POST['id'] );
 			wp_update_post(
 				array(
 					'ID'         => $post_id,
@@ -563,7 +685,7 @@ class Ajax {
 				)
 			);
 
-			update_post_meta( $post_id, sanitize_key(Dashboard::$jkit_condition), $condition );
+			update_post_meta( $post_id, sanitize_key( Dashboard::$jkit_condition ), $condition );
 			wp_send_json_success( $condition );
 		}
 		wp_send_json_error();
@@ -573,8 +695,8 @@ class Ajax {
 	 * Delete Element
 	 */
 	public function delete_element() {
-		if ( $this->is_nonce_valid() ) {
-			$data = jeg_sanitize_input_field( $_POST );
+		if ( $this->is_nonce_valid( 'dashboard' ) && current_user_can( 'edit_theme_options' ) ) {
+			$data = jeg_sanitize_array( $_POST );
 			wp_delete_post( $data['id'], true );
 			wp_send_json_success( $data );
 		}
@@ -585,8 +707,8 @@ class Ajax {
 	 * Update Sequence
 	 */
 	public function update_sequence() {
-		if ( $this->is_nonce_valid() ) {
-			$data = jeg_sanitize_input_field( $_POST );
+		if ( $this->is_nonce_valid( 'dashboard' ) && current_user_can( 'edit_theme_options' ) ) {
+			$data = jeg_sanitize_array( $_POST );
 
 			if ( isset( $data['publish'] ) && count( $data['publish'] ) ) {
 				foreach ( $data['publish'] as $key => $id ) {

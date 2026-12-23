@@ -2,8 +2,8 @@
 /**
  * Fun Fact View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 
@@ -21,7 +21,7 @@ class Fun_Fact_View extends View_Abstract {
 	 * @return bool
 	 */
 	public function build_content() {
-		$title_tag            = isset( $this->attribute['sg_setting_html_tag'] ) && ! empty( $this->attribute['sg_setting_html_tag'] ) ? esc_attr( $this->attribute['sg_setting_html_tag'] ) : 'h2';
+		$title_tag            = isset( $this->attribute['sg_setting_html_tag'] ) && ! empty( $this->attribute['sg_setting_html_tag'] ) ? \Elementor\Utils::validate_html_tag( $this->attribute['sg_setting_html_tag'] ) : 'h2';
 		$title                = esc_attr( $this->attribute['sg_content_title'] );
 		$alignment            = esc_attr( $this->attribute['sg_setting_alignment'] );
 		$hover_direction      = esc_attr( $this->attribute['st_background_hover_direction'] );
@@ -32,7 +32,7 @@ class Fun_Fact_View extends View_Abstract {
 		$icon = 'none' !== $icon_type ? '<div class="icon elementor-animation-' . $icon_hover_animation . '">' . $this->render_icon() . '</div>' : '';
 
 		$output =
-		'<div class=fun-fact-inner>' . $icon . '
+			'<div class=fun-fact-inner>' . $icon . '
             <div class="content">
                 <div class="number-wrapper">' . $this->render_number() . '</div>
                 <' . $title_tag . ' class="title">' . $title . '</' . $title_tag . '>
@@ -54,7 +54,7 @@ class Fun_Fact_View extends View_Abstract {
 			$icon = $this->render_icon_element( $this->attribute['sg_icon_choose'] );
 		} elseif ( 'image' === $this->attribute['sg_icon_type'] ) {
 			$image_size = $this->attribute['sg_icon_image_size_imagesize_size'];
-			$icon       = $this->render_image_element( $this->attribute['sg_icon_image'], $image_size );
+			$icon       = $this->render_widget_image_element( $this->attribute['sg_icon_image'], $image_size, 'sg_icon_image' );
 		}
 
 		return $icon;
@@ -66,11 +66,14 @@ class Fun_Fact_View extends View_Abstract {
 	 * @return string
 	 */
 	private function render_number() {
-		$super = 'yes' === $this->attribute['sg_setting_enable_super'] ? '<sup class="super">' . esc_attr( $this->attribute['sg_content_super'] ) . '</sup>' : '';
+		$animation_duration = isset( $this->attribute['sg_setting_number_aniamtion_duration']['size'] ) ? esc_attr( $this->attribute['sg_setting_number_aniamtion_duration']['size'] ) : 3500;
+		$super              = 'yes' === $this->attribute['sg_setting_enable_super'] ? '<sup class="super">' . esc_attr( $this->attribute['sg_content_super'] ) . '</sup>' : '';
+		$prefix             = '<span class="prefix">' . esc_html( $this->attribute['sg_content_number_prefix'] ) . '</span>';
+		$suffix             = '<span class="suffix">' . esc_html( $this->attribute['sg_content_number_suffix'] ) . '</span>';
 
-		return $this->attribute['sg_content_number_prefix'] . '
-        <span class="number" data-value="' . esc_attr( $this->attribute['sg_content_number'] ) . '" data-animation-duration="3500">0</span>
-        ' . $this->attribute['sg_content_number_suffix'] . $super;
+		return $prefix . '
+        <span class="number" data-value="' . esc_attr( $this->attribute['sg_content_number'] ) . '" data-animation-duration="' . $animation_duration . '">0</span>
+        ' . $suffix . $super;
 	}
 
 	/**

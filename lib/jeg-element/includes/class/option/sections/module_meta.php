@@ -8,11 +8,15 @@ $options[] = array(
 	'type'        => 'jeg-alert',
 	'default'     => 'info',
 	'label'       => esc_html__( 'Notice', 'jeg-elementor-kit' ),
-	'description' => wp_kses( __(
-		'<ul>
+	'description' => wp_kses(
+		__(
+			'<ul>
             <li>Every element will behave differently when option changed depend on default meta on each element</li>
         </ul>',
-		'jeg-elementor-kit' ), wp_kses_allowed_html() ),
+			'jeg-elementor-kit'
+		),
+		wp_kses_allowed_html()
+	),
 );
 
 $options[] = array(
@@ -38,7 +42,7 @@ $options[] = array(
 			'setting'  => 'jeg[show_block_meta]',
 			'operator' => '==',
 			'value'    => true,
-		)
+		),
 	),
 );
 
@@ -55,7 +59,7 @@ $options[] = array(
 			'setting'  => 'jeg[show_block_meta]',
 			'operator' => '==',
 			'value'    => true,
-		)
+		),
 	),
 );
 
@@ -81,7 +85,7 @@ $options[] = array(
 			'setting'  => 'jeg[show_block_meta_date]',
 			'operator' => '==',
 			'value'    => true,
-		)
+		),
 	),
 );
 
@@ -98,7 +102,7 @@ $options[] = array(
 			'setting'  => 'jeg[show_block_meta]',
 			'operator' => '==',
 			'value'    => true,
-		)
+		),
 	),
 );
 

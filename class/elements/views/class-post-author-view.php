@@ -2,8 +2,8 @@
 /**
  * Post Author View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.5.0
  */
 
@@ -27,7 +27,7 @@ class Post_Author_View extends View_Abstract {
 
 			if ( ! empty( $author ) ) {
 				$link_to   = $this->attribute['sg_author_link_to'];
-				$html_tag  = esc_attr( $this->attribute['sg_author_html_tag'] );
+				$html_tag  = \Elementor\Utils::validate_html_tag( $this->attribute['sg_author_html_tag'] );
 				$animation = ! empty( $this->attribute['st_author_hover_animation'] ) ? 'elementor-animation-' . esc_attr( $this->attribute['st_author_hover_animation'] ) : '';
 
 				switch ( $link_to ) {
@@ -88,7 +88,7 @@ class Post_Author_View extends View_Abstract {
 				$author = get_the_author_meta( 'user_login', $post->post_author );
 				break;
 			case 'user_bio':
-				$author = get_the_author_meta( 'description', $post->post_author );
+				$author = wp_kses( get_the_author_meta( 'description', $post->post_author ), wp_kses_allowed_html( 'pre_user_description' ) );
 				break;
 			case 'user_image':
 				$author = get_avatar( get_the_author_meta( 'email', $post->post_author ), 256 );

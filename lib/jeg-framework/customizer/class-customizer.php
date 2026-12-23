@@ -156,7 +156,7 @@ class Customizer {
 		if ( array_key_exists( $this->endpoint, $wp->query_vars ) ) {
 			add_filter( 'wp_doing_ajax', '__return_true' );
 
-			if ( isset( $wp->query_vars['nonce'] ) && wp_verify_nonce( $wp->query_vars['nonce'], $this->endpoint ) ) {
+			if ( current_user_can('customize') && isset( $wp->query_vars['nonce'] ) && wp_verify_nonce( $wp->query_vars['nonce'], $this->endpoint ) ) {
 				if ( isset( $wp->query_vars['sections'] ) ) {
 					$section = $wp->query_vars['sections'];
 					$this->get_lazy_section_control( $section );
@@ -557,7 +557,6 @@ class Customizer {
 				$results[ $section_id ] = $this->compose_lazy_fields( $section, $section_id );
 			}
 		}
-
 		wp_send_json_success( $results );
 	}
 

@@ -127,7 +127,7 @@ class Form_Meta_Box {
 	 * @param int $post_id Post ID.
 	 */
 	public function save( $post_id ) {
-		if ( isset( $_POST[ $this->meta_box_id ] ) && wp_verify_nonce( sanitize_key( $_POST[ $this->meta_box_id ]['nonce'] ), $this->meta_box_id ) ) {
+		if ( current_user_can( 'edit_posts', 'edit_pages' ) && isset( $_POST[ $this->meta_box_id ] ) && wp_verify_nonce( sanitize_key( $_POST[ $this->meta_box_id ]['nonce'] ), $this->meta_box_id ) ) {
 			$data = $this->sanitize_value( wp_unslash( $_POST[ $this->meta_box_id ] ) );
 
 			if ( is_null( $data ) ) {
@@ -167,7 +167,7 @@ class Form_Meta_Box {
 				}
 			} else {
 				if ( jeg_is_json( $value ) ) {
-					$value = json_decode( urldecode( $value ) );
+					$value = json_decode( urldecode( $value ), true );
 				}
 
 				if ( is_object( $value ) ) {
@@ -175,7 +175,7 @@ class Form_Meta_Box {
 				}
 
 				if ( is_array( $value ) ) {
-					$values[ $key ] = jeg_sanitize_input_field( $value );
+					$values[ $key ] = jeg_sanitize_array( $value );
 				} else {
 					$values[ $key ] = sanitize_text_field( $value );
 				}
@@ -307,6 +307,7 @@ class Form_Meta_Box {
 			$this->fields[ $key ]['nonce']       = isset( $field['nonce'] ) ? $field['nonce'] : '';
 			$this->fields[ $key ]['sanitize']    = isset( $field['sanitize'] ) ? $field['sanitize'] : '';
 			$this->fields[ $key ]['mime_type']   = isset( $field['mime_type'] ) ? $field['mime_type'] : '';
+			$this->fields[ $key ]['raw_data']    = isset( $field['raw_data'] ) ? $field['raw_data'] : false;
 			$this->fields[ $key ]['single_meta'] = isset( $field['single_meta'] ) ? $field['single_meta'] : false;
 
 			if ( 'image' === $field['type'] ) {
@@ -338,25 +339,30 @@ class Form_Meta_Box {
 				if ( is_array( $value ) ) {
 					$temporary_value = array();
 					foreach ( $value as $id => $val ) {
+						if ( ! is_array( $val ) ) {
+							continue;
+						}
+
 						$temporary = array();
 						foreach ( $field['fields'] as $field_key => $field_detail ) {
-							$temporary[ $field_key ] = $val[ $field_key ];
+							$field_value              = isset( $val[ $field_key ] ) ? $val[ $field_key ] : '';
+							$temporary[ $field_key ] = $field_value;
 
 							if ( 'image' === $field_detail['type'] ) {
-								$image = wp_get_attachment_image_src( $val[ $field_key ], 'full' );
+								$image = wp_get_attachment_image_src( $field_value, 'full' );
 
 								$temporary[ $field_key ] = array(
-									'url' => $image[0],
-									'id'  => $val[ $field_key ],
+									'url' => isset( $image[0] ) ? $image[0] : '',
+									'id'  => $field_value,
 								);
 							}
 
 							if ( 'upload' === $field_detail['type'] ) {
-								$file = basename( wp_get_attachment_url( $val[ $field_key ] ) );
+								$file = basename( wp_get_attachment_url( $field_value ) );
 
 								$temporary[ $field_key ] = array(
 									'filename' => $file,
-									'id'       => $val[ $field_key ],
+									'id'       => $field_value,
 								);
 							}
 						}
@@ -375,6 +381,31 @@ class Form_Meta_Box {
 	 * Enqueue Script
 	 */
 	public function enqueue_script() {
+		global $wp_meta_boxes;
+
+		$screen = get_current_screen();
+
+		if ( ! $screen || empty( $wp_meta_boxes[ $screen->id ] ) ) {
+			return;
+		}
+
+		// init() registers the configured post types/screens. Check this instance's
+		// actual callback, including boxes moved to another context or priority.
+		foreach ( $wp_meta_boxes[ $screen->id ] as $context ) {
+			foreach ( $context as $boxes ) {
+				$box_id = $this->meta_box_id . '_meta_box';
+				if ( isset( $boxes[ $box_id ]['callback'] ) && array( $this, 'meta_box' ) === $boxes[ $box_id ]['callback'] ) {
+					$this->enqueue_assets();
+					return;
+				}
+			}
+		}
+	}
+
+	/**
+	 * Enqueue assets for a registered or directly rendered metabox.
+	 */
+	private function enqueue_assets() {
 		wp_enqueue_media();
 		wp_enqueue_script( 'jeg-form-meta-box-script', JEG_URL . '/assets/js/form/meta-box-container.js', array( 'jeg-form-builder-script' ), jeg_get_version(), true );
 	}
@@ -400,6 +431,11 @@ class Form_Meta_Box {
 	 * Render meta_box
 	 */
 	public function meta_box() {
+		// Custom admin pages may register/render their boxes after admin_enqueue_scripts.
+		if ( 'normal' === $this->type || 'tabbed' === $this->type ) {
+			$this->enqueue_assets();
+		}
+
 		if ( 'normal' === $this->type ) {
 			?>
 			<div class="meta_box-holder" id="<?php echo esc_html( $this->meta_box_id ); ?>"></div>
@@ -420,16 +456,22 @@ class Form_Meta_Box {
 	 * Render meta_box script
 	 */
 	public function meta_box_script() {
-		wp_localize_script( 'jeg-form-meta-box-script', 'jegMetaboxData', array(
-			wp_json_encode(array(
-				'id' => $this->meta_box_id,
-				'type' => $this->type,
-				'data' => array(
-					'segments' =>  $this->segments,
-					'fields' => $this->fields,
+		wp_localize_script(
+			'jeg-form-meta-box-script',
+			'jegMetaboxData',
+			array(
+				wp_json_encode(
+					array(
+						'id'   => $this->meta_box_id,
+						'type' => $this->type,
+						'data' => array(
+							'segments' => $this->segments,
+							'fields'   => $this->fields,
+						),
+					)
 				),
-			)) 
-		));
+			)
+		);
 		?>
 		<input type="hidden" name="<?php echo esc_html( $this->meta_box_id . '[nonce]' ); ?>" value="<?php echo esc_attr( wp_create_nonce( $this->meta_box_id ) ); ?>">
 		<?php

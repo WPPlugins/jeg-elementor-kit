@@ -2,8 +2,8 @@
 /**
  * Post Date Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.5.0
  */
 
@@ -45,7 +45,7 @@ class Post_Date_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Post Date', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Post Date', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Post_Date_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit - Single Post', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Single Post', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -163,6 +163,7 @@ class Post_Date_Option extends Option_Abstract {
 				'none'   => esc_html__( 'None', 'jeg-elementor-kit' ),
 				'home'   => esc_html__( 'Home URL', 'jeg-elementor-kit' ),
 				'post'   => esc_html__( 'Post URL', 'jeg-elementor-kit' ),
+				'date'   => esc_html__( 'Date URL', 'jeg-elementor-kit' ),
 				'custom' => esc_html__( 'Custom URL', 'jeg-elementor-kit' ),
 			),
 		);

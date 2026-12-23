@@ -2,8 +2,8 @@
 /**
  * Product Grid View Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 2.4.0
  */
 
@@ -17,11 +17,15 @@ namespace Jeg\Elementor_Kit\Elements\Views;
 class Product_Grid_View extends View_WooCommerce_Abstract {
 	/**
 	 * Post Loop
+	 *
+	 * @var $post
 	 */
 	protected $post = null;
 
 	/**
 	 * Product Class
+	 *
+	 * @var $product
 	 */
 	protected $product = null;
 
@@ -55,12 +59,10 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 	 * Ajax request handler
 	 */
 	public function ajax_request() {
-		// @codingStandardsIgnoreStart sanitize value using jeg_sanitize_input_field
-		$attr        = jeg_sanitize_input_field( $_REQUEST['data'] );
-		// @codingStandardsIgnoreEnd
+		$attr        = $this->get_public_ajax_request( true );
 		$query_param = $this->build_ajax_query( $attr );
 		$query_param = $this->filter_wc_post_attribute( $query_param );
-		$results     = $this->build_query( $query_param );
+		$results     = $this->build_public_query( $query_param );
 		$this->wc_query->remove_ordering_args();
 
 		$this->set_attribute( $attr['attr'] );
@@ -87,6 +89,7 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 	 */
 	public function get_ajax_param() {
 		return array(
+			'lang',
 			'post_type',
 			'number_post',
 			'post_offset',
@@ -106,10 +109,15 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 			'pagination_icon_position',
 			'sg_content_column',
 			'sg_content_show_element',
+			'sg_content_show_button',
 			'sg_content_sorting',
 			'sg_content_image_heading',
 			'sg_content_image_size',
 			'sg_content_image_size_imagesize_size',
+			'sg_content_image_loading',
+			'sg_content_image_fetchpriority',
+			'sg_content_image_alt_source',
+			'sg_content_image_alt',
 			'sg_content_sale',
 			'sg_content_percentage',
 		);
@@ -130,6 +138,9 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 		$show_sorting = isset( $this->attribute['sg_content_sorting'] ) && 'yes' === $this->attribute['sg_content_sorting'];
 
 		if ( $show_sorting ) {
+			$sorting_icon = function_exists( 'jkit_render_icon_markup' ) ? jkit_render_icon_markup( 'jki-chevron-down-light' ) : '';
+			$sorting_icon = '' !== $sorting_icon ? $sorting_icon : '<i class="jki jki-chevron-down-light" aria-hidden="true"></i>';
+
 			$template .=
 			'<div class="product-order">
 				<select class="orderby">
@@ -140,6 +151,7 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 					<option value="price_high">' . esc_html__( 'Sort by price: low to high', 'jeg-elementor-kit' ) . '</option>
 					<option value="price_low">' . esc_html__( 'Sort by price: high to low', 'jeg-elementor-kit' ) . '</option>
 				</select>
+				<span class="product-order-icon">' . $sorting_icon . '</span>
 			</div>';
 		}
 
@@ -159,6 +171,7 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 	 */
 	public function build_column( $results ) {
 		$template_product = '';
+		$this->reset_widget_loop_image_priority();
 
 		foreach ( $results as $post ) {
 			$this->post    = get_post( $post );
@@ -183,7 +196,9 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 		$orders  = explode( ',', $this->attribute['sg_content_show_element'] );
 
 		foreach ( $orders as $order ) {
-			$content .= call_user_func( array( $this, 'render_' . $order ) );
+			if ( method_exists( $this, 'render_' . $order ) ) {
+				$content .= call_user_func( array( $this, 'render_' . $order ) );
+			}
 		}
 
 		return $content;
@@ -200,7 +215,8 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 	 * Render Product Title
 	 */
 	public function render_title() {
-		return '<h2 class="product-title">' . get_the_title( $this->post ) . '</h2>';
+		$tag = \Elementor\Utils::validate_html_tag( $this->attribute['sg_content_title_html_tag'] );
+		return '<' . $tag . ' class="product-title">' . get_the_title( $this->post ) . '</' . $tag . '>';
 	}
 
 	/**
@@ -208,7 +224,13 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 	 */
 	public function render_image() {
 		$sale    = $this->render_onsale();
-		$image   = $this->product->get_image( $this->attribute['sg_content_image_size_imagesize_size'], array( 'class' => 'wp-post-image product-image' ) );
+		$attr    = array_merge(
+			array(
+				'class' => 'wp-post-image product-image',
+			),
+			$this->get_widget_loop_image_attributes( $this->attribute, 'sg_content_image' )
+		);
+		$image   = $this->product->get_image( $this->attribute['sg_content_image_size_imagesize_size'], $attr );
 		$content = '<div class="product-link">' . $sale . $image . '</div>';
 
 		return $content;
@@ -246,10 +268,14 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 
 					if ( ! empty( $price_percentage ) ) {
 						asort( $price_percentage );
-						$percentage = $price_percentage[0] . '%';
+						$price_percentage = array_unique( $price_percentage );
+
+						$first_element = reset( $price_percentage );
+						$percentage    = $first_element . '%';
 
 						if ( count( $price_percentage ) > 1 ) {
-							$percentage .= '-' . end( $price_percentage ) . '%';
+							$last_element = end( $price_percentage );
+							$percentage  .= '-' . $last_element . '%';
 						}
 
 						$content .= '<span class="onsale percent ' . $class . '">' . $percentage . '</span>';
@@ -302,6 +328,10 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 	 * Render Button
 	 */
 	public function render_button() {
+		if ( isset( $this->attribute['sg_content_show_button'] ) && 'yes' !== $this->attribute['sg_content_show_button'] ) {
+			return '';
+		}
+
 		$class = implode(
 			' ',
 			array(
@@ -319,11 +349,15 @@ class Product_Grid_View extends View_WooCommerce_Abstract {
 			'rel'              => 'nofollow',
 		);
 
+		$cart_icon = function_exists( 'jkit_render_icon_markup' ) ? jkit_render_icon_markup( 'fas fa-shopping-cart' ) : '';
+		$cart_icon = '' !== $cart_icon ? $cart_icon : '<i class="fas fa-shopping-cart" aria-hidden="true"></i>';
+
 		$html = sprintf(
-			'<a href="%s" data-quantity="1" class="%s" %s><i class="fas fa-shopping-cart"></i> %s</a>',
+			'<a href="%s" data-quantity="1" class="%s" %s>%s %s</a>',
 			esc_url( $this->product->add_to_cart_url() ),
 			$class,
 			wc_implode_html_attributes( $attributes ),
+			$cart_icon,
 			esc_html( $this->product->add_to_cart_text() )
 		);
 

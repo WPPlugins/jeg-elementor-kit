@@ -4,7 +4,7 @@
  *
  * @author Jegtheme
  * @since 2.0.0
- * @package jeg-elementor-kit
+ * @package jeg-kit
  */
 
 namespace Jeg\Elementor_Kit\Dashboard\Template;
@@ -14,7 +14,7 @@ use Jeg\Elementor_Kit\Dashboard\Dashboard;
 /**
  * Class Template_Dashboard_Abstract
  *
- * @package jeg-elementor-kit
+ * @package jeg-kit
  */
 abstract class Template_Dashboard_Abstract {
 	/**
@@ -36,7 +36,6 @@ abstract class Template_Dashboard_Abstract {
 		wp_register_script( 'jkit-dashboard-template', JEG_ELEMENTOR_KIT_URL . '/assets/js/dashboard/dashboard-template.js', array( 'underscore', 'jquery', 'jquery-ui-draggable', 'jquery-ui-sortable', 'jkit-dashboard-container', 'notiflix' ), JEG_ELEMENTOR_KIT_VERSION, true );
 		wp_localize_script( 'jkit-dashboard-template', 'JKitTemplateConfig', $this->config() );
 		wp_enqueue_script( 'jkit-dashboard-template' );
-
 	}
 
 	/**
@@ -60,6 +59,9 @@ abstract class Template_Dashboard_Abstract {
 			$condition[ $key ] = jeg_prepare_field( $key, $field );
 		}
 
+		$is_limited_template = ! defined( 'JEG_KIT_PRO' ) && in_array( $page, array( Dashboard::$jkit_header, Dashboard::$jkit_footer ), true );
+		$template_limit      = 1;
+
 		return array(
 			'tab'     => array(
 				array(
@@ -75,11 +77,14 @@ abstract class Template_Dashboard_Abstract {
 					'default' => $condition,
 				),
 			),
-			'nonce'   => wp_create_nonce( jkit_get_nonce_identifier() ),
+			'nonce'   => wp_create_nonce( jkit_get_nonce_identifier( 'dashboard' ) ),
 			'ajax'    => admin_url( 'admin-ajax.php' ),
-			'page'    => $page,
-			'lang'    => $this->language(),
-			'success' => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
+			'page'                   => $page,
+			'lang'                   => $this->language(),
+			'success'                => esc_html__( 'Success Save Data', 'jeg-elementor-kit' ),
+			'isTemplateLimitEnabled' => $is_limited_template,
+			'templateLimit'          => $template_limit,
+			'pricingUrl'             => admin_url( 'admin.php?page=jkit&utm_source=jeg-elementor-kit&utm_medium=theme-builder-limit' ),
 		);
 	}
 
@@ -145,8 +150,8 @@ abstract class Template_Dashboard_Abstract {
 			'dependency'  => array(
 				array(
 					'field'    => 'location',
-					'operator' => '!=',
-					'value'    => 'all_site',
+					'operator' => 'not in',
+					'value'    => array( '', 'all_site' ),
 				),
 			),
 			'default'     => 'include',
@@ -160,10 +165,10 @@ abstract class Template_Dashboard_Abstract {
 			'title'       => esc_html__( 'Archive Type', 'jeg-elementor-kit' ),
 			'description' => esc_html__( 'Choose the archive page type.', 'jeg-elementor-kit' ),
 			'options'     => array(
-				''       => esc_html__( 'All Archives', 'jeg-elementor-kit' ),
-				'author' => esc_html__( 'Author', 'jeg-elementor-kit' ),
-				'date'   => esc_html__( 'Date', 'jeg-elementor-kit' ),
-				'search' => esc_html__( 'Search', 'jeg-elementor-kit' ),
+				'all_archive' => esc_html__( 'All Archives', 'jeg-elementor-kit' ),
+				'author'      => esc_html__( 'Author', 'jeg-elementor-kit' ),
+				'date'        => esc_html__( 'Date', 'jeg-elementor-kit' ),
+				'search'      => esc_html__( 'Search', 'jeg-elementor-kit' ),
 			),
 			'dependency'  => array(
 				array(
@@ -183,7 +188,7 @@ abstract class Template_Dashboard_Abstract {
 			'title'       => esc_html__( 'Archive Author', 'jeg-elementor-kit' ),
 			'description' => esc_html__( 'Write the author name to search.', 'jeg-elementor-kit' ),
 			'ajax'        => 'jkit_find_author',
-			'nonce'       => jkit_create_global_nonce(),
+			'nonce'       => jkit_create_global_nonce( 'dashboard' ),
 			'options'     => call_user_func(
 				function () use ( $value ) {
 					return static::get_user_options( $value );
@@ -210,7 +215,7 @@ abstract class Template_Dashboard_Abstract {
 			'title'       => esc_html__( 'Archive Taxonomy', 'jeg-elementor-kit' ),
 			'description' => esc_html__( 'Write the terms name to search. Leave empty to select all terms.', 'jeg-elementor-kit' ),
 			'ajax'        => 'jkit_find_taxonomy',
-			'nonce'       => jkit_create_global_nonce(),
+			'nonce'       => jkit_create_global_nonce( 'dashboard' ),
 			'options'     => call_user_func(
 				function () use ( $value ) {
 					if ( isset( $value['archive_taxonomy'] ) && $value['archive_taxonomy'] ) {
@@ -241,7 +246,7 @@ abstract class Template_Dashboard_Abstract {
 			'title'       => esc_html__( 'Singular Type', 'jeg-elementor-kit' ),
 			'description' => esc_html__( 'Choose singular type.', 'jeg-elementor-kit' ),
 			'options'     => array(
-				''         => esc_html__( 'Singular', 'jeg-elementor-kit' ),
+				'singular' => esc_html__( 'Singular', 'jeg-elementor-kit' ),
 				'front'    => esc_html__( 'Front Page', 'jeg-elementor-kit' ),
 				'notfound' => esc_html__( '404 Page', 'jeg-elementor-kit' ),
 			),
@@ -268,8 +273,8 @@ abstract class Template_Dashboard_Abstract {
 				),
 				array(
 					'field'    => 'singular',
-					'operator' => '===',
-					'value'    => '',
+					'operator' => 'in',
+					'value'    => array( '', 'singular' ),
 				),
 			),
 			'default'     => '',
@@ -281,7 +286,7 @@ abstract class Template_Dashboard_Abstract {
 			'title'       => esc_html__( 'Include Post / Page', 'jeg-elementor-kit' ),
 			'description' => esc_html__( 'Write post or page name to search.', 'jeg-elementor-kit' ),
 			'ajax'        => 'jkit_find_posts_object',
-			'nonce'       => jkit_create_global_nonce(),
+			'nonce'       => jkit_create_global_nonce( 'dashboard' ),
 			'options'     => call_user_func(
 				function () use ( $value ) {
 					if ( isset( $value['singular_post'] ) && $value['singular_post'] ) {
@@ -297,8 +302,8 @@ abstract class Template_Dashboard_Abstract {
 				),
 				array(
 					'field'    => 'singular',
-					'operator' => '===',
-					'value'    => '',
+					'operator' => 'in',
+					'value'    => array( '', 'singular' ),
 				),
 			),
 			'default'     => '',
@@ -310,7 +315,7 @@ abstract class Template_Dashboard_Abstract {
 			'title'       => esc_html__( 'Terms Name', 'jeg-elementor-kit' ),
 			'description' => esc_html__( 'Write terms name (Ex: category name, tag name, etc) to search.', 'jeg-elementor-kit' ),
 			'ajax'        => 'jkit_find_taxonomy',
-			'nonce'       => jkit_create_global_nonce(),
+			'nonce'       => jkit_create_global_nonce( 'dashboard' ),
 			'dependency'  => array(
 				array(
 					'field'    => 'location',
@@ -319,8 +324,8 @@ abstract class Template_Dashboard_Abstract {
 				),
 				array(
 					'field'    => 'singular',
-					'operator' => '===',
-					'value'    => '',
+					'operator' => 'in',
+					'value'    => array( '', 'singular' ),
 				),
 			),
 			'options'     => call_user_func(
@@ -337,7 +342,7 @@ abstract class Template_Dashboard_Abstract {
 			'title'       => esc_html__( 'Author Name', 'jeg-elementor-kit' ),
 			'description' => esc_html__( 'Write the author name to search.', 'jeg-elementor-kit' ),
 			'ajax'        => 'jkit_find_author',
-			'nonce'       => jkit_create_global_nonce(),
+			'nonce'       => jkit_create_global_nonce( 'dashboard' ),
 			'options'     => call_user_func(
 				function () use ( $value ) {
 					return static::get_user_options( $value );
@@ -351,12 +356,33 @@ abstract class Template_Dashboard_Abstract {
 				),
 				array(
 					'field'    => 'singular',
-					'operator' => '===',
-					'value'    => '',
+					'operator' => 'in',
+					'value'    => array( '', 'singular' ),
 				),
 			),
 			'default'     => '',
 		);
+
+		if ( jkit_is_multilanguage() ) {
+			$fields['language'] = array(
+				'type'        => 'select',
+				'title'       => esc_html__( 'Language', 'jeg-elementor-kit' ),
+				'description' => esc_html__( 'Select the language for the template.', 'jeg-elementor-kit' ),
+				'options'     => call_user_func(
+					function () {
+						$languages = jkit_get_languages();
+						$options = array( '' => esc_html__( 'All Language', 'jeg-elementor-kit' ) );
+
+						foreach ( $languages as $locale => $language ) {
+							$options[ $locale ] = isset( $language['name'] ) ? $language['name'] : $language['native_name'];
+						}
+
+						return $options;
+					}
+				),
+				'default'     => '',
+			);
+		}
 
 		return apply_filters( 'jkit_template_condition_fields', $fields, $value, $page );
 	}
@@ -499,5 +525,4 @@ abstract class Template_Dashboard_Abstract {
 			'loading'         => esc_html__( 'Loading...', 'jeg-elementor-kit' ),
 		);
 	}
-
 }

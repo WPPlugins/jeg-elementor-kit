@@ -2,8 +2,8 @@
 /**
  * Icon Box Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 
@@ -45,7 +45,7 @@ class Icon_Box_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Icon Box', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Icon Box', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Icon_Box_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -75,7 +75,8 @@ class Icon_Box_Option extends Option_Abstract {
 			'name'     => esc_html__( 'Setting', 'jeg-elementor-kit' ),
 			'priority' => 10,
 		);
-		$this->segments['segment_icon']    = array(
+
+		$this->segments['segment_icon'] = array(
 			'name'     => esc_html__( 'Icon Box', 'jeg-elementor-kit' ),
 			'priority' => 11,
 		);
@@ -84,10 +85,12 @@ class Icon_Box_Option extends Option_Abstract {
 			'name'     => esc_html__( 'Read More', 'jeg-elementor-kit' ),
 			'priority' => 12,
 		);
-		$this->segments['segment_badge']    = array(
+
+		$this->segments['segment_badge'] = array(
 			'name'     => esc_html__( 'Badge', 'jeg-elementor-kit' ),
 			'priority' => 13,
 		);
+
 		$this->set_style_segment();
 	}
 
@@ -186,17 +189,21 @@ class Icon_Box_Option extends Option_Abstract {
 			'title'       => esc_html__( 'Icon Position', 'jeg-elementor-kit' ),
 			'segment'     => 'segment_setting',
 			'options'     => array(
-				'left'  => array(
+				'left'   => array(
 					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
 					'icon'  => 'eicon-h-align-left',
 				),
-				'top'   => array(
+				'top'    => array(
 					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
 					'icon'  => 'eicon-v-align-top',
 				),
-				'right' => array(
+				'right'  => array(
 					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
 					'icon'  => 'eicon-h-align-right',
+				),
+				'bottom' => array(
+					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-bottom',
 				),
 			),
 			'responsive'  => true,
@@ -257,7 +264,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'prefix_class' => 'jkit-equal-height-',
 			'selectors'    => array(
 				'custom' => array(
-					'{{WRAPPER}}.jkit-equal-height-enable, {{WRAPPER}}.jkit-equal-height-enable .elementor-widget-container, {{WRAPPER}}.jkit-equal-height-enable .jeg-elementor-kit.jkit-icon-box, {{WRAPPER}}.jkit-equal-height-enable .jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper' => 'height: 100%;',
+					'{{WRAPPER}}.jkit-equal-height-enable, {{WRAPPER}}.jkit-equal-height-enable' . jkit_optimized_markup_class() . ', {{WRAPPER}}.jkit-equal-height-enable .jeg-elementor-kit.jkit-icon-box, {{WRAPPER}}.jkit-equal-height-enable .jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper' => 'height: 100%;',
 				),
 			),
 		);
@@ -281,6 +288,19 @@ class Icon_Box_Option extends Option_Abstract {
 					'icon'  => 'fas fa-image',
 				),
 			),
+		);
+
+		$this->options['sg_icon_layout'] = array(
+			'type'       => 'select',
+			'title'      => esc_html__( 'Icon Layout', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_icon',
+			'default'    => 'legacy',
+			'description' => esc_html__( 'Legacy preserves existing icon placement. Centered aligns the icon within the padded area.', 'jeg-elementor-kit' ),
+			'options'    => array(
+				'legacy'   => esc_html__( 'Legacy (preserve padding)', 'jeg-elementor-kit' ),
+				'centered' => esc_html__( 'Centered', 'jeg-elementor-kit' ),
+			),
+			'dependency' => array( array( 'field' => 'sg_icon_type', 'operator' => '==', 'value' => 'icon' ) ),
 		);
 
 		$this->options['sg_icon_header'] = array(
@@ -324,6 +344,18 @@ class Icon_Box_Option extends Option_Abstract {
 					'value'    => 'image',
 				),
 			),
+		);
+
+		$this->add_image_attribute_options(
+			'sg_icon_image',
+			'segment_icon',
+			array(
+				array(
+					'field'    => 'sg_icon_type',
+					'operator' => '==',
+					'value'    => 'image',
+				),
+			)
 		);
 
 		$this->options['sg_icon_text'] = array(
@@ -486,12 +518,111 @@ class Icon_Box_Option extends Option_Abstract {
 				'bottomleft'   => esc_html__( 'Bottom Left', 'jeg-elementor-kit' ),
 				'bottomcenter' => esc_html__( 'Bottom Center', 'jeg-elementor-kit' ),
 				'bottomright'  => esc_html__( 'Bottom Right', 'jeg-elementor-kit' ),
+				'custom'       => esc_html__( 'Custom', 'jeg-elementor-kit' ),
 			),
 			'dependency' => array(
 				array(
 					'field'    => 'sg_badge_show',
 					'operator' => '==',
 					'value'    => true,
+				),
+			),
+		);
+
+		$this->options['sg_badge_position_horizontal_orientation'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Horizontal Orientation', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_badge',
+			'options'    => array(
+				'left'  => array(
+					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-left',
+				),
+				'right' => array(
+					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-h-align-right',
+				),
+			),
+			'default'    => 'right',
+			'toggle'     => false,
+			'dependency' => array(
+				array(
+					'field'    => 'sg_badge_position',
+					'operator' => '==',
+					'value'    => 'custom',
+				),
+			),
+		);
+
+		$this->options['sg_badge_position_horizontal_offset'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Offset', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_badge',
+			'responsive' => true,
+			'units'      => array( 'px', '%', 'em' ),
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 100,
+				'step' => 1,
+			),
+			'default'    => 8,
+			'selectors'  => array(
+				'custom' => array( '{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-badge.custom' => '{{sg_badge_position_horizontal_orientation.VALUE}}: {{SIZE}}{{UNIT}};' ),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_badge_position',
+					'operator' => '==',
+					'value'    => 'custom',
+				),
+			),
+		);
+
+		$this->options['sg_badge_position_vertical_orientation'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Vertical Orientation', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_badge',
+			'options'    => array(
+				'top'    => array(
+					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-top',
+				),
+				'bottom' => array(
+					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
+					'icon'  => 'eicon-v-align-bottom',
+				),
+			),
+			'default'    => 'top',
+			'toggle'     => false,
+			'dependency' => array(
+				array(
+					'field'    => 'sg_badge_position',
+					'operator' => '==',
+					'value'    => 'custom',
+				),
+			),
+		);
+
+		$this->options['sg_badge_position_vertical_offset'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Offset', 'jeg-elementor-kit' ),
+			'segment'    => 'segment_badge',
+			'responsive' => true,
+			'units'      => array( 'px', '%', 'em' ),
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 100,
+				'step' => 1,
+			),
+			'default'    => 9,
+			'selectors'  => array(
+				'custom' => array( '{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-badge.custom' => '{{sg_badge_position_vertical_orientation.VALUE}}: {{SIZE}}{{UNIT}};' ),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_badge_position',
+					'operator' => '==',
+					'value'    => 'custom',
 				),
 			),
 		);
@@ -513,13 +644,18 @@ class Icon_Box_Option extends Option_Abstract {
 		);
 
 		$this->options['st_container_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_container',
-			'selectors' => '.jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_container',
+			'selectors'      => '.jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -566,14 +702,35 @@ class Icon_Box_Option extends Option_Abstract {
 			'segment' => 'style_container',
 		);
 
-		$this->options['st_container_hover_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
+		$this->options['st_container_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
 			'segment'   => 'style_container',
-			'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover .jkit-icon-box-wrapper',
 			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
+		$this->options['st_container_hover_background'] = array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_container',
+			'selectors'      => '.jeg-elementor-kit.jkit-icon-box:hover .jkit-icon-box-wrapper:not(.hover-gradient), {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .jkit-icon-box-wrapper.hover-gradient:after',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -726,7 +883,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .hover-watermark i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .hover-watermark svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .hover-watermark svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
@@ -744,7 +901,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .hover-watermark i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .hover-watermark svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .hover-watermark svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'responsive' => true,
@@ -780,7 +937,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box > .icon'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box > .icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box > .icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 			'dependency' => array(
@@ -869,7 +1026,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box:hover .icon-box > .icon'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box:hover .icon-box > .icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box:hover .icon-box > .icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 			'dependency' => array(
@@ -968,7 +1125,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box > .icon i'   => 'font-size: {{SIZE}}{{UNIT}}',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box > .icon svg' => 'width: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box > .icon svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'responsive' => true,
@@ -1093,7 +1250,7 @@ class Icon_Box_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link i'   => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'responsive' => true,
@@ -1111,8 +1268,8 @@ class Icon_Box_Option extends Option_Abstract {
 			),
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-after a.icon-box-link i, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-after a.icon-box-link svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-before a.icon-box-link i, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-before a.icon-box-link svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-after a.icon-box-link > i, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-after a.icon-box-link > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-after a.icon-box-link > .jkit-icon-svg, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-after a.icon-box-link > span > i, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-after a.icon-box-link > span > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-after a.icon-box-link > span > .jkit-icon-svg'   => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-before a.icon-box-link > i, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-before a.icon-box-link > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-before a.icon-box-link > .jkit-icon-svg, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-before a.icon-box-link > span > i, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-before a.icon-box-link > span > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button .icon-position-before a.icon-box-link > span > .jkit-icon-svg' => 'margin-right: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'responsive' => true,
@@ -1137,19 +1294,24 @@ class Icon_Box_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link i' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link svg'                                                                              => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link svg'                                                                              => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_button_normal_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_button',
-			'selectors' => '.jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Normal Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_button',
+			'selectors'      => '.jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -1187,6 +1349,22 @@ class Icon_Box_Option extends Option_Abstract {
 			'segment' => 'style_button',
 		);
 
+		$this->options['st_button_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_button',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box .icon-box-button a.icon-box-link' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
 		$this->options['st_button_hover_text_color'] = array(
 			'type'       => 'color',
 			'title'      => esc_html__( 'Hover Text Color', 'jeg-elementor-kit' ),
@@ -1195,19 +1373,24 @@ class Icon_Box_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link, {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link i' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link svg'                                                                                    => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link svg'                                                                                    => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			),
 		);
 
 		$this->options['st_button_hover_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_button',
-			'selectors' => '.jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_button',
+			'selectors'      => '.jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link:not(.hover-gradient), {{WRAPPER}} .jeg-elementor-kit.jkit-icon-box:hover .icon-box-button a.icon-box-link.hover-gradient:before',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -1320,6 +1503,15 @@ class Icon_Box_Option extends Option_Abstract {
 			'selectors'  => '.jeg-elementor-kit.jkit-icon-box .icon-box-badge .badge-text',
 		);
 
+		$this->options['st_badge_margin'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+			'segment'   => 'style_badge',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-icon-box .icon-box-badge .badge-text',
+			'attribute' => 'margin',
+		);
+
 		$this->options['st_badge_padding'] = array(
 			'type'      => 'dimension',
 			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
@@ -1365,5 +1557,4 @@ class Icon_Box_Option extends Option_Abstract {
 
 		parent::additional_style();
 	}
-
 }

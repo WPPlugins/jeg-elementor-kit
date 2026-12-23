@@ -2,8 +2,8 @@
 /**
  * Tabs Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.8.0
  */
 
@@ -45,7 +45,7 @@ class Tabs_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Tabs', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Tabs', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Tabs_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -192,173 +192,216 @@ class Tabs_Option extends Option_Abstract {
 			'segment' => 'segment_general',
 		);
 
+		$this->options['sg_general_animation'] = array(
+			'type'    => 'select',
+			'title'   => esc_html__( 'Choose Animation', 'jeg-elementor-kit' ),
+			'segment' => 'segment_general',
+			'default' => '',
+			'options' => array(
+				''      => esc_html__( 'None', 'jeg-elementor-kit' ),
+				'fade'  => esc_html__( 'Fade', 'jeg-elementor-kit' ),
+				'slide' => esc_html__( 'Slide Mask', 'jeg-elementor-kit' ),
+				'over'  => esc_html__( 'Slide Over', 'jeg-elementor-kit' ),
+			),
+		);
+
+		$this->options['sg_general_animation_transition_speed'] = array(
+			'type'        => 'slider',
+			'title'       => esc_html__( 'Animation Speed', 'jeg-elementor-kit' ),
+			'segment'     => 'segment_general',
+			'options'     => array(
+				'min'  => 0,
+				'max'  => 10000,
+				'step' => 1,
+			),
+			'selectors'   => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.over .tab-nav-cloned, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.slide .tab-nav:before' => 'transition: {{SIZE}}ms',
+				),
+			),
+			'dependency'  => array(
+				array(
+					'field'    => 'sg_general_animation',
+					'operator' => 'in',
+					'value'    => array( 'over' ),
+				),
+			),
+			'description' => esc_html__( 'Animation Speed in Milisecond.', 'jeg-elementor-kit' ),
+		);
+
 		$this->options['sg_content_list'] = array(
 			'type'        => 'repeater',
 			'title'       => esc_html__( 'Content List', 'jeg-elementor-kit' ),
 			'default'     => esc_html__( 'Tab Title', 'jeg-elementor-kit' ),
 			'segment'     => 'segment_content',
 			'title_field' => '{{ sg_content_list_title }}',
-			'fields'      => array(
-				'sg_content_set_default'      => array(
-					'type'    => 'checkbox',
-					'title'   => esc_html__( 'Set as Default', 'jeg-elementor-kit' ),
-					'segment' => 'sg_content_list',
-				),
-				'sg_content_icon_type'        => array(
-					'type'    => 'radio',
-					'title'   => esc_html__( 'Icon Type', 'jeg-elementor-kit' ),
-					'segment' => 'sg_content_list',
-					'default' => 'icon',
-					'options' => array(
-						'none'  => array(
-							'title' => esc_html__( 'None', 'jeg-elementor-kit' ),
-							'icon'  => 'fas fa-ban',
+			'fields'      => array_merge(
+				array(
+					'sg_content_set_default' => array(
+						'type'    => 'checkbox',
+						'title'   => esc_html__( 'Set as Default', 'jeg-elementor-kit' ),
+						'segment' => 'sg_content_list',
+					),
+					'sg_content_icon_type'   => array(
+						'type'    => 'radio',
+						'title'   => esc_html__( 'Icon Type', 'jeg-elementor-kit' ),
+						'segment' => 'sg_content_list',
+						'default' => 'icon',
+						'options' => array(
+							'none'  => array(
+								'title' => esc_html__( 'None', 'jeg-elementor-kit' ),
+								'icon'  => 'fas fa-ban',
+							),
+							'icon'  => array(
+								'title' => esc_html__( 'Icon', 'jeg-elementor-kit' ),
+								'icon'  => 'fas fa-icons',
+							),
+							'image' => array(
+								'title' => esc_html__( 'Image', 'jeg-elementor-kit' ),
+								'icon'  => 'fas fa-image',
+							),
 						),
-						'icon'  => array(
-							'title' => esc_html__( 'Icon', 'jeg-elementor-kit' ),
-							'icon'  => 'fas fa-icons',
+					),
+					'sg_content_icon'        => array(
+						'type'       => 'iconpicker',
+						'title'      => esc_html__( 'Choose Icon', 'jeg-elementor-kit' ),
+						'default'    => array(
+							'value'   => 'fas fa-home',
+							'library' => 'fa-solid',
 						),
-						'image' => array(
-							'title' => esc_html__( 'Image', 'jeg-elementor-kit' ),
-							'icon'  => 'fas fa-image',
+						'segment'    => 'sg_content_list',
+						'dependency' => array(
+							array(
+								'field'    => 'sg_content_icon_type',
+								'operator' => '==',
+								'value'    => 'icon',
+							),
+						),
+					),
+					'sg_content_image_size'  => array(
+						'type'       => 'imagesize',
+						'title'      => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
+						'segment'    => 'sg_content_list',
+						'default'    => 'thumbnail',
+						'dependency' => array(
+							array(
+								'field'    => 'sg_content_icon_type',
+								'operator' => '==',
+								'value'    => 'image',
+							),
 						),
 					),
 				),
-				'sg_content_icon'             => array(
-					'type'       => 'iconpicker',
-					'title'      => esc_html__( 'Choose Icon', 'jeg-elementor-kit' ),
-					'default'    => array(
-						'value'   => 'fas fa-home',
-						'library' => 'fa-solid',
+				$this->get_repeater_image_fields(
+					'sg_content_image',
+					'sg_content_list',
+					esc_html__( 'Choose Image ', 'jeg-elementor-kit' ),
+					array(
+						'default' => \Elementor\Utils::get_placeholder_image_src(),
 					),
-					'segment'    => 'sg_content_list',
-					'dependency' => array(
-						array(
-							'field'    => 'sg_content_icon_type',
-							'operator' => '==',
-							'value'    => 'icon',
-						),
-					),
-				),
-				'sg_content_image_size'       => array(
-					'type'       => 'imagesize',
-					'title'      => esc_html__( 'Image Size', 'jeg-elementor-kit' ),
-					'segment'    => 'sg_content_list',
-					'default'    => 'thumbnail',
-					'dependency' => array(
+					array(
 						array(
 							'field'    => 'sg_content_icon_type',
 							'operator' => '==',
 							'value'    => 'image',
 						),
-					),
+					)
 				),
-				'sg_content_image'            => array(
-					'type'       => 'image',
-					'title'      => esc_html__( 'Choose Image ', 'jeg-elementor-kit' ),
-					'segment'    => 'sg_content_list',
-					'default'    => \Elementor\Utils::get_placeholder_image_src(),
-					'dependency' => array(
-						array(
-							'field'    => 'sg_content_icon_type',
-							'operator' => '==',
-							'value'    => 'image',
+				array(
+					'sg_content_list_title'       => array(
+						'type'        => 'text',
+						'segment'     => 'sg_content_list',
+						'title'       => esc_html__( 'Title', 'jeg-elementor-kit' ),
+						'label_block' => false,
+					),
+					'sg_content_list_description' => array(
+						'type'    => 'wysiwyg',
+						'segment' => 'sg_content_list',
+						'title'   => esc_html__( 'Description', 'jeg-elementor-kit' ),
+					),
+					'sg_content_list_button'      => array(
+						'type'    => 'checkbox',
+						'title'   => esc_html__( 'Enable Button', 'jeg-elementor-kit' ),
+						'segment' => 'sg_content_list',
+					),
+					'sg_content_list_button_link' => array(
+						'type'       => 'link',
+						'title'      => esc_html__( 'Button Link', 'jeg-elementor-kit' ),
+						'segment'    => 'sg_content_list',
+						'dependency' => array(
+							array(
+								'field'    => 'sg_content_list_button',
+								'operator' => '==',
+								'value'    => 'yes',
+							),
 						),
 					),
-				),
-				'sg_content_list_title'       => array(
-					'type'        => 'text',
-					'segment'     => 'sg_content_list',
-					'title'       => esc_html__( 'Title', 'jeg-elementor-kit' ),
-					'label_block' => false,
-				),
-				'sg_content_list_description' => array(
-					'type'    => 'wysiwyg',
-					'segment' => 'sg_content_list',
-					'title'   => esc_html__( 'Description', 'jeg-elementor-kit' ),
-				),
-				'sg_content_list_button'      => array(
-					'type'    => 'checkbox',
-					'title'   => esc_html__( 'Enable Button', 'jeg-elementor-kit' ),
-					'segment' => 'sg_content_list',
-				),
-				'sg_content_list_button_link' => array(
-					'type'       => 'link',
-					'title'      => esc_html__( 'Button Link', 'jeg-elementor-kit' ),
-					'segment'    => 'sg_content_list',
-					'dependency' => array(
-						array(
-							'field'    => 'sg_content_list_button',
-							'operator' => '==',
-							'value'    => 'yes',
+					'sg_content_list_button_text' => array(
+						'type'        => 'text',
+						'segment'     => 'sg_content_list',
+						'title'       => esc_html__( 'Button Text', 'jeg-elementor-kit' ),
+						'label_block' => false,
+						'dependency'  => array(
+							array(
+								'field'    => 'sg_content_list_button',
+								'operator' => '==',
+								'value'    => 'yes',
+							),
 						),
 					),
-				),
-				'sg_content_list_button_text' => array(
-					'type'        => 'text',
-					'segment'     => 'sg_content_list',
-					'title'       => esc_html__( 'Button Text', 'jeg-elementor-kit' ),
-					'label_block' => false,
-					'dependency'  => array(
-						array(
-							'field'    => 'sg_content_list_button',
-							'operator' => '==',
-							'value'    => 'yes',
+					'sg_content_list_button_icon' => array(
+						'type'       => 'iconpicker',
+						'title'      => esc_html__( 'Choose Icon', 'jeg-elementor-kit' ),
+						'default'    => array(
+							'value'   => 'fas fa-home',
+							'library' => 'fa-solid',
+						),
+						'segment'    => 'sg_content_list',
+						'dependency' => array(
+							array(
+								'field'    => 'sg_content_list_button',
+								'operator' => '==',
+								'value'    => 'yes',
+							),
 						),
 					),
-				),
-				'sg_content_list_button_icon' => array(
-					'type'       => 'iconpicker',
-					'title'      => esc_html__( 'Choose Icon', 'jeg-elementor-kit' ),
-					'default'    => array(
-						'value'   => 'fas fa-home',
-						'library' => 'fa-solid',
-					),
-					'segment'    => 'sg_content_list',
-					'dependency' => array(
-						array(
-							'field'    => 'sg_content_list_button',
-							'operator' => '==',
-							'value'    => 'yes',
+					'sg_content_type'             => array(
+						'type'    => 'select',
+						'title'   => esc_html__( 'Content Type', 'jeg-elementor-kit' ),
+						'segment' => 'sg_content_list',
+						'default' => 'content',
+						'options' => array(
+							'content'  => esc_html__( 'Content', 'jeg-elementor-kit' ),
+							'template' => esc_html__( 'Template', 'jeg-elementor-kit' ),
 						),
 					),
-				),
-				'sg_content_type'             => array(
-					'type'    => 'select',
-					'title'   => esc_html__( 'Content Type', 'jeg-elementor-kit' ),
-					'segment' => 'sg_content_list',
-					'default' => 'content',
-					'options' => array(
-						'content'  => esc_html__( 'Content', 'jeg-elementor-kit' ),
-						'template' => esc_html__( 'Template', 'jeg-elementor-kit' ),
-					),
-				),
-				'sg_content_text'             => array(
-					'type'       => 'wysiwyg',
-					'segment'    => 'sg_content_list',
-					'title'      => esc_html__( 'Content', 'jeg-elementor-kit' ),
-					'default'    => esc_html__( 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Optio, neque qui velit. Magni dolorum quidem ipsam eligendi, totam, facilis laudantium cum accusamus ullam voluptatibus commodi numquam, error, est. Ea, consequatur.', 'jeg-elementor-kit' ),
-					'dependency' => array(
-						array(
-							'field'    => 'sg_content_type',
-							'operator' => '==',
-							'value'    => 'content',
+					'sg_content_text'             => array(
+						'type'       => 'wysiwyg',
+						'segment'    => 'sg_content_list',
+						'title'      => esc_html__( 'Content', 'jeg-elementor-kit' ),
+						'default'    => esc_html__( 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Optio, neque qui velit. Magni dolorum quidem ipsam eligendi, totam, facilis laudantium cum accusamus ullam voluptatibus commodi numquam, error, est. Ea, consequatur.', 'jeg-elementor-kit' ),
+						'dependency' => array(
+							array(
+								'field'    => 'sg_content_type',
+								'operator' => '==',
+								'value'    => 'content',
+							),
 						),
 					),
-				),
-				'sg_content_template'         => array(
-					'type'       => 'select',
-					'title'      => esc_html__( 'Select Template', 'jeg-elementor-kit' ),
-					'segment'    => 'sg_content_list',
-					'options'    => jkit_get_elementor_saved_template_option(),
-					'dependency' => array(
-						array(
-							'field'    => 'sg_content_type',
-							'operator' => '==',
-							'value'    => 'template',
+					'sg_content_template'         => array(
+						'type'       => 'select',
+						'title'      => esc_html__( 'Select Template', 'jeg-elementor-kit' ),
+						'segment'    => 'sg_content_list',
+						'options'    => jkit_get_elementor_saved_template_option(),
+						'dependency' => array(
+							array(
+								'field'    => 'sg_content_type',
+								'operator' => '==',
+								'value'    => 'template',
+							),
 						),
 					),
-				),
+				)
 			),
 			'default'     => array(
 				array(
@@ -433,10 +476,10 @@ class Tabs_Option extends Option_Abstract {
 			'type'       => 'select',
 			'title'      => esc_html__( 'Wrap', 'jeg-elementor-kit' ),
 			'segment'    => 'style_tab',
-			'default'    => 'no-wrap',
+			'default'    => 'nowrap',
 			'options'    => array(
-				'no-wrap' => esc_html__( 'No Wrap', 'jeg-elementor-kit' ),
-				'wrap'    => esc_html__( 'Wrap', 'jeg-elementor-kit' ),
+				'nowrap' => esc_html__( 'No Wrap', 'jeg-elementor-kit' ),
+				'wrap'   => esc_html__( 'Wrap', 'jeg-elementor-kit' ),
 			),
 			'selectors'  => array(
 				'custom' => array(
@@ -472,6 +515,39 @@ class Tabs_Option extends Option_Abstract {
 			),
 		);
 
+		$this->options['st_tab_vertical_wrapper_alignment'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Wrapper Alignment', 'jeg-elementor-kit' ),
+			'segment'    => 'style_tab',
+			'options'    => array(
+				'left'   => array(
+					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-left',
+				),
+				'center' => array(
+					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-center',
+				),
+				'right'  => array(
+					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-right',
+				),
+			),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list' => 'margin-{{VALUE}}: 0;',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_general_layout',
+					'operator' => '==',
+					'value'    => 'horizontal',
+				),
+			),
+		);
+
 		$this->options['st_tab_full_height'] = array(
 			'type'       => 'checkbox',
 			'title'      => esc_html__( 'Full Height', 'jeg-elementor-kit' ),
@@ -487,128 +563,6 @@ class Tabs_Option extends Option_Abstract {
 					'field'    => 'sg_general_layout',
 					'operator' => '==',
 					'value'    => 'vertical',
-				),
-			),
-		);
-
-		$this->options['st_tab_horizontal_alignment'] = array(
-			'type'       => 'radio',
-			'title'      => esc_html__( 'Tab Alignment', 'jeg-elementor-kit' ),
-			'segment'    => 'style_tab',
-			'options'    => array(
-				'flex-start'   => array(
-					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-align-left',
-				),
-				'center'       => array(
-					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-align-center',
-				),
-				'flex-end'     => array(
-					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-align-right',
-				),
-				'space-around' => array(
-					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-align-justify',
-				),
-			),
-			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
-			'attribute'  => 'justify-content',
-			'dependency' => array(
-				array(
-					'field'    => 'sg_general_layout',
-					'operator' => '==',
-					'value'    => 'horizontal',
-				),
-				array(
-					'field'    => 'st_tab_full_width!',
-					'operator' => '==',
-					'value'    => true,
-				),
-			),
-		);
-
-		$this->options['st_tab_vertical_alignment'] = array(
-			'type'       => 'radio',
-			'title'      => esc_html__( 'Tab Alignment', 'jeg-elementor-kit' ),
-			'segment'    => 'style_tab',
-			'options'    => array(
-				'flex-start'   => array(
-					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-angle-double-up',
-				),
-				'center'       => array(
-					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-align-center',
-				),
-				'flex-end'     => array(
-					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-angle-double-down',
-				),
-				'space-around' => array(
-					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-arrows-alt-v',
-				),
-			),
-			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
-			'attribute'  => 'justify-content',
-			'dependency' => array(
-				array(
-					'field'    => 'sg_general_layout',
-					'operator' => '==',
-					'value'    => 'vertical',
-				),
-				array(
-					'field'    => 'st_tab_full_height!',
-					'operator' => '==',
-					'value'    => true,
-				),
-			),
-		);
-
-		$this->options['st_tab_vertical_item_alignment'] = array(
-			'type'       => 'radio',
-			'title'      => esc_html__( 'Item Alignment', 'jeg-elementor-kit' ),
-			'segment'    => 'style_tab',
-			'options'    => array(
-				'flex-start'    => array(
-					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-angle-double-up',
-				),
-				'center'        => array(
-					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-align-center',
-				),
-				'flex-end'      => array(
-					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-angle-double-down',
-				),
-				'space-between' => array(
-					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-arrows-alt-v',
-				),
-			),
-			'responsive' => true,
-			'selectors'  => array(
-				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav'                   => 'align-items: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-top .tab-nav' => 'align-content: {{VALUE}};',
-				),
-			),
-			'default'    => 'center',
-			'dependency' => array(
-				array(
-					'field'    => 'sg_general_layout',
-					'operator' => '==',
-					'value'    => 'vertical',
-				),
-				array(
-					'field'    => 'st_tab_full_height',
-					'operator' => '==',
-					'value'    => true,
 				),
 			),
 		);
@@ -672,8 +626,8 @@ class Tabs_Option extends Option_Abstract {
 					'terms'    => array(
 						array(
 							'name'     => 'sg_general_icon_enable',
-							'operator' => '==',
-							'value'    => '',
+							'operator' => '!=',
+							'value'    => 'yes',
 						),
 						array(
 							'relation' => 'and',
@@ -693,33 +647,6 @@ class Tabs_Option extends Option_Abstract {
 					),
 				),
 			),
-		);
-
-		$this->options['st_tab_text_content_alignment'] = array(
-			'type'       => 'radio',
-			'title'      => esc_html__( 'Text Tab Alignment', 'jeg-elementor-kit' ),
-			'segment'    => 'style_tab',
-			'options'    => array(
-				'start'   => array(
-					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-align-left',
-				),
-				'center'  => array(
-					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-align-center',
-				),
-				'end'     => array(
-					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-align-right',
-				),
-				'stretch' => array(
-					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
-					'icon'  => 'fas fa-align-justify',
-				),
-			),
-			'responsive' => true,
-			'selectors'  => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav',
-			'attribute'  => 'justify-items',
 		);
 
 		$this->options['st_tab_icon_alignment'] = array(
@@ -796,8 +723,208 @@ class Tabs_Option extends Option_Abstract {
 				'max'  => 1000,
 				'step' => 1,
 			),
-			'selectors'  => '.jeg-elementor-kit.jkit-tabs.layout-vertical .tab-nav-list',
+			'selectors'  => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
 			'attribute'  => 'max-width',
+		);
+
+		$this->options['st_tab_wrap_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_tab',
+			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
+		);
+
+		$this->options['st_tab_wrap_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_tab',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_tab_wrap_padding'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+			'segment'   => 'style_tab',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
+			'attribute' => 'padding',
+		);
+
+		$this->options['st_tab_wrap_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'   => 'style_tab',
+			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+		);
+
+		$this->options['st_tab_wrap_box_shadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_tab',
+			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
+		);
+
+		$this->options['st_tab_items'] = array(
+			'type'      => 'heading',
+			'title'     => esc_html__( 'Tab Items', 'jeg-elementor-kit' ),
+			'segment'   => 'style_tab',
+			'separator' => 'before',
+		);
+
+		$this->options['st_tab_horizontal_alignment'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Tab Alignment', 'jeg-elementor-kit' ),
+			'segment'    => 'style_tab',
+			'options'    => array(
+				'flex-start'   => array(
+					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-left',
+				),
+				'center'       => array(
+					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-center',
+				),
+				'flex-end'     => array(
+					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-right',
+				),
+				'space-around' => array(
+					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-justify',
+				),
+			),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
+			'attribute'  => 'justify-content',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_general_layout',
+					'operator' => '==',
+					'value'    => 'horizontal',
+				),
+				array(
+					'field'    => 'st_tab_full_width!',
+					'operator' => '==',
+					'value'    => true,
+				),
+			),
+		);
+
+		$this->options['st_tab_text_content_alignment'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Text Tab Alignment', 'jeg-elementor-kit' ),
+			'segment'    => 'style_tab',
+			'options'    => array(
+				'start'   => array(
+					'title' => esc_html__( 'Left', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-left',
+				),
+				'center'  => array(
+					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-center',
+				),
+				'end'     => array(
+					'title' => esc_html__( 'Right', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-right',
+				),
+				'stretch' => array(
+					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-justify',
+				),
+			),
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav',
+			'attribute'  => 'justify-items',
+		);
+
+		$this->options['st_tab_vertical_alignment'] = array(
+			'type'         => 'radio',
+			'title'        => esc_html__( 'Tab Alignment', 'jeg-elementor-kit' ),
+			'segment'      => 'style_tab',
+			'options'      => array(
+				'flex-start'   => array(
+					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-angle-double-up',
+				),
+				'center'       => array(
+					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-center',
+				),
+				'flex-end'     => array(
+					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-angle-double-down',
+				),
+				'space-around' => array(
+					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-arrows-alt-v',
+				),
+			),
+			'responsive'   => true,
+			'selectors'    => '.jeg-elementor-kit.jkit-tabs .tab-nav-list',
+			'attribute'    => 'justify-content',
+			'dependency'   => array(
+				array(
+					'field'    => 'sg_general_layout',
+					'operator' => '==',
+					'value'    => 'vertical',
+				),
+				array(
+					'field'    => 'st_tab_full_height!',
+					'operator' => '==',
+					'value'    => true,
+				),
+			),
+			'prefix_class' => 'jkit-vertical-',
+		);
+
+		$this->options['st_tab_vertical_item_alignment'] = array(
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Item Alignment', 'jeg-elementor-kit' ),
+			'segment'    => 'style_tab',
+			'options'    => array(
+				'flex-start'    => array(
+					'title' => esc_html__( 'Top', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-angle-double-up',
+				),
+				'center'        => array(
+					'title' => esc_html__( 'Center', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-align-center',
+				),
+				'flex-end'      => array(
+					'title' => esc_html__( 'Bottom', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-angle-double-down',
+				),
+				'space-between' => array(
+					'title' => esc_html__( 'Justified', 'jeg-elementor-kit' ),
+					'icon'  => 'fas fa-arrows-alt-v',
+				),
+			),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav'                   => 'align-items: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-top .tab-nav' => 'align-content: {{VALUE}};',
+				),
+			),
+			'default'    => 'center',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_general_layout',
+					'operator' => '==',
+					'value'    => 'vertical',
+				),
+				array(
+					'field'    => 'st_tab_full_height',
+					'operator' => '==',
+					'value'    => true,
+				),
+			),
 		);
 
 		$this->options['st_tab_padding'] = array(
@@ -805,7 +932,7 @@ class Tabs_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
 			'segment'   => 'style_tab',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav',
+			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav-list .tab-nav.tab-nav-cloned',
 			'attribute' => 'padding',
 		);
 
@@ -814,7 +941,7 @@ class Tabs_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
 			'segment'   => 'style_tab',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav',
+			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav-list .tab-nav.tab-nav-cloned',
 			'attribute' => 'margin',
 		);
 
@@ -830,13 +957,18 @@ class Tabs_Option extends Option_Abstract {
 		);
 
 		$this->options['st_tab_normal_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_tab',
-			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_tab',
+			'selectors'      => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -891,13 +1023,18 @@ class Tabs_Option extends Option_Abstract {
 		);
 
 		$this->options['st_tab_hover_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_tab',
-			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_tab',
+			'selectors'      => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:not(.active):not(.hover-gradient):hover, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.hover-gradient:not(.active):before',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -936,13 +1073,18 @@ class Tabs_Option extends Option_Abstract {
 		);
 
 		$this->options['st_tab_active_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_tab',
-			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_tab',
+			'selectors'      => '.jeg-elementor-kit.jkit-tabs .tab-nav-list:not(.slide):not(.over) .tab-nav.active, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.slide .tab-nav:before, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.tab-nav-cloned',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -1112,7 +1254,7 @@ class Tabs_Option extends Option_Abstract {
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > i' => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav img' => 'width: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'dependency' => array(
@@ -1138,9 +1280,9 @@ class Tabs_Option extends Option_Abstract {
 			),
 			'selectors'  => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-before .tab-nav > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-before .tab-nav > img, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-before .tab-nav > svg' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-after .tab-nav > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-after .tab-nav > img, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-after .tab-nav > svg'    => 'margin-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-top .tab-nav > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-top .tab-nav > img, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-top .tab-nav > svg'          => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-before .tab-nav > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-before .tab-nav > img, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-before .tab-nav > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-before .tab-nav > .jkit-icon-svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-after .tab-nav > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-after .tab-nav > img, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-after .tab-nav > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-after .tab-nav > .jkit-icon-svg'    => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-top .tab-nav > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-top .tab-nav > img, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-top .tab-nav > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list.icon-position-top .tab-nav > .jkit-icon-svg'          => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				),
 			),
 			'dependency' => array(
@@ -1168,7 +1310,7 @@ class Tabs_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
 			'segment'   => 'style_tab_icon',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > svg',
+			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > .jkit-icon-svg',
 			'attribute' => 'margin',
 		);
 
@@ -1180,7 +1322,7 @@ class Tabs_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > svg path' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > svg path, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > .jkit-icon-svg svg path' => 'fill: {{VALUE}};',
 				),
 			),
 			'dependency' => array(
@@ -1214,7 +1356,7 @@ class Tabs_Option extends Option_Abstract {
 			),
 			'selectors' => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > svg path' => 'transition: {{SIZE}}ms',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > svg path, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav > .jkit-icon-svg svg path' => 'transition: {{SIZE}}ms',
 				),
 			),
 		);
@@ -1224,7 +1366,7 @@ class Tabs_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
 			'segment'   => 'style_tab_icon',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover > svg',
+			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover > .jkit-icon-svg',
 			'attribute' => 'margin',
 		);
 
@@ -1236,7 +1378,7 @@ class Tabs_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover > i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover > svg path' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover > svg path, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover > .jkit-icon-svg svg path' => 'fill: {{VALUE}};',
 				),
 			),
 			'dependency' => array(
@@ -1264,7 +1406,7 @@ class Tabs_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Margin', 'jeg-elementor-kit' ),
 			'segment'   => 'style_tab_icon',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active > svg',
+			'selectors' => '.jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active > svg, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active > .jkit-icon-svg',
 			'attribute' => 'margin',
 		);
 
@@ -1276,7 +1418,7 @@ class Tabs_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active > i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active > svg path' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active > svg path, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active > .jkit-icon-svg svg path' => 'fill: {{VALUE}};',
 				),
 			),
 			'dependency' => array(
@@ -1509,7 +1651,7 @@ class Tabs_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > i' => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
@@ -1592,7 +1734,7 @@ class Tabs_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > svg path' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > svg path, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > .jkit-icon-svg svg path' => 'fill: {{VALUE}};',
 				),
 			),
 		);
@@ -1619,7 +1761,7 @@ class Tabs_Option extends Option_Abstract {
 			),
 			'selectors' => array(
 				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > *, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > svg path' => 'transition: {{SIZE}}ms',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > *, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > i, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > svg path, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav .tab-button > .jkit-icon-svg svg path' => 'transition: {{SIZE}}ms',
 				),
 			),
 		);
@@ -1649,7 +1791,7 @@ class Tabs_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover .tab-button > i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover .tab-button > svg path' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover .tab-button > svg path, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav:hover .tab-button > .jkit-icon-svg svg path' => 'fill: {{VALUE}};',
 				),
 			),
 		);
@@ -1690,7 +1832,7 @@ class Tabs_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active .tab-button > i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active .tab-button > svg path' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active .tab-button > svg path, {{WRAPPER}} .jeg-elementor-kit.jkit-tabs .tab-nav-list .tab-nav.active .tab-button > .jkit-icon-svg svg path' => 'fill: {{VALUE}};',
 				),
 			),
 		);

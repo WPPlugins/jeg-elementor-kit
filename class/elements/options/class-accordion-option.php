@@ -2,8 +2,8 @@
 /**
  * Accordion Option Class
  *
- * @package jeg-elementor-kit
- * @author Jegstudio
+ * @package jeg-kit
+ * @author Jegtheme
  * @since 1.0.0
  */
 
@@ -45,7 +45,7 @@ class Accordion_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_element_name() {
-		return esc_html__( 'JKit - Accordion', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit - Accordion', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Accordion_Option extends Option_Abstract {
 	 * @return string
 	 */
 	public function get_category() {
-		return esc_html__( 'Jeg Elementor Kit', 'jeg-elementor-kit' );
+		return esc_html__( 'Jeg Kit', 'jeg-elementor-kit' );
 	}
 
 	/**
@@ -276,6 +276,14 @@ class Accordion_Option extends Option_Abstract {
 				),
 			),
 		);
+
+		$this->options['sg_accordion_faq_schema'] = array(
+			'type'        => 'checkbox',
+			'title'       => esc_html__( 'FAQ Schema', 'jeg-elementor-kit' ),
+			'description' => esc_html__( 'Frequently Asked Questions schema for SEO.', 'jeg-elementor-kit' ),
+			'segment'     => 'segment_accordion',
+			'separator'   => 'before',
+		);
 	}
 
 	/**
@@ -300,6 +308,22 @@ class Accordion_Option extends Option_Abstract {
 			'attribute' => 'padding',
 		);
 
+		$this->options['st_wrapper_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
 		$this->options['st_wrapper_tabs_start'] = array(
 			'type'    => 'control_tabs_start',
 			'segment' => 'style_wrapper',
@@ -312,13 +336,18 @@ class Accordion_Option extends Option_Abstract {
 		);
 
 		$this->options['st_wrapper_open_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Open Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_wrapper',
-			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Open Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_wrapper',
+			'selectors'      => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand:not(.background-gradient), {{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper.background-gradient:after',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -357,13 +386,18 @@ class Accordion_Option extends Option_Abstract {
 		);
 
 		$this->options['st_wrapper_close_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Open Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_wrapper',
-			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Open Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_wrapper',
+			'selectors'      => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.background-gradient), {{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper.background-gradient:before',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -395,6 +429,67 @@ class Accordion_Option extends Option_Abstract {
 			'segment' => 'style_wrapper',
 		);
 
+		$this->options['st_wrapper_hover_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+			'segment' => 'style_wrapper',
+		);
+
+		$this->options['st_wrapper_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
+		$this->options['st_wrapper_hover_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+		);
+
+		$this->options['st_wrapper_hover_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover',
+		);
+
+		$this->options['st_wrapper_hover_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_wrapper_hover_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_wrapper',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover',
+		);
+
+		$this->options['st_wrapper_hover_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_wrapper',
+		);
+
 		$this->options['st_wrapper_tabs_end'] = array(
 			'type'    => 'control_tabs_end',
 			'segment' => 'style_wrapper',
@@ -405,6 +500,22 @@ class Accordion_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Typography', 'jeg-elementor-kit' ),
 			'segment'   => 'style_title',
 			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button',
+		);
+
+		$this->options['st_title_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button, {{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header.background-gradient' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
 		);
 
 		$this->options['st_title_tabs_start'] = array(
@@ -427,13 +538,18 @@ class Accordion_Option extends Option_Abstract {
 		);
 
 		$this->options['st_title_open_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Open Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_title',
-			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-header .card-header-button',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Open Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_title',
+			'selectors'      => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-header:not(.background-gradient) .card-header-button, {{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header.background-gradient:after',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -449,7 +565,7 @@ class Accordion_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Open Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_title',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-header .card-header-button',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper.expand .card-header .card-header-button, {{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header.background-gradient::after',
 			'attribute' => 'border-radius',
 		);
 
@@ -490,13 +606,18 @@ class Accordion_Option extends Option_Abstract {
 		);
 
 		$this->options['st_title_close_background'] = array(
-			'type'      => 'background',
-			'title'     => esc_html__( 'Close Background', 'jeg-elementor-kit' ),
-			'segment'   => 'style_title',
-			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.expand) .card-header .card-header-button',
-			'options'   => array(
+			'type'           => 'background',
+			'title'          => esc_html__( 'Close Background', 'jeg-elementor-kit' ),
+			'segment'        => 'style_title',
+			'selectors'      => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header:not(.background-gradient) .card-header-button, {{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header.background-gradient:before',
+			'options'        => array(
 				'classic',
 				'gradient',
+			),
+			'fields_options' => array(
+				'background' => array(
+					'render_type' => 'template',
+				),
 			),
 		);
 
@@ -512,7 +633,7 @@ class Accordion_Option extends Option_Abstract {
 			'title'     => esc_html__( 'Close Border Radius', 'jeg-elementor-kit' ),
 			'segment'   => 'style_title',
 			'units'     => array( 'px', '%', 'em' ),
-			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.expand) .card-header .card-header-button',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:not(.expand) .card-header .card-header-button, {{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header.background-gradient::before',
 			'attribute' => 'border-radius',
 		);
 
@@ -533,6 +654,66 @@ class Accordion_Option extends Option_Abstract {
 		);
 
 		$this->options['st_title_close_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_title',
+		);
+
+		$this->options['st_title_hover_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+			'segment' => 'style_title',
+		);
+
+		$this->options['st_title_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
+		$this->options['st_title_hover_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_title',
+			'responsive' => true,
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button',
+		);
+
+		$this->options['st_title_hover_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Hover Background', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+		);
+
+		$this->options['st_title_hover_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Hover Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button',
+		);
+
+		$this->options['st_title_hover_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Hover Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_title',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button',
+		);
+
+		$this->options['st_title_hover_tab_end'] = array(
 			'type'    => 'control_tab_end',
 			'segment' => 'style_title',
 		);
@@ -692,6 +873,15 @@ class Accordion_Option extends Option_Abstract {
 			'attribute' => 'margin',
 		);
 
+		$this->options['st_icon_padding'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'units'     => array( 'px', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] > [class*="icon"]',
+			'attribute' => 'padding',
+		);
+
 		$this->options['st_icon_tabs_start'] = array(
 			'type'    => 'control_tabs_start',
 			'segment' => 'style_icon',
@@ -701,19 +891,6 @@ class Accordion_Option extends Option_Abstract {
 			'type'    => 'control_tab_start',
 			'title'   => esc_html__( 'Open', 'jeg-elementor-kit' ),
 			'segment' => 'style_icon',
-		);
-
-		$this->options['st_icon_open_color'] = array(
-			'type'       => 'color',
-			'title'      => esc_html__( 'Open Color', 'jeg-elementor-kit' ),
-			'segment'    => 'style_icon',
-			'responsive' => true,
-			'selectors'  => array(
-				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon svg' => 'fill: {{VALUE}};',
-				),
-			),
 		);
 
 		$this->options['st_icon_open_size'] = array(
@@ -729,9 +906,56 @@ class Accordion_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon'     => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
+		);
+
+		$this->options['st_icon_open_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Open Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				),
+			),
+		);
+
+		$this->options['st_icon_open_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon',
+		);
+
+		$this->options['st_icon_open_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon',
+		);
+
+		$this->options['st_icon_open_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_icon_open_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .active-icon',
 		);
 
 		$this->options['st_icon_open_tab_end'] = array(
@@ -743,19 +967,6 @@ class Accordion_Option extends Option_Abstract {
 			'type'    => 'control_tab_start',
 			'title'   => esc_html__( 'Close', 'jeg-elementor-kit' ),
 			'segment' => 'style_icon',
-		);
-
-		$this->options['st_icon_close_color'] = array(
-			'type'       => 'color',
-			'title'      => esc_html__( 'Close Color', 'jeg-elementor-kit' ),
-			'segment'    => 'style_icon',
-			'responsive' => true,
-			'selectors'  => array(
-				'custom' => array(
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon'     => 'color: {{VALUE}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon svg' => 'fill: {{VALUE}};',
-				),
-			),
 		);
 
 		$this->options['st_icon_close_size'] = array(
@@ -771,12 +982,133 @@ class Accordion_Option extends Option_Abstract {
 			'selectors'  => array(
 				'custom' => array(
 					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon'     => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon svg' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			),
 		);
 
+		$this->options['st_icon_close_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Close Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				),
+			),
+		);
+
+		$this->options['st_icon_close_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon',
+		);
+
+		$this->options['st_icon_close_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon',
+		);
+
+		$this->options['st_icon_close_border_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_icon_close_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] .normal-icon',
+		);
+
 		$this->options['st_icon_close_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_hover_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button [class*="icon-group"] [class*="-icon"]' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
+		$this->options['st_icon_hover_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button [class*="icon-group"] [class*="-icon"]'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button [class*="icon-group"] [class*="-icon"] svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				),
+			),
+		);
+
+		$this->options['st_icon_hover_background'] = array(
+			'type'      => 'background',
+			'title'     => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'options'   => array(
+				'classic',
+				'gradient',
+			),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button [class*="icon-group"] [class*="-icon"]',
+		);
+
+		$this->options['st_icon_hover_border'] = array(
+			'type'      => 'border',
+			'title'     => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button [class*="icon-group"] [class*="-icon"]',
+		);
+
+		$this->options['st_icon_hover_radius'] = array(
+			'type'      => 'dimension',
+			'title'     => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'units'     => array( 'px', '%', 'em' ),
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button [class*="icon-group"] [class*="-icon"]',
+			'attribute' => 'border-radius',
+		);
+
+		$this->options['st_icon_hover_boxshadow'] = array(
+			'type'      => 'boxshadow',
+			'title'     => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'selectors' => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button [class*="icon-group"] [class*="-icon"]',
+		);
+
+		$this->options['st_icon_hover_tab_end'] = array(
 			'type'    => 'control_tab_end',
 			'segment' => 'style_icon',
 		);
@@ -803,6 +1135,1046 @@ class Accordion_Option extends Option_Abstract {
 					'value'    => 'box',
 				),
 			),
+		);
+
+		$this->options['st_icon_overide'] = array(
+			'type'       => 'checkbox',
+			'title'      => esc_html__( 'Overide Icon Style', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'separator'  => 'before',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_heading'] = array(
+			'type'       => 'heading',
+			'title'      => esc_html__( 'Left', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'separator'  => 'before',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_margin'] = array(
+			'type'       => 'dimension',
+			'title'      => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'units'      => array( 'px', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group',
+			'attribute'  => 'margin',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_padding'] = array(
+			'type'       => 'dimension',
+			'title'      => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'units'      => array( 'px', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group > [class*="icon"]',
+			'attribute'  => 'padding',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_tabs_start'] = array(
+			'type'       => 'control_tabs_start',
+			'segment'    => 'style_icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_open_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Open', 'jeg-elementor-kit' ),
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_left_open_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Open Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 300,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .active-icon'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .active-icon svg' => 'font-size: {{SIZE}}{{UNIT}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_open_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Open Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .active-icon'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .active-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_open_background'] = array(
+			'type'       => 'background',
+			'title'      => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'options'    => array(
+				'classic',
+				'gradient',
+			),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .active-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_open_border'] = array(
+			'type'       => 'border',
+			'title'      => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .active-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_open_border_radius'] = array(
+			'type'       => 'dimension',
+			'title'      => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'units'      => array( 'px', '%', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .active-icon',
+			'attribute'  => 'border-radius',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_open_boxshadow'] = array(
+			'type'       => 'boxshadow',
+			'title'      => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .active-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_open_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_left_close_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Close', 'jeg-elementor-kit' ),
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_left_close_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Close Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 300,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .normal-icon'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .normal-icon svg' => 'font-size: {{SIZE}}{{UNIT}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_close_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Close Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .normal-icon'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .normal-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_close_background'] = array(
+			'type'       => 'background',
+			'title'      => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'options'    => array(
+				'classic',
+				'gradient',
+			),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .normal-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_close_border'] = array(
+			'type'       => 'border',
+			'title'      => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .normal-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_close_border_radius'] = array(
+			'type'       => 'dimension',
+			'title'      => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'units'      => array( 'px', '%', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .normal-icon',
+			'attribute'  => 'border-radius',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_close_boxshadow'] = array(
+			'type'       => 'boxshadow',
+			'title'      => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group .normal-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_close_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_left_hover_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_left_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .left-icon-group [class*="-icon"]' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_hover_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .left-icon-group [class*="-icon"]'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .left-icon-group [class*="-icon"] svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_hover_background'] = array(
+			'type'       => 'background',
+			'title'      => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'options'    => array(
+				'classic',
+				'gradient',
+			),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .left-icon-group [class*="-icon"]',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_hover_border'] = array(
+			'type'       => 'border',
+			'title'      => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .left-icon-group [class*="-icon"]',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_hover_border_radius'] = array(
+			'type'       => 'dimension',
+			'title'      => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'units'      => array( 'px', '%', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .left-icon-group [class*="-icon"]',
+			'attribute'  => 'border-radius',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_hover_boxshadow'] = array(
+			'type'       => 'boxshadow',
+			'title'      => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .left-icon-group [class*="-icon"]',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_left_hover_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_left_tabs_end'] = array(
+			'type'    => 'control_tabs_end',
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_right_heading'] = array(
+			'type'       => 'heading',
+			'title'      => esc_html__( 'Right', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'separator'  => 'before',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_margin'] = array(
+			'type'       => 'dimension',
+			'title'      => esc_html__( 'Margin', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'units'      => array( 'px', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group',
+			'attribute'  => 'margin',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_padding'] = array(
+			'type'       => 'dimension',
+			'title'      => esc_html__( 'Padding', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'units'      => array( 'px', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group > [class*="icon"]',
+			'attribute'  => 'padding',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_tabs_start'] = array(
+			'type'       => 'control_tabs_start',
+			'segment'    => 'style_icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_open_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Open', 'jeg-elementor-kit' ),
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_right_open_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Open Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 300,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .active-icon'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .active-icon svg' => 'font-size: {{SIZE}}{{UNIT}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_open_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Open Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .active-icon'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .active-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_open_background'] = array(
+			'type'       => 'background',
+			'title'      => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'options'    => array(
+				'classic',
+				'gradient',
+			),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .active-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_open_border'] = array(
+			'type'       => 'border',
+			'title'      => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .active-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_open_border_radius'] = array(
+			'type'       => 'dimension',
+			'title'      => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'units'      => array( 'px', '%', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .active-icon',
+			'attribute'  => 'border-radius',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_open_boxshadow'] = array(
+			'type'       => 'boxshadow',
+			'title'      => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .active-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_open_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_right_close_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Close', 'jeg-elementor-kit' ),
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_right_close_size'] = array(
+			'type'       => 'slider',
+			'title'      => esc_html__( 'Close Size', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'options'    => array(
+				'min'  => 0,
+				'max'  => 300,
+				'step' => 1,
+			),
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .normal-icon'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .normal-icon svg' => 'font-size: {{SIZE}}{{UNIT}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_close_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Close Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .normal-icon'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .normal-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_close_background'] = array(
+			'type'       => 'background',
+			'title'      => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'options'    => array(
+				'classic',
+				'gradient',
+			),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .normal-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_close_border'] = array(
+			'type'       => 'border',
+			'title'      => esc_html__( 'Normal Border', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .normal-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_close_border_radius'] = array(
+			'type'       => 'dimension',
+			'title'      => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'units'      => array( 'px', '%', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .normal-icon',
+			'attribute'  => 'border-radius',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_close_boxshadow'] = array(
+			'type'       => 'boxshadow',
+			'title'      => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group .normal-icon',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_close_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_right_hover_tab_start'] = array(
+			'type'    => 'control_tab_start',
+			'title'   => esc_html__( 'Hover', 'jeg-elementor-kit' ),
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_right_hover_transition_duration'] = array(
+			'type'      => 'slider',
+			'title'     => esc_html__( 'Transition Duration', 'jeg-elementor-kit' ),
+			'segment'   => 'style_icon',
+			'options'   => array(
+				'min'  => 0,
+				'max'  => 10,
+				'step' => 0.1,
+			),
+			'selectors' => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper .card-header .card-header-button .right-icon-group [class*="-icon"]' => 'transition-duration: {{SIZE}}s;',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_hover_color'] = array(
+			'type'       => 'color',
+			'title'      => esc_html__( 'Hover Color', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'responsive' => true,
+			'selectors'  => array(
+				'custom' => array(
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .right-icon-group [class*="-icon"]'     => 'color: {{VALUE}};',
+					'{{WRAPPER}} .jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .right-icon-group [class*="-icon"] svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+				),
+			),
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_hover_background'] = array(
+			'type'       => 'background',
+			'title'      => esc_html__( 'Background', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'options'    => array(
+				'classic',
+				'gradient',
+			),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .right-icon-group [class*="-icon"]',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_hover_border'] = array(
+			'type'       => 'border',
+			'title'      => esc_html__( 'Border', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .right-icon-group [class*="-icon"]',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_hover_border_radius'] = array(
+			'type'       => 'dimension',
+			'title'      => esc_html__( 'Border Radius', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'units'      => array( 'px', '%', 'em' ),
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .right-icon-group [class*="-icon"]',
+			'attribute'  => 'border-radius',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_hover_boxshadow'] = array(
+			'type'       => 'boxshadow',
+			'title'      => esc_html__( 'Box Shadow', 'jeg-elementor-kit' ),
+			'segment'    => 'style_icon',
+			'selectors'  => '.jeg-elementor-kit.jkit-accordion .card-wrapper:hover .card-header .card-header-button .right-icon-group [class*="-icon"]',
+			'dependency' => array(
+				array(
+					'field'    => 'sg_icon_position',
+					'operator' => '==',
+					'value'    => 'both',
+				),
+				array(
+					'field'    => 'st_icon_overide',
+					'operator' => '==',
+					'value'    => 'yes',
+				),
+			),
+		);
+
+		$this->options['st_icon_overide_right_hover_tab_end'] = array(
+			'type'    => 'control_tab_end',
+			'segment' => 'style_icon',
+		);
+
+		$this->options['st_icon_overide_right_tabs_end'] = array(
+			'type'    => 'control_tabs_end',
+			'segment' => 'style_icon',
 		);
 
 		parent::additional_style();

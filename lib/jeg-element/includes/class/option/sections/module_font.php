@@ -15,14 +15,14 @@ $options[] = array(
 		'font-size'   => '',
 		'line-height' => '',
 		'subsets'     => array(),
-		'color'       => ''
+		'color'       => '',
 	),
 	'output'      => array(
 		array(
 			'method'  => 'typography',
-			'element' => '.jeg_post_title, .jeg_post_title > a, jeg_archive_title'
-		)
-	)
+			'element' => '.jeg_post_title, .jeg_post_title > a, jeg_archive_title',
+		),
+	),
 );
 
 $options[] = array(
@@ -38,14 +38,14 @@ $options[] = array(
 		'font-size'   => '',
 		'line-height' => '',
 		'subsets'     => array(),
-		'color'       => ''
+		'color'       => '',
 	),
 	'output'      => array(
 		array(
 			'method'  => 'typography',
-			'element' => '.jeg_post_meta, .jeg_post_meta .fa, .jeg_postblock .jeg_subcat_list > li > a:hover, .jeg_pl_md_card .jeg_post_category a, .jeg_postblock .jeg_subcat_list > li > a.current, .jeg_pl_md_5 .jeg_post_meta, .jeg_pl_md_5 .jeg_post_meta .fa, .jeg_post_category a'
-		)
-	)
+			'element' => '.jeg_post_meta, .jeg_post_meta .fa, .jeg_postblock .jeg_subcat_list > li > a:hover, .jeg_pl_md_card .jeg_post_category a, .jeg_postblock .jeg_subcat_list > li > a.current, .jeg_pl_md_5 .jeg_post_meta, .jeg_pl_md_5 .jeg_post_meta .fa, .jeg_post_category a',
+		),
+	),
 );
 
 $options[] = array(
@@ -61,14 +61,14 @@ $options[] = array(
 		'font-size'   => '',
 		'line-height' => '',
 		'subsets'     => array(),
-		'color'       => ''
+		'color'       => '',
 	),
 	'output'      => array(
 		array(
 			'method'  => 'typography',
-			'element' => '.jeg_post_excerpt,.jeg_readmore'
-		)
-	)
+			'element' => '.jeg_post_excerpt,.jeg_readmore',
+		),
+	),
 );
 
 return $options;

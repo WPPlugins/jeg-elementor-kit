@@ -25,7 +25,7 @@ $options[] = array(
 				'square' => 'preloader_square',
 			),
 		),
-	)
+	),
 );
 
 return $options;

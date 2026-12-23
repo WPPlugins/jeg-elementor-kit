@@ -101,7 +101,7 @@ class Image {
 	 */
 	public static function get_image_sizes( $size = null ) {
 		$sizes      = apply_filters( 'jeg_add_image_size', array() );
-		$image_size = [];
+		$image_size = array();
 
 		foreach ( $sizes as $index => $value ) {
 			$image_size[ self::$prefix . $index ] = array(
@@ -132,9 +132,9 @@ class Image {
 	/**
 	 * Generate tag for retina image
 	 *
-	 * @param string $image URL of normal image.
-	 * @param string $imageretina URL of retina image.
-	 * @param string $alt Alternate text.
+	 * @param string  $image URL of normal image.
+	 * @param string  $imageretina URL of retina image.
+	 * @param string  $alt Alternate text.
 	 * @param boolean $echo Print output.
 	 *
 	 * @return string
@@ -173,8 +173,8 @@ class Image {
 	/**
 	 * The image downside filter
 	 *
-	 * @param bool $ignore Whether to short-circuit the image downsize. Default false.
-	 * @param int $id Attachment ID for image.
+	 * @param bool         $ignore Whether to short-circuit the image downsize. Default false.
+	 * @param int          $id Attachment ID for image.
 	 * @param array|string $size Size of image. Image size or array of width and height values (in that order). Default 'medium'.
 	 *
 	 * @return mixed
